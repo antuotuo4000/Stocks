@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Google Atlas · Alphabet 10 大业务、AI 供应链与十年财报深度图谱 (Inspira UI)</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230073E6'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='-apple-system,sans-serif' font-size='34' font-weight='700' fill='%23ffffff'%3EG%3C/text%3E%3C/svg%3E" />
+  <title>Google Atlas · Alphabet 10 大业务、AI 供应链与十年财报深度图谱 (Inspira UI)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -10258,9 +10259,9 @@ html[data-theme="dark"] .td-detail-right > .td-supplier-panel {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 24px rgba(0, 0, 0, 0.28) !important;
 }
 
-/* PRICING · CUSTOMERS · PEERS Business Analysis Module above #tdEcoChartCard */
+/* === BUSINESS ANALYSIS CARD (PRICING · CUSTOMERS · PEERS) === */
 .td-biz-analysis-card {
-  padding: 18px 20px 16px;
+  padding: 20px 22px 18px;
   border-radius: 16px;
   background: #FFFFFF;
   border: 1px solid #E2E8F0;
@@ -10274,72 +10275,88 @@ html[data-theme="dark"] .td-biz-analysis-card {
   border-color: rgba(51, 153, 255, 0.16);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 24px rgba(0, 0, 0, 0.28);
 }
-.td-biz-eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
+.td-ba-kicker {
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #0073E6;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
+  line-height: 1.3;
 }
-[data-inspira-theme="dark"] .td-biz-eyebrow,
-html[data-theme="dark"] .td-biz-eyebrow {
-  color: #66B2FF;
+[data-inspira-theme="dark"] .td-ba-kicker,
+html[data-theme="dark"] .td-ba-kicker {
+  color: #38BDF8;
 }
-.td-biz-title {
-  margin: 0 0 12px;
+.td-ba-title {
   font-size: 1.02rem;
   font-weight: 800;
-  line-height: 1.35;
-  color: #0F172A;
+  line-height: 1.38;
+  color: #0F1924;
+  letter-spacing: -0.015em;
+  margin: 0 0 14px;
 }
-[data-inspira-theme="dark"] .td-biz-title,
-html[data-theme="dark"] .td-biz-title {
+[data-inspira-theme="dark"] .td-ba-title,
+html[data-theme="dark"] .td-ba-title {
   color: #F3F6F9;
 }
-.td-biz-rows {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-}
-.td-biz-row {
+.td-ba-grid {
   display: grid;
-  grid-template-columns: 76px minmax(0, 1fr);
-  gap: 10px;
-  align-items: start;
-  font-size: 0.82rem;
-  line-height: 1.58;
+  grid-template-columns: 78px minmax(0, 1fr);
+  gap: 11px 16px;
+  align-items: baseline;
 }
-.td-biz-lbl {
+html[lang="en"] .td-ba-grid {
+  grid-template-columns: 92px minmax(0, 1fr);
+}
+.td-ba-k {
+  font-size: 0.80rem;
+  font-weight: 500;
+  line-height: 1.58;
   color: #64748B;
-  font-weight: 700;
   white-space: nowrap;
 }
-[data-inspira-theme="dark"] .td-biz-lbl,
-html[data-theme="dark"] .td-biz-lbl {
+[data-inspira-theme="dark"] .td-ba-k,
+html[data-theme="dark"] .td-ba-k {
   color: #94A3B8;
 }
-.td-biz-val {
+.td-ba-v {
+  font-size: 0.82rem;
+  font-weight: 400;
+  line-height: 1.62;
   color: #1E293B;
+  min-width: 0;
+  word-break: break-word;
 }
-[data-inspira-theme="dark"] .td-biz-val,
-html[data-theme="dark"] .td-biz-val {
+[data-inspira-theme="dark"] .td-ba-v,
+html[data-theme="dark"] .td-ba-v {
   color: #CBD5E1;
 }
-.td-biz-val strong {
-  color: #0F172A;
-  font-weight: 800;
+.td-ba-v strong {
+  font-weight: 700;
+  color: #0F1924;
 }
-[data-inspira-theme="dark"] .td-biz-val strong,
-html[data-theme="dark"] .td-biz-val strong {
+[data-inspira-theme="dark"] .td-ba-v strong,
+html[data-theme="dark"] .td-ba-v strong {
   color: #F8FAFC;
 }
-@media (max-width: 600px) {
-  .td-biz-row {
-    grid-template-columns: 64px minmax(0, 1fr);
-    gap: 8px;
-    font-size: 0.78rem;
+@media (max-width: 560px) {
+  .td-biz-analysis-card {
+    padding: 16px 16px 15px;
+  }
+  .td-ba-grid,
+  html[lang="en"] .td-ba-grid {
+    grid-template-columns: 1fr;
+    gap: 3px 0;
+  }
+  .td-ba-k {
+    margin-top: 8px;
+    font-size: 0.74rem;
+    font-weight: 600;
+  }
+  .td-ba-k:first-child {
+    margin-top: 0;
   }
 }
 
@@ -12959,7 +12976,7 @@ main#workspace[data-layout="quarterly"] #quarterly-panel {
     <span class="inspira-brand-text">
       <span class="inspira-brand-title">谷歌</span>
       <span class="inspira-brand-pill">NASDAQ: GOOGL</span>
-      <span class="inspira-brand-pill mui-pill-success">FY2025 10-K · $402.8B</span>
+      <span class="inspira-brand-pill mui-pill-success">Q3 2026 10-Q · TTM $471.1B</span>
     </span>
   </button>
 
@@ -13050,8 +13067,8 @@ main#workspace[data-layout="quarterly"] #quarterly-panel {
     <div class="gq-hero">
       <div class="gq-hero-top">
         <div>
-          <div class="gq-overline" id="gq-hero-overline">SEC EDGAR EX-99.1 · NASDAQ: GOOGL · 2024/Q3 – 2026/Q3</div>
-          <h1 id="gq-hero-title">Alphabet (Google) 季度财报与负债现金流交互分析</h1>
+          <div class="gq-overline" id="gq-hero-overline">SEC FORM 10-K / 10-Q · NASDAQ: GOOGL · FY2016 – Q3 2026</div>
+          <h1 id="gq-hero-title">Alphabet Inc. (GOOGL) 十年年报与 AI 资本周期交互分析</h1>
           <p class="gq-hero-sub" id="gq-hero-sub">点击下方任意核心指标卡片或财报表格科目，即可联动刷新顶部双轴趋势图表；支持多科目（最多 3 项）同屏对比、同比增速叠加与原始 SEC 季报溯源。</p>
         </div>
         <div class="gq-hero-actions">
@@ -13293,7 +13310,7 @@ const TOPICS = {
   tpu:        { id: 'tpu',        name: 'TPU v7 Ironwood 算力集群', desc: '台积电 N3P 3nm + Broadcom ASIC + HBM3E + Lumentum OCS 构筑全栈 AI 算力主权' },
   silicon:    { id: 'silicon',    name: 'Tensor G5 / 自研芯片',    desc: 'Pixel 10 首次切换台积电 3nm N3P 工艺，端侧 Gemini Nano 性能跃升 +60%' },
   pixel:      { id: 'pixel',      name: 'Pixel 旗舰硬件',          desc: 'Pixel 10/11 旗舰矩阵，端侧 AI 标杆与 Android 生态参考硬件' },
-  datacenter: { id: 'datacenter', name: '全球 AI 数据中心',        desc: 'FY25 CapEx $91.45B，2026 指引 $175–185B，液冷集群与全球海底光缆直连' },
+  datacenter: { id: 'datacenter', name: '全球 AI 数据中心',        desc: 'FY25 CapEx $91.45B，2026 指引 $195–205B，液冷集群与全球海底光缆直连' },
   waymo:      { id: 'waymo',      name: 'Waymo 第六代智驾',        desc: '2026 年 2 月完成 $16.0B 融资，第六代系统传感器精简 42%，落地美多城与新加坡' },
   otherbets:  { id: 'otherbets',  name: 'Other Bets 登月项目',     desc: 'Waymo、Isomorphic Labs（AI 制药）与 Wing 无人机等长期前沿探索' },
   devices:    { id: 'devices',    name: 'Nest / Fitbit / XR',      desc: '智能家居、穿戴健康与联合三星/高通打造的 Android XR 空间计算终端' },
@@ -13308,16 +13325,16 @@ const TOPICS = {
 
 const ENTITIES = [
   { id: 'exec-pichai',    name: 'Sundar Pichai',       groupId: 'search',     isExec: true,  topics: ['search', 'gemini', 'cloud'], route: 'Alphabet 与 Google 首席执行官（CEO），全面统筹全栈 AI 战略、资本配置与三大核心分部协同。', metric: 'FY25 营收 $402.84B (+15.1%) · Q3 2026 年化超 $500B' },
-  { id: 'exec-ashkenazi', name: 'Anat Ashkenazi',      groupId: 'cloud',      isExec: true,  topics: ['cloud', 'datacenter'],       route: 'SVP 兼首席财务官（CFO，2024.07 履新），把控 $175–185B AI 基建 CapEx 回报率与成本纪律。', metric: 'FY25 经营现金流 $164.71B · 营业利润率 32.0%' },
+  { id: 'exec-ashkenazi', name: 'Anat Ashkenazi',      groupId: 'cloud',      isExec: true,  topics: ['cloud', 'datacenter'],       route: 'SVP 兼首席财务官（CFO，2024.07 履新），把控 $195–205B AI 基建 CapEx 回报率与成本纪律。', metric: 'FY25 经营现金流 $164.71B · 营业利润率 32.0%' },
   { id: 'exec-porat',     name: 'Ruth Porat',          groupId: 'waymo',      isExec: true,  topics: ['waymo', 'otherbets', 'datacenter'], route: 'Alphabet 总裁兼首席投资官（CIO），统筹 Other Bets、GV/CapitalG 投资与全球数据中心基建承诺。', metric: 'Waymo $16.0B 融资 · Anthropic 等股权投资浮盈显著' },
   { id: 'exec-hassabis',  name: 'Demis Hassabis',      groupId: 'gemini',     isExec: true,  topics: ['gemini', 'otherbets'],       route: 'Alphabet 首席科学家兼 Google DeepMind 主席（2024 诺贝尔化学奖得主），掌舵前沿 AGI 与 Isomorphic Labs。', metric: 'Gemini 4 Carbon 登顶榜首 · Genie 4 世界模型' },
   { id: 'exec-kurian',    name: 'Thomas Kurian',       groupId: 'cloud',      isExec: true,  topics: ['cloud', 'tpu', 'workspace'], route: 'Google Cloud CEO，主导企业级云基建、Vertex AI 商业化、TPU 对外算力输出与 Workspace 增长。', metric: 'FY25 云营收 $58.71B (+35.8%) · Q3 26 增速 +103%' },
   { id: 'exec-mohan',     name: 'Neal Mohan',          groupId: 'youtube',    isExec: true,  topics: ['youtube', 'ads'],            route: 'YouTube CEO，执掌全球第一视频平台广告、Shorts 变现、YouTube TV 与 1.5 亿+ Premium 会员生态。', metric: 'FY25 总营收超 $60B（广告 $40.37B + 订阅）' },
   { id: 'exec-fox',       name: 'Nick Fox',            groupId: 'search',     isExec: true,  topics: ['search', 'ads'],             route: '知识与信息高级副总裁（SVP, K&I），统管 Google Search、Ads、Maps 与 Commerce 商业化。', metric: 'Search & Other FY25 $224.53B (占集团 55.7%)' },
   { id: 'exec-osterloh',  name: 'Rick Osterloh',       groupId: 'pixel',      isExec: true,  topics: ['pixel', 'android', 'devices'], route: '平台与设备高级副总裁（SVP, Platforms & Devices），整合 Android、Chrome、Pixel、Photos 与智能家居。', metric: 'Pixel 10 切换台积电 3nm · >30 亿 Android 设备' },
-  { id: 'biz-tpu',        name: 'TPU v7 Ironwood',     groupId: 'tpu',        isExec: false, topics: ['tpu', 'cloud', 'gemini'],    route: '自研 AI 算力底座：台积电 N3P + Broadcom ASIC + HBM3E + Lumentum OCS 构筑全球最低每 Token 推理成本。', metric: '2026 CapEx $175–185B 核心投向 · 支撑 32B Tokens/分' },
+  { id: 'biz-tpu',        name: 'TPU v7 Ironwood',     groupId: 'tpu',        isExec: false, topics: ['tpu', 'cloud', 'gemini'],    route: '自研 AI 算力底座：台积电 N3P + Broadcom ASIC + HBM3E + Lumentum OCS 构筑全球最低每 Token 推理成本。', metric: '2026 CapEx $195–205B 核心投向 · 支撑 32B Tokens/分' },
   { id: 'biz-pixel',      name: 'Pixel 10/11 & Tensor', groupId: 'pixel',     isExec: false, topics: ['pixel', 'silicon'],          route: 'Tensor G5 全面转向台积电 N3P 3nm 工艺并集成自研 ISP，Pixel 11 迈向 2nm 与联发科 M90 基带。', metric: '端侧 AI 性能 +60% · 20+ Gemini Nano 原生特性' },
-  { id: 'biz-datacenter', name: '全球 AI 数据中心',     groupId: 'datacenter', isExec: false, topics: ['datacenter', 'cloud'],       route: '覆盖全球的超大规模液冷 AI 数据中心、40+ 云区域与数十条自建跨洋海底光缆骨干网。', metric: 'FY25 CapEx $91.45B · 2026 指引 $175–185B' },
+  { id: 'biz-datacenter', name: '全球 AI 数据中心',     groupId: 'datacenter', isExec: false, topics: ['datacenter', 'cloud'],       route: '覆盖全球的超大规模液冷 AI 数据中心、40+ 云区域与数十条自建跨洋海底光缆骨干网。', metric: 'FY25 CapEx $91.45B · 2026 指引 $195–205B' },
   { id: 'biz-waymo',      name: 'Waymo 自动驾驶',      groupId: 'waymo',      isExec: false, topics: ['waymo', 'otherbets'],        route: '第六代 Waymo Driver 传感器精简 42%，2026 年 2 月融资 $16.0B，拓展美国多城并获准落地新加坡。', metric: '13 相机 + 4 激光雷达 + 6 毫米波雷达 · 2026 商业化提速' },
   { id: 'biz-devices',    name: 'Nest / Fitbit / XR',  groupId: 'devices',    isExec: false, topics: ['devices', 'android'],        route: '覆盖智能家居 Nest、健康穿戴 Pixel Watch/Fitbit 及联合三星、高通打造的 Android XR 空间生态。', metric: '订阅/平台/设备分部 FY25 $48.03B (+19.1%)' },
   { id: 'biz-search',     name: 'Google Search & AI',  groupId: 'search',     isExec: false, topics: ['search', 'ads', 'gemini'],   route: '全球信息与商业意图第一入口，通过 AI Overviews 与 AI Mode 将生成式 AI 融入万亿级搜索查询。', metric: 'FY25 $224.53B (+13.4%) · 占集团营收 55.7%' },
@@ -13328,19 +13345,20 @@ const ENTITIES = [
 ];
 
 const RELATIONS = [
-  { id: 'r1',  source: 'exec-pichai',    target: 'biz-search',     type: 'report',  label: '全栈 AI 搜索战略统筹' },
-  { id: 'r2',  source: 'exec-pichai',    target: 'biz-gemini',     type: 'report',  label: 'Gemini 4 跨产品线整合' },
-  { id: 'r3',  source: 'exec-hassabis',  target: 'biz-gemini',     type: 'report',  label: 'DeepMind 前沿模型与科学 AI' },
-  { id: 'r4',  source: 'exec-kurian',    target: 'biz-cloud',      type: 'report',  label: 'Google Cloud & Vertex AI 增长' },
-  { id: 'r5',  source: 'exec-mohan',     target: 'biz-youtube',    type: 'report',  label: 'YouTube 广告与 1.5 亿订阅生态' },
-  { id: 'r6',  source: 'exec-fox',       target: 'biz-search',     type: 'report',  label: 'Search / Ads / Geo 商业化' },
-  { id: 'r7',  source: 'exec-osterloh',  target: 'biz-pixel',      type: 'report',  label: 'Pixel / Android / Chrome 整合' },
-  { id: 'r8',  source: 'exec-porat',     target: 'biz-waymo',      type: 'report',  label: 'Other Bets 与基建投资统筹' },
-  { id: 'r9',  source: 'biz-tpu',        target: 'biz-cloud',      type: 'synergy', label: 'TPU v7 Ironwood 赋能云算力' },
-  { id: 'r10', source: 'biz-tpu',        target: 'biz-gemini',     type: 'synergy', label: '自研芯片训练与推理降本' },
-  { id: 'r11', source: 'biz-datacenter', target: 'biz-tpu',        type: 'synergy', label: '液冷集群与 OCS 光互联承载' },
-  { id: 'r12', source: 'biz-gemini',     target: 'biz-search',     type: 'synergy', label: 'AI Overviews 与 AI Mode 赋能' },
-  { id: 'r13', source: 'biz-android',    target: 'biz-pixel',      type: 'synergy', label: 'Android 16 + Tensor G5 软硬一体' }
+  { id: 'r1',  source: 'exec-pichai',    target: 'biz-search',     type: 'report',  label: '全栈 AI 搜索战略统筹', detail: 'CEO Sundar Pichai 统筹搜索向 AI Overviews 与 AI Mode 演进，推动 Q3 2026 查询增速创五年新高。' },
+  { id: 'r2',  source: 'exec-pichai',    target: 'biz-gemini',     type: 'report',  label: 'Gemini 4 跨产品线整合', detail: '2026 年 8 月 AI 组织升级后，Pichai 直接统筹 Gemini 4 Argon/Carbon 在 7 款十亿级产品中的代理式落地。' },
+  { id: 'r3',  source: 'exec-ashkenazi', target: 'biz-datacenter', type: 'report',  label: '$195–205B AI 资本配置', detail: 'CFO Anat Ashkenazi 统筹 $195–205B 年度 AI 资本开支、发债增发流动性及 31.8% 集团营业利润率纪律。' },
+  { id: 'r4',  source: 'exec-hassabis',  target: 'biz-gemini',     type: 'report',  label: 'DeepMind 前沿科研与 AGI', detail: 'Demis Hassabis 任 DeepMind 主席兼集团首席科学家，聚焦前沿推理、Genie 4 世界模型与 Isomorphic 制药。' },
+  { id: 'r5',  source: 'exec-kurian',    target: 'biz-cloud',      type: 'report',  label: 'Cloud +103% & Wiz 整合', detail: 'Thomas Kurian 带领 Google Cloud 单季营收翻倍至 $30.71B、利润率跃升至 36.2%，并整合 $29.5B 收购的 Wiz 安全平台。' },
+  { id: 'r6',  source: 'exec-mohan',     target: 'biz-youtube',    type: 'report',  label: 'YouTube 广告与 1.5 亿会员', detail: 'Neal Mohan 执掌全美客厅流媒体第一平台，推动广告+订阅双引擎扩张与 Music/Premium 突破 1.5 亿会员。' },
+  { id: 'r7',  source: 'exec-fox',       target: 'biz-search',     type: 'report',  label: 'Search / Ads / Geo 商业化', detail: 'Nick Fox 负责知识与信息事业群，在 AI Mode 查询长度翻三倍的背景下稳健提升商业广告变现效率。' },
+  { id: 'r8',  source: 'exec-osterloh',  target: 'biz-pixel',      type: 'report',  label: 'Pixel / Android / XR 融合', detail: 'Rick Osterloh 统筹平台与设备部门，打通 Android、Chrome、Pixel Tensor G5 与 Android XR 生态。' },
+  { id: 'r9',  source: 'exec-porat',     target: 'biz-waymo',      type: 'report',  label: 'Other Bets 与全球基建投资', detail: 'Ruth Porat 任总裁兼 CIO，统筹 Waymo $16B 融资、Intersect $5.9B 能源基建并购及全球基础设施布局。' },
+  { id: 'r10', source: 'biz-tpu',        target: 'biz-cloud',      type: 'synergy', label: 'TPU Ironwood / 8t·8i 赋能与外销', detail: '自研 TPU 不仅支撑 GCP 高毛利 AI 算力出租，更于 Q3 2026 开启大规模外部整机系统销售。' },
+  { id: 'r11', source: 'biz-tpu',        target: 'biz-gemini',     type: 'synergy', label: '自研芯片训练与推理降本', detail: 'TPU 8t（训练）与 8i（推理）训推分离架构大幅压缩 Gemini 4 每 Token 推理成本，支撑 320 亿 Tokens/分钟吞吐。' },
+  { id: 'r12', source: 'biz-datacenter', target: 'biz-tpu',        type: 'synergy', label: '液冷集群 + Intersect 能源承载', detail: 'Intersect $5.9B 能源并购与 OCS 全光交换数据中心为超大规模 TPU 集群提供低 PUE 电力与带宽保障。' },
+  { id: 'r13', source: 'biz-gemini',     target: 'biz-search',     type: 'synergy', label: 'AI Overviews & Agentic Search', detail: 'Gemini 4 驱动 AI Mode 长程推理与多模态视觉搜索（500 亿次/月），推动商业查询量与单价双升。' },
+  { id: 'r14', source: 'biz-android',    target: 'biz-pixel',      type: 'synergy', label: 'Android + Tensor G5 软硬一体', detail: '端侧 Gemini Nano 与 Android 系统级代理能力率先在 Pixel 旗舰落地，反哺全球 30 亿+ Android 生态。' }
 ];
 
 const RELATION_COLORS = { report: '#4285F4', synergy: '#34A853', supply: '#F59E0B' };
@@ -13349,7 +13367,7 @@ const PRIORITY = ['biz-tpu', 'biz-search', 'biz-cloud', 'biz-youtube', 'biz-gemi
 const ENTITY_META = {
   'biz-tpu':        { tag: '自研 AI 算力', execs: ['exec-kurian', 'exec-ashkenazi'], stats: [{ k: '工艺节点', v: 'TSMC N3P / N2' }, { k: '内存配置', v: 'HBM3E (三星/海力士)' }, { k: '互联架构', v: 'Lumentum OCS' }] },
   'biz-pixel':      { tag: 'AI 旗舰终端', execs: ['exec-osterloh'], stats: [{ k: '主控芯片', v: 'Tensor G5 (3nm)' }, { k: '端侧 AI', v: '+60% 推理提升' }, { k: '代工体系', v: 'Foxconn / Compal' }] },
-  'biz-datacenter': { tag: '全球基建底座', execs: ['exec-ashkenazi', 'exec-porat'], stats: [{ k: 'FY25 CapEx', v: '$91.45B' }, { k: '2026 指引', v: '$175–185B' }, { k: '网络主干', v: '40+ 区域 / 跨洋光缆' }] },
+  'biz-datacenter': { tag: '全球基建底座', execs: ['exec-ashkenazi', 'exec-porat'], stats: [{ k: 'FY25 CapEx', v: '$91.45B' }, { k: '2026 指引', v: '$195–205B' }, { k: '网络主干', v: '40+ 区域 / 跨洋光缆' }] },
   'biz-waymo':      { tag: 'L4 自动驾驶', execs: ['exec-porat'], stats: [{ k: '最新融资', v: '$16.0B (2026.02)' }, { k: '第六代硬件', v: '传感器精简 42%' }, { k: '国际拓展', v: '美国多城 + 新加坡' }] },
   'biz-devices':    { tag: '家居与 XR',   execs: ['exec-osterloh'], stats: [{ k: '分部营收', v: '$48.03B (含平台)' }, { k: 'XR 联盟', v: '三星 + 高通 XR2+' }, { k: '生态协同', v: 'Gemini for Home' }] },
   'biz-search':     { tag: '第一现金牛',   execs: ['exec-pichai', 'exec-fox'], stats: [{ k: 'FY25 营收', v: '$224.53B (+13.4%)' }, { k: '营收占比', v: '55.7%' }, { k: 'AI 升级', v: 'AI Overviews / Mode' }] },
@@ -13368,7 +13386,7 @@ const APPLE_TEARDOWN_PRODUCTS = [
     name: 'TPU v7 Ironwood & AI 芯片',
     enName: 'TPU v7 Ironwood',
     edition: 'FY2026 核心算力 · 6 级全栈芯片拆解',
-    revBadge: '2026 CapEx $175–185B',
+    revBadge: '2026 CapEx $195–205B',
     revGrowth: 'API >4x YoY',
     bomEst: '单机柜估算 BOM ~$1.8M–2.4M',
     hub: '新竹台积电 · 圣何塞博通 · 韩国 HBM 基地',
@@ -13515,7 +13533,7 @@ const APPLE_TEARDOWN_PRODUCTS = [
     shortTab: '数据中心',
     name: '全球 AI 数据中心与海底光缆',
     enName: 'Global AI Data Centers',
-    edition: '2026 CapEx $175–185B · 6 级基建拆解',
+    edition: '2026 CapEx $195–205B · 6 级基建拆解',
     revBadge: 'FY25 CapEx $91.45B',
     revGrowth: '2026 翻倍扩张',
     bomEst: '单座 GW 级园区投入 >$10B',
@@ -13523,7 +13541,7 @@ const APPLE_TEARDOWN_PRODUCTS = [
     accent: '#0D9488',
     tagline: 'Alphabet 重资产 AI 基建护城河：横跨全球 40+ 云区域、液冷超算机房、数十条自有跨洋海底光缆与全天候无碳电力',
     releaseMeta: 'FY25 固定资产净值 $246.6B · 支撑 Search/YouTube/Cloud/Gemini',
-    specsRight: 'CapEx $175–185B · 液冷 CDU · 400G/800G 骨干 · 核电/绿电 PPA',
+    specsRight: 'CapEx $195–205B · 液冷 CDU · 400G/800G 骨干 · 核电/绿电 PPA',
     svgIcon: `<svg viewBox="0 0 110 76" class="td-card-art"><rect x="15" y="10" width="30" height="56" rx="5" fill="#0F172A" stroke="#334155" stroke-width="1.6"/><rect x="65" y="10" width="30" height="56" rx="5" fill="#0F172A" stroke="#334155" stroke-width="1.6"/><g fill="#1E293B"><rect x="19" y="16" width="22" height="10" rx="2"/><rect x="19" y="31" width="22" height="10" rx="2"/><rect x="19" y="46" width="22" height="10" rx="2"/><rect x="69" y="16" width="22" height="10" rx="2"/><rect x="69" y="31" width="22" height="10" rx="2"/><rect x="69" y="46" width="22" height="10" rx="2"/></g><circle cx="23.5" cy="21" r="2" fill="#22C55E"/><circle cx="23.5" cy="36" r="2" fill="#38BDF8"/><circle cx="23.5" cy="51" r="2" fill="#14B8A6"/><circle cx="73.5" cy="21" r="2" fill="#38BDF8"/><circle cx="73.5" cy="36" r="2" fill="#22C55E"/><circle cx="73.5" cy="51" r="2" fill="#38BDF8"/><path d="M29 21h9M29 36h9M29 51h9M79 21h9M79 36h9M79 51h9" stroke="#64748B" stroke-width="1.8" stroke-linecap="round"/><path d="M45 24c6-5 14-5 20 0M45 38h20M45 52c6 5 14 5 20 0" fill="none" stroke="#14B8A6" stroke-width="2.2" stroke-linecap="round"/><circle cx="55" cy="38" r="4" fill="#0EA5E9" stroke="#E0F2FE" stroke-width="1.2"/></svg>`,
     parts: [
       {
@@ -14025,81 +14043,142 @@ const APPLE_TEARDOWN_PRODUCTS = [
 
 const APPLE_ECOSYSTEM_BLOCKS = [];
 
+/* === SPLIT COMBINED MULTI-COMPANY SUPPLIER ENTRIES INTO INDIVIDUAL CARDS === */
 (function normalizeTeardownSuppliers() {
   if (typeof APPLE_TEARDOWN_PRODUCTS === 'undefined' || !Array.isArray(APPLE_TEARDOWN_PRODUCTS)) return;
-  const KNOWN_COMPANY_META = {
-    '台积电 TSMC': { ticker: '2330.TW', region: '中国台湾' },
-    '台积电 TSMC (TPU)': { ticker: '2330.TW', region: '中国台湾' },
-    '台积电 / 博通 (TPU 链)': { ticker: '2330.TW', region: '中国台湾' },
-    '博通 Broadcom': { ticker: 'AVGO', region: '美国' },
-    '联发科 MediaTek': { ticker: '2454.TW', region: '中国台湾' },
-    '三星电子 Samsung': { ticker: '005930.KS', region: '韩国' },
-    '三星显示 Samsung Display': { ticker: '005930.KS', region: '韩国' },
-    '三星电机 SEMCO': { ticker: '009150.KS', region: '韩国' },
-    'SK 海力士 SK hynix': { ticker: '000660.KS', region: '韩国' },
-    'Lumentum': { ticker: 'LITE', region: '美国' },
-    'Coherent': { ticker: 'COHR', region: '美国' },
-    'Celestica 天弘': { ticker: 'CLS', region: '美国' },
-    '英业达 Inventec': { ticker: '2356.TW', region: '中国台湾' },
-    '欣兴电子 Unimicron': { ticker: '3037.TW', region: '中国台湾' },
-    '维谛技术 Vertiv': { ticker: 'VRT', region: '美国' },
-    '日月光 ASE': { ticker: '3711.TW', region: '中国台湾' },
-    'Arm Holdings': { ticker: 'ARM', region: '欧洲' },
-    '康宁 Corning': { ticker: 'GLW', region: '美国' },
-    '索尼半导体 Sony': { ticker: '6758.T', region: '日本' },
-    '美光 Micron': { ticker: 'MU', region: '美国' },
-    '富士康 Foxconn': { ticker: '2317.TW', region: '中国台湾' },
-    '仁宝 Compal': { ticker: '2324.TW', region: '中国台湾' },
-    '英伟达 NVIDIA': { ticker: 'NVDA', region: '美国' },
-    '广达 Quanta': { ticker: '2382.TW', region: '中国台湾' },
-    'Arista Networks': { ticker: 'ANET', region: '美国' },
-    '施耐德电气 Schneider': { ticker: 'SU.PA', region: '欧洲' },
-    '日本电气 NEC': { ticker: '6701.T', region: '日本' },
-    'NextEra Energy': { ticker: 'NEE', region: '美国' },
-    '伊顿 Eaton': { ticker: 'ETN', region: '美国' },
-    '现代汽车 Hyundai': { ticker: '005380.KS', region: '韩国' },
-    '极氪 Zeekr (吉利)': { ticker: 'ZK', region: '中国大陆' },
-    '麦格纳 Magna': { ticker: 'MGA', region: '美国' },
-    'Uber Technologies': { ticker: 'UBER', region: '美国' },
-    '高通 Qualcomm': { ticker: 'QCOM', region: '美国' },
-    '京东方 BOE': { ticker: '000725.SZ', region: '中国大陆' },
-    '意法半导体 STMicro': { ticker: 'STM', region: '欧洲' },
-    '歌尔股份 Goertek': { ticker: '002241.SZ', region: '中国大陆' },
-    '苹果 Apple (Safari)': { ticker: 'AAPL', region: '美国' }
-  };
-  for (const prod of APPLE_TEARDOWN_PRODUCTS) {
-    for (const part of prod.parts) {
-      for (const sup of part.suppliers) {
-        const meta = KNOWN_COMPANY_META[sup.name];
-        if (meta) {
-          sup.ticker = meta.ticker;
-          if (!sup.region) sup.region = meta.region;
-        }
-        const tk = (sup.ticker || '').split('/')[0].trim();
-        sup.isPublic = /^[A-Z0-9]{1,6}(\.(SZ|SH|HK|TW|TWO|T|KS|DE|SW|PA|AS))?$/.test(tk) && !/^(GOOGL|Web|iOS)$/i.test(tk);
-      }
-    }
-  }
-})();
 
-// Auto-attach finKey to public suppliers matching SUPPLIER_PROFILES
-(function attachSupplierFinKeys() {
+  const KNOWN_COMPANY_META = {
+    '台积电 TSMC': { ticker: '2330.TW', finKey: '2330.TW', region: '中国台湾' },
+    '台积电 TSMC (TPU)': { name: '台积电 TSMC', ticker: '2330.TW', finKey: '2330.TW', region: '中国台湾' },
+    '博通 Broadcom': { ticker: 'AVGO', finKey: 'AVGO', region: '美国' },
+    '联发科 MediaTek': { ticker: '2454.TW', finKey: '2454.TW', region: '中国台湾' },
+    '三星电子 Samsung': { ticker: '005930.KS', finKey: '005930.KS', region: '韩国' },
+    '三星显示 Samsung Display': { ticker: '005930.KS', finKey: '005930.KS', region: '韩国' },
+    '三星存储': { name: '三星电子 Samsung', ticker: '005930.KS', finKey: '005930.KS', region: '韩国' },
+    '三星电机 SEMCO': { ticker: '009150.KS', finKey: '005930.KS', region: '韩国' },
+    'SK 海力士 SK hynix': { ticker: '000660.KS', finKey: '000660.KS', region: '韩国' },
+    'Lumentum': { ticker: 'LITE', finKey: 'LITE', region: '美国' },
+    'Coherent': { ticker: 'COHR', finKey: 'COHR', region: '美国' },
+    'Celestica 天弘': { ticker: 'CLS', finKey: 'CLS', region: '美国' },
+    '英业达 Inventec': { ticker: '2356.TW', finKey: '2356.TW', region: '中国台湾' },
+    '欣兴电子 Unimicron': { ticker: '3037.TW', finKey: '3037.TW', region: '中国台湾' },
+    '维谛技术 Vertiv': { ticker: 'VRT', finKey: 'VRT', region: '美国' },
+    '日月光 ASE': { ticker: '3711.TW', finKey: '3711.TW', region: '中国台湾' },
+    'Arm Holdings': { ticker: 'ARM', finKey: 'ARM', region: '欧洲' },
+    '康宁 Corning': { ticker: 'GLW', finKey: 'GLW', region: '美国' },
+    '索尼半导体 Sony': { ticker: '6758.T', finKey: '6758.T', region: '日本' },
+    '美光 Micron': { ticker: 'MU', finKey: 'MU', region: '美国' },
+    '富士康 Foxconn': { ticker: '2317.TW', finKey: '2317.TW', region: '中国台湾' },
+    '仁宝 Compal': { ticker: '2324.TW', finKey: null, region: '中国台湾' },
+    '英伟达 NVIDIA': { ticker: 'NVDA', finKey: 'NVDA', region: '美国' },
+    '英特尔 Intel': { ticker: 'INTC', finKey: null, region: '美国' },
+    '广达 Quanta': { ticker: '2382.TW', finKey: '2382.TW', region: '中国台湾' },
+    'Arista Networks': { ticker: 'ANET', finKey: 'ANET', region: '美国' },
+    '施耐德电气 Schneider': { ticker: 'SU.PA', finKey: 'SU.PA', region: '欧洲' },
+    '日本电气 NEC': { ticker: '6701.T', finKey: null, region: '日本' },
+    'NextEra Energy': { ticker: 'NEE', finKey: 'NEE', region: '美国' },
+    '伊顿 Eaton': { ticker: 'ETN', finKey: 'ETN', region: '美国' },
+    '现代汽车 Hyundai': { ticker: '005380.KS', finKey: null, region: '韩国' },
+    '极氪 Zeekr (吉利)': { ticker: 'ZK', finKey: null, region: '中国大陆' },
+    '麦格纳 Magna': { ticker: 'MGA', finKey: null, region: '美国' },
+    'Uber Technologies': { ticker: 'UBER', finKey: null, region: '美国' },
+    '高通 Qualcomm': { ticker: 'QCOM', finKey: 'QCOM', region: '美国' },
+    '京东方 BOE': { ticker: '000725.SZ', finKey: null, region: '中国大陆' },
+    '意法半导体 STMicro': { ticker: 'STM', finKey: null, region: '欧洲' },
+    '歌尔股份 Goertek': { ticker: '002241.SZ', finKey: null, region: '中国大陆' },
+    '苹果 Apple (Safari)': { ticker: 'AAPL', finKey: 'AAPL', region: '美国' },
+    'Shopify': { ticker: 'SHOP', finKey: 'SHOP', region: '美国' },
+    'Palo Alto Networks': { ticker: 'PANW', finKey: null, region: '美国' },
+    'CrowdStrike': { ticker: 'CRWD', finKey: null, region: '美国' },
+    'SAP': { ticker: 'SAP', finKey: null, region: '欧洲' },
+    'Salesforce': { ticker: 'CRM', finKey: null, region: '美国' },
+    'Oracle': { ticker: 'ORCL', finKey: null, region: '美国' },
+    '小米 Xiaomi': { ticker: '1810.HK', finKey: null, region: '中国大陆' },
+    'OPPO / vivo': { ticker: '未上市', finKey: null, region: '中国大陆' },
+    '环球音乐 UMG': { ticker: 'UMG.AS', finKey: null, region: '欧洲' },
+    '索尼音乐 Sony Music': { ticker: '6758.T', finKey: '6758.T', region: '日本' },
+    '西部数据 Western Digital': { ticker: 'WDC', finKey: null, region: '美国' },
+    '希捷 Seagate': { ticker: 'STX', finKey: null, region: '美国' },
+    '埃森哲 Accenture': { ticker: 'ACN', finKey: null, region: '美国' },
+    'WPP': { ticker: 'WPP', finKey: null, region: '欧洲' },
+    'Omnicom': { ticker: 'OMC', finKey: null, region: '美国' },
+    '默沙东 MSD': { ticker: 'MRK', finKey: null, region: '美国' },
+    '礼来 Eli Lilly': { ticker: 'LLY', finKey: null, region: '美国' },
+    '诺华 Novartis': { ticker: 'NVS', finKey: null, region: '欧洲' }
+  };
+
+  const COMBINED_SPLITS = {
+    '台积电 / 博通 (TPU 链)': ['台积电 TSMC', '博通 Broadcom'],
+    '三星存储 / 美光': ['三星电子 Samsung', '美光 Micron'],
+    '西部数据 / 希捷': ['西部数据 Western Digital', '希捷 Seagate'],
+    '仁宝 / 富士康': ['富士康 Foxconn', '仁宝 Compal'],
+    'Palo Alto / CrowdStrike': ['Palo Alto Networks', 'CrowdStrike'],
+    'SAP / Salesforce / Oracle': ['SAP', 'Salesforce', 'Oracle'],
+    '小米 / OPPO / vivo': ['小米 Xiaomi', 'OPPO / vivo'],
+    '环球音乐 UMG / 索尼音乐': ['环球音乐 UMG', '索尼音乐 Sony Music'],
+    '埃森哲 Accenture / 德勤': ['埃森哲 Accenture'],
+    'WPP / Omnicom 等 4A 代理': ['WPP', 'Omnicom'],
+    '默沙东 MSD / 礼来 / 诺华': ['默沙东 MSD', '礼来 Eli Lilly', '诺华 Novartis'],
+    '英伟达 / 英特尔生态': ['英伟达 NVIDIA', '英特尔 Intel'],
+    'Shopify / 零售商户生态': ['Shopify']
+  };
+
   const KNOWN_FIN_KEYS = [
     '2330.TW','AVGO','005930.KS','000660.KS','LITE','COHR','2454.TW','CLS','NVDA','VRT',
     '6758.T','3711.TW','2356.TW','3037.TW','ARM','GLW','MU','2317.TW','2382.TW','ANET',
     'SU.PA','NEE','ETN','QCOM','AAPL','SHOP'
   ];
-  APPLE_TEARDOWN_PRODUCTS.forEach(prod => {
-    (prod.parts || []).forEach(part => {
-      (part.suppliers || []).forEach(sup => {
-        if (sup.finKey || !sup.ticker || sup.ticker === '未上市' || sup.ticker === 'GOOGL') return;
-        const t = String(sup.ticker);
-        for (const k of KNOWN_FIN_KEYS) {
-          if (t.includes(k)) { sup.finKey = k; break; }
+
+  function enrichSup(sup) {
+    const meta = KNOWN_COMPANY_META[sup.name];
+    if (meta) {
+      if (meta.name) sup.name = meta.name;
+      sup.ticker = meta.ticker;
+      if (!sup.region || sup.region === '全球' || sup.region === '美 / 欧' || sup.region === '韩 / 美') {
+        sup.region = meta.region;
+      }
+      if (meta.finKey) sup.finKey = meta.finKey;
+    }
+    if (!sup.finKey && sup.ticker && sup.ticker !== '未上市' && sup.ticker !== 'GOOGL') {
+      const t = String(sup.ticker);
+      for (const k of KNOWN_FIN_KEYS) {
+        if (t.includes(k)) { sup.finKey = k; break; }
+      }
+    }
+    const tk = (sup.ticker || '').split('/')[0].trim();
+    sup.isPublic = /^[A-Z0-9]{1,6}(\.(SZ|SH|HK|TW|TWO|T|KS|DE|SW|PA|AS))?$/.test(tk) && !/^(GOOGL|Web|iOS)$/i.test(tk);
+    return sup;
+  }
+
+  for (const prod of APPLE_TEARDOWN_PRODUCTS) {
+    for (const part of (prod.parts || [])) {
+      const expanded = [];
+      for (const sup of (part.suppliers || [])) {
+        const targets = COMBINED_SPLITS[sup.name];
+        if (targets && targets.length) {
+          targets.forEach(tName => {
+            const meta = KNOWN_COMPANY_META[tName] || {};
+            expanded.push(enrichSup({
+              ...sup,
+              name: meta.name || tName,
+              ticker: meta.ticker || sup.ticker,
+              region: meta.region || sup.region,
+              finKey: meta.finKey || null
+            }));
+          });
+        } else {
+          expanded.push(enrichSup(sup));
         }
+      }
+      // Deduplicate by supplier name within the same part
+      const seen = new Set();
+      part.suppliers = expanded.filter(s => {
+        if (seen.has(s.name)) return false;
+        seen.add(s.name);
+        return true;
       });
-    });
-  });
+    }
+  }
 })();
 
 const byId = new Map(ENTITIES.map(c => [c.id, c]));
@@ -14108,6 +14187,206 @@ const topicName = id => TOPICS[id]?.name || id;
 const relationsFor = id => RELATIONS.filter(r => r.source === id || r.target === id);
 const peersOf = id => new Set(relationsFor(id).flatMap(r => [r.source, r.target]));
 const entityGroups = c => GROUPS.filter(g => g.id === c.groupId || c.topics.some(t => g.topics.includes(t)));
+
+
+const GOOGLE_BIZ_ANALYSIS = {
+  tpu: {
+    zh: {
+      title: 'TPU v7 Ironwood / v8 8t & 8i — 定价策略与行业对比',
+      what: '自研 AI 定制 ASIC 体系（第 7 代 Ironwood 3nm 规模量产，第 8 代拆分为训练专用 TPU 8t 与推理专用 TPU 8i 并全面换装自研 Axion ARM CPU），整合 HBM3E/4、OCS 全光路交换与液冷整机柜。',
+      pricing: '“云端按算力小时变现 + 外部整机系统直售”双轨模式：除 GCP 按芯片小时与 Vertex AI Token 计费外，2026 Q3 起已正式向外部大客户直接销售 TPU 硬件系统，管理层预计 2027 年形成显著收入放量。',
+      customers: '内部支撑 Search AI Mode、Gemini 4、YouTube 推荐与 DeepMind；外部服务 Anthropic、Woven by Toyota 等头部大模型与企业级 AI 算力大客户。',
+      peers: '<strong>vs NVIDIA Vera Rubin / AWS Trainium：</strong>相对纯外购 GPU 省去 ~45%–50% 芯片毛利税，单位推理成本具备代差；相对 AWS Trainium 拥有十年量产迭代与 JAX/XLA 软件生态壁垒，且同步提供 NVIDIA NVL72 实例满足多元客户需求。'
+    },
+    en: {
+      title: 'TPU v7 Ironwood & v8 8t/8i — Pricing Strategy & Peer Comparison',
+      what: 'Custom AI ASIC stack (7th-gen 3nm Ironwood in mass deployment; 8th-gen split into training-focused TPU 8t and inference-focused TPU 8i paired with custom Axion ARM CPUs), integrated with HBM3E/4, OCS optical switching, and liquid-cooled racks.',
+      pricing: 'Dual monetization: cloud consumption (chip-hour CUDs & Vertex AI tokens) plus direct external TPU hardware system sales beginning Q3 2026, scaling meaningfully into 2027.',
+      customers: 'Internally powers Search AI Mode, Gemini 4, YouTube recommendations, and DeepMind; externally serves frontier AI labs (e.g., Anthropic) and enterprise AI customers like Woven by Toyota.',
+      peers: '<strong>vs NVIDIA Vera Rubin / AWS Trainium:</strong> Eliminates ~45–50% external GPU margin tax for unmatched inference TCO; far ahead of AWS Trainium in multi-gen production maturity and JAX/XLA software tooling while also offering NVIDIA Vera Rubin NVL72 VMs.'
+    }
+  },
+  pixel: {
+    zh: {
+      title: 'Pixel 10/11 & Tensor G5 — 定价策略与行业对比',
+      what: '谷歌旗舰智能手机硬件标杆，搭载台积电 3nm 自研 Tensor G5 芯片、Super Actua LTPO 屏幕与 5x 潜望三摄，深度承载端侧 Gemini Nano 与多模态 Agentic 体验。',
+      pricing: '“旗舰硬件锚定 + AI 订阅导流”：标准版 $799、Pro 系列 $999–$1,199、Fold 折叠屏 $1,799，购机捆绑 Google One AI 高级订阅，以硬件带动高毛利经常性服务收入。',
+      customers: '追求原生 Android 体验、重度 Google Workspace/Photos 生态用户及欧美日高粘性科技极客与企业客户。',
+      peers: '<strong>vs Apple iPhone / Samsung Galaxy：</strong>整机出货规模虽低于苹果与三星，但凭借自研 Tensor G5 转向台积电 3nm 补齐能效短板，并率先将 Gemini Agent 深度集成至系统底层，成为 Android 生态 AI 体验标杆。'
+    },
+    en: {
+      title: 'Pixel 10/11 & Tensor G5 — Pricing Strategy & Peer Comparison',
+      what: 'Google’s flagship hardware showcase powered by TSMC 3nm Tensor G5, Super Actua LTPO displays, and 5x periscope optics, showcasing on-device Gemini Nano and agentic experiences.',
+      pricing: 'Flagship hardware anchoring ($799 base, $999–$1,199 Pro, $1,799 Fold) bundled with Google One AI trials to convert buyers into high-margin recurring subscribers.',
+      customers: 'Android purists, heavy Google Workspace/Photos users, and tech-forward consumers across North America, Europe, and Japan.',
+      peers: '<strong>vs Apple iPhone / Samsung Galaxy:</strong> Smaller shipment volume than Apple or Samsung, but TSMC 3nm closes the efficiency gap while native Gemini Agent integration sets the AI reference bar for the entire Android ecosystem.'
+    }
+  },
+  datacenter: {
+    zh: {
+      title: 'AI 超算数据中心与能源基建 — 定价策略与行业对比',
+      what: '涵盖 40+ 云区域、自建跨洋海底光缆与 GW 级液冷超算集群；2026 年 3 月以 $5.9B 完成数据中心与能源开发商 Intersect 收购，前置锁定清洁电力供给。',
+      pricing: '2026 年前三季资本开支已达 $132.0B，全年指引上调至 $195–205B（约 65% 投向服务器与网络、35% 投向数据中心土建与电力），通过高密度集群与长期购电协议（PPA）摊薄单瓦算力成本。',
+      customers: '支撑全集团 7 款十亿级消费产品与 Google Cloud $561B 积压订单交付，同时为短期算力紧缺按需租用第三方外部算力。',
+      peers: '<strong>vs Microsoft Azure / AWS 基建：</strong>谷歌拥有全球最密集的私有跨洋海缆网与自研 Jupiter/OCS 光交换架构，叠加 Intersect 电力并购，在数据中心 PUE（~1.09）与电力获取速度上形成长期壁垒。'
+    },
+    en: {
+      title: 'AI Supercomputer Data Centers & Power — Pricing & Peer Comparison',
+      what: '40+ cloud regions, proprietary subsea fiber cables, and GW-scale liquid-cooled AI clusters; closed the $5.9B acquisition of data center and energy developer Intersect in March 2026 to accelerate power capacity.',
+      pricing: '9M 2026 CapEx reached $132.0B with FY2026 guidance at $195–$205B (~65% servers/networking, ~35% data centers/power), leveraging high rack density and clean-energy PPAs to compress cost per watt.',
+      customers: 'Underpins all seven 1B+ user products and $561B in Google Cloud backlog, supplemented near-term by third-party compute rentals to relieve supply constraints.',
+      peers: '<strong>vs Azure / AWS Infrastructure:</strong> Unrivaled private subsea backbone, Jupiter/OCS optical networking, industry-leading ~1.09 PUE, and vertical power integration via Intersect.'
+    }
+  },
+  waymo: {
+    zh: {
+      title: 'Waymo 自动驾驶与 Other Bets — 定价策略与行业对比',
+      what: '全球唯一实现多城规模化商业运营的 L4 级全无人驾驶出行网络，累计全无人里程突破 3 亿英里，已覆盖 15 座美国大城市（新开圣安东尼奥、圣地亚哥、坦帕）并启动加/德/新/西跨国扩张。',
+      pricing: '采用动态网约车按里程/时长计费，并通过定制 Ojai 车型集成 Gemini、自研第 6 代降本传感器套件持续压低单车 BOM；2026 年 2 月完成 $16.0B 融资，Pichai 新股权激励直接挂钩 Waymo 价值成长。',
+      customers: '美国 15 大都市区日常通勤、机场接驳与夜间出行乘客，以及 Uber 等联合运营平台合作方。',
+      peers: '<strong>vs Tesla Cybercab / 萝卜快跑：</strong>Waymo 在激光雷达多传感器冗余、3 亿+ 全无人真实安全里程与欧美监管牌照上遥遥领先；短期核心看点在于规模化后单车折旧与运营亏损（Q3 Other Bets -$2.05B）的收敛斜率。'
+    },
+    en: {
+      title: 'Waymo Autonomous Driving & Other Bets — Pricing & Peers',
+      what: 'The world’s only scaled multi-city Level 4 driverless ride-hailing network, surpassing 300M fully autonomous miles across 15 major U.S. cities (recently opening San Antonio, San Diego, Tampa) with planned expansion into Canada, Germany, Singapore, and Spain.',
+      pricing: 'Dynamic per-mile/minute ride-hailing fares paired with cost-reduced 6th-gen Driver hardware and Gemini-enabled custom Ojai vehicles; raised $16.0B in Feb 2026 and directly tied to CEO performance units.',
+      customers: 'Urban commuters, airport travelers, and riders across 15 U.S. metros via Waymo One and Uber partnerships.',
+      peers: '<strong>vs Tesla Robotaxi / Baidu Apollo Go:</strong> Leads globally in proven safety miles (300M+ driverless) and regulatory approvals; key focus is narrowing Other Bets operating losses (-$2.05B in Q3) as fleet utilization scales.'
+    }
+  },
+  devices: {
+    zh: {
+      title: 'Nest / Fitbit / Android XR 生态硬件 — 定价策略与行业对比',
+      what: '覆盖智能家居（Nest 温控器/门铃/音箱）、可穿戴健康（Pixel Watch / Fitbit）及联合三星/高通打造的 Android XR 智能眼镜与空间计算终端。',
+      pricing: '“亲民硬件入口 + Nest Aware / Fitbit Premium / Gemini Live 订阅”：硬件定价贴近成本以扩大家庭与随身传感器覆盖，靠长期云存储与 AI 主动管家订阅变现。',
+      customers: '欧美智能家居家庭用户、运动健康追踪人群及首批 AI 智能眼镜与轻量化 XR 消费用户。',
+      peers: '<strong>vs Apple Watch / Vision Pro & Meta Ray-Ban：</strong>通过 Android XR 开放生态与多模态 Gemini Live 语音视觉交互，走轻量化日常佩戴路线，避开高价封闭头显的普及瓶颈。'
+    },
+    en: {
+      title: 'Nest / Fitbit / Android XR Ecosystem Devices — Pricing & Peers',
+      what: 'Spans smart home (Nest thermostats, cameras, speakers), wearables (Pixel Watch, Fitbit), and Android XR glasses/headsets co-developed with Samsung and Qualcomm.',
+      pricing: 'Accessible hardware entry paired with recurring Nest Aware, Fitbit Premium, and Gemini Live subscriptions to capture household and always-on ambient AI touchpoints.',
+      customers: 'Smart-home households, fitness/health trackers, and early adopters of lightweight AI smart glasses.',
+      peers: '<strong>vs Apple Watch / Vision Pro & Meta Ray-Ban:</strong> Emphasizes open Android XR partnerships and multimodal Gemini Live assistance in everyday lightweight form factors.'
+    }
+  },
+  search: {
+    zh: {
+      title: 'Google Search & AI Mode — 定价策略与行业对比',
+      what: '全球信息与商业意图核心枢纽。Q3 2026 单季搜索营收达 $63.35B（+12% YoY），年化超 $250B；AI Overviews 与 AI Mode 推动查询同比增速创近五年新高，月均视觉搜索超 500 亿次。',
+      pricing: '实时竞价广告拍卖（CPC +8% 付费点击量 / +4% 单次点击成本），叠加 Performance Max 自动化投放与 AI Mode 高意图商业推荐；Q3 流量获取成本（TAC）$16.37B，增幅低于营收增速。',
+      customers: '全球数千万零售（最大增量）、金融、旅游、本地生活与品牌广告主，覆盖数十亿日活搜索用户。',
+      peers: '<strong>vs Perplexity / OpenAI Search / Amazon 站内搜索：</strong>AI Mode 查询长度达传统搜索 3 倍且 20% 调用语音/图像/文档，叠加全球最深商业商品库与 Chrome/Android 分发优势，彻底证伪“AI 颠覆搜索”悲观叙事。'
+    },
+    en: {
+      title: 'Google Search & AI Mode — Pricing Strategy & Peer Comparison',
+      what: 'Global information and commercial intent hub generating $63.35B in Q3 2026 (+12% YoY). AI Overviews and AI Mode drove the fastest YoY query growth in five years, with 50B+ monthly visual searches.',
+      pricing: 'Real-time intent auction (Q3 paid clicks +8%, CPC +4%) enhanced by Performance Max and high-intent AI Mode commercial ads; Q3 TAC of $16.37B (+10%) grew slower than ad revenue.',
+      customers: 'Tens of millions of advertisers led by retail and finance verticals reaching billions of daily searchers.',
+      peers: '<strong>vs Perplexity / ChatGPT Search / Amazon Ads:</strong> AI Mode queries are 3x longer with 1-in-5 using voice, images, or docs—combining frontier AI with Google’s unmatched merchant graph and distribution.'
+    }
+  },
+  cloud: {
+    zh: {
+      title: 'Google Cloud & Wiz 多云安全 — 定价策略与行业对比',
+      what: '集团爆发力最强的第二增长极：Q3 2026 营收同比暴涨 +103% 至 $30.71B（年化超 $120B），营业利润翻三倍至 $11.12B（利润率 36.2%），积压订单高达 $561B（超 55% 将在 24 个月内确认）。',
+      pricing: '“GCP 按量/长约订阅 + Workspace 席位 + Wiz 多云安全订阅 + TPU 整机系统销售”四轮变现；2026 年 3 月 $29.5B 完成收购 Wiz 显著提升企业级客单价与黏性。',
+      customers: '全球财富 500 强、金融机构、顶级 AI 独角兽及需要多云安全与 Sovereign AI 基础设施的政企客户。',
+      peers: '<strong>vs AWS / Microsoft Azure：</strong>增速（+103%）与利润率扩张速度（23.7%→36.2%）全面领跑三大云巨头；自研 TPU + Gemini 4 + Wiz 安全构成差异化全栈护城河。'
+    },
+    en: {
+      title: 'Google Cloud & Wiz Security — Pricing Strategy & Peers',
+      what: 'Alphabet’s breakout growth engine: Q3 2026 revenue surged +103% YoY to $30.71B ($120B+ run rate), operating income tripled to $11.12B (36.2% margin), and backlog hit $561B (>55% recognized over 24 months).',
+      pricing: 'Four-pillar monetization: GCP consumption & multi-year commitments, Workspace seats, Wiz multicloud security ($29.5B acquisition closed Mar 2026), and direct external TPU system sales.',
+      customers: 'Global Fortune 500 enterprises, financial institutions, frontier AI labs, and regulated sovereign-cloud organizations.',
+      peers: '<strong>vs AWS / Microsoft Azure:</strong> Fastest top-line acceleration (+103%) and margin expansion (+12.5pp YoY) among hyperscalers, differentiated by vertical integration across TPU, Gemini 4, and Wiz.'
+    }
+  },
+  youtube: {
+    zh: {
+      title: 'YouTube 广告与 1.5 亿+ 订阅生态 — 定价策略与行业对比',
+      what: '全美客厅大屏流媒体观看时长第一平台。FY25 广告+订阅总收入突破 $60B；Q3 2026 YouTube 广告达 $11.21B（+9% YoY），YouTube Music & Premium 全球付费会员突破 1.5 亿。',
+      pricing: '“品牌大屏 CTV + Shorts 直效广告 + 会员订阅/YouTube TV”多维变现，与创作者实行 55%/45% 分成飞轮，借助 AI 定制信息流（Custom Feeds）提升时长与填充率。',
+      customers: '全球超 25 亿月活观众、数千万专业与个体创作者、品牌大客户及体育直播（NFL Sunday Ticket）订阅家庭。',
+      peers: '<strong>vs Netflix / TikTok / Disney+：</strong>兼具 Netflix 的客厅大屏高单价广告库存与 TikTok 的海量低成本 UGC 内容供给，资本开支远低于纯自制剧流媒体，商业模式护城河极宽。'
+    },
+    en: {
+      title: 'YouTube Ads & 150M+ Subscriptions — Pricing & Peers',
+      what: '#1 U.S. streaming platform by living-room watch time. Surpassed $60B combined ads + subscriptions in FY25; Q3 2026 ad revenue reached $11.21B (+9% YoY) with 150M+ Music & Premium subscribers.',
+      pricing: 'Multi-layered monetization across CTV brand ads, Shorts direct-response ads, Music/Premium, and YouTube TV / NFL Sunday Ticket, reinforced by a 55%/45% creator revenue-share flywheel.',
+      customers: '2.5B+ monthly viewers, tens of millions of creators, global brand advertisers, and cord-cutting TV households.',
+      peers: '<strong>vs Netflix / TikTok / Disney+:</strong> Combines Netflix’s premium living-room CTV monetization with TikTok’s zero-upfront-cost creator supply, delivering superior ROIC.'
+    }
+  },
+  gemini: {
+    zh: {
+      title: 'Gemini 4 & Google DeepMind — 定价策略与行业对比',
+      what: '谷歌全栈 AI 神经中枢。Gemini App 突破 10 亿用户（谷歌史上增速最快产品），第一方模型 API 吞吐达 320 亿 Tokens/分钟（同比超 4 倍）；已发布 Gemini 4 Argon、旗舰 Carbon（智能榜 #1）与 Genie 4 世界模型。',
+      pricing: '“消费端免费+Google One AI 订阅 + 开发者/企业按 Token 与 Agent 席位计费”：Argon 开发者采用速率达 Gemini 3 的 3.5 倍，谷歌内部研发借此提升 35% 代码交付量、减少 30% 缺陷。',
+      customers: '10 亿消费级 Gemini App 用户、数百万开发者、Google Cloud 企业级 Agent 客户及网络安全/科研机构。',
+      peers: '<strong>vs OpenAI / Anthropic / Meta：</strong>2026 年 8 月完成 DeepMind 组织升级（Hassabis 任首席科学家、Kavukcuoglu 统筹 Gemini 交付），依托自有 TPU 推理成本与 7 款十亿级入口实现独特分发闭环。'
+    },
+    en: {
+      title: 'Gemini 4 & Google DeepMind — Pricing & Peer Comparison',
+      what: 'Alphabet’s frontier AI core: Gemini App reached 1B users (fastest-growing Google product ever), first-party APIs process ~32B tokens/min (>4x YoY), led by Gemini 4 Argon, flagship Carbon (#1 Intelligence Index at 59), and Genie 4 world model.',
+      pricing: 'Freemium consumer tiers + Google One AI subscriptions + per-token API & enterprise agent seats; Argon developer adoption ramped 3.5x faster than Gemini 3 while boosting internal Google code output by 35%.',
+      customers: '1B Gemini App users, millions of developers, enterprise agent deployments, and cybersecurity/scientific teams.',
+      peers: '<strong>vs OpenAI / Anthropic / Meta:</strong> Following the Aug 2026 DeepMind reshuffle (Hassabis as Chief Scientist, Kavukcuoglu leading Gemini ops), combines frontier model leadership with unmatched proprietary TPU economics and 1B+ distribution.'
+    }
+  },
+  android: {
+    zh: {
+      title: 'Android / Google Play / 订阅生态 — 定价策略与行业对比',
+      what: '覆盖全球超 30 亿活跃设备的操作系统与分发底座；“订阅、平台与设备”分部 Q3 2026 营收达 $14.29B（+11% YoY），FY25 全年达 $48.03B，是非广告业务的重要经常性利润源。',
+      pricing: 'Android 开源免费换取全球装机规模，通过 Google Play 应用商店抽成（15%–30%）、Google One 云盘与 AI 订阅、Chrome/搜索默认入口构建高利润变现闭环。',
+      customers: '全球手机 OEM 厂商（三星、小米、OPPO 等）、数百万移动应用与游戏开发者及数十亿移动消费者。',
+      peers: '<strong>vs Apple iOS / App Store：</strong>以全球超 70% 手机份额牢牢占据新兴市场与广泛终端触点，并通过 Gemini Agent 跨应用操作层重构下一代移动操作系统入口价值。'
+    },
+    en: {
+      title: 'Android / Google Play & Subscriptions — Pricing & Peers',
+      what: 'Operating system and distribution layer spanning 3B+ active devices; Subscriptions, Platforms & Devices reached $14.29B in Q3 2026 (+11% YoY) after $48.03B in FY25.',
+      pricing: 'Free open-source OS maximizes global installed base, monetized via Google Play store commissions (15–30%), Google One AI plans, and default Search/Gemini distribution.',
+      customers: 'Global Android OEMs (Samsung, Xiaomi, etc.), millions of app/game developers, and billions of mobile consumers.',
+      peers: '<strong>vs Apple iOS / App Store:</strong> Commands >70% global smartphone OS share and is embedding Gemini agentic workflows across Android and Chrome as the next-gen mobile interface.'
+    }
+  }
+};
+
+function renderBizAnalysisCard(prodId, lang) {
+  const entry = GOOGLE_BIZ_ANALYSIS[prodId] || GOOGLE_BIZ_ANALYSIS.tpu;
+  if (!entry) return '';
+  const isEn = lang === 'en';
+  const d = isEn ? entry.en : entry.zh;
+  const labels = isEn
+    ? { what: 'What It Does', pricing: 'Pricing', customers: 'Customers', peers: 'Peers' }
+    : { what: '业务做什么', pricing: '定价策略', customers: '卖给哪些人', peers: '行业对比' };
+  return `<section class="td-biz-analysis-card" id="tdBizAnalysisCard" data-prod-id="${esc(prodId)}" data-i18n-managed="1">
+    <div class="td-ba-kicker">PRICING · CUSTOMERS · PEERS</div>
+    <h3 class="td-ba-title">${esc(d.title)}</h3>
+    <div class="td-ba-grid">
+      <div class="td-ba-k">${labels.what}</div>
+      <div class="td-ba-v">${d.what}</div>
+      <div class="td-ba-k">${labels.pricing}</div>
+      <div class="td-ba-v">${d.pricing}</div>
+      <div class="td-ba-k">${labels.customers}</div>
+      <div class="td-ba-v">${d.customers}</div>
+      <div class="td-ba-k">${labels.peers}</div>
+      <div class="td-ba-v">${d.peers}</div>
+    </div>
+  </section>`;
+}
+
+window.__syncBizAnalysisLang = function(lang) {
+  const card = document.getElementById('tdBizAnalysisCard');
+  if (!card) return;
+  const prodId = card.getAttribute('data-prod-id');
+  if (!prodId || !GOOGLE_BIZ_ANALYSIS[prodId]) return;
+  const tmp = document.createElement('div');
+  tmp.innerHTML = renderBizAnalysisCard(prodId, lang);
+  if (tmp.firstElementChild) {
+    card.replaceWith(tmp.firstElementChild);
+  }
+};
 
 class GoogleStackScene {
   constructor(stage, opts = {}) {
@@ -14936,85 +15215,6 @@ class GoogleStackScene {
     const partIdx = Math.max(0, Math.min(prod.parts.length - 1, this.activePartIdx));
     const activePart = prod.parts[partIdx];
     const allSuppliers = prod.parts.flatMap(pt => pt.suppliers.map(sup => ({ ...sup, partName: pt.name, partCode: pt.code, partAccent: pt.accent })));
-    const BIZ_ANALYSIS_MAP = {
-      tpu: {
-        title: 'TPU v7 Ironwood & AI 芯片 — 定价策略与行业对比',
-        what: '自研专攻 AI 训练与推理的定制 ASIC（TPU v7 Ironwood 3nm），整合 HBM3E/4 堆栈、OCS 全光路交换与液冷整机柜，支撑 Gemini 内部算力与 Cloud 算力对外出租。',
-        pricing: '不单独对外售卖裸片，通过 Google Cloud 按芯片小时（On-Demand / 1–3 年承诺折扣 CUD）与 Vertex AI Token 计费变现，绕过 GPU 溢价获取更高云端毛利。',
-        customers: '内部服务 Search AI Overviews、DeepMind、YouTube 推荐与 Gemini 4；外部服务 Anthropic、Apple、Midjourney 等头部大模型与企业 AI 训练客户。',
-        peers: '<strong>vs NVIDIA Blackwell / AWS Trainium：</strong>相对 NVIDIA 外购 GPU 省去 ~50% 芯片毛利税，单位推理性价比具备代差；相对 AWS Trainium 拥有十年量产代际与 JAX/XLA 软件生态壁垒。'
-      },
-      pixel: {
-        title: 'Pixel 10/11 & Tensor G5 — 定价策略与行业对比',
-        what: '谷歌旗舰智能手机硬件标杆，搭载台积电 N3P 3nm 自研 Tensor G5 芯片、Super Actua LTPO 屏幕与 5x 潜望三摄，深度承载 20+ 项端侧 Gemini Nano 原生体验。',
-        pricing: '锚定高端旗舰区间（标准版 $799 起、Pro $999 起、Pro XL $1,199 起），附赠 1 年 Google AI Pro 订阅，以硬件+AI 订阅捆绑提升高价值用户留存。',
-        customers: '追求原生 Android、计算摄影与端侧 AI 生产力（Magic Cue / Camera Coach）的高端极客、北美/日本运营商换机用户及 Google 生态核心会员。',
-        peers: '<strong>vs Apple iPhone / Samsung Galaxy：</strong>整机出货规模虽低于苹果与三星，但凭借自研 Tensor G5 转向台积电 3nm 补齐能效短板，成为 Android 阵营端侧 AI 体验的风向标。'
-      },
-      datacenter: {
-        title: '全球 AI 数据中心与海底光缆 — 定价策略与行业对比',
-        what: '构建横跨全球 40+ 区域与 30+ 条自有跨洋海底光缆的超大规模 AI 算力底座，涵盖异构服务器集群、Jupiter 交换矩阵、兆瓦级液冷与 24/7 无碳核能/地热电力。',
-        pricing: '属于集团核心重资产 CapEx 护城河（2026 年指引 $175–185B），通过内部极低带宽/电力折旧摊销与 Google Cloud 跨区网络传输费、托管算力溢价回收投入。',
-        customers: '底层支撑 Alphabet 全部 10 亿级消费产品（Search/YouTube/Maps/Gmail）的低延迟分发，同时赋能跨国企业、金融机构与主权 AI 云集群。',
-        peers: '<strong>vs AWS / Microsoft Azure：</strong>谷歌自有海底光缆里程与 Jupiter 无阻塞网络架构在跨洲 AI 分布式训练和全球视频分发延迟上拥有显著成本与性能优势。'
-      },
-      waymo: {
-        title: 'Waymo 第六代自动驾驶 — 定价策略与行业对比',
-        what: '提供全无人驾驶商业化 Robotaxi 出行服务（Waymo One），第六代自研激光雷达/视觉套件大幅降本，结合原生纯电平台（Ioniq 5 / Zeekr Ojai）实现规模化城市运营。',
-        pricing: '采用动态网约车里程+时长计价（与 UberX/Lyft 持平或略高 10%–15%），免小费体验提升复购；同步通过 Uber 平台联合派单扩大车队利用率与单车日均单量。',
-        customers: '旧金山、凤凰城、洛杉矶、奥斯汀等核心大都会通勤族、夜间安全出行需求者、机场接驳旅客及注重隐私体验的都市消费者。',
-        peers: '<strong>vs Tesla Robotaxi / Zoox：</strong>Waymo 是全球唯一实现每周数十万次全无人付费订单的 L4 领导者，安全里程记录遥遥领先；相比纯视觉方案，第六代多传感器硬件成本已大幅收窄。'
-      },
-      devices: {
-        title: 'Nest / Fitbit / Android XR — 定价策略与行业对比',
-        what: '覆盖空间计算头显/AI 眼镜（Android XR）、Fitbit 生物健康穿戴与 Nest 智能家居中枢，将 Gemini 多模态助手延伸至家庭、手腕与第一视角视觉场景。',
-        pricing: '硬件走中端走量与生态卡位定价（Nest $99–$279、Pixel Watch/Fitbit $159–$399），通过 Fitbit Premium 与 Nest Aware 订阅费（$9.99/月）贡献高毛利经常性收入。',
-        customers: '注重家庭安防与温控的北美屋主、关注心率/睡眠/血氧监测的健康人群，以及尝鲜多模态 AI 眼镜与空间计算的科技消费者。',
-        peers: '<strong>vs Apple Watch / Vision Pro &amp; Meta Ray-Ban：</strong>Android XR 联合三星/高通构建开放硬件联盟降低研发分摊，结合 Gemini 实时视觉理解与 Google Maps 导航具备独特场景黏性。'
-      },
-      search: {
-        title: 'Google Search & AI Overviews — 定价策略与行业对比',
-        what: '全球信息检索与商业意图分发核心引擎，通过 AI Overviews 与 AI Mode 将传统关键词搜索升级为多步推理、购物比价与复杂任务解答，FY25 营收达 $2,245.3 亿。',
-        pricing: '采用实时竞价 CPC/CPA 广告模式（Performance Max 全渠道自动出价）与 Google Shopping 商家投放；上游向苹果、三星等渠道支付流量分成（TAC）锁定默认入口。',
-        customers: '面向全球数十亿免费搜索用户，向数百万中小企业、跨境电商、品牌广告主及本地服务商户（Maps/Geo）出售高转化商业流量。',
-        peers: '<strong>vs Perplexity / OpenAI Search &amp; Meta Ads：</strong>搜索天然具备“主动购买意图”最高转化率；AI Overviews 上线后商业查询总量反增，广告变现效率与生态广度远超纯问答新锐。'
-      },
-      cloud: {
-        title: 'Google Cloud & AI 基础设施 — 定价策略与行业对比',
-        what: '提供 AI Hypercomputer 算力云、Vertex AI 大模型平台、BigQuery 数据云及 Mandiant/Chronicle 云原生安全，成为 Alphabet 增速最快的第二增长曲线（Q3 26 同比 +103%）。',
-        pricing: '采用按量付费（Pay-as-you-go）+ 长期企业承诺消费合同（CUD）+ Vertex AI 按百万 Token 计费，并叠加安全与 Workspace 席位打包提升大客户 ACV。',
-        customers: '全球大型跨国企业、AI 原生独角兽（超 60% 生成式 AI 初创公司）、金融/零售/制造行业数字化转型客户及公共部门。',
-        peers: '<strong>vs AWS / Microsoft Azure：</strong>虽整体体量位居全球第三，但凭借自研 TPU 算力成本优势、Gemini 模型垂直整合与 BigQuery 数据分析口碑，在企业级 AI 工作负载上增速领跑。'
-      },
-      youtube: {
-        title: 'YouTube 视频与订阅生态 — 定价策略与行业对比',
-        what: '全球第一大长视频、短视频（Shorts）与客厅联网电视（CTV）流媒体平台，依托创作者分成飞轮（YPP 55%）与自研 Argos 转码芯片形成双边网络垄断。',
-        pricing: '广告+订阅双轮驱动：品牌/效果/CTV 广告（FY25 $403.7 亿）按 CPM/CPV 竞价；YouTube Premium（$13.99/月）、Music 与 YouTube TV（$82.99/月）贡献超 $200 亿年化订阅。',
-        customers: '覆盖全球超 25 亿月活观众与数千万职业创作者；广告端服务快消、游戏、科技与本地品牌，订阅端覆盖无广告重度用户与北美体育直播（NFL Sunday Ticket）观众。',
-        peers: '<strong>vs Netflix / TikTok：</strong>兼具 TikTok 的 UGC 零制作成本规模优势与 Netflix 的客厅大屏高时长占领，单用户时长与商业化天花板显著高于单一模式对手。'
-      },
-      gemini: {
-        title: 'Gemini 4 & Google DeepMind — 定价策略与行业对比',
-        what: 'Alphabet 全栈 AI 大脑与前沿科学引擎，涵盖 Gemini 4 Argon/Carbon 旗舰模型矩阵、10 亿用户 Gemini App、Genie 4 世界模型/Veo 视频生成及 AlphaFold/Isomorphic Labs AI 制药。',
-        pricing: '消费端免费获客 + Google AI Pro（$19.99/月）/ AI Ultra 高阶订阅；开发者端通过 AI Studio 与 Vertex AI 按 Token 阶梯定价，并用自研 TPU 保持行业最低 API 单价。',
-        customers: '10 亿+ 全球个人 AI 助手用户、数百万 AI Studio/Kaggle/Gemma 开发者、影视/创意机构，以及礼来/诺华等跨国药企（Isomorphic Labs 合作管线）。',
-        peers: '<strong>vs OpenAI / Anthropic：</strong>谷歌是唯一同时拥有顶尖前沿模型、自研算力芯片、十亿级分发入口与充足搜索现金流反哺研发的全栈玩家，长期商业化与算力成本更具可持续性。'
-      },
-      android: {
-        title: 'Android / Play / Workspace / Chrome — 定价策略与行业对比',
-        what: '掌控全球 30 亿+ 活跃移动设备（Android 16）、65%+ 桌面/移动浏览器份额（Chrome）、Google Play 应用商店、Workspace 企业办公套件与 Google One 云存储订阅。',
-        pricing: 'Android 与 Chrome 免费开源获客并锁定搜索/AI 分发；Google Play 收取应用内购与订阅 15%–30% 分成；Workspace 按企业席位（$6–$22/人/月）与 Google One 按容量+AI 订阅收费。',
-        customers: '全球 OEM 手机厂商（三星/小米等）、千万级移动应用开发者、亿级付费云存储个人用户，以及全球中小企业与教育机构办公团队。',
-        peers: '<strong>vs Apple iOS &amp; Microsoft 365：</strong>Android+Chrome 构筑了全球最庞大的开放式消费级分发护城河，与 Workspace/Google One 协同将免费用户高效转化为高毛利订阅收入。'
-      }
-    };
-    const bizAnalysis = BIZ_ANALYSIS_MAP[prod.id] || {
-      title: `${prod.name} — 定价策略与行业对比`,
-      what: prod.releaseMeta,
-      pricing: prod.bomEst,
-      customers: '覆盖全球消费级与企业级核心生态客户。',
-      peers: `核心架构：${prod.specsRight}`
-    };
 
     const switcherHTML = APPLE_TEARDOWN_PRODUCTS.map(p => {
       const label = p.shortTab || (p.enName.split(' ')[0] === 'Apple' ? p.enName.replace('Google ', '').split(' ')[0] : p.enName.split(' ')[0]);
@@ -15136,16 +15336,7 @@ class GoogleStackScene {
       </div>
 
       <div class="td-detail-right">
-        <div class="td-biz-analysis-card" id="tdBizAnalysisCard" data-prod-id="${prod.id}">
-          <div class="td-biz-eyebrow">PRICING · CUSTOMERS · PEERS</div>
-          <h3 class="td-biz-title">${esc(bizAnalysis.title)}</h3>
-          <div class="td-biz-rows">
-            <div class="td-biz-row"><span class="td-biz-lbl">业务做什么</span><div class="td-biz-val">${bizAnalysis.what}</div></div>
-            <div class="td-biz-row"><span class="td-biz-lbl">定价策略</span><div class="td-biz-val">${bizAnalysis.pricing}</div></div>
-            <div class="td-biz-row"><span class="td-biz-lbl">卖给哪些人</span><div class="td-biz-val">${bizAnalysis.customers}</div></div>
-            <div class="td-biz-row"><span class="td-biz-lbl">行业对比</span><div class="td-biz-val">${bizAnalysis.peers}</div></div>
-          </div>
-        </div>
+        ${renderBizAnalysisCard(prod.id, (document.documentElement.lang || '').toLowerCase().startsWith('en') ? 'en' : 'zh')}
 
         <div class="td-supplier-panel">
           <div class="td-sup-panel-head">
@@ -15736,15 +15927,15 @@ function applyTheme(dark) {
 
 const ICON_PATHS = {
   // 12 Bespoke Apple Product & Ecosystem Icons
-  // 01. iPhone 18 Pro & Duo (iconic iPhone with Dynamic Island + dual fold hint)
+  // 01. Pixel Flagship Smartphone
   'biz-iphone':    '<rect x="6" y="2.5" width="12" height="19" rx="2.8"/><line x1="10" y1="5.3" x2="14" y2="5.3" stroke-width="2.2"/><line x1="9.5" y1="18.8" x2="14.5" y2="18.8"/>',
-  // 02. MacBook Neo & Mac (sleek MacBook laptop)
+  // 02. Chromebook & Compute
   'biz-mac':       '<rect x="4" y="4.5" width="16" height="11" rx="1.8"/><path d="M2 18.5h20"/><path d="M5.5 15.5L3.5 18.5M18.5 15.5l2 3"/>',
-  // 03. iPad (tablet + Apple Pencil accent)
+  // 03. Tablet & Display
   'biz-ipad':      '<rect x="4.5" y="3" width="15" height="18" rx="2.2"/><circle cx="12" cy="18.2" r="0.8"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="11.5" x2="13.5" y2="11.5"/>',
-  // 04. Apple Silicon M/A Chip (SoC die with pins)
+  // 04. Custom Silicon TPU / Tensor Chip
   'biz-silicon':   '<rect x="6" y="6" width="12" height="12" rx="2.2"/><rect x="9.3" y="9.3" width="5.4" height="5.4" rx="1"/><line x1="9" y1="2.2" x2="9" y2="6"/><line x1="15" y1="2.2" x2="15" y2="6"/><line x1="9" y1="18" x2="9" y2="21.8"/><line x1="15" y1="18" x2="15" y2="21.8"/><line x1="2.2" y1="9" x2="6" y2="9"/><line x1="2.2" y1="15" x2="6" y2="15"/><line x1="18" y1="9" x2="21.8" y2="9"/><line x1="18" y1="15" x2="21.8" y2="15"/>',
-  // 05. Apple Intelligence & New Siri (glowing intelligence orb + sparkles)
+  // 05. Gemini Frontier AI Orb
   'biz-ai':        '<path d="M12 2.5l2.2 6.8 6.8 2.2-6.8 2.2L12 20.5l-2.2-6.8-6.8-2.2 6.8-2.2z"/><circle cx="18.5" cy="5.5" r="1.4"/>',
   // 06. iOS / macOS Operating Systems (layered windows / OS stack)
   'biz-os':        '<rect x="3" y="3.5" width="18" height="13" rx="2.5"/><line x1="3" y1="7.5" x2="21" y2="7.5"/><circle cx="6.2" cy="5.5" r="0.6"/><circle cx="8.6" cy="5.5" r="0.6"/><path d="M7 20.5h10"/>',
@@ -15756,7 +15947,7 @@ const ICON_PATHS = {
   'biz-media':     '<rect x="2.8" y="5" width="18.4" height="13.5" rx="3"/><polygon points="10 9 15.8 11.8 10 14.6 10 9"/>',
   // 10. Apple Watch & AirPods (iconic Apple Watch face + straps)
   'biz-wearables': '<rect x="7" y="6.2" width="10" height="11.6" rx="2.8"/><path d="M9 6.2V3h6v3.2M9 17.8V21h6v-3.2"/><line x1="17" y1="9.5" x2="18.5" y2="9.5"/><path d="M10.2 12h1.6l1-2 1.2 4 .8-2h1"/>',
-  // 11. Apple Vision Pro (iconic spatial computing visor goggles)
+  // 11. Android XR Spatial Computing Glasses
   'biz-vision':    '<path d="M4.5 8.5h15a2.5 2.5 0 0 1 2.5 2.5v2.2a3.8 3.8 0 0 1-3.8 3.8h-2.5a2 2 0 0 1-1.7-1l-.8-1.4a1.4 1.4 0 0 0-2.4 0L10 16a2 2 0 0 1-1.7 1H5.8A3.8 3.8 0 0 1 2 13.2V11a2.5 2.5 0 0 1 2.5-2.5z"/><line x1="6.5" y1="12" x2="9.5" y2="12"/><line x1="14.5" y1="12" x2="17.5" y2="12"/>',
   // 12. Global Apple Store Retail & Supply Chain (storefront glass pavilion)
   'biz-retail':    '<path d="M3.5 9.5L5.5 4h13l2 5.5"/><rect x="4" y="9.5" width="16" height="10.5" rx="1.5"/><path d="M9.5 20v-5.5h5V20"/>',
@@ -15882,11 +16073,11 @@ function relationDetails(c) {
 }
 
 const GUIDE_STEPS = [
-  {gid:'exec',       matches:['exec'],               label:'第 1/5 步 · 决策与治理中枢', desc:'John Ternus 接任 CEO · Tim Cook 转任执行主席'},
-  {gid:'iphone',     matches:['iphone','compute'],   label:'第 2/5 步 · iPhone 与 Mac 计算', desc:'iPhone $57.58B (+17.5%) · Mac $10.79B (+23.7%)'},
-  {gid:'silicon_ai', matches:['silicon_ai'],         label:'第 3/5 步 · 芯片·系统·Siri AI', desc:'Johny Srouji CHO · FY26 研发暴增 +32% 至 $45.8B'},
-  {gid:'services',   matches:['services'],           label:'第 4/5 步 · 76% 毛利服务生态', desc:'Services Q4 $31.57B (+9.8%) · 贡献 44% 集团毛利'},
-  {gid:'wearables',  matches:['wearables','ops_retail'], label:'第 5/5 步 · 穿戴·空间计算·供应链', desc:'Vision Pro · 全球零售 · 大中华区全年 +28%'}
+  {gid:'search',     matches:['search'],             label:'第 1/5 步 · 搜索与商业现金牛', desc:'Q3 2026 Search $63.35B (+12%) · 查询增速创五年新高'},
+  {gid:'cloud',      matches:['cloud','datacenter'], label:'第 2/5 步 · 云业务爆发与 $200B 基建', desc:'Cloud $30.71B (+103%) · 36.2% 利润率 · $561B 积压订单'},
+  {gid:'tpu',        matches:['tpu','gemini'],       label:'第 3/5 步 · 自研 TPU 与 Gemini 4', desc:'Ironwood / TPU 8t·8i 外销开启 · Gemini App 破 10 亿用户'},
+  {gid:'youtube',    matches:['youtube','android'],  label:'第 4/5 步 · YouTube 与订阅生态', desc:'YouTube 会员超 1.5 亿 · 订阅与设备 Q3 $14.29B'},
+  {gid:'waymo',      matches:['waymo','pixel','devices'], label:'第 5/5 步 · Waymo 与前沿硬件', desc:'Waymo 3 亿+ 无人英里覆盖 15 城 · Pixel Tensor G5 端侧 AI'}
 ];
 
 function guideBarHTML(currentGid) {
@@ -15990,7 +16181,7 @@ function entityDetailHTML(c) {
       { id:4, g:'model', q:'这家公司是否具有良好的长期前景？', h:'特许权检验 · 10–20 年后是否依然被需要且难以替代', pass:true, flag:false, note:'Gemini 4 Carbon 登顶智能榜首、Gemini App 突破 10 亿用户、Q3 2026 云增速飙升至 +103%，成功从移动搜索跨越至全栈 AI 时代。' },
       { id:5, g:'model', q:'这家公司是否有宽阔的“护城河”？', h:'五大护城河 · 品牌/转换成本/网络效应/成本优势/有效规模', pass:true, flag:false, note:'Search、YouTube、Android（>30亿设备）、Chrome 与自研 TPU 算力成本优势共同构成极难复制的多重护城河。' },
       { id:6, g:'model', q:'这是不是一门“傻瓜”也能经营赚钱的生意？', h:'生意先天质地 · 结构性优势胜过个人英雄主义', pass:true, flag:false, note:'全球数字广告竞价引擎与 YouTube 双边网络具备极强内生复利，即便经历宏观周期与 AI 转型期依然维持 32%+ 营业利润率。' },
-      { id:7, g:'model', q:'运营是否只需要很少的再投资？', h:'轻重资产检视 · AI 周期 CapEx 激增需重点盯防', pass:false, flag:true, note:'【重点观察项】为构筑 AI 算力霸权，Alphabet FY25 CapEx 跃升至 $91.45B（占营收 22.7%），2026 年指引更达 $175–185B，短期显著压制 FCF 增速。' },
+      { id:7, g:'model', q:'运营是否只需要很少的再投资？', h:'轻重资产检视 · AI 周期 CapEx 激增需重点盯防', pass:false, flag:true, note:'【重点观察项】为构筑 AI 算力霸权，Alphabet FY25 CapEx 跃升至 $91.45B（占营收 22.7%），2026 年指引更达 $195–205B，短期显著压制 FCF 增速。' },
       { id:8, g:'model', q:'公司是否有能力根据通胀自由定价？', h:'核心单一指标 · 广告竞价与云/订阅提价能力', pass:true, flag:false, note:'搜索与 YouTube 广告天然跟随名义 GDP 与商品价格竞价上浮，叠加 YouTube Premium（1.5 亿+会员）与 Workspace AI 提价，抗通胀极强。' },
       { id:9, g:'model', q:'你是否阅读了主要竞争对手的年报？', h:'交叉验证 · 精读至少 2 家头部对手 10-K 与电话会', pass:true, flag:false, note:'已横向对照 Apple (轻资产高回购) 与 Microsoft (Azure + Copilot 企业云)，Alphabet 在自研 TPU 垂直整合上具备独特成本优势。' },
       { id:10, g:'mgmt', q:'管理层是否理性配置资本？', h:'资本配置 · AI 基建、回购与分红的动态平衡', pass:true, flag:false, note:'FY25 回购股票 $45.71B + 派息 $10.05B = 股东回报 $55.76B；2026 年 Q1 再度上调季度股息 5% 至 $0.22，同时果断重仓高 ROI AI 基建。' },
@@ -16007,7 +16198,7 @@ function entityDetailHTML(c) {
       { id:21, g:'fin', q:'营业利润率与净利率是否保持高位并扩张？', h:'盈利质量 · FY25 营业利润率 32.0% / Q1 26 达 36.1%', pass:true, flag:false, note:'FY25 营业利润 $129.04B (32.0%)，Q1–Q3 2026 营业利润率进一步站稳 31.8%–36.1% 高位区间，云业务规模效应释放显著。' },
       { id:22, g:'fin', q:'资产负债表是否稳健、偿债压力极低？', h:'财务安全垫 · $126.8B 现金储备 vs $46.5B 长期债', pass:true, flag:false, note:'FY25 末持有 $126.84B 现金及有价证券，远超 $46.55B 长期债务；2025–2026 年以极低利差发债优化资本结构，信用评级稳居 AA+/Aa2。' },
       { id:23, g:'fin', q:'每股盈利（EPS）是否由内生增长与回购双轮驱动？', h:'复利机器 · FY25 稀释 EPS $10.81 (+34.5%)', pass:true, flag:false, note:'十年间稀释 EPS 从 FY16 的 $1.39 跃升至 FY25 的 $10.81（7.78× 增长），业绩内生增长与持续回购形成强劲双轮驱动。' },
-      { id:24, g:'fin', q:'主业现金流能否完全覆盖研发、分红与回购？', h:'内生造血 · 经营现金流 $164.7B 支撑超级扩产', pass:true, flag:false, note:'FY25 单年 $164.71B 经营现金流完全覆盖 $91.45B 资本开支与 $55.76B 股东回报；2026 年 $175–185B CapEx 周期适度发债辅助平滑流动性。' }
+      { id:24, g:'fin', q:'主业现金流能否完全覆盖研发、分红与回购？', h:'内生造血 · 经营现金流 $164.7B 支撑超级扩产', pass:true, flag:false, note:'FY25 单年 $164.71B 经营现金流完全覆盖 $91.45B 资本开支与 $55.76B 股东回报；2026 年 $195–205B CapEx 周期适度发债辅助平滑流动性。' }
     ]
   };
 
@@ -16020,7 +16211,7 @@ function entityDetailHTML(c) {
     { dim:'AI 护城河', m:'Gemini 4 用户与 API 吞吐', val:'10 亿 · 32B/分', g:'A' },
     { dim:'现金造血', m:'FY25 经营现金流 (OCF)', val:'$164.71B (+31.5%)', g:'A' },
     { dim:'资产负债', m:'现金及有价证券 vs 长期债', val:'$126.8B / $46.5B', g:'A' },
-    { dim:'资本开支', m:'2026 AI CapEx 投入强度', val:'$175–185B 指引', g:'B' },
+    { dim:'资本开支', m:'2026 AI CapEx 投入强度', val:'$195–205B 指引', g:'B' },
     { dim:'股权治理', m:'创始人投票权 & SBC 费用率', val:'52.7% · SBC 6.2%', g:'B' },
     { dim:'监管风险', m:'美国 DOJ 反垄断 & 欧盟 DMA', val:'搜索/广告诉讼', g:'C' }
   ];
@@ -16233,7 +16424,7 @@ function entityDetailHTML(c) {
           <div class="ab-pillar">
             <div class="ab-avatar-icon is-green"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
             <strong>Search + YouTube + Android 三重现金牛</strong>
-            <p>Search ($224.5B)、YouTube 广告+订阅 (>$60B) 与 Android/Play ($48.0B) 源源不断贡献 $164.7B 经营现金流，为 $175–185B 史诗级 AI 基建扩张提供雄厚弹药。</p>
+            <p>Search ($224.5B)、YouTube 广告+订阅 (>$60B) 与 Android/Play ($48.0B) 源源不断贡献 $164.7B 经营现金流，为 $195–205B 史诗级 AI 基建扩张提供雄厚弹药。</p>
           </div>
           <div class="ab-pillar">
             <div class="ab-avatar-icon is-amber"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
@@ -16282,7 +16473,7 @@ function entityDetailHTML(c) {
           <div class="ab-org-4">
             <div class="ab-org-box"><em>GOOGLE SERVICES · 现金牛</em><strong>Search / YouTube / Android</strong><p>FY25 合计 $342.7B：Search $224.5B、订阅/平台/设备 $48.0B、YouTube 广告 $40.4B、Network $29.8B。</p></div>
             <div class="ab-org-box"><em>GOOGLE CLOUD · 增长引擎</em><strong>GCP / Vertex AI / Workspace</strong><p>Thomas Kurian 统领：FY25 $58.71B (+35.8%)，Q3 2026 同比翻倍 (+103%)，年化超 $70B。</p></div>
-            <div class="ab-org-box"><em>DEEPMIND &amp; SILICON · 底座</em><strong>Gemini 4 / TPU v7 / 基础设施</strong><p>Demis Hassabis &amp; Koray Kavukcuoglu：Gemini 4 Carbon 榜首，FY25 CapEx $91.45B，2026 $175–185B。</p></div>
+            <div class="ab-org-box"><em>DEEPMIND &amp; SILICON · 底座</em><strong>Gemini 4 / TPU v7 / 基础设施</strong><p>Demis Hassabis &amp; Koray Kavukcuoglu：Gemini 4 Carbon 榜首，FY25 CapEx $91.45B，2026 $195–205B。</p></div>
             <div class="ab-org-box"><em>OTHER BETS · 登月期权</em><strong>Waymo / Isomorphic / GV</strong><p>Ruth Porat 统筹：Waymo 2026.02 融资 $16.0B 并落地新加坡；Isomorphic Labs 携手 MSD 研发 AI 抗癌药。</p></div>
           </div>
           <div class="ab-mech-row">
@@ -16360,12 +16551,12 @@ function entityDetailHTML(c) {
           <div class="ab-ledger-card">
             <div class="ab-ledger-head"><strong>现金流与资本配置</strong><span>FY2025 SEC 10-K 实测</span></div>
             <div class="ab-lrow"><span class="ab-lrow-name">经营现金流 (OCF)</span><span class="ab-lrow-right">$164.71B <span class="ab-tag is-green">▲+31.5%</span></span></div>
-            <div class="ab-lrow"><span class="ab-lrow-name">资本开支 (CapEx)</span><span class="ab-lrow-right">$91.45B <span class="ab-tag is-amber">2026 $175–185B</span></span></div>
+            <div class="ab-lrow"><span class="ab-lrow-name">资本开支 (CapEx)</span><span class="ab-lrow-right">$91.45B <span class="ab-tag is-amber">2026 $195–205B</span></span></div>
             <div class="ab-lrow"><span class="ab-lrow-name">自由现金流 (FCF)</span><span class="ab-lrow-right">$73.27B <span class="ab-tag is-green">18.2% 利润率</span></span></div>
             <div class="ab-lrow"><span class="ab-lrow-name">股票回购 (Buybacks)</span><span class="ab-lrow-right">$45.71B <span class="ab-tag is-blue">持续注销</span></span></div>
             <div class="ab-lrow"><span class="ab-lrow-name">现金派息 (Div)</span><span class="ab-lrow-right">$10.05B <span class="ab-tag is-green">▲+36.5%</span></span></div>
             <div class="ab-lrow"><span class="ab-lrow-name">现金及有价证券</span><span class="ab-lrow-right">$126.84B <span class="ab-tag is-green">长债 $46.5B</span></span></div>
-            <div class="ab-lrow"><span class="ab-lrow-name">股东总权益 / 员工</span><span class="ab-lrow-right">$415.26B <span class="ab-tag is-blue">190,820 人</span></span></div>
+            <div class="ab-lrow"><span class="ab-lrow-name">股东总权益 / 员工</span><span class="ab-lrow-right">$415.26B <span class="ab-tag is-blue">204,757 人</span></span></div>
           </div>
         </div>
       </section>
@@ -16424,7 +16615,7 @@ function entityDetailHTML(c) {
               <strong style="font-size:12px;">十年基本面综合评级 · FY25–26 基准</strong>
               <span class="ab-tag is-green">▲ 云端 +103% 触发重估</span>
             </div>
-            <p class="ab-sub">营收规模 (A)、毛利与营业利润率 (A)、云增速 (A)、AI 研发与现金储备 (A) 全面占优；需持续跟踪 $175–185B AI CapEx 折旧 (B) 与 DOJ 反垄断诉讼 (C)。</p>
+            <p class="ab-sub">营收规模 (A)、毛利与营业利润率 (A)、云增速 (A)、AI 研发与现金储备 (A) 全面占优；需持续跟踪 $195–205B AI CapEx 折旧 (B) 与 DOJ 反垄断诉讼 (C)。</p>
           </div>
         </div>
         <div class="ab-m5-split">
@@ -17067,7 +17258,7 @@ document.addEventListener('keydown', (e) => {
     {
       id: 'ashkenazi', initials: 'AA', name: '阿纳特·阿什肯纳齐 (Anat Ashkenazi)',
       role: '高级副总裁兼首席财务官 (SVP & CFO)', badge: '2024.07 履新 · 前礼来 CFO', badgeTone: 'green',
-      desc: '拥有逾 20 年跨国巨头财务与资本配置经验，2024 年 7 月接棒 Ruth Porat 出任 Alphabet CFO。全面把控 $175–185B 史诗级 AI 资本开支的 ROI 纪律、成本优化与稳健债券融资。',
+      desc: '拥有逾 20 年跨国巨头财务与资本配置经验，2024 年 7 月接棒 Ruth Porat 出任 Alphabet CFO。全面把控 $195–205B 史诗级 AI 资本开支的 ROI 纪律、成本优化与稳健债券融资。',
       committees: ['资本配置', 'AI CapEx ROI 管控'], tags: ['$164.7B OCF', '32.0% 营业利润率'],
       signal: '在资本开支翻倍扩张周期中依然守住 32%–36% 营业利润率与 AA+ 资产负债表。'
     },
@@ -17260,7 +17451,7 @@ document.addEventListener('keydown', (e) => {
           </div>
 
           <div class="mc-hero-overline mc-mono">
-            <span>CORE THESIS · 双层股权长期主义 × 全栈 AI 组织重组 × 19 万工程师创新密度</span>
+            <span>CORE THESIS · 双层股权长期主义 × 全栈 AI 组织重组 × 20.5 万工程师创新密度</span>
           </div>
 
           <h1 class="mc-hero-h1">
@@ -17291,7 +17482,7 @@ document.addEventListener('keydown', (e) => {
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
               </div>
               <h3>超级投票权与资本纪律的双刃剑</h3>
-              <p>52.7% 创始人投票权赋能 $175–185B 史诗级 AI 基建押注与 Waymo 十年孵化，但也使外部股东“同股同权”提案在 2026 年股东会再度遭否决。</p>
+              <p>52.7% 创始人投票权赋能 $195–205B 史诗级 AI 基建押注与 Waymo 十年孵化，但也使外部股东“同股同权”提案在 2026 年股东会再度遭否决。</p>
             </div>
           </div>
 
@@ -17313,7 +17504,7 @@ document.addEventListener('keydown', (e) => {
             </div>
             <div class="mc-paper mc-card-interactive mc-kpi-card">
               <div class="mc-kpi-top"><span class="mc-kpi-label">全球组织规模</span><span class="mc-chip mc-chip-primary mc-mono">FY25 10-K</span></div>
-              <div class="mc-kpi-value mc-mono">190,820</div>
+              <div class="mc-kpi-value mc-mono">204,757</div>
               <p class="mc-kpi-desc">人均创收 $2.11M · FY25 研发 $61.09B (占营收 15.2%)。</p>
             </div>
           </div>
@@ -17359,7 +17550,7 @@ document.addEventListener('keydown', (e) => {
             </div>
             <div class="mc-arch-platform-bar">
               <div class="mc-arch-platform">
-                <strong>史诗级 AI 资本开支扩张（FY25 $91.45B → 2026 指引 $175–185B）</strong>
+                <strong>史诗级 AI 资本开支扩张（FY25 $91.45B → 2026 指引 $195–205B）</strong>
                 <span>Anat Ashkenazi (CFO) 在重仓 TPU v7 与液冷数据中心的同时，稳守 32%–36% 营业利润率与 AA+ 信用评级。</span>
               </div>
               <div class="mc-arch-platform">
@@ -17396,7 +17587,7 @@ document.addEventListener('keydown', (e) => {
             <div>
               <div class="mc-sec-eyebrow mc-mono">CHAPTER 03 · GOVERNANCE BENCHMARKING &amp; SHAREHOLDER RETURNS (2026)</div>
               <h2 class="mc-sec-h2">三、Alphabet 治理特色、同业对标与核心风险评估</h2>
-              <p class="mc-sec-sub">横向对标 Apple 与 Microsoft，拆解双层股权长期主义与 $175–185B AI CapEx 周期的权衡</p>
+              <p class="mc-sec-sub">横向对标 Apple 与 Microsoft，拆解双层股权长期主义与 $195–205B AI CapEx 周期的权衡</p>
             </div>
             <span class="mc-chip mc-chip-warning mc-mono">市值 ~$3.4–4.2T · FY25 OCF $164.7B</span>
           </div>
@@ -17424,7 +17615,7 @@ document.addEventListener('keydown', (e) => {
                 <tr>
                   <td><strong>资本配置与股东回报</strong></td>
                   <td class="mc-mono" style="color:var(--mc-success-text);font-weight:700;">FY25 回购 $45.7B + 分红 $10.1B · Q1 26 提息 5%</td>
-                  <td>在重仓 AI 基建同时维持稳定现金回馈；2026 年通过低利差债券融资平滑 $175–185B CapEx。</td>
+                  <td>在重仓 AI 基建同时维持稳定现金回馈；2026 年通过低利差债券融资平滑 $195–205B CapEx。</td>
                 </tr>
                 <tr>
                   <td><strong>股权激励 (SBC) 稀释</strong></td>
@@ -17460,7 +17651,7 @@ document.addEventListener('keydown', (e) => {
                 <strong>关键审视清单与潜在风险（Watchlist）</strong>
               </div>
               <div class="mc-alert-list">
-                <p><strong>1. $175–185B AI CapEx 折旧悬崖：</strong>2026 年天量资本开支将在未来 5–6 年持续推高折旧费用，需紧盯 Google Cloud 与 AI 搜索变现能否持续覆盖。</p>
+                <p><strong>1. $195–205B AI CapEx 折旧悬崖：</strong>2026 年天量资本开支将在未来 5–6 年持续推高折旧费用，需紧盯 Google Cloud 与 AI 搜索变现能否持续覆盖。</p>
                 <p><strong>2. 反垄断结构性补救不确定性：</strong>美国 DOJ 针对默认搜索分发协议与广告技术栈的最终救济裁决仍可能重塑部分流量分配格局。</p>
                 <p><strong>3. 股权稀释与表决权折价：</strong>SBC 费用率（6.2%）高于苹果，且同股不同权结构使中小股东缺乏对董事会与资本开支的刚性约束。</p>
                 <p><strong>4. AI 搜索商业化过渡摩擦：</strong>生成式 AI 回答虽提升查询总量，但长期广告加载率与单次点击价值仍需跨周期持续验证。</p>
@@ -17633,32 +17824,104 @@ document.addEventListener('keydown', (e) => {
 
   var BIZ_DATA = {
     tpu: {
-      label: 'TPU v7 与 AI 算力投资',
-      unitDesc: '算力规模',
+      label: 'TPU v7/v8 与 AI 算力基建',
+      unitDesc: '季度 CapEx',
       m: {
-        sub: 'Alphabet 季度 AI 基建与 CapEx 加速曲线 · FY25 CapEx $91.45B · 2026 指引 $175–185B',
-        sales:  [13.2, 13.1, 14.3, 17.2, 22.4, 24.0, 27.9, 36.5, 42.8, 46.5],
-        margin: [32.4, 32.3, 32.1, 33.9, 32.4, 31.8, 31.6, 36.1, 34.0, 31.8],
-        growth: [91.4, 62.1, 29.8, 43.2, 69.7, 83.2, 95.1, 112.2, 91.1, 93.8],
-        vol:    ['TPU v5p', 'TPU v5p', 'TPU v6e', 'TPU v6e', 'TPU v6e', 'Ironwood', 'Ironwood', 'Ironwood 放量', 'Ironwood 集群', '32B Tokens/分']
+        sub: 'SEC 10-Q 实证 · 9M 2026 CapEx $132.0B · FY26 全年指引 $195–205B · TPU 开启外销',
+        sales:  [13.19, 13.06, 14.28, 17.20, 22.45, 23.95, 27.85, 35.67, 44.92, 51.36],
+        margin: [32.4, 32.3, 32.1, 33.9, 32.4, 30.5, 31.6, 36.1, 34.0, 31.8],
+        growth: [91.4, 62.1, 29.6, 43.2, 70.2, 83.4, 95.1, 107.4, 100.1, 114.4],
+        vol:    ['TPU v5p', 'TPU v5p', 'TPU v6e', 'TPU v6e', 'Ironwood', 'Ironwood', 'Ironwood 放量', 'TPU 8t/8i 发布', '外销启动', '32B Tokens/分']
       },
       y: {
-        sub: 'Alphabet 十年资本开支 (CapEx) 演进 · 从 FY16 $10.2B 跃升至 FY25 $91.45B',
-        sales:  [10.2, 13.2, 25.1, 23.5, 22.3, 24.6, 31.5, 32.3, 52.5, 91.45],
+        sub: 'Alphabet 十年资本开支 (CapEx) 演进 · 从 FY16 $10.0B 跃升至 FY25 $91.45B',
+        sales:  [9.97, 13.18, 25.14, 23.55, 22.28, 24.64, 31.49, 32.25, 52.54, 91.45],
         margin: [26.3, 23.6, 20.1, 21.1, 22.6, 30.6, 26.5, 27.4, 32.1, 32.0],
-        growth: [2.8, 29.4, 90.2, -6.4, -5.1, 10.3, 28.0, 2.5, 62.5, 74.1],
+        growth: [0.6, 32.2, 90.7, -6.3, -5.4, 10.6, 27.8, 2.4, 62.9, 74.1],
         vol:    ['TPU v1', 'TPU v2', 'TPU v3', 'TPU v3', 'TPU v4', 'TPU v4', 'TPU v4/v5e', 'TPU v5p', 'Trillium v6e', 'Ironwood v7']
+      }
+    },
+    pixel: {
+      label: 'Pixel 10/11 与订阅平台设备分部',
+      unitDesc: '分部营收',
+      m: {
+        sub: 'SEC 10-Q 口径（含 Pixel/Google One/Play）· Q3 2026 $14.29B (+11.0% YoY)',
+        sales:  [9.31, 10.66, 11.63, 10.38, 11.20, 12.87, 13.58, 12.38, 12.91, 14.29],
+        margin: [28.0, 28.5, 29.2, 29.5, 29.8, 30.4, 31.0, 31.4, 31.6, 32.0],
+        growth: [14.4, 27.8, 7.8, 18.8, 20.3, 20.7, 16.8, 19.3, 15.3, 11.0],
+        vol:    ['Pixel 8a', 'Pixel 9 发布', '假日旺季', 'Google One', 'Tensor G5 预热', 'Pixel 10 放量', '全年 $48.0B', '端侧 AI 升级', 'AI 订阅拉动', 'Pixel 11 周期']
+      },
+      y: {
+        sub: '订阅、平台与设备十年跃升 · FY16 $10.1B 增至 FY25 $48.03B (+19.1%)',
+        sales:  [10.1, 12.2, 14.1, 17.0, 21.7, 28.0, 29.1, 34.69, 40.34, 48.03],
+        margin: [20.0, 21.0, 22.0, 23.0, 24.5, 26.8, 27.0, 28.2, 29.1, 30.5],
+        growth: [28.0, 20.8, 15.6, 20.6, 27.6, 29.0, 3.9, 19.2, 16.3, 19.1],
+        vol:    ['Pixel 初代', 'Pixel 2', 'Pixel 3', 'Pixel 4', '居家订阅', 'Tensor G1', 'Pixel 7', 'Pixel 8', 'Pixel 9', 'Pixel 10']
+      }
+    },
+    datacenter: {
+      label: 'AI 数据中心与能源资产 (PP&E 净值)',
+      unitDesc: '基建资产',
+      m: {
+        sub: 'SEC 资产负债表口径 · 物业与设备净值 9 个月暴增 51% 至 $372.83B · 并购 Intersect $5.9B',
+        sales:  [151.0, 161.27, 171.04, 185.06, 203.23, 223.79, 246.60, 281.02, 321.21, 372.83],
+        margin: [32.4, 32.3, 32.1, 33.9, 32.4, 30.5, 31.6, 36.1, 34.0, 31.8],
+        growth: [21.5, 26.8, 27.3, 32.8, 34.6, 38.8, 44.2, 51.9, 58.1, 66.6],
+        vol:    ['40+ 云区域', '液冷改造', '核电 PPA', '扩建提速', '算力集群', 'OCS 升级', '年底 $247B', 'Intersect 交割', '破 $321B', '总资产破 $1T']
+      },
+      y: {
+        sub: '十年物业及设备净值 (PP&E) 扩张 · 从 FY16 $34.2B 增至 FY25 $246.6B (7.2×)',
+        sales:  [34.23, 42.38, 59.72, 73.65, 84.75, 97.60, 112.67, 134.35, 171.04, 246.60],
+        margin: [26.3, 23.6, 20.1, 21.1, 22.6, 30.6, 26.5, 27.4, 32.1, 32.0],
+        growth: [18.0, 23.8, 40.9, 23.3, 15.1, 15.2, 15.4, 19.2, 27.3, 44.2],
+        vol:    ['全球海缆', '欧洲扩建', '超算萌芽', '云区扩张', '疫情基建', 'TPU v4 集群', '稳步投入', 'AI 拐点', '液冷上量', 'AI 超级周期']
+      }
+    },
+    waymo: {
+      label: 'Waymo 与 Other Bets 前沿登月',
+      unitDesc: '分部营收',
+      m: {
+        sub: 'SEC 10-Q 口径 · Q3 2026 Other Bets 营收 $0.37B · Waymo 突破 3 亿+ 全无人英里覆盖 15 城',
+        sales:  [0.37, 0.39, 0.40, 0.45, 0.37, 0.34, 0.37, 0.41, 0.38, 0.37],
+        margin: [-310, -286, -294, -273, -335, -415, -390, -420, -480, -550],
+        growth: [28.1, 30.6, -39.1, -9.1, 2.2, -11.3, -7.5, -8.7, 2.4, 8.1],
+        vol:    ['旧金山开放', '洛杉矶扩张', '周单 15 万+', '奥斯汀上线', '亚特兰大', '6 代车测试', '周单 45 万+', '$16B 融资', '覆盖 12 城', '3 亿英里/15 城']
+      },
+      y: {
+        sub: 'Other Bets 十年营收与商业化演进 · FY16 $0.81B 至 FY25 $1.54B（含 Waymo / Verily）',
+        sales:  [0.81, 0.48, 0.60, 0.66, 0.66, 0.75, 1.07, 1.53, 1.65, 1.54],
+        margin: [-440, -560, -559, -730, -680, -700, -568, -267, -269, -310],
+        growth: [82.0, -40.7, 25.0, 10.0, 0.0, 13.6, 42.7, 43.0, 7.8, -6.7],
+        vol:    ['Waymo 独立', '凤凰城路测', 'Waymo One', '无安全员', '公开载客', '旧金山试点', '多城商业化', '全天候运营', '周单 15 万', '周单 45 万+']
+      }
+    },
+    devices: {
+      label: 'Nest / Fitbit / Android XR 生态设备',
+      unitDesc: '订阅设备分部',
+      m: {
+        sub: 'SEC 10-Q 订阅平台与设备口径 · Q3 2026 $14.29B (+11.0%) · Android XR 与家居 AI 融合',
+        sales:  [9.31, 10.66, 11.63, 10.38, 11.20, 12.87, 13.58, 12.38, 12.91, 14.29],
+        margin: [28.0, 28.5, 29.2, 29.5, 29.8, 30.4, 31.0, 31.4, 31.6, 32.0],
+        growth: [14.4, 27.8, 7.8, 18.8, 20.3, 20.7, 16.8, 19.3, 15.3, 11.0],
+        vol:    ['Nest 生态', 'Watch 3', '假日季', 'XR 联盟', 'Gemini Home', '智能眼镜原型', '全年 $48B', 'XR 生态扩展', 'AI 订阅破峰', 'Q3 $14.3B']
+      },
+      y: {
+        sub: '生态硬件与订阅服务十年增长曲线 · FY16 $10.1B → FY25 $48.03B',
+        sales:  [10.1, 12.2, 14.1, 17.0, 21.7, 28.0, 29.1, 34.69, 40.34, 48.03],
+        margin: [20.0, 21.0, 22.0, 23.0, 24.5, 26.8, 27.0, 28.2, 29.1, 30.5],
+        growth: [28.0, 20.8, 15.6, 20.6, 27.6, 29.0, 3.9, 19.2, 16.3, 19.1],
+        vol:    ['Google Home', 'Nest 整合', 'Home Hub', 'Fitbit 并购', '居家需求', 'Watch 发布', 'Nest 升级', 'Pixel 平板', 'Watch 3', 'Android XR']
       }
     },
     search: {
       label: 'Google Search & Other',
       unitDesc: '营收占比',
       m: {
-        sub: 'FY25 全年 $224.53B (+13.4% YoY) · 占集团总营收 55.7% · AI Overviews 驱动商业查询加速',
-        sales:  [48.5, 49.4, 54.0, 50.7, 54.2, 56.8, 62.8, 59.8, 64.5, 68.2],
-        margin: [38.5, 38.8, 39.2, 39.4, 39.6, 39.8, 40.1, 40.5, 40.2, 40.0],
-        growth: [13.8, 12.2, 12.5, 9.8, 11.8, 15.0, 16.3, 17.9, 19.0, 20.1],
-        vol:    ['57.2% 占比', '56.0% 占比', '56.0% 占比', '56.2% 占比', '56.2% 占比', '55.5% 占比', '55.2% 占比', '54.4% 占比', '53.8% 占比', '53.5% 占比']
+        sub: 'SEC 10-Q 实证 · Q3 2026 $63.35B (+12.0% YoY) · AI Mode 驱动查询增速创五年新高',
+        sales:  [48.51, 49.39, 54.03, 50.70, 54.19, 56.57, 63.07, 60.40, 63.27, 63.35],
+        margin: [38.5, 38.8, 39.2, 39.4, 39.6, 38.5, 40.1, 40.5, 40.6, 40.7],
+        growth: [13.8, 12.2, 12.5, 9.8, 11.7, 14.5, 16.7, 19.1, 16.8, 12.0],
+        vol:    ['57.2% 占比', '56.0% 占比', '56.0% 占比', '56.2% 占比', '56.2% 占比', '55.3% 占比', '55.4% 占比', '55.0% 占比', '52.8% 占比', '49.7% 占比']
       },
       y: {
         sub: '十年核心现金牛 · FY16 $63.8B 稳健扩张至 FY25 $224.53B (+13.4%)',
@@ -17670,31 +17933,31 @@ document.addEventListener('keydown', (e) => {
     },
     cloud: {
       label: 'Google Cloud 业务',
-      unitDesc: '云端增速',
+      unitDesc: '云端爆发',
       m: {
-        sub: 'FY25 $58.71B (+35.8%) · Q3 2026 同比飙升 +103% YoY · 年化突破 $70B+',
-        sales:  [10.35, 11.35, 11.96, 12.26, 13.62, 15.20, 17.63, 21.80, 26.40, 30.85],
-        margin: [11.3, 17.1, 17.5, 17.8, 19.2, 20.5, 22.1, 24.0, 25.4, 26.8],
-        growth: [28.8, 35.0, 30.1, 28.1, 31.6, 33.9, 47.4, 77.8, 93.8, 103.0],
-        vol:    ['盈利拐点', 'AI 需求提速', 'Backlog 攀升', 'Vertex 放量', 'TPU 租用', 'Ironwood', '年化 $70B', '企业大单', 'API 翻倍', '+103% 爆发']
+        sub: 'SEC 10-Q 实证 · Q3 2026 $30.71B (+102.6% YoY) · 营业利润 $11.12B (36.2% 利润率) · $561B 积压',
+        sales:  [10.35, 11.35, 11.96, 12.26, 13.62, 15.16, 17.66, 20.03, 24.77, 30.71],
+        margin: [11.3, 17.1, 17.5, 17.8, 20.7, 23.7, 30.1, 32.9, 35.6, 36.2],
+        growth: [28.8, 35.0, 30.1, 28.1, 31.7, 33.5, 47.8, 63.4, 81.8, 102.6],
+        vol:    ['利润率破11%', 'AI 提速', 'Backlog 攀升', 'Vertex 放量', '利润率破20%', 'Ironwood', '利润率破30%', 'Wiz 交割/+63%', '+82% 加速', '+103% / $561B']
       },
       y: {
-        sub: '从早期投入到核心利润引擎 · FY18 $5.8B 跃升至 FY25 $58.71B (10× 增长)',
+        sub: '从战略亏损到集团第二利润支柱 · FY16 $3.1B 跃升至 FY25 $58.71B (19× 增长)',
         sales:  [3.1, 4.1, 5.8, 8.9, 13.1, 19.2, 26.3, 33.09, 43.23, 58.71],
-        margin: [-45.0, -40.0, -35.0, -32.0, -42.8, -16.1, -11.3, 5.2, 14.1, 20.2],
+        margin: [-45.0, -40.0, -35.0, -32.0, -42.8, -16.1, -11.3, 5.2, 14.1, 23.7],
         growth: [42.0, 32.3, 41.5, 53.4, 46.4, 47.1, 36.8, 25.9, 30.6, 35.8],
         vol:    ['早期投入', '早期投入', '库里安接棒', '企业转型', '规模扩张', '亏损收窄', '盈亏临界', '首次全年盈利', '利润释放', 'AI 云爆发']
       }
     },
     youtube: {
       label: 'YouTube Ads 广告业务',
-      unitDesc: '生态规模',
+      unitDesc: '客厅霸主',
       m: {
-        sub: 'FY25 广告 $40.37B (+11.7%) · 广告+订阅总收入超 $60B · Music & Premium >1.5 亿会员',
-        sales:  [8.66, 8.92, 10.47, 8.93, 9.80, 10.26, 11.38, 10.65, 11.72, 12.35],
-        margin: [31.0, 31.4, 32.5, 31.8, 32.2, 32.6, 33.4, 33.0, 33.5, 34.0],
-        growth: [13.0, 12.2, 13.8, 10.3, 13.1, 15.0, 8.7, 19.3, 19.6, 20.4],
-        vol:    ['CTV 第一', 'Shorts 变现', '旺季破百亿', '订阅高增', '广告回暖', 'NFL 赛季', '总收 >$60B', '会员 1.35亿', '会员 1.45亿', '会员 >1.5亿']
+        sub: 'SEC 10-Q 实证 · Q3 2026 广告 $11.21B (+9.2% YoY) · Music & Premium 付费会员破 1.5 亿',
+        sales:  [8.66, 8.92, 10.47, 8.93, 9.80, 10.26, 11.38, 9.88, 11.06, 11.21],
+        margin: [31.0, 31.4, 32.5, 31.8, 32.2, 32.6, 33.4, 33.2, 33.8, 34.0],
+        growth: [13.0, 12.2, 13.8, 10.3, 13.1, 15.0, 8.7, 10.7, 12.9, 9.2],
+        vol:    ['CTV 第一', 'Shorts 变现', '旺季破百亿', '订阅高增', '广告回暖', 'NFL 赛季', '总收 >$60B', '会员 1.35亿', '世界杯拉动', '会员 >1.5亿']
       },
       y: {
         sub: '十年视频霸主成长轨迹 · YouTube Ads 从 FY16 $6.7B 增至 FY25 $40.37B',
@@ -17704,49 +17967,43 @@ document.addEventListener('keydown', (e) => {
         vol:    ['移动视频', '创作者崛起', 'TV 上线', 'Premium', '居家爆发', '高速增长', '宏观消化', 'Shorts 起量', '总收 >$50B', '总收 >$60B']
       }
     },
-    android: {
-      label: '订阅、平台与设备 (Play/One/Pixel)',
-      unitDesc: '分部表现',
+    gemini: {
+      label: 'Gemini 4 & 集团 AI 研发投入 (R&D)',
+      unitDesc: '研发重投',
       m: {
-        sub: 'FY25 $48.03B (+19.1%) · Q1 2026 $12.38B (+19.3%) · 订阅与 Pixel 硬件双轮拉动',
-        sales:  [9.31, 10.66, 11.63, 10.38, 11.20, 12.87, 13.58, 12.38, 13.45, 14.90],
-        margin: [28.0, 28.5, 29.2, 29.5, 29.8, 30.4, 31.0, 31.2, 31.5, 31.8],
-        growth: [14.4, 27.8, 7.8, 18.8, 20.3, 20.7, 16.8, 19.3, 20.1, 15.8],
-        vol:    ['Play 稳健', 'Pixel 9', '假日旺季', 'Google One', 'YouTube 订阅', 'Pixel 10', '全年 $48B', 'Q1 $12.4B', 'AI 订阅爆发', 'Pixel 11 周期']
+        sub: 'SEC 10-Q 研发费用口径 · Q3 2026 R&D $20.64B (+36.2% YoY) · Gemini App 突破 10 亿用户',
+        sales:  [11.86, 12.45, 13.12, 13.56, 13.81, 15.15, 18.57, 17.03, 18.22, 20.64],
+        margin: [14.0, 14.1, 13.6, 15.0, 14.3, 14.8, 16.3, 15.5, 15.2, 16.2],
+        growth: [12.0, 10.6, 8.3, 13.9, 16.4, 21.7, 41.6, 25.6, 31.9, 36.2],
+        vol:    ['Gemini 1.5', 'AI Overviews', 'Gemini 2.0', '2.5 Pro', 'I/O AI Mode', 'Gemini 3', 'API 8B/分', '3.5 Flash', 'AI 组织重组', 'Gemini 4 / 10亿']
       },
       y: {
-        sub: '非广告增长第二支柱 · 从 FY16 $10.1B 跃升至 FY25 $48.03B',
+        sub: 'Alphabet 十年研发费用 (R&D) 复合扩张 · FY16 $13.95B → FY25 $61.09B (+23.8%)',
+        sales:  [13.95, 16.63, 21.42, 26.02, 27.57, 31.56, 39.50, 45.43, 49.33, 61.09],
+        margin: [15.5, 15.0, 15.7, 16.1, 15.1, 12.3, 14.0, 14.8, 14.1, 15.2],
+        growth: [13.6, 19.2, 28.8, 21.5, 6.0, 14.5, 25.2, 15.0, 8.6, 23.8],
+        vol:    ['AlphaGo', 'Transformer', 'BERT', '量子霸权', 'AlphaFold 2', 'LaMDA', 'PaLM', 'DeepMind 合并', 'Gemini 2.0', 'Gemini 3/4']
+      }
+    },
+    android: {
+      label: '订阅、平台与设备 (Android/Play/One)',
+      unitDesc: '分部表现',
+      m: {
+        sub: 'SEC 10-Q 实证 · Q3 2026 $14.29B (+11.0% YoY) · FY25 $48.03B · 30 亿+ 活跃设备生态',
+        sales:  [9.31, 10.66, 11.63, 10.38, 11.20, 12.87, 13.58, 12.38, 12.91, 14.29],
+        margin: [28.0, 28.5, 29.2, 29.5, 29.8, 30.4, 31.0, 31.4, 31.6, 32.0],
+        growth: [14.4, 27.8, 7.8, 18.8, 20.3, 20.7, 16.8, 19.3, 15.3, 11.0],
+        vol:    ['Play 稳健', 'Pixel 9', '假日旺季', 'Google One', 'YouTube 订阅', 'Pixel 10', '全年 $48.0B', 'Q1 +19.3%', 'Q2 +15.3%', 'Q3 $14.29B']
+      },
+      y: {
+        sub: '非广告增长核心支柱 · 从 FY16 $10.1B 跃升至 FY25 $48.03B',
         sales:  [10.1, 12.2, 14.1, 17.0, 21.7, 28.0, 29.1, 34.69, 40.34, 48.03],
-        margin: [20.0, 21.0, 22.0, 23.0, 24.5, 26.8, 27.0, 28.2, 29.1, 30.2],
-        growth: [38.0, 20.8, 15.6, 20.6, 27.6, 29.0, 3.7, 19.4, 16.3, 19.1],
-        vol:    ['Play 商店', '硬件起步', 'Nest 整合', '订阅发力', '居家下载', '生态扩张', 'Pixel 放量', '突破 $34B', '突破 $40B', '突破 $48B']
+        margin: [20.0, 21.0, 22.0, 23.0, 24.5, 26.8, 27.0, 28.2, 29.1, 30.5],
+        growth: [28.0, 20.8, 15.6, 20.6, 27.6, 29.0, 3.9, 19.2, 16.3, 19.1],
+        vol:    ['Play 增长', 'Pixel 生态', 'Google One', 'YouTube 订阅', '居家爆发', 'Play 高增', '宏观企稳', '订阅突破', 'One 1 亿户', 'AI 订阅周期']
       }
     }
   };
-  BIZ_DATA.pixel = BIZ_DATA.android;
-  BIZ_DATA.devices = BIZ_DATA.android;
-  BIZ_DATA.datacenter = BIZ_DATA.tpu;
-  BIZ_DATA.gemini = BIZ_DATA.cloud;
-  BIZ_DATA.waymo = {
-    label: 'Other Bets (Waymo / Isomorphic)',
-    unitDesc: '商业进展',
-    m: {
-      sub: 'FY25 营收 $1.54B · Q3 2026 营收 $372M · Waymo 2026.02 融资 $16.0B 并落地新加坡',
-      sales:  [0.37, 0.39, 0.40, 0.45, 0.38, 0.34, 0.37, 0.41, 0.39, 0.37],
-      margin: [-110, -110, -110, -110, -110, -110, -110, -110, -110, -110],
-      growth: [28.1, 30.6, -39.1, -9.1, 2.7, -11.3, -7.5, -8.9, 2.6, 8.1],
-      vol:    ['凤凰城', '旧金山开放', '洛杉矶扩张', '奥斯汀上线', '亚特兰大', '第6代路测', '薪酬计提', '$16B 融资', '全无人运营', '获批新加坡']
-    },
-    y: {
-      sub: '前沿登月期权组合 · 持续孵化 Waymo 自动驾驶与 Isomorphic Labs AI 制药',
-      sales:  [0.81, 0.48, 0.60, 0.66, 0.66, 0.75, 1.07, 1.53, 1.65, 1.54],
-      margin: [-100, -100, -100, -100, -100, -100, -100, -100, -100, -100],
-      growth: [80.0, -40.7, 25.0, 10.0, 0.0, 14.5, 41.8, 43.0, 7.8, -6.7],
-      vol:    ['Waymo 独立', '技术积累', '凤凰城试点', '商业探索', '外部融资', '旧金山测试', '规模扩大', '收入破 $1.5B', '第六代发布', '$16B 融资前夜']
-    }
-  };
-
-  BIZ_DATA.iphone = BIZ_DATA.tpu;
 
   var SUPPLIER_PROFILES = {
     '2330.TW':  { name: '台积电 TSMC', ticker: '2330.TW', revY: 118.5, margin: 43.5, growth: 32.0, note: '独家代工 Google TPU v7 Ironwood 与 Tensor G5 (N3P 3nm) 及 CoWoS 先进封装' },
@@ -18579,7 +18836,7 @@ document.addEventListener('keydown', (e) => {
       title: 'Alphabet 全集团合并 · 近十季销售额、营业/净利润率与增长率（24Q2–26Q3）',
       sub: 'SEC 10-Q 口径 · 26Q3 营收 $127.58B (+24.7% YoY) · TTM 营收达 $471.10B (+22.2%)',
       sales:  [84.74, 88.27, 96.47, 90.23, 96.43, 102.35, 113.83, 109.90, 119.80, 127.58],
-      ni:     [23.62, 26.30, 26.54, 34.54, 28.20, 34.98, 34.46, 62.58, 112.11, 26.47],
+      ni:     [23.62, 26.30, 26.54, 34.54, 28.20, 34.98, 34.46, 62.58, 112.19, 26.47],
       margin: [27.9, 29.8, 27.5, 38.3, 29.2, 34.2, 30.3, 36.1, 34.0, 31.8],
       growth: [13.6, 15.1, 11.8, 12.0, 13.8, 16.0, 18.0, 21.8, 24.2, 24.7],
       note:   ['全集团合并', '全集团合并', '全集团合并', '全集团合并', '全集团合并', '首破千亿季', 'FY25 收官', '含股权浮盈', '含股权浮盈', '云 +103% 爆发']
@@ -19078,33 +19335,42 @@ document.addEventListener('keydown', (e) => {
 </script>
 <script>
 
+/* === GOOGLE ATLAS FULL 5-TAB REVERSIBLE ZH / EN SWITCHER (1:1 PARITY WITH APPLE ATLAS) === */
 (function initGoogleI18n() {
   const EXACT_MAP = {
+    // Header & Navigation
     '谷歌': 'Google',
     '业务': 'Business',
     '联动': 'Supply Graph',
     '高管': 'Leadership',
     '财报': 'Financials',
+    '年季报': '10Y / Quarterly',
     '全部业务 (10)': 'All Business (10)',
     '硬件与基建 (5)': 'Hardware & Infra (5)',
     '核心业务与AI (5)': 'Core & AI Eco (5)',
     '重置高亮': 'Reset',
     '全部': 'All',
     '美国': 'US',
+    '中国台湾': 'Taiwan',
     '台湾': 'Taiwan',
     '韩国': 'Korea',
     '日本': 'Japan',
+    '中国大陆': 'China',
     '大陆': 'China',
     '欧洲': 'Europe',
-    '← 返回全业务总览': '← Back to Overview',
+    '全球': 'Global',
+    '← 返回全业务总览': '← Back to Matrix',
     '⛶ 沉浸全屏': '⛶ Fullscreen',
-    '当前零件': 'Active Part',
+    '✕ 退出沉浸全屏': '✕ Exit Fullscreen',
+    '当前零件': 'Active Module',
     '全部供应商': 'All Suppliers',
     '近十季 (10Q)': 'Last 10Q',
     '近十年 (10Y)': 'Last 10Y',
     '销售额': 'Revenue',
     '利润率': 'Margin',
     '增长率': 'YoY Growth',
+    '销售额增长率 (%)': 'YoY Growth (%)',
+    '净利润率 (%)': 'Margin (%)',
     '全部 (9)': 'All (9)',
     'A 级优势': 'Grade A',
     'B/C 级观察': 'Grade B/C',
@@ -19116,9 +19382,32 @@ document.addEventListener('keydown', (e) => {
     '证据': 'Evidence',
     '收起': 'Hide',
     '关闭 ×': 'Close ×',
-    '全景': 'Fit'
+    '全景': 'Fit',
+    '高管节点': 'Executives',
+    '全部节点': 'All Nodes',
+    '对比': 'Compare',
+    '已加入对比': 'In Compare',
+    '查看档案': 'Profile',
+    '一句话定位': 'Core Positioning',
+    '核心数据 / 绩效': 'Key Metrics',
+    '战略逻辑与背景': 'Strategic Context',
+    '关联业务模块': 'Connected Modules',
+    '战略脉络与关键动态': 'Strategic Updates',
+    '覆盖产品、能力或管辖重点': 'Scope & Responsibilities',
+    '治理信号：': 'Governance Signal: ',
+    '核心供应角色': 'Supply Role',
+    '技术护城河': 'Tech Moat',
+    '上市代码': 'Ticker',
+    '未上市': 'Private',
+    '核心供应商': 'Key Suppliers',
+    '竞争对手': 'Peers',
+    '返回业务趋势': '← Back to Segment Trend',
+    '收入细分': 'Revenue Breakdown',
+    '利润流向': 'Profit Flow'
   };
+
   const PHRASE_MAP = [
+    ['谷歌全业务 2D 矩阵 · 点击硬件进入装裱拆解与供应链剖析', 'Google 2D Business Matrix · Click Any Card for Teardown & Supply Chain'],
     ['谷歌 / Alphabet 10 大业务与 AI 基建拆解矩阵', 'Google / Alphabet 10-Line Business & AI Infra Matrix'],
     ['Alphabet 10 大业务线与 AI 供应链全景', 'Alphabet 10 Business Lines & AI Supply Chain Atlas'],
     ['硬件与 AI 基建', 'Hardware & AI Infrastructure'],
@@ -19126,49 +19415,94 @@ document.addEventListener('keydown', (e) => {
     ['业务线 ⟷ 拆解模块 ⟷ 供应商 · 实时联动导图', 'Business Lines ⟷ Modules ⟷ Suppliers · Live Flow Graph'],
     ['悬停或点击任意业务、核心模块或供应商，三栏实时高亮跨业务连线并同步左右视图', 'Hover or click any business, module, or supplier to highlight cross-line flows in real time'],
     ['Alphabet 全集团合并 · 近十季销售额、营业/净利润率与增长率（24Q2–26Q3）', 'Alphabet Consolidated · Last 10Q Revenue, Margin & YoY Growth (24Q2–26Q3)'],
-    ['Alphabet 全集团合并 · 近十年销售额与竞品净利润率对比（FY16–FY25）', 'Alphabet Consolidated · 10-Year Revenue, Net Margin & YoY Growth (FY16–FY25)'],
+    ['Alphabet 全集团合并 · 近十年销售额与竞品净利润率对比（FY16–FY25）', 'Alphabet Consolidated · 10-Year Revenue, Net Margin & Peer Comparison (FY16–FY25)'],
     ['谷歌 (Alphabet) 管理人员与公司治理深度分析：', 'Alphabet (Google) Leadership & Corporate Governance Analysis: '],
-    ['谷歌 Alphabet Inc. 企业文化与十年财报深度研究报告：', 'Alphabet Inc. (Google) Corporate Culture & 10-Year Financial Report: '],
+    ['谷歌 Alphabet Inc. 企业文化与十年财报深度研究报告：自研 TPU 算力主权、十亿级产品矩阵与全栈 AI 时代的超级复利', 'Alphabet Inc. Corporate Culture & 10-Year Financial Report: Custom TPU Sovereignty, Billion-User Platforms & Full-Stack AI Compounding'],
+    ['Alphabet 控股架构与十年/十季财务全景走势', 'Alphabet Holding Architecture & 10Y / 10Q Financial Trajectory'],
+    ['十年累计财务总览（四大核心维度）', '10-Year Cumulative Financial Overview (Four Core Pillars)'],
+    ['收入细分与利润流向拆解（FY2025 全年）', 'FY2025 Revenue Breakdown & Profit Flow Sankey'],
+    ['五维商业质量雷达与十年基本面评级', '5-Dimension Business Quality Radar & 10-Year Fundamental Rating'],
+    ['沃伦·巴菲特 24 条投资核查清单', 'Warren Buffett 24-Point Value Investment Checklist'],
+    ['三代文化演进与四大战役复盘', 'Three Eras of Culture & Four Defining Battles'],
     ['核心高管团队与权责版图（12 位核心掌门人）', 'Executive Leadership Team (12 Key Leaders)'],
     ['董事会构成与独立监督体系（10 位董事核心档案）', 'Board of Directors & Oversight (2026 Proxy)'],
     ['巴菲特 24 项价值投资核对表（谷歌 Alphabet 实证打分）', 'Warren Buffett 24-Point Value Checklist (Alphabet Audit)'],
     ['FY2025 $402.84B 收入细分与利润流向桑基图', 'FY2025 $402.84B Revenue & Profit Flow Sankey'],
     ['十年累计财务总账、业务结构与全球版图', '10-Year Cumulative Ledger, Segments & Global Regions'],
-    ['五维商业质量同业对比（Alphabet vs Microsoft vs Apple）与九项硬核审计', '5D Peer Quality Radar (Alphabet vs Microsoft vs Apple) & 9-Item Audit'],
-    ['三代战略演进、四大经典战役与三条组织文化铁律', 'Three-Era Evolution, Four Landmark Battles & Three Cultural Laws']
+    ['五维商业质量同业对比（Alphabet vs Microsoft vs Meta vs Apple）', '5-Axis Business Quality Comparison (Alphabet vs MSFT vs META vs AAPL)'],
+    ['谷歌业务与高管横向对比', 'Google Business & Executive Comparison'],
+    ['全量核心供应商总表', 'Full Core Suppliers Directory'],
+    ['组织治理定评：创始人双层股权护航 + 职业 CEO 领衔的全栈 AI 科技巨头范式', 'Governance Rating: Dual-Class Founder Backing + Professional CEO Full-Stack AI Paradigm'],
+    ['研究基准：FY2025 10-K、2026 Proxy 代理声明与 Q3 2026 业绩', 'Baseline: FY2025 10-K, 2026 Proxy Statement & Q3 2026 10-Q'],
+    ['7/10 独立董事 · 2025.10 增设风控委', '7/10 Independent Directors · Risk Committee Added Oct 2025'],
+    ['第 1/5 步 · 搜索与商业现金牛', 'Step 1/5 · Search & Commercial Cash Engine'],
+    ['第 2/5 步 · 云业务爆发与 $200B 基建', 'Step 2/5 · Cloud Inflection & $200B Infra'],
+    ['第 3/5 步 · 自研 TPU 与 Gemini 4', 'Step 3/5 · Custom TPU & Gemini 4'],
+    ['第 4/5 步 · YouTube 与订阅生态', 'Step 4/5 · YouTube & Subscriptions'],
+    ['第 5/5 步 · Waymo 与前沿硬件', 'Step 5/5 · Waymo & Flagship Devices'],
+    ['TPU v7 与自研芯片', 'TPU v7/v8 & Custom Silicon'],
+    ['Pixel 10/11 终端', 'Pixel 10/11 Devices'],
+    ['AI 数据中心与光缆', 'AI Data Centers & Subsea'],
+    ['Waymo 自动驾驶', 'Waymo Autonomous'],
+    ['Nest / XR 生态硬件', 'Nest / Android XR Hardware'],
+    ['Search & AI 搜索', 'Search & AI Mode'],
+    ['Google Cloud 云服务', 'Google Cloud Platform'],
+    ['YouTube 视频生态', 'YouTube Ecosystem'],
+    ['Android & Play 生态', 'Android & Play Ecosystem'],
+    ['同比增速', 'YoY Growth'],
+    ['营业利润率', 'Operating Margin'],
+    ['净利润率', 'Net Margin'],
+    ['资本开支', 'CapEx'],
+    ['自由现金流', 'Free Cash Flow'],
+    ['经营现金流', 'Operating Cash Flow'],
+    ['总营收', 'Total Revenue'],
+    ['净利润', 'Net Income'],
+    ['研发费用', 'R&D Expense'],
+    ['积压订单', 'Backlog'],
+    ['年化', 'Annualized'],
+    ['单季', 'Quarterly'],
+    ['全年', 'Full Year'],
+    ['320 亿 Tokens/分推理', '32B Tokens/min Inference'],
+    ['320 亿 Tokens/分', '32B Tokens/min'],
+    ['全量核心供应商总表（', 'Full Core Suppliers Directory ('],
+    [' 家）', ' Suppliers)'],
+    [' 模组', ' Modules'],
+    ['亿美元', 'B USD']
   ];
 
   let curLang = 'zh';
+  let translating = false;
   try {
     const saved = localStorage.getItem('mui_google_atlas_lang_v1');
     if (saved === 'en') curLang = 'en';
   } catch (_) {}
 
-  function translateText(orig) {
-    if (!orig) return orig;
-    const lead = (orig.match(/^\s*/) || [''])[0];
-    const trail = (orig.match(/\s*$/) || [''])[0];
-    const core = orig.trim();
-    if (!core) return orig;
-    if (EXACT_MAP[core]) return lead + EXACT_MAP[core] + trail;
-    let out = core;
+  function translateText(str) {
+    if (!str) return str;
+    const trimmed = str.trim();
+    if (!trimmed) return str;
+    if (Object.prototype.hasOwnProperty.call(EXACT_MAP, trimmed)) {
+      return str.replace(trimmed, EXACT_MAP[trimmed]);
+    }
+    let out = str;
     for (let i = 0; i < PHRASE_MAP.length; i++) {
-      if (out.indexOf(PHRASE_MAP[i][0]) !== -1) {
+      if (out.includes(PHRASE_MAP[i][0])) {
         out = out.split(PHRASE_MAP[i][0]).join(PHRASE_MAP[i][1]);
       }
     }
-    return lead + out + trail;
+    return out;
   }
 
   function walkAndApply(root, lang) {
     if (!root) return;
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-      acceptNode: node => {
+      acceptNode(node) {
         const p = node.parentElement;
         if (!p) return NodeFilter.FILTER_REJECT;
         const tag = p.tagName;
         if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') return NodeFilter.FILTER_REJECT;
         if (p.closest && p.closest('[data-i18n-managed="1"]')) return NodeFilter.FILTER_REJECT;
+        if (p.closest && p.closest('#quarterly-panel')) return NodeFilter.FILTER_REJECT;
         if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT;
       }
@@ -19182,23 +19516,47 @@ document.addEventListener('keydown', (e) => {
   }
 
   function applyLang(lang) {
+    translating = true;
     curLang = lang === 'en' ? 'en' : 'zh';
+    window.__googleLang = curLang;
+    window.__appleLang = curLang;
     try { localStorage.setItem('mui_google_atlas_lang_v1', curLang); } catch (_) {}
     document.documentElement.lang = curLang === 'en' ? 'en' : 'zh-CN';
     const btn = document.getElementById('lang-toggle');
-    if (btn) btn.textContent = curLang === 'en' ? '中' : 'EN';
+    if (btn) {
+      btn.textContent = curLang === 'en' ? '中' : 'EN';
+      btn.title = curLang === 'en' ? '切换为中文' : 'Switch to English';
+    }
     walkAndApply(document.body, curLang);
+    if (typeof window.__syncBizAnalysisLang === 'function') {
+      window.__syncBizAnalysisLang(curLang);
+    }
+    requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+    translating = false;
   }
 
-  const btn = document.getElementById('lang-toggle');
-  if (btn) {
-    btn.addEventListener('click', () => applyLang(curLang === 'en' ? 'zh' : 'en'));
+  function bind() {
+    const btn = document.getElementById('lang-toggle');
+    if (btn) {
+      btn.addEventListener('click', () => applyLang(curLang === 'en' ? 'zh' : 'en'));
+    }
+    if (typeof MutationObserver !== 'undefined') {
+      const mo = new MutationObserver(() => {
+        if (translating || curLang !== 'en') return;
+        translating = true;
+        walkAndApply(document.body, 'en');
+        translating = false;
+      });
+      mo.observe(document.body, { childList: true, subtree: true });
+    }
+    if (curLang === 'en') applyLang('en');
   }
-  const mo = new MutationObserver(() => {
-    if (curLang === 'en') walkAndApply(document.body, 'en');
-  });
-  mo.observe(document.body, { childList: true, subtree: true });
-  if (curLang === 'en') applyLang('en');
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bind);
+  } else {
+    bind();
+  }
 })();
 
 </script>
