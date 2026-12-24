@@ -13145,6 +13145,158 @@ main#workspace[data-layout="quarterly"] #quarterly-panel {
 
 
 
+
+/* === NAVBAR SHARE QR BUTTON & POSTER MODAL === */
+#share-btn.inspira-share-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 36px; padding: 0 12px; border-radius: 10px;
+  border: 1px solid var(--border, #E2E8F0);
+  background: var(--bg-card-solid, #FFFFFF);
+  color: var(--fg, #0F1924);
+  font-family: var(--font-sans);
+  font-size: 12.5px; font-weight: 600; cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+  white-space: nowrap;
+}
+#share-btn.inspira-share-btn:hover {
+  border-color: var(--accent, #0073E6);
+  color: var(--accent, #0073E6);
+  box-shadow: 0 2px 10px rgba(0, 115, 230, 0.12);
+}
+html[data-inspira-theme="dark"] #share-btn.inspira-share-btn,
+[data-inspira-theme="dark"] #share-btn.inspira-share-btn {
+  background: rgba(15, 25, 36, 0.85); border-color: rgba(148, 163, 184, 0.22); color: #F1F5F9;
+}
+html[data-inspira-theme="dark"] #share-btn.inspira-share-btn:hover,
+[data-inspira-theme="dark"] #share-btn.inspira-share-btn:hover {
+  border-color: #38BDF8; color: #38BDF8;
+}
+@media (max-width: 640px) {
+  #share-btn.inspira-share-btn { padding: 0 10px; }
+  #share-btn .share-btn-txt { display: none; }
+}
+
+.share-modal-backdrop {
+  position: fixed; inset: 0; z-index: 9999;
+  display: none; align-items: center; justify-content: center;
+  padding: 20px;
+  background: rgba(10, 18, 30, 0.56);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.share-modal-backdrop.is-open { display: flex; }
+.share-modal-dialog {
+  width: 100%; max-width: 820px; max-height: 92vh; overflow-y: auto;
+  border-radius: 20px;
+  background: var(--bg-card-solid, #FFFFFF);
+  border: 1px solid var(--border, #E2E8F0);
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.28);
+  color: var(--fg, #0F1924);
+  padding: 22px 24px 24px;
+}
+html[data-inspira-theme="dark"] .share-modal-dialog {
+  background: #0F172A; border-color: rgba(148, 163, 184, 0.22); color: #F1F5F9;
+}
+.share-modal-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-bottom: 16px;
+}
+.share-modal-title-wrap { display: flex; flex-direction: column; gap: 2px; }
+.share-modal-title { font-size: 16px; font-weight: 700; margin: 0; }
+.share-modal-sub { font-size: 12px; color: var(--fg-muted, #64748B); margin: 0; }
+.share-modal-head-right { display: flex; align-items: center; gap: 8px; }
+.share-theme-seg {
+  display: inline-flex; padding: 3px; border-radius: 10px;
+  background: rgba(148, 163, 184, 0.14);
+  border: 1px solid var(--border, #E2E8F0);
+}
+.share-theme-seg button {
+  border: 0; background: transparent; color: var(--fg-muted, #64748B);
+  font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 7px; cursor: pointer;
+}
+.share-theme-seg button.is-active {
+  background: var(--bg-card-solid, #FFFFFF); color: var(--accent, #0073E6);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+}
+html[data-inspira-theme="dark"] .share-theme-seg button.is-active {
+  background: #1E293B; color: #38BDF8;
+}
+.share-modal-close {
+  width: 32px; height: 32px; border-radius: 9px;
+  border: 1px solid var(--border, #E2E8F0); background: transparent;
+  color: var(--fg-muted, #64748B); font-size: 18px; line-height: 1;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+}
+.share-modal-close:hover { color: var(--fg, #0F1924); border-color: var(--accent, #0073E6); }
+.share-modal-body {
+  display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: 22px; align-items: start;
+}
+@media (max-width: 720px) {
+  .share-modal-body { grid-template-columns: 1fr; }
+}
+.share-poster-stage {
+  display: flex; align-items: center; justify-content: center;
+  padding: 12px; border-radius: 16px;
+  background: rgba(148, 163, 184, 0.1);
+  border: 1px solid var(--border, #E2E8F0);
+}
+#share-poster-canvas {
+  width: 100%; max-width: 320px; height: auto;
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+  display: block;
+}
+.share-controls { display: flex; flex-direction: column; gap: 14px; }
+.share-field-label {
+  display: block; font-size: 12px; font-weight: 600;
+  color: var(--fg-muted, #64748B); margin-bottom: 6px;
+}
+.share-url-input {
+  width: 100%; box-sizing: border-box;
+  padding: 10px 12px; border-radius: 10px;
+  border: 1px solid var(--border, #CBD5E1);
+  background: var(--bg-card-solid, #F8FAFC);
+  color: var(--fg, #0F1924);
+  font-family: var(--font-mono); font-size: 12.5px;
+  outline: none; transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.share-url-input:focus {
+  border-color: var(--accent, #0073E6);
+  box-shadow: 0 0 0 3px rgba(0, 115, 230, 0.14);
+}
+html[data-inspira-theme="dark"] .share-url-input {
+  background: #1E293B; border-color: rgba(148, 163, 184, 0.25); color: #F1F5F9;
+}
+.share-url-hint {
+  margin-top: 6px; font-size: 11.5px; color: var(--fg-muted, #64748B); line-height: 1.45;
+}
+.share-actions {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px;
+}
+.share-action-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  padding: 10px 14px; border-radius: 11px; font-size: 13px; font-weight: 600;
+  cursor: pointer; border: 1px solid var(--border, #CBD5E1);
+  background: var(--bg-card-solid, #FFFFFF); color: var(--fg, #0F1924);
+  transition: transform 0.12s ease, border-color 0.16s ease, background 0.16s ease;
+}
+.share-action-btn:hover { border-color: var(--accent, #0073E6); color: var(--accent, #0073E6); }
+.share-action-btn:active { transform: scale(0.98); }
+.share-action-btn.is-primary {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, #0073E6 0%, #2563EB 100%);
+  border-color: transparent; color: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(0, 115, 230, 0.28);
+}
+.share-action-btn.is-primary:hover { color: #FFFFFF; filter: brightness(1.06); }
+html[data-inspira-theme="dark"] .share-action-btn:not(.is-primary) {
+  background: #1E293B; border-color: rgba(148, 163, 184, 0.25); color: #F1F5F9;
+}
+.share-toast {
+  min-height: 20px; font-size: 12px; font-weight: 600;
+  color: #059669; display: flex; align-items: center; gap: 6px;
+}
+html[data-inspira-theme="dark"] .share-toast { color: #34D399; }
+
 </style>
 </head>
 <body>
@@ -13169,6 +13321,14 @@ main#workspace[data-layout="quarterly"] #quarterly-panel {
 
   <div class="header-right">
     <span id="inventory"></span>
+    <button id="share-btn" class="inspira-share-btn" type="button" aria-label="分享二维码图片" title="生成带二维码的分享图片">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+        <polyline points="16 6 12 2 8 6"/>
+        <line x1="12" y1="2" x2="12" y2="15"/>
+      </svg>
+      <span class="share-btn-txt" id="share-btn-txt">分享</span>
+    </button>
     <button id="lang-toggle" class="inspira-lang-btn" type="button" aria-label="Switch Language / 切换中英文" title="切换中英文 / Switch ZH-EN">EN</button>
     <button id="theme-toggle" class="inspira-icon-btn" type="button" aria-label="切换深浅色主题" title="切换深浅色主题">
       <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -13257,7 +13417,6 @@ main#workspace[data-layout="quarterly"] #quarterly-panel {
             <button type="button" data-gq-period="quarterly">单季财报 (9 季)</button>
           </div>
           <button type="button" class="gq-tool-btn" id="gq-unit-btn" title="切换数值单位">单位：亿 / 万</button>
-          <button type="button" class="gq-tool-btn" id="gq-export-btn" title="导出 CSV">导出 CSV</button>
         </div>
       </div>
 
@@ -22167,7 +22326,6 @@ document.addEventListener('keydown', (e) => {
     setText('gq-ch4-sub', en ? `All ${YEARS.length} annual periods (FY07–FY26) and ${QUARTERS.length} quarterly periods (2009/Q1–2026/Q4) verified from Apple Inc. official SEC EDGAR XBRL filings` : `本页全部 ${YEARS.length} 个财年（FY07–FY26）及 ${QUARTERS.length} 个单季（2009/Q1–2026/Q4）数据均提取自 Apple Inc. 官方 SEC EDGAR XBRL 财报库`);
 
     setText('gq-unit-btn', en ? (state.unitMode === 'usd' ? 'Unit: $B / $M' : 'Unit: 亿 / 万') : (state.unitMode === 'yi' ? '单位：亿 / 万' : '单位：$B / $M'));
-    setText('gq-export-btn', en ? 'Export CSV' : '导出 CSV');
     setText('gq-collapse-chart-txt', state.chartCollapsed ? (en ? 'Expand Chart' : '展开图表') : (en ? 'Collapse Chart' : '收起图表'));
     setText('gq-mode-combo', en ? 'Bar + YoY' : '柱状+同比');
     setText('gq-mode-line', en ? 'Area Trend' : '面积折线');
@@ -22806,29 +22964,6 @@ document.addEventListener('keydown', (e) => {
     tt.style.top = top + 'px';
   }
 
-  function exportCSV() {
-    const cur = ds();
-    const header = ['Category', 'Metric (ZH)', 'Metric (EN)', 'Unit', ...cur.periods];
-    const lines = [header.join(',')];
-    cur.rows.forEach(r => {
-      const unitStr = r.unit === 'usd' ? 'USD_M' : r.unit;
-      const vals = r.v.map(v => (v === null || v === undefined ? '' : v));
-      lines.push([r.cat, `"${r.zh}"`, `"${r.en}"`, unitStr, ...vals].join(','));
-    });
-    const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    const bizTag = state.biz === 'all' ? '' : ('_' + state.biz);
-    a.download = state.period === 'annual'
-      ? `Apple_AAPL${bizTag}_Full_${YEARS.length}Y_Annual_Financials_FY07-FY26.csv`
-      : `Apple_AAPL${bizTag}_Full_${QUARTERS.length}Q_Quarterly_Financials_2009Q1-2026Q4.csv`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
-
   // =========================================================================
   // 8. EVENT BINDINGS
   // =========================================================================
@@ -22938,10 +23073,6 @@ document.addEventListener('keydown', (e) => {
     });
   }
 
-  // Export CSV
-  const expBtn = document.getElementById('gq-export-btn');
-  if (expBtn) expBtn.addEventListener('click', exportCSV);
-
   // Canvas hover
   const canvas = document.getElementById('gq-canvas');
   if (canvas) {
@@ -22998,6 +23129,735 @@ document.addEventListener('keydown', (e) => {
   });
 })();
 
+</script>
+
+
+<!-- === SHARE QR POSTER MODAL === -->
+<div id="share-modal" class="share-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+  <div class="share-modal-dialog">
+    <div class="share-modal-head">
+      <div class="share-modal-title-wrap">
+        <h3 id="share-modal-title" class="share-modal-title">生成分享海报（含二维码）</h3>
+        <p id="share-modal-sub" class="share-modal-sub">微信/手机扫码即可直达对应页面，支持一键保存或复制图片</p>
+      </div>
+      <div class="share-modal-head-right">
+        <div class="share-theme-seg" id="share-theme-seg" role="tablist" aria-label="海报配色">
+          <button type="button" data-poster-theme="light" class="is-active">浅色</button>
+          <button type="button" data-poster-theme="dark">深色</button>
+        </div>
+        <button id="share-modal-close" class="share-modal-close" type="button" aria-label="关闭">&times;</button>
+      </div>
+    </div>
+    <div class="share-modal-body">
+      <div class="share-poster-stage">
+        <canvas id="share-poster-canvas" width="960" height="1320"></canvas>
+      </div>
+      <div class="share-controls">
+        <div>
+          <label class="share-field-label" for="share-url-input" id="share-url-label">二维码对应网址</label>
+          <input id="share-url-input" class="share-url-input" type="url" spellcheck="false" autocomplete="off" placeholder="https://..." />
+          <div id="share-url-hint" class="share-url-hint">自动读取当前页面网址；修改后二维码与海报实时更新。</div>
+        </div>
+        <div class="share-actions">
+          <button id="share-download-btn" class="share-action-btn is-primary" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span id="share-download-txt">下载分享图片 (PNG)</span>
+          </button>
+          <button id="share-copy-img-btn" class="share-action-btn" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span id="share-copy-img-txt">复制图片</span>
+          </button>
+          <button id="share-copy-url-btn" class="share-action-btn" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <span id="share-copy-url-txt">复制网址</span>
+          </button>
+          <button id="share-native-btn" class="share-action-btn" type="button" style="display:none;grid-column:1/-1;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            <span id="share-native-txt">调用系统分享</span>
+          </button>
+        </div>
+        <div id="share-toast" class="share-toast" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function initShareQRPoster() {
+  // Compact ISO/IEC 18004 QR Code Generator (Byte Mode, ECC Level M, Versions 1..10)
+  function generateQRMatrix(text) {
+    const safeText = (text && text.trim()) ? text.trim() : 'https://www.apple.com/investor/';
+    const bytes = Array.from(new TextEncoder().encode(safeText));
+    const SPECS = [
+      null,
+      [1,  26, 10, 1, 16, 0,  0, []],
+      [2,  44, 16, 1, 28, 0,  0, [6,18]],
+      [3,  70, 26, 1, 44, 0,  0, [6,22]],
+      [4, 100, 18, 2, 32, 0,  0, [6,26]],
+      [5, 134, 24, 2, 43, 0,  0, [6,30]],
+      [6, 172, 16, 4, 27, 0,  0, [6,34]],
+      [7, 196, 18, 4, 31, 0,  0, [6,22,38]],
+      [8, 242, 22, 2, 38, 2, 39, [6,24,42]],
+      [9, 292, 22, 3, 36, 2, 37, [6,26,46]],
+      [10,346, 26, 4, 43, 1, 44, [6,28,50]]
+    ];
+    let spec = null;
+    for (let v = 1; v < SPECS.length; v++) {
+      const s = SPECS[v];
+      const dataCap = s[3]*s[4] + s[5]*s[6];
+      const ccBits = v < 10 ? 8 : 16;
+      if (4 + ccBits + bytes.length * 8 <= dataCap * 8) { spec = s; break; }
+    }
+    if (!spec) return generateQRMatrix(safeText.slice(0, 180));
+    const [ver, , ecPerBlk, g1B, g1D, g2B, g2D, align] = spec;
+    const dataCap = g1B * g1D + g2B * g2D;
+    const size = ver * 4 + 17;
+
+    const bits = [];
+    const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+    pushBits(0b0100, 4);
+    pushBits(bytes.length, ver < 10 ? 8 : 16);
+    for (const b of bytes) pushBits(b, 8);
+    for (let i = 0; i < 4 && bits.length < dataCap * 8; i++) bits.push(0);
+    while (bits.length % 8 !== 0) bits.push(0);
+    const dataCWs = [];
+    for (let i = 0; i < bits.length; i += 8) {
+      let b = 0;
+      for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+      dataCWs.push(b);
+    }
+    let padIdx = 0;
+    while (dataCWs.length < dataCap) dataCWs.push((padIdx++ & 1) === 0 ? 0xEC : 0x11);
+
+    const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+    let x = 1;
+    for (let i = 0; i < 255; i++) {
+      EXP[i] = x; LOG[x] = i;
+      x <<= 1; if (x & 0x100) x ^= 0x11D;
+    }
+    for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+    const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]];
+
+    let gen = [1];
+    for (let i = 0; i < ecPerBlk; i++) {
+      const next = new Array(gen.length + 1).fill(0);
+      for (let j = 0; j < gen.length; j++) {
+        next[j] ^= gen[j];
+        next[j + 1] ^= gfMul(gen[j], EXP[i]);
+      }
+      gen = next;
+    }
+    function rsEncode(data) {
+      const res = data.concat(new Array(ecPerBlk).fill(0));
+      for (let i = 0; i < data.length; i++) {
+        const factor = res[i];
+        if (factor !== 0) {
+          for (let j = 0; j < gen.length; j++) res[i + j] ^= gfMul(gen[j], factor);
+        }
+      }
+      return res.slice(data.length);
+    }
+
+    const dBlocks = [], eBlocks = [];
+    let offset = 0;
+    for (let i = 0; i < g1B; i++) { const d = dataCWs.slice(offset, offset + g1D); offset += g1D; dBlocks.push(d); eBlocks.push(rsEncode(d)); }
+    for (let i = 0; i < g2B; i++) { const d = dataCWs.slice(offset, offset + g2D); offset += g2D; dBlocks.push(d); eBlocks.push(rsEncode(d)); }
+    const codewords = [];
+    const maxD = Math.max(g1D, g2D);
+    for (let i = 0; i < maxD; i++) for (const b of dBlocks) if (i < b.length) codewords.push(b[i]);
+    for (let i = 0; i < ecPerBlk; i++) for (const b of eBlocks) codewords.push(b[i]);
+
+    const mat = Array.from({ length: size }, () => new Int8Array(size).fill(-1));
+    const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+    const setFunc = (r, c, v) => { if (r >= 0 && r < size && c >= 0 && c < size) { mat[r][c] = v ? 1 : 0; isFunc[r][c] = 1; } };
+
+    const drawFinder = (r0, c0) => {
+      for (let dr = -1; dr <= 7; dr++) {
+        for (let dc = -1; dc <= 7; dc++) {
+          const r = r0 + dr, c = c0 + dc;
+          if (r < 0 || r >= size || c < 0 || c >= size) continue;
+          const inOuter = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+          const dark = inOuter && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+          setFunc(r, c, dark);
+        }
+      }
+    };
+    drawFinder(0, 0);
+    drawFinder(0, size - 7);
+    drawFinder(size - 7, 0);
+
+    for (let i = 8; i < size - 8; i++) {
+      setFunc(6, i, (i & 1) === 0);
+      setFunc(i, 6, (i & 1) === 0);
+    }
+    for (const r of align) {
+      for (const c of align) {
+        if ((r < 9 && c < 9) || (r < 9 && c > size - 9) || (r > size - 9 && c < 9)) continue;
+        for (let dr = -2; dr <= 2; dr++) {
+          for (let dc = -2; dc <= 2; dc++) setFunc(r + dr, c + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+        }
+      }
+    }
+    for (let i = 0; i < 9; i++) {
+      if (!isFunc[8][i]) setFunc(8, i, 0);
+      if (!isFunc[i][8]) setFunc(i, 8, 0);
+    }
+    for (let i = 0; i < 8; i++) {
+      setFunc(8, size - 1 - i, 0);
+      setFunc(size - 1 - i, 8, 0);
+    }
+    setFunc(size - 8, 8, 1);
+
+    if (ver >= 7) {
+      let vBits = ver << 12;
+      for (let i = 17; i >= 12; i--) if ((vBits >>> i) & 1) vBits ^= 0x1F25 << (i - 12);
+      const fullV = (ver << 12) | vBits;
+      for (let i = 0; i < 18; i++) {
+        const bit = (fullV >>> i) & 1;
+        const r = Math.floor(i / 3), c = size - 11 + (i % 3);
+        setFunc(r, c, bit); setFunc(c, r, bit);
+      }
+    }
+
+    const allBits = [];
+    for (const cw of codewords) for (let i = 7; i >= 0; i--) allBits.push((cw >>> i) & 1);
+    let bitIdx = 0, up = true;
+    for (let col = size - 1; col >= 1; col -= 2) {
+      if (col === 6) col--;
+      for (let step = 0; step < size; step++) {
+        const row = up ? (size - 1 - step) : step;
+        for (let dc = 0; dc < 2; dc++) {
+          const c = col - dc;
+          if (!isFunc[row][c]) mat[row][c] = bitIdx < allBits.length ? allBits[bitIdx++] : 0;
+        }
+      }
+      up = !up;
+    }
+
+    function applyFormat(m, maskId) {
+      const data = (0b00 << 3) | maskId;
+      let rem = data << 10;
+      for (let i = 14; i >= 10; i--) if ((rem >>> i) & 1) rem ^= 0x537 << (i - 10);
+      const fmt = ((data << 10) | rem) ^ 0x5412;
+      const coords1 = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+      const coords2 = [[size-1,8],[size-2,8],[size-3,8],[size-4,8],[size-5,8],[size-6,8],[size-7,8],[8,size-8],[8,size-7],[8,size-6],[8,size-5],[8,size-4],[8,size-3],[8,size-2],[8,size-1]];
+      for (let i = 0; i < 15; i++) {
+        const bit = (fmt >>> (14 - i)) & 1;
+        m[coords1[i][0]][coords1[i][1]] = bit;
+        m[coords2[i][0]][coords2[i][1]] = bit;
+      }
+    }
+
+    const maskFns = [
+      (r,c) => (r + c) % 2 === 0,
+      (r,c) => r % 2 === 0,
+      (r,c) => c % 3 === 0,
+      (r,c) => (r + c) % 3 === 0,
+      (r,c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0,
+      (r,c) => ((r * c) % 2 + (r * c) % 3) === 0,
+      (r,c) => (((r * c) % 2 + (r * c) % 3) % 2) === 0,
+      (r,c) => (((r + c) % 2 + (r * c) % 3) % 2) === 0
+    ];
+
+    function penalty(m) {
+      let p = 0;
+      for (let r = 0; r < size; r++) {
+        let run = 1;
+        for (let c = 1; c < size; c++) {
+          if (m[r][c] === m[r][c-1]) { run++; if (run === 5) p += 3; else if (run > 5) p += 1; }
+          else run = 1;
+        }
+      }
+      for (let c = 0; c < size; c++) {
+        let run = 1;
+        for (let r = 1; r < size; r++) {
+          if (m[r][c] === m[r-1][c]) { run++; if (run === 5) p += 3; else if (run > 5) p += 1; }
+          else run = 1;
+        }
+      }
+      for (let r = 0; r < size - 1; r++) {
+        for (let c = 0; c < size - 1; c++) {
+          const s = m[r][c] + m[r][c+1] + m[r+1][c] + m[r+1][c+1];
+          if (s === 0 || s === 4) p += 3;
+        }
+      }
+      return p;
+    }
+
+    let bestMat = null, bestScore = Infinity;
+    for (let maskId = 0; maskId < 8; maskId++) {
+      const m = mat.map(row => Int8Array.from(row));
+      const fn = maskFns[maskId];
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (!isFunc[r][c] && fn(r, c)) m[r][c] ^= 1;
+        }
+      }
+      applyFormat(m, maskId);
+      const sc = penalty(m);
+      if (sc < bestScore) { bestScore = sc; bestMat = m; }
+    }
+    return bestMat;
+  }
+
+  const modal = document.getElementById('share-modal');
+  const openBtn = document.getElementById('share-btn');
+  const closeBtn = document.getElementById('share-modal-close');
+  const urlInput = document.getElementById('share-url-input');
+  const urlHint = document.getElementById('share-url-hint');
+  const canvas = document.getElementById('share-poster-canvas');
+  const downloadBtn = document.getElementById('share-download-btn');
+  const copyImgBtn = document.getElementById('share-copy-img-btn');
+  const copyUrlBtn = document.getElementById('share-copy-url-btn');
+  const nativeBtn = document.getElementById('share-native-btn');
+  const toastEl = document.getElementById('share-toast');
+  const themeSeg = document.getElementById('share-theme-seg');
+  if (!modal || !openBtn || !canvas) return;
+
+  let posterTheme = 'light';
+  let toastTimer = null;
+
+  function isEnMode() {
+    return document.documentElement.lang === 'en' || document.documentElement.getAttribute('data-lang') === 'en';
+  }
+
+  function getActiveTabKey() {
+    const active = document.querySelector('#view-tabs button[aria-pressed="true"]');
+    return active ? active.getAttribute('data-layout') : 'quarterly';
+  }
+
+  function getDefaultShareUrl() {
+    const tab = getActiveTabKey();
+    const href = window.location.href || '';
+    if (/^https?:\/\//i.test(href) && !/localhost|127\.0\.0\.1/i.test(href)) {
+      const clean = href.split('#')[0];
+      return `${clean}#${tab}`;
+    }
+    try {
+      const saved = localStorage.getItem('apple_atlas_share_url');
+      if (saved && saved.trim()) return saved.trim();
+    } catch (e) {}
+    return `https://www.apple.com/investor/#${tab}`;
+  }
+
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toastEl.textContent = ''; }, 2800);
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function syncShareI18n() {
+    const en = isEnMode();
+    const btnTxt = document.getElementById('share-btn-txt');
+    if (btnTxt) btnTxt.textContent = en ? 'Share' : '分享';
+    const t = document.getElementById('share-modal-title');
+    if (t) t.textContent = en ? 'Share Poster with QR Code' : '生成分享海报（含二维码）';
+    const s = document.getElementById('share-modal-sub');
+    if (s) s.textContent = en ? 'Scan the QR code to open the URL directly. Save or copy the PNG image.' : '微信/手机扫码即可直达对应页面，支持一键保存或复制图片';
+    const l = document.getElementById('share-url-label');
+    if (l) l.textContent = en ? 'QR Code Destination URL' : '二维码对应网址';
+    const d = document.getElementById('share-download-txt');
+    if (d) d.textContent = en ? 'Download Image (PNG)' : '下载分享图片 (PNG)';
+    const ci = document.getElementById('share-copy-img-txt');
+    if (ci) ci.textContent = en ? 'Copy Image' : '复制图片';
+    const cu = document.getElementById('share-copy-url-txt');
+    if (cu) cu.textContent = en ? 'Copy Link' : '复制网址';
+    const nt = document.getElementById('share-native-txt');
+    if (nt) nt.textContent = en ? 'System Share' : '调用系统分享';
+    if (themeSeg) {
+      const bs = themeSeg.querySelectorAll('button');
+      if (bs[0]) bs[0].textContent = en ? 'Light' : '浅色';
+      if (bs[1]) bs[1].textContent = en ? 'Dark' : '深色';
+    }
+  }
+
+  function getPosterMeta() {
+    const en = isEnMode();
+    const tab = getActiveTabKey();
+    const tabMap = {
+      facility:   { tagZh: '业务 · 12大业务与供应链拆解', tagEn: 'BUSINESS · 12 LINES & SUPPLY CHAIN', titleZh: '苹果 12 大业务与供应链拆解图谱', titleEn: 'Apple 12-Business & Supply Chain Atlas', subZh: '2D 工程蓝图拆解 · 核心供应商与成本结构全景', subEn: '2D Blueprint Teardown · Core Suppliers & BOM Matrix' },
+      linked:     { tagZh: '联动 · 业务与高管权责网络',   tagEn: 'LINKED · BUSINESS & EXEC MATRIX',    titleZh: '苹果业务线与核心高管权责联动',   titleEn: 'Apple Business & Executive Matrix',      subZh: '12 大业务 × 13 位高管 × 32 条汇报与协同链路', subEn: '12 Businesses × 13 Executives × 32 Links' },
+      management: { tagZh: '高管 · 治理结构与接棒体系',   tagEn: 'LEADERSHIP · GOVERNANCE & SUCCESSION', titleZh: '苹果核心高管与单一损益表治理', titleEn: 'Apple Leadership & Governance Model',    subZh: '16.7 万名员工撬动 $478.8B 营收的职能制组织', subEn: '167k Employees Powering $478.8B Revenue' },
+      culture:    { tagZh: '财报 · 护城河与基本面评级',   tagEn: 'FUNDAMENTALS · MOAT & AUDIT',        titleZh: '苹果护城河质量与基本面深度研究', titleEn: 'Apple Moat Quality & Fundamental Audit', subZh: '五维商业质量雷达 · 轻资产现金流与资本回报纪律', subEn: '5D Quality Radar · Asset-Light FCF & Buybacks' },
+      quarterly:  { tagZh: '年季报 · 全历史 20年 / 72季', tagEn: 'FINANCIALS · 20Y / 72Q FULL HISTORY', titleZh: 'Apple (AAPL) 全历史年季报分析', titleEn: 'Apple (AAPL) Full-History Financials',   subZh: 'SEC EDGAR 官方 FY07–FY26 年报与 72 个单季财报', subEn: 'SEC EDGAR FY07–FY26 Annual & 72 Quarterly Reports' }
+    };
+    const info = tabMap[tab] || tabMap.quarterly;
+    return {
+      tab,
+      tag: en ? info.tagEn : info.tagZh,
+      title: en ? info.titleEn : info.titleZh,
+      sub: en ? info.subEn : info.subZh,
+      kpis: en ? [
+        { k: 'FY26 Net Sales', v: '$478.83B', badge: '+15.1% YoY' },
+        { k: 'GAAP Net Income', v: '$132.18B', badge: '+18.0% YoY' },
+        { k: 'Free Cash Flow', v: '$136.06B', badge: '+37.8% YoY' },
+        { k: '20Y Rev CAGR', v: '+16.9%', badge: 'FY07–FY26' }
+      ] : [
+        { k: 'FY26 年度总营收', v: '4,788.34亿', badge: '+15.1% YoY' },
+        { k: 'FY26 归母净利润', v: '1,321.75亿', badge: '+18.0% YoY' },
+        { k: 'FY26 自由现金流', v: '1,360.56亿', badge: '+37.8% YoY' },
+        { k: '20年营收复合增速', v: '+16.9%', badge: 'FY07–FY26' }
+      ]
+    };
+  }
+
+  function renderPoster() {
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width, H = canvas.height;
+    const dark = posterTheme === 'dark';
+    const en = isEnMode();
+    const meta = getPosterMeta();
+    const urlStr = (urlInput.value || '').trim() || getDefaultShareUrl();
+
+    // Background
+    const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+    if (dark) {
+      bgGrad.addColorStop(0, '#0B1220');
+      bgGrad.addColorStop(1, '#111C33');
+    } else {
+      bgGrad.addColorStop(0, '#F8FAFF');
+      bgGrad.addColorStop(1, '#EEF4FF');
+    }
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle dot grid
+    ctx.fillStyle = dark ? 'rgba(148,163,184,0.10)' : 'rgba(15,23,42,0.05)';
+    for (let gx = 32; gx < W; gx += 32) {
+      for (let gy = 32; gy < H; gy += 32) {
+        ctx.beginPath(); ctx.arc(gx, gy, 1.3, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    // Top accent bar
+    const topGrad = ctx.createLinearGradient(0, 0, W, 0);
+    topGrad.addColorStop(0, '#0073E6');
+    topGrad.addColorStop(0.55, '#2563EB');
+    topGrad.addColorStop(1, '#10B981');
+    ctx.fillStyle = topGrad;
+    ctx.fillRect(0, 0, W, 12);
+
+    // Brand Row
+    const pad = 56;
+    roundRect(ctx, pad, 56, 56, 56, 16);
+    ctx.fillStyle = '#0073E6';
+    ctx.fill();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '800 28px "Plus Jakarta Sans", "Inter", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('', pad + 28, 86);
+
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = dark ? '#F8FAFC' : '#0F172A';
+    ctx.font = '800 30px "Plus Jakarta Sans", "PingFang SC", sans-serif';
+    ctx.fillText('Apple Atlas', pad + 74, 82);
+
+    ctx.fillStyle = dark ? '#94A3B8' : '#64748B';
+    ctx.font = '600 19px "JetBrains Mono", monospace';
+    ctx.fillText('NASDAQ: AAPL  ·  FY2026 10-K', pad + 74, 108);
+
+    // Tag pill
+    ctx.font = '700 20px "Plus Jakarta Sans", "PingFang SC", sans-serif';
+    const tagW = Math.min(W - pad * 2, ctx.measureText(meta.tag).width + 36);
+    roundRect(ctx, pad, 142, tagW, 42, 21);
+    ctx.fillStyle = dark ? 'rgba(56,189,248,0.14)' : 'rgba(0,115,230,0.10)';
+    ctx.fill();
+    ctx.strokeStyle = dark ? 'rgba(56,189,248,0.35)' : 'rgba(0,115,230,0.24)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = dark ? '#38BDF8' : '#0073E6';
+    ctx.fillText(meta.tag, pad + 18, 170);
+
+    // Main title & subtitle
+    ctx.fillStyle = dark ? '#FFFFFF' : '#0F172A';
+    ctx.font = '800 44px "Plus Jakarta Sans", "PingFang SC", sans-serif';
+    ctx.fillText(meta.title, pad, 246, W - pad * 2);
+
+    ctx.fillStyle = dark ? '#94A3B8' : '#475569';
+    ctx.font = '500 24px "Inter", "PingFang SC", sans-serif';
+    ctx.fillText(meta.sub, pad, 290, W - pad * 2);
+
+    // 2x2 KPI Cards
+    const cardGap = 20;
+    const cardW = (W - pad * 2 - cardGap) / 2;
+    const cardH = 148;
+    const kpiTop = 328;
+    meta.kpis.forEach((item, idx) => {
+      const col = idx % 2, row = Math.floor(idx / 2);
+      const cx = pad + col * (cardW + cardGap);
+      const cy = kpiTop + row * (cardH + cardGap);
+      roundRect(ctx, cx, cy, cardW, cardH, 20);
+      ctx.fillStyle = dark ? 'rgba(30,41,59,0.88)' : '#FFFFFF';
+      ctx.fill();
+      ctx.strokeStyle = dark ? 'rgba(148,163,184,0.18)' : '#E2E8F0';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.fillStyle = dark ? '#94A3B8' : '#64748B';
+      ctx.font = '600 21px "Inter", "PingFang SC", sans-serif';
+      ctx.fillText(item.k, cx + 24, cy + 44);
+
+      ctx.fillStyle = dark ? '#F8FAFC' : '#0F172A';
+      ctx.font = '800 40px "Plus Jakarta Sans", "JetBrains Mono", sans-serif';
+      ctx.fillText(item.v, cx + 24, cy + 100);
+
+      // Badge
+      ctx.font = '700 18px "JetBrains Mono", sans-serif';
+      const bw = ctx.measureText(item.badge).width + 22;
+      roundRect(ctx, cx + cardW - bw - 20, cy + 20, bw, 32, 16);
+      ctx.fillStyle = dark ? 'rgba(16,185,129,0.16)' : 'rgba(16,185,129,0.12)';
+      ctx.fill();
+      ctx.fillStyle = dark ? '#34D399' : '#059669';
+      ctx.fillText(item.badge, cx + cardW - bw - 9, cy + 42);
+    });
+
+    // Mini 10-Year Revenue Trend Card (FY17-FY26)
+    const chartTop = 672;
+    const chartH = 266;
+    roundRect(ctx, pad, chartTop, W - pad * 2, chartH, 22);
+    ctx.fillStyle = dark ? 'rgba(30,41,59,0.88)' : '#FFFFFF';
+    ctx.fill();
+    ctx.strokeStyle = dark ? 'rgba(148,163,184,0.18)' : '#E2E8F0';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.fillStyle = dark ? '#F1F5F9' : '#0F172A';
+    ctx.font = '700 22px "Plus Jakarta Sans", "PingFang SC", sans-serif';
+    ctx.fillText(en ? '10-Year Revenue Trajectory (FY17–FY26, $B)' : '近十年营收复利轨迹（FY17–FY26，亿美元）', pad + 26, chartTop + 42);
+
+    const rev10 = [229.2, 265.6, 260.2, 274.5, 365.8, 394.3, 383.3, 391.0, 416.2, 478.8];
+    const yrs10 = ['17','18','19','20','21','22','23','24','25','26'];
+    const cL = pad + 32, cR = W - pad - 32, cT = chartTop + 70, cB = chartTop + chartH - 44;
+    const cW = cR - cL, cH = cB - cT;
+    const maxR = 520;
+    const step = cW / rev10.length;
+
+    // Grid lines
+    ctx.strokeStyle = dark ? 'rgba(148,163,184,0.12)' : 'rgba(148,163,184,0.22)';
+    ctx.lineWidth = 1;
+    for (let g = 0; g <= 2; g++) {
+      const gy = cB - (cH * g / 2);
+      ctx.beginPath(); ctx.moveTo(cL, gy); ctx.lineTo(cR, gy); ctx.stroke();
+    }
+
+    // Bars
+    rev10.forEach((v, i) => {
+      const bh = (v / maxR) * cH;
+      const bw = step * 0.52;
+      const bx = cL + i * step + (step - bw) / 2;
+      const by = cB - bh;
+      const barGrad = ctx.createLinearGradient(0, by, 0, cB);
+      if (i === rev10.length - 1) {
+        barGrad.addColorStop(0, '#0EA5E9');
+        barGrad.addColorStop(1, '#0073E6');
+      } else {
+        barGrad.addColorStop(0, dark ? '#3B82F6' : '#60A5FA');
+        barGrad.addColorStop(1, dark ? '#1D4ED8' : '#2563EB');
+      }
+      roundRect(ctx, bx, by, bw, bh, 8);
+      ctx.fillStyle = barGrad;
+      ctx.fill();
+
+      ctx.fillStyle = dark ? '#94A3B8' : '#64748B';
+      ctx.font = '600 17px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('FY' + yrs10[i], bx + bw / 2, cB + 26);
+    });
+    ctx.textAlign = 'left';
+
+    // Bottom QR Code Dock
+    const dockTop = 972;
+    const dockH = 292;
+    roundRect(ctx, pad, dockTop, W - pad * 2, dockH, 24);
+    ctx.fillStyle = dark ? 'rgba(15,23,42,0.92)' : '#FFFFFF';
+    ctx.fill();
+    ctx.strokeStyle = dark ? 'rgba(56,189,248,0.28)' : 'rgba(0,115,230,0.22)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Draw crisp QR matrix on pure white pad
+    const qrMat = generateQRMatrix(urlStr);
+    const n = qrMat.length;
+    const qrBox = 236;
+    const qrX = pad + 28;
+    const qrY = dockTop + (dockH - qrBox) / 2;
+    roundRect(ctx, qrX, qrY, qrBox, qrBox, 16);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fill();
+    ctx.strokeStyle = '#E2E8F0';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    const quiet = 14;
+    const cell = (qrBox - quiet * 2) / n;
+    ctx.fillStyle = '#0F172A';
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        if (qrMat[r][c] === 1) {
+          ctx.fillRect(
+            Math.floor(qrX + quiet + c * cell),
+            Math.floor(qrY + quiet + r * cell),
+            Math.ceil(cell),
+            Math.ceil(cell)
+          );
+        }
+      }
+    }
+
+    // QR Description & URL
+    const tx = qrX + qrBox + 34;
+    const maxTw = W - pad - tx - 24;
+    ctx.fillStyle = dark ? '#38BDF8' : '#0073E6';
+    ctx.font = '700 20px "JetBrains Mono", monospace';
+    ctx.fillText('SCAN QR CODE', tx, dockTop + 76);
+
+    ctx.fillStyle = dark ? '#FFFFFF' : '#0F172A';
+    ctx.font = '800 32px "Plus Jakarta Sans", "PingFang SC", sans-serif';
+    ctx.fillText(en ? 'Open Interactive Atlas' : '扫码直达交互研究图谱', tx, dockTop + 122, maxTw);
+
+    ctx.fillStyle = dark ? '#94A3B8' : '#475569';
+    ctx.font = '500 21px "Inter", "PingFang SC", sans-serif';
+    ctx.fillText(en ? 'Full 20Y/72Q SEC data & 2D teardown' : '完整 20年/72季 SEC 财报与 2D 拆解', tx, dockTop + 162, maxTw);
+
+    // URL pill
+    const shortUrl = urlStr.length > 42 ? urlStr.slice(0, 39) + '...' : urlStr;
+    roundRect(ctx, tx, dockTop + 190, maxTw, 48, 12);
+    ctx.fillStyle = dark ? 'rgba(30,41,59,0.9)' : '#F1F5F9';
+    ctx.fill();
+    ctx.fillStyle = dark ? '#CBD5E1' : '#334155';
+    ctx.font = '500 18px "JetBrains Mono", monospace';
+    ctx.fillText(shortUrl, tx + 14, dockTop + 221, maxTw - 28);
+  }
+
+  function openShareModal() {
+    posterTheme = document.documentElement.getAttribute('data-inspira-theme') === 'dark' ? 'dark' : 'light';
+    if (themeSeg) {
+      themeSeg.querySelectorAll('button').forEach(b => {
+        b.classList.toggle('is-active', b.getAttribute('data-poster-theme') === posterTheme);
+      });
+    }
+    syncShareI18n();
+    const defUrl = getDefaultShareUrl();
+    urlInput.value = defUrl;
+    const isLocal = !/^https?:\/\//i.test(window.location.href || '') || /localhost|127\.0\.0\.1/i.test(window.location.href || '');
+    if (urlHint) {
+      urlHint.textContent = isEnMode()
+        ? (isLocal ? 'Local preview detected — enter your hosted URL above to update the QR code in real time.' : 'Synced to current page URL. Edit anytime to update the QR code.')
+        : (isLocal ? '当前为本地预览，可直接在上方输入你的线上网址，二维码与海报会实时更新。' : '已自动读取当前页面网址；修改上方网址可实时更新二维码。');
+    }
+    if (nativeBtn && navigator.share) {
+      nativeBtn.style.display = 'inline-flex';
+    }
+    renderPoster();
+    modal.classList.add('is-open');
+  }
+
+  function closeShareModal() {
+    modal.classList.remove('is-open');
+  }
+
+  openBtn.addEventListener('click', openShareModal);
+  closeBtn.addEventListener('click', closeShareModal);
+  modal.addEventListener('click', e => { if (e.target === modal) closeShareModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('is-open')) closeShareModal(); });
+
+  urlInput.addEventListener('input', () => {
+    const val = urlInput.value.trim();
+    if (val) {
+      try { localStorage.setItem('apple_atlas_share_url', val); } catch (e) {}
+    }
+    renderPoster();
+  });
+
+  if (themeSeg) {
+    themeSeg.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        posterTheme = btn.getAttribute('data-poster-theme') || 'light';
+        themeSeg.querySelectorAll('button').forEach(b => b.classList.toggle('is-active', b === btn));
+        renderPoster();
+      });
+    });
+  }
+
+  downloadBtn.addEventListener('click', () => {
+    const tab = getActiveTabKey();
+    const link = document.createElement('a');
+    link.download = `Apple_Atlas_Share_${tab}.png`;
+    link.href = canvas.toDataURL('image/png');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    showToast(isEnMode() ? 'Poster PNG downloaded.' : '已下载带二维码的分享图片 (PNG)');
+  });
+
+  copyImgBtn.addEventListener('click', () => {
+    if (!navigator.clipboard || typeof ClipboardItem === 'undefined') {
+      showToast(isEnMode() ? 'Clipboard image not supported here — please use Download PNG.' : '当前浏览器不支持直接复制图片，请点击上方「下载分享图片」');
+      return;
+    }
+    canvas.toBlob(async blob => {
+      if (!blob) return;
+      try {
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        showToast(isEnMode() ? 'Poster image copied to clipboard!' : '分享图片已复制到剪贴板，可直接粘贴发送');
+      } catch (err) {
+        showToast(isEnMode() ? 'Copy blocked — please use Download PNG.' : '剪贴板权限受限，请点击上方「下载分享图片」');
+      }
+    }, 'image/png');
+  });
+
+  copyUrlBtn.addEventListener('click', async () => {
+    const u = urlInput.value.trim() || getDefaultShareUrl();
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(u);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = u; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
+      }
+      showToast(isEnMode() ? 'URL copied!' : '网址已复制到剪贴板');
+    } catch (err) {
+      showToast(isEnMode() ? 'Could not copy URL.' : '复制失败，请手动选中复制');
+    }
+  });
+
+  if (nativeBtn) {
+    nativeBtn.addEventListener('click', () => {
+      canvas.toBlob(async blob => {
+        if (!blob) return;
+        const file = new File([blob], 'Apple_Atlas_Share.png', { type: 'image/png' });
+        try {
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ title: 'Apple Atlas', text: urlInput.value.trim(), files: [file] });
+          } else {
+            await navigator.share({ title: 'Apple Atlas', url: urlInput.value.trim() });
+          }
+        } catch (err) {}
+      }, 'image/png');
+    });
+  }
+
+  // Keep navbar share button label synced with language toggle
+  const langBtn = document.getElementById('lang-toggle');
+  if (langBtn) {
+    langBtn.addEventListener('click', () => setTimeout(syncShareI18n, 20));
+  }
+  syncShareI18n();
+})();
 </script>
 
 </body>
