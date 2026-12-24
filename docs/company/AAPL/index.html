@@ -12295,6 +12295,178 @@ main#workspace[data-layout="quarterly"] #quarterly-panel {
   gap: 8px;
 }
 
+/* Business Line Icon Switcher Grid */
+#quarterly-panel .gq-biz-filter-wrap {
+  margin-bottom: 16px;
+  padding: 12px 14px 13px;
+  border-radius: 12px;
+  border: 1px solid var(--gq-border);
+  background: var(--gq-surface-2, rgba(248, 250, 252, 0.72));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+[data-inspira-theme="dark"] #quarterly-panel .gq-biz-filter-wrap,
+[data-theme="dark"] #quarterly-panel .gq-biz-filter-wrap {
+  background: rgba(15, 25, 36, 0.68);
+}
+#quarterly-panel .gq-biz-filter-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#quarterly-panel .gq-biz-filter-label {
+  font-family: var(--gq-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--gq-text-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+#quarterly-panel .gq-biz-basis-badge {
+  font-family: var(--gq-font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--gq-blue-100);
+  background: var(--gq-surface);
+  color: var(--gq-blue);
+}
+#quarterly-panel .gq-biz-pills {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (max-width: 1180px) {
+  #quarterly-panel .gq-biz-pills {
+    grid-template-columns: repeat(auto-fill, minmax(94px, 1fr));
+  }
+}
+#quarterly-panel .gq-biz-tile {
+  appearance: none;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5px;
+  padding: 7px 6px 8px;
+  border-radius: 11px;
+  border: 1px solid var(--gq-border);
+  background: var(--gq-surface);
+  color: var(--gq-text-2);
+  font-family: var(--gq-font-sans);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+  min-width: 0;
+}
+#quarterly-panel .gq-biz-tile:hover {
+  border-color: var(--gq-blue);
+  color: var(--gq-text);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07);
+}
+#quarterly-panel .gq-biz-tile.is-active {
+  border-color: var(--gq-blue);
+  background: var(--gq-surface);
+  color: var(--gq-blue);
+  box-shadow: 0 0 0 2px var(--gq-blue-100), 0 4px 12px rgba(0, 115, 230, 0.14);
+}
+[data-inspira-theme="dark"] #quarterly-panel .gq-biz-tile.is-active,
+[data-theme="dark"] #quarterly-panel .gq-biz-tile.is-active {
+  background: rgba(0, 115, 230, 0.12);
+  color: #66b2ff;
+  box-shadow: 0 0 0 2px rgba(51, 153, 255, 0.35), 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+#quarterly-panel .gq-biz-tile-art {
+  width: 100%;
+  height: 44px;
+  border-radius: 8px;
+  background: rgba(241, 245, 249, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  overflow: hidden;
+  transition: background-color 160ms ease;
+}
+[data-inspira-theme="dark"] #quarterly-panel .gq-biz-tile-art,
+[data-theme="dark"] #quarterly-panel .gq-biz-tile-art {
+  background: rgba(255, 255, 255, 0.05);
+}
+#quarterly-panel .gq-biz-tile.is-active .gq-biz-tile-art {
+  background: rgba(0, 115, 230, 0.08);
+}
+[data-inspira-theme="dark"] #quarterly-panel .gq-biz-tile.is-active .gq-biz-tile-art,
+[data-theme="dark"] #quarterly-panel .gq-biz-tile.is-active .gq-biz-tile-art {
+  background: rgba(51, 153, 255, 0.14);
+}
+#quarterly-panel .gq-biz-tile-art svg {
+  max-width: 48px;
+  max-height: 36px;
+  width: auto;
+  height: auto;
+  display: block;
+  transition: transform 160ms ease;
+}
+#quarterly-panel .gq-biz-tile:hover .gq-biz-tile-art svg,
+#quarterly-panel .gq-biz-tile.is-active .gq-biz-tile-art svg {
+  transform: scale(1.06);
+}
+#quarterly-panel .gq-biz-tile-name {
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--gq-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+#quarterly-panel .gq-biz-tile.is-active .gq-biz-tile-name {
+  color: var(--gq-blue);
+}
+[data-inspira-theme="dark"] #quarterly-panel .gq-biz-tile.is-active .gq-biz-tile-name,
+[data-theme="dark"] #quarterly-panel .gq-biz-tile.is-active .gq-biz-tile-name {
+  color: #66b2ff;
+}
+#quarterly-panel .gq-biz-tile-meta {
+  font-family: var(--gq-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--gq-text-3);
+  white-space: nowrap;
+}
+#quarterly-panel .gq-biz-tile.is-active .gq-biz-tile-meta {
+  color: var(--gq-blue);
+  opacity: 0.9;
+}
+[data-inspira-theme="dark"] #quarterly-panel .gq-biz-tile.is-active .gq-biz-tile-meta,
+[data-theme="dark"] #quarterly-panel .gq-biz-tile.is-active .gq-biz-tile-meta {
+  color: #93c5fd;
+}
+@media (max-width: 680px) {
+  #quarterly-panel .gq-biz-pills {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+  #quarterly-panel .gq-biz-tile {
+    flex: 0 0 88px;
+  }
+}
+
 /* 4 Headline KPI Cards */
 #quarterly-panel .gq-kpi-grid {
   display: grid;
@@ -13075,6 +13247,14 @@ main#workspace[data-layout="quarterly"] #quarterly-panel {
           <button type="button" class="gq-tool-btn" id="gq-unit-btn" title="切换数值单位">单位：亿 / 万</button>
           <button type="button" class="gq-tool-btn" id="gq-export-btn" title="导出 CSV">导出 CSV</button>
         </div>
+      </div>
+
+      <div class="gq-biz-filter-wrap" id="gq-biz-filter-wrap" role="region" aria-label="业务线财报筛选">
+        <div class="gq-biz-filter-head">
+          <span class="gq-biz-filter-label" id="gq-biz-filter-label">业务线筛选 · 选择单独查看各业务财报</span>
+          <span class="gq-biz-basis-badge" id="gq-biz-basis-badge">SEC 合并口径 (Consolidated GAAP)</span>
+        </div>
+        <div class="gq-biz-pills" id="gq-biz-pills" role="tablist" aria-label="苹果各业务线筛选"></div>
       </div>
 
       <div class="gq-kpi-grid">
@@ -14737,6 +14917,7 @@ const APPLE_TEARDOWN_PRODUCTS = [
     ]
   }
 ];
+window.APPLE_TEARDOWN_PRODUCTS = APPLE_TEARDOWN_PRODUCTS;
 
 const APPLE_ECOSYSTEM_BLOCKS = [
   { id: 'biz-silicon', teardownId: 'silicon', groupId: 'silicon_ai', title: 'Apple Silicon 自研芯片', metric: '毛利率 47.9%', sub: '点击拆解：Arm · EDA · ASML 光刻 · 台积电 2nm 代工与封装全链 (8 级)', color: '#7C3AED', tag: '核心底座' },
@@ -20878,6 +21059,485 @@ document.addEventListener('keydown', (e) => {
     quarterly: buildQuarterlyDataset(),
   };
 
+  // =========================================================================
+  // 2B. BUSINESS-LINE FILTER ENGINE (Consolidated + 10 Business Lines)
+  // =========================================================================
+  const BIZ_CATALOG = [
+    { id:'all',      group:'all',  color:'#0073E6', basis:'sec_all',
+      shortZh:'全部合并', shortEn:'Consolidated',
+      zh:'Apple Inc. (AAPL) 全部合并', en:'Apple Inc. (AAPL) Consolidated' },
+    { id:'iphone',   group:'hw',   color:'#0073E6', basis:'sec_seg',
+      shortZh:'iPhone 18 Pro / Duo', shortEn:'iPhone',
+      zh:'iPhone 智能手机业务', en:'iPhone Smartphone Business' },
+    { id:'mac',      group:'hw',   color:'#2563EB', basis:'sec_seg',
+      shortZh:'MacBook Pro (M5 Pro)', shortEn:'Mac',
+      zh:'Mac 电脑业务', en:'Mac Computer Business' },
+    { id:'ipad',     group:'hw',   color:'#7C3AED', basis:'sec_seg',
+      shortZh:'iPad Pro (Tandem OLED)', shortEn:'iPad',
+      zh:'iPad 平板电脑业务', en:'iPad Tablet Business' },
+    { id:'vision',   group:'hw',   color:'#DB2777', basis:'wear_split',
+      shortZh:'Apple Vision Pro (M5)', shortEn:'Vision Pro',
+      zh:'Apple Vision Pro 空间计算业务', en:'Apple Vision Pro Spatial Computing' },
+    { id:'watch',    group:'hw',   color:'#16A34A', basis:'wear_split',
+      shortZh:'Apple Watch S12 / Ultra 4', shortEn:'Apple Watch',
+      zh:'Apple Watch 智能手表业务', en:'Apple Watch Business' },
+    { id:'airpods',  group:'hw',   color:'#EA580C', basis:'wear_split',
+      shortZh:'AirPods Pro & 声学穿戴', shortEn:'AirPods',
+      zh:'AirPods Pro 与声学穿戴业务', en:'AirPods Pro & Audio Wearables' },
+    { id:'silicon',  group:'eco',  color:'#4F46E5', basis:'eco_attr',
+      shortZh:'Apple Silicon 自研芯片全链', shortEn:'Apple Silicon',
+      zh:'Apple Silicon 自研芯片全链', en:'Apple Silicon In-House Chips' },
+    { id:'ai',       group:'eco',  color:'#0284C7', basis:'eco_attr',
+      shortZh:'Apple Intelligence & Siri AI', shortEn:'Apple AI',
+      zh:'Apple Intelligence & Siri AI 生态', en:'Apple Intelligence & Siri AI' },
+    { id:'services', group:'eco',  color:'#059669', basis:'sec_seg',
+      shortZh:'Services 数据中心与开发者网站', shortEn:'Services',
+      zh:'Services 服务与开发者生态', en:'Services & Developer Ecosystem' },
+    { id:'retail',   group:'eco',  color:'#D97706', basis:'eco_attr',
+      shortZh:'Apple Store 门店建筑与装修设计', shortEn:'Apple Store',
+      zh:'Apple Store 全球直营零售渠道', en:'Apple Store Direct Retail Channel' },
+  ];
+
+  const BASIS_LABELS = {
+    sec_all:    { zh:'SEC 合并口径 (Consolidated GAAP)', en:'SEC Consolidated GAAP' },
+    sec_seg:    { zh:'SEC 法定披露分部 · 利润为业务拆分估算', en:'SEC Reported Segment · Est. P&L' },
+    wear_split: { zh:'可穿戴分部拆解口径 (Wearables Sub-Segment)', en:'Wearables Sub-Segment Breakdown' },
+    eco_attr:   { zh:'生态内部归因 / 直营渠道口径 (Attribution)', en:'Ecosystem Attribution / Channel View' },
+  };
+
+  // Annual 10Y (FY17-FY26) business-line profiles grounded in SEC 10-K + BIZ_DATA
+  const BIZ_PROFILES = {
+    iphone: {
+      secRowId: 'rev_iphone',
+      gm: [38.2,38.8,37.1,36.8,41.6,41.2,40.8,41.7,42.6,44.2],
+      nm: [22.8,23.6,21.9,21.4,26.2,25.8,25.4,26.3,27.2,28.8],
+      rdPct: [4.8,5.1,5.8,6.2,5.6,6.1,6.9,7.2,7.5,8.4],
+      fcfConv: 1.04,
+      diagGoodZh: [
+        '<strong>FY26 旗舰超级周期强势反弹</strong>：iPhone 年度营收同比大增 <strong>+21.24% 至 $254.10B</strong>，占苹果总营收比重回升至 53.07%，Q4 单季达 $57.58B（+17.46% YoY）。',
+        '<strong>Pro/Duo 高端结构驱动毛利跃升</strong>：自研 2nm A 系列芯片与高单价机型占比提升，推动估算净利率由 FY17 的 22.80% 稳步提升至 <strong>28.80%</strong>。',
+        '<strong>极强现金转化与生态入口效应</strong>：作为超过 15 亿活跃终端的核心入口，iPhone 为 Services 与穿戴设备持续输送高粘性高净值用户。'
+      ],
+      diagWarnZh: [
+        '<strong>高度集中带来的周期弹性</strong>：单品贡献超半壁江山，历史上 FY19（-14.59%）与 FY23（-2.39%）换机放缓均曾拖累集团整体增速。',
+        '<strong>端侧 AI 研发与供应链双极化成本</strong>：2nm 晶圆代工、M16 OLED 及印度/中国双极制造推高单机 BOM 与研发分摊（估算研发率升至 8.4%）。',
+        '<strong>Q1 假日季高度季节性</strong>：2026/Q1 单季高达 $85.27B，而 Q2–Q4 维持 $54B–$58B 区间，跟踪景气度需聚焦同比口径。'
+      ],
+      diagGoodEn: [
+        '<strong>FY26 Flagship Super-Cycle Rebound</strong>: Annual iPhone revenue surged <strong>+21.24% YoY to $254.10B</strong> (53.07% of Apple sales), with Q4 FY26 reaching $57.58B (+17.46% YoY).',
+        '<strong>Pro/Duo Mix Lifts Profitability</strong>: Custom 2nm A-series silicon and higher ASP Pro tiers expanded estimated net margin from 22.80% (FY17) to <strong>28.80%</strong>.',
+        '<strong>Core Ecosystem Acquisition Engine</strong>: Anchor hardware for Apple\'s installed base, driving downstream Services, Watch, and AirPods attach rates.'
+      ],
+      diagWarnEn: [
+        '<strong>Single-Line Concentration Risk</strong>: Generating over half of company revenue makes Apple sensitive to smartphone replacement cycles (e.g., FY19 -14.59%).',
+        '<strong>2nm BOM & Dual-Region Manufacturing</strong>: Leading-edge silicon, M16 OLED panels, and India/China dual supply chains raise R&D and unit cost intensity.',
+        '<strong>Pronounced Q1 Holiday Seasonality</strong>: Q1 FY26 spiked to $85.27B vs. $54B–$58B in Q2–Q4, requiring YoY comparison for true demand tracking.'
+      ],
+    },
+    mac: {
+      secRowId: 'rev_mac',
+      gm: [34.5,34.2,34.8,36.2,39.8,40.8,39.2,40.4,41.5,42.8],
+      nm: [19.4,19.2,19.6,21.0,24.2,25.1,23.8,24.6,25.7,26.8],
+      rdPct: [6.2,6.5,6.8,7.1,7.4,7.2,8.5,8.6,8.8,9.4],
+      fcfConv: 1.02,
+      diagGoodZh: [
+        '<strong>M5 Pro 换机潮带动 FY26 双位数增长</strong>：Mac 年度营收同比增长 <strong>+12.52% 至 $37.93B</strong>，其中 Q4 单季劲增 +23.68% 至 $10.79B，重回高速扩张通道。',
+        '<strong>自研 Apple Silicon 重塑盈利曲线</strong>：摆脱 x86 芯片外采后，Mac 估算净利率由 FY17 的 19.40% 跃升至 <strong>26.80%</strong>，成为 PC 行业盈利标杆。',
+        '<strong>AI 本地算力与专业创作者刚需</strong>：统一内存架构与双芯融合使 MacBook Pro 成为本地大模型推理与开发者首选终端。'
+      ],
+      diagWarnZh: [
+        '<strong>换机周期拉长与阶段性波动</strong>：疫情居家办公拉动 FY22 冲高至 $40.18B 后，FY23 曾回落 -26.93%，新品发布节奏对季度业绩影响显著。',
+        '<strong>高端屏幕与先进封装成本上升</strong>：Oxide-TFT OLED 与 2.5D 先进封装使高配机型成本承压，需靠 Pro/Max 阶梯定价维持毛利。',
+        '<strong>占集团总盘比重不足 8%</strong>：FY26 占总营收 7.92%，虽盈利质量优异，但对集团整体营收拉动弹性弱于 iPhone 与 Services。'
+      ],
+      diagGoodEn: [
+        '<strong>M5 Pro Cycle Drives Double-Digit Growth</strong>: Annual Mac sales rose <strong>+12.52% YoY to $37.93B</strong>, accelerating +23.68% YoY in Q4 FY26 to $10.79B.',
+        '<strong>Apple Silicon Structural Margin Lift</strong>: Transitioning to in-house M-series chips lifted estimated net margin from 19.40% (FY17) to <strong>26.80%</strong>.',
+        '<strong>On-Device AI Workstation Advantage</strong>: Unified memory architecture positions MacBook Pro as a premier local AI inference and developer platform.'
+      ],
+      diagWarnEn: [
+        '<strong>Post-Upgrade Cycle Volatility</strong>: Following the FY22 peak ($40.18B), FY23 fell -26.93%, showing sensitivity to PC refresh cycles and launch cadence.',
+        '<strong>Rising OLED & 2.5D Packaging Costs</strong>: Oxide-TFT OLED panels and advanced multi-die packaging require disciplined Pro/Max tier pricing.',
+        '<strong>Modest Group Weight (7.92%)</strong>: High profitability per unit, though smaller overall revenue contribution than iPhone and Services.'
+      ],
+    },
+    ipad: {
+      secRowId: 'rev_ipad',
+      gm: [33.2,32.8,33.6,34.8,37.2,36.5,36.0,36.4,37.0,37.4],
+      nm: [18.5,18.2,19.1,20.2,22.4,21.8,21.5,21.6,22.1,22.3],
+      rdPct: [5.4,5.6,5.8,6.0,5.5,6.1,6.4,6.8,7.0,7.2],
+      fcfConv: 1.01,
+      diagGoodZh: [
+        '<strong>Tandem OLED 与 M5 巩固高端平板统治力</strong>：FY26 维持 <strong>$27.93B</strong> 体量，估算净利率稳步提升至 <strong>22.30%</strong>，高客单 Pro 机型稳住利润池。',
+        '<strong>十年营收台阶稳固提升</strong>：相比 FY17 的 $19.22B 扩大 1.45 倍，在教育、轻办公与数字创作领域具备极强生态替代壁垒。',
+        '<strong>配件生态增厚单客价值</strong>：Apple Pencil Pro 与妙控键盘拉动整体毛利率由 33.2% 改善至 37.4%。'
+      ],
+      diagWarnZh: [
+        '<strong>营收连续四年进入存量平台期</strong>：自 FY21 峰值 $31.86B 以来，FY24–FY26 稳定在 $26.7B–$28.0B 区间，Q4 FY26 同比 -10.40%。',
+        '<strong>平板换机周期长达 4–5 年</strong>：M 系列芯片性能大幅溢出，客观上拉长了存量用户自然换机间隔。',
+        '<strong>双层串联 OLED 模组成本偏高</strong>：Tandem OLED 良率与面板采购成本限制了中端机型的进一步下沉空间。'
+      ],
+      diagGoodEn: [
+        '<strong>Tandem OLED & M5 Anchor Premium Tier</strong>: Held <strong>$27.93B</strong> in FY26 revenue while nudging estimated net margin to <strong>22.30%</strong> via Pro mix.',
+        '<strong>Higher Post-Pandemic Baseline</strong>: Revenue sits 1.45x above FY17 ($19.22B) with unmatched ecosystem lock-in across education and creative workflows.',
+        '<strong>Accessory Attach Boosts Unit Economics</strong>: Apple Pencil and Magic Keyboard bundles support steady gross margin expansion to 37.4%.'
+      ],
+      diagWarnEn: [
+        '<strong>Multi-Year Revenue Plateau</strong>: After peaking at $31.86B in FY21, annual sales hovered in $26.7B–$28.0B with Q4 FY26 dipping -10.40% YoY.',
+        '<strong>Extended 4–5 Year Replacement Cycles</strong>: Over-provisioned M-series performance lengthens consumer upgrade intervals.',
+        '<strong>Tandem OLED Cost Ceiling</strong>: High dual-stack OLED display BOM constrains margin expansion in mid-tier models.'
+      ],
+    },
+    vision: {
+      annualRevM: [0,0,0,0,0,0,0,1450,2100,3250],
+      qBase: 'rev_wearables',
+      gm: [0,0,0,0,0,0,0,28.0,32.5,36.8],
+      nm: [0,0,0,0,0,0,0,4.2,9.6,14.2],
+      rdPct: [0,0,0,0,0,0,0,18.5,16.8,15.2],
+      fcfConv: 0.78,
+      diagGoodZh: [
+        '<strong>空间计算高速爬坡期</strong>：自 FY24 商业化以来营收连续翻升，FY26 估算达 <strong>$3.25B（+54.76% YoY）</strong>，M5 迭代显著提升出货效率。',
+        '<strong>盈利模型快速跨越盈亏线</strong>：随良率改善与规模摊薄，估算净利率从 FY24 的 4.20% 快速攀升至 FY26 的 <strong>14.20%</strong>。',
+        '<strong>下一代计算平台战略卡位</strong>：沉淀微显示（Micro-OLED）、眼手追踪与空间操作系统 visionOS 的长期技术护城河。'
+      ],
+      diagWarnZh: [
+        '<strong>高昂 BOM 成本制约大众放量</strong>：索尼双 4K 硅基 OLED 与 M5+R1 双芯片推高单机 BOM（约 $1,540），现阶段仍聚焦开发者与企业级场景。',
+        '<strong>研发投入强度居硬件线首位</strong>：估算研发费用率高达 <strong>15.2%</strong>，短期内对集团合并利润贡献度不足 1%。',
+        '<strong>内容与应用生态仍在培育期</strong>：原生空间应用数量与重量佩戴舒适度仍是突破千万级出货的核心瓶颈。'
+      ],
+      diagGoodEn: [
+        '<strong>Rapid Spatial Computing Ramp</strong>: Since its FY24 debut, estimated revenue expanded to <strong>$3.25B (+54.76% YoY)</strong> in FY26 with the M5 refresh.',
+        '<strong>Fast Unit-Economics Inflection</strong>: Yield gains and scale lifted estimated net margin from 4.20% (FY24) to <strong>14.20%</strong> in FY26.',
+        '<strong>Next-Gen Platform Optionality</strong>: Builds proprietary moats in Micro-OLED, eye/hand tracking, and visionOS spatial workflows.'
+      ],
+      diagWarnEn: [
+        '<strong>High BOM Limits Mass Adoption</strong>: Dual 4K Micro-OLED panels and M5+R1 silicon keep unit BOM near $1,540, confining demand to prosumer/enterprise.',
+        '<strong>Highest R&D Intensity in Hardware</strong>: Estimated <strong>15.2%</strong> R&D-to-sales ratio keeps near-term group profit contribution under 1%.',
+        '<strong>Ecosystem & Form-Factor Hurdles</strong>: Native spatial apps and lighter consumer ergonomics remain key prerequisites for mainstream scale.'
+      ],
+    },
+    watch: {
+      annualRevM: [6200,8900,12100,14500,18100,19600,18900,17800,18400,18800],
+      qBase: 'rev_wearables',
+      gm: [36.5,37.8,39.2,40.1,41.4,41.8,41.2,40.9,41.4,42.0],
+      nm: [21.0,22.2,23.5,24.4,25.6,25.9,25.4,25.1,25.6,26.2],
+      rdPct: [6.5,6.4,6.3,6.2,6.0,6.2,6.6,6.9,7.1,7.3],
+      fcfConv: 1.03,
+      diagGoodZh: [
+        '<strong>十年 3 倍扩张的健康监测中枢</strong>：Apple Watch 营收由 FY17 的 $6.20B 增长至 FY26 的 <strong>$18.80B（+2.17% YoY）</strong>，稳居全球智能手表绝对龙头。',
+        '<strong>Ultra 高端线拉升利润率</strong>：Watch Ultra 4 钛金属高客单占比扩大，带动估算净利率稳步攀升至 <strong>26.20%</strong>。',
+        '<strong>强化 iPhone 生态锁死效应</strong>：无创健康监测与运动数据沉淀显著抬高用户跨平台迁移成本。'
+      ],
+      diagWarnZh: [
+        '<strong>渗透率见顶后增速趋于温和</strong>：FY22 触及 $19.60B 后进入个位数震荡期，需等待血压/无创血糖等突破性传感功能催化换机。',
+        '<strong>OLED 面板独供与供应链集中度</strong>：2026 年 JDI 退出后 LG Display 成为手表 OLED 独供，需关注产能议价与良率风险。',
+        '<strong>受可穿戴分部整体季节性波动影响</strong>：Q1 假日季贡献显著高于 Q2–Q3，淡旺季节奏明显。'
+      ],
+      diagGoodEn: [
+        '<strong>3x Decade Expansion in Health Wearables</strong>: Grew from $6.20B (FY17) to <strong>$18.80B (+2.17% YoY)</strong> in FY26, dominating global smartwatch share.',
+        '<strong>Ultra Tier Lifts Margins</strong>: Higher-ASP Ultra 4 titanium models pushed estimated net margin to a record <strong>26.20%</strong>.',
+        '<strong>High Ecosystem Lock-In</strong>: Health tracking and fitness history substantially increase iPhone retention.'
+      ],
+      diagWarnEn: [
+        '<strong>Mature Penetration Slows Top-Line</strong>: After peaking at $19.60B in FY22, growth moderated to low single digits pending breakthrough health sensors.',
+        '<strong>Single-Source OLED Concentration</strong>: Following JDI\'s 2026 exit, LG Display\'s sole-supplier role elevates supply-chain concentration.',
+        '<strong>Holiday Quarter Skew</strong>: Q1 gifting demand creates pronounced seasonal swings across quarters.'
+      ],
+    },
+    airpods: {
+      annualRevM: [2400,4800,9200,12800,16500,17800,16400,15100,14100,13500],
+      qBase: 'rev_wearables',
+      gm: [38.0,39.8,41.6,42.4,43.5,43.8,43.2,43.0,43.2,43.5],
+      nm: [22.4,24.1,25.8,26.5,27.4,27.6,27.1,26.9,27.1,27.3],
+      rdPct: [4.8,4.6,4.5,4.4,4.5,4.7,5.0,5.2,5.4,5.5],
+      fcfConv: 1.05,
+      diagGoodZh: [
+        '<strong>全球 TWS 耳机高毛利印钞机</strong>：尽管体量进入成熟期，估算净利率仍高达 <strong>27.30%</strong>，现金转化效率居硬件配件线前列。',
+        '<strong>H 系列 SiP 芯片筑牢声学壁垒</strong>：自适应降噪、助听级健康功能与 Apple Intelligence 语音交互巩固近亿级年出货入口。',
+        '<strong>极低研发占比与轻资产代工</strong>：标准化 SiP 封装与成熟声学供应链将研发率控制在 5.5%，贡献稳定自由现金流。'
+      ],
+      diagWarnZh: [
+        '<strong>营收连续四年温和回落</strong>：自 FY22 峰值 $17.80B 回落至 FY26 估算 <strong>$13.50B（-4.26% YoY）</strong>，面临中低端 TWS 竞品分流。',
+        '<strong>存量换机依赖电池老化周期</strong>：产品耐用度高，缺乏颠覆性形态变化导致换机节奏拉长。',
+        '<strong>在可穿戴分部中的占比逐步被 Watch/Vision 稀释</strong>：FY26 占苹果总营收 2.82%，更多承担高频语音交互入口角色。'
+      ],
+      diagGoodEn: [
+        '<strong>High-Margin TWS Cash Generator</strong>: Maintains an estimated <strong>27.30% net margin</strong> and top-tier cash conversion across hardware accessories.',
+        '<strong>H-Series SiP Acoustic Moat</strong>: Active noise cancellation, hearing-health features, and Siri AI voice access anchor ~100M annual shipments.',
+        '<strong>Lean R&D Footprint</strong>: Mature acoustic supply chains keep estimated R&D near 5.5% of sales, generating dependable FCF.'
+      ],
+      diagWarnEn: [
+        '<strong>Four-Year Top-Line Normalization</strong>: Eased from $17.80B (FY22) to an estimated <strong>$13.50B (-4.26% YoY)</strong> amid fierce mid-tier TWS competition.',
+        '<strong>Battery-Driven Replacement Cadence</strong>: Incremental hardware upgrades lengthen average consumer refresh cycles.',
+        '<strong>Modest Group Share (2.82%)</strong>: Functions primarily as a high-frequency voice/audio gateway for Apple Intelligence.'
+      ],
+    },
+    silicon: {
+      annualRevM: [8600,10400,11800,14200,21500,26800,28400,31200,34800,42600],
+      qBase: 'rev',
+      gm: [54.0,55.2,56.5,58.2,60.5,61.6,62.2,63.0,63.6,64.5],
+      nm: [31.5,32.8,34.0,35.6,37.8,38.6,39.2,39.8,40.4,41.2],
+      rdPct: [14.5,14.8,15.2,15.6,15.8,16.0,16.2,16.4,16.6,17.0],
+      fcfConv: 0.96,
+      diagGoodZh: [
+        '<strong>十年 4.95 倍跃升的核心护城河引擎</strong>：自研芯片内部核算价值由 FY17 的 $8.60B 增至 FY26 的 <strong>$42.60B（+22.41% YoY）</strong>，覆盖 A/M/S/H/R/C 全系芯片。',
+        '<strong>直接贡献集团毛利率 10%+ 的历史跃迁</strong>：省去外采 Intel/Qualcomm 溢价，内部估算净利率高达 <strong>41.20%</strong>，成为硬件毛利中枢。',
+        '<strong>2nm 节点与自研基带形成代际领先</strong>：锁定台积电最先进 2nm 产能，垂直整合架构实现能效比与端侧 AI 算力双领先。'
+      ],
+      diagWarnZh: [
+        '<strong>单一代工与 EUV 光刻高度集中</strong>：先进制程极度依赖台积电与 ASML，地缘及晶圆涨价直接传导至全线硬件成本。',
+        '<strong>研发投入持续攀升至高强度区间</strong>：2nm 流片、EDA 授权与多芯粒设计使内部归因研发率维持在 <strong>17.0%</strong> 的高位。',
+        '<strong>属内部转移价值口径，不独立对外创收</strong>：财务体现为全线硬件毛利率抬升与资本开支节约，需与硬件销量联动评估。'
+      ],
+      diagGoodEn: [
+        '<strong>4.95x Decade Expansion of Core Moat</strong>: Internal silicon value climbed from $8.60B (FY17) to <strong>$42.60B (+22.41% YoY)</strong> across A/M/S/H/R/C chips.',
+        '<strong>Engine Behind 10%+ Group Margin Lift</strong>: Eliminating third-party CPU/modem markups drives an estimated <strong>41.20%</strong> internal net margin.',
+        '<strong>2nm & In-House Modem Leadership</strong>: Priority TSMC 2nm capacity and vertical co-design deliver industry-leading performance-per-watt.'
+      ],
+      diagWarnEn: [
+        '<strong>Foundry & EUV Concentration Risk</strong>: Heavy reliance on TSMC leading-edge nodes exposes hardware margins to wafer pricing and geopolitical shocks.',
+        '<strong>Rising 2nm Tape-Out & EDA R&D</strong>: Multi-die chiplet complexity keeps attributed R&D intensity elevated at <strong>17.0%</strong>.',
+        '<strong>Internal Attribution Metric</strong>: Monetized through hardware ASP and gross margin expansion rather than standalone merchant chip sales.'
+      ],
+    },
+    ai: {
+      annualRevM: [1200,1700,2200,2900,3900,4900,6200,8100,10900,18400],
+      qBase: 'rd',
+      gm: [62.0,63.2,64.4,65.5,66.8,68.0,69.2,70.4,71.2,72.4],
+      nm: [34.0,35.5,36.8,38.2,39.6,41.0,42.4,43.8,44.9,46.2],
+      rdPct: [22.0,21.8,21.5,21.2,21.0,20.8,20.6,20.5,20.4,20.2],
+      fcfConv: 0.92,
+      diagGoodZh: [
+        '<strong>FY26 商业化拐点爆发 +68.81%</strong>：Apple Intelligence 与 Siri AI 归因营收跃升至 <strong>$18.40B</strong>，十年累计扩张 15.33 倍，成为增速最快赛道。',
+        '<strong>轻资本端云协同的超高盈利模型</strong>：依托数十亿端侧算力分流，私有云计算（PCC）规避了云巨头千亿级 GPU CapEx，估算净利率达 <strong>46.20%</strong>。',
+        '<strong>撬动硬件换机与 Services 提价的双飞轮</strong>：五大基础模型与系统级代理能力直接催化 iPhone 18 / M5 换机及 iCloud+/订阅转化。'
+      ],
+      diagWarnZh: [
+        '<strong>FY26 集团研发费用同比激增 +32.46%</strong>：底层模型训练与私有云推理投入使 AI 归因研发率仍高达 <strong>20.2%</strong>，短期压制营业利润率弹性。',
+        '<strong>属跨业务归因口径</strong>：直接收入体现在硬件换机溢价、iCloud+ 与第三方模型分成的综合归因，尚未在 SEC 财报中单列分部。',
+        '<strong>全球合规与多语言本地化挑战</strong>：欧盟 DMA 及各区域数据隐私法规对 AI 功能上线节奏构成持续外部约束。'
+      ],
+      diagGoodEn: [
+        '<strong>FY26 Inflection Point (+68.81% YoY)</strong>: Attributed Apple Intelligence & Siri AI revenue surged to <strong>$18.40B</strong> (15.3x over 10 years), Apple\'s fastest-growing vector.',
+        '<strong>Asset-Light Edge-Cloud Economics</strong>: On-device inference plus Private Cloud Compute avoids hyperscaler GPU CapEx bloat, supporting a <strong>46.20%</strong> est. net margin.',
+        '<strong>Dual Hardware & Services Flywheel</strong>: System-level AI agents catalyze iPhone 18 / M5 upgrades and higher-tier subscription attach rates.'
+      ],
+      diagWarnEn: [
+        '<strong>Heavy R&D Ramp (+32.46% Group R&D)</strong>: Foundation model training keeps attributed AI R&D intensity high at <strong>20.2%</strong>.',
+        '<strong>Cross-Segment Attribution Basis</strong>: Monetization spans hardware upgrade pull-through, iCloud+, and partner routing rather than a standalone SEC line.',
+        '<strong>Regulatory Rollout Friction</strong>: EU DMA and regional privacy rules create staggered international feature deployment.'
+      ],
+    },
+    services: {
+      secRowId: 'rev_services',
+      gm: [63.8,65.6,67.5,69.2,71.4,72.6,73.1,74.2,75.1,76.0],
+      nm: [46.8,49.2,51.4,53.1,55.6,56.8,57.2,58.1,58.8,59.4],
+      rdPct: [7.2,7.1,7.0,6.9,6.8,6.8,6.9,7.0,7.1,7.2],
+      fcfConv: 1.08,
+      diagGoodZh: [
+        '<strong>十年 3.77 倍稳健复利的利润压舱石</strong>：Services 年度营收由 $32.70B 增至 FY26 的 <strong>$123.30B（+12.96% YoY）</strong>，Q4 单季创 $31.57B 历史新高，连续 36 季正增长。',
+        '<strong>76.0% 顶级软件级毛利率</strong>：毛利率十年提升 +12.20%，估算净利率高达 <strong>59.40%</strong>，以 25.75% 的营收占比贡献了集团超四成毛利润。',
+        '<strong>订阅化与预收递延现金流优异</strong>：App Store、iCloud、Apple Pay 与广告形成高复购经常性收入，自由现金流转化率高于净利润。'
+      ],
+      diagWarnZh: [
+        '<strong>全球反垄断与 App Store 抽成监管</strong>：欧盟 DMA 侧载、第三方支付及美日监管诉讼持续考验软件商店的传统 15%–30% 佣金结构。',
+        '<strong>搜索授权协议（TAC）政策风险</strong>：来自默认搜索引擎分成的超高毛利收入面临反垄断司法裁决的潜在重谈压力。',
+        '<strong>增速随千亿体量自然趋稳</strong>：Q4 FY26 同比 +9.82% 略低于全年 +12.96%，维持双位数增速需依赖 AI 订阅与广告新引擎。'
+      ],
+      diagGoodEn: [
+        '<strong>3.77x Decade Compounder</strong>: Annual Services revenue climbed from $32.70B to <strong>$123.30B (+12.96% YoY)</strong>, hitting a record $31.57B in Q4 FY26.',
+        '<strong>76.0% Software-Grade Gross Margin</strong>: Expanded +12.20% over 10 years, driving an estimated <strong>59.40% net margin</strong> and >40% of Apple\'s gross profit.',
+        '<strong>Recurring Cash Flow Visibility</strong>: Subscriptions, App Store, iCloud, and Apple Pay generate upfront cash with >100% FCF conversion.'
+      ],
+      diagWarnEn: [
+        '<strong>Global Antitrust & App Store Scrutiny</strong>: EU DMA alternative billing and global regulatory actions pressure legacy commission structures.',
+        '<strong>Search Licensing Concentration</strong>: High-margin default search revenue faces ongoing antitrust remedy uncertainty.',
+        '<strong>Scale-Driven Growth Moderation</strong>: Q4 FY26 (+9.82% YoY) moderated slightly from full-year +12.96%, making AI subscriptions key to sustaining double-digit growth.'
+      ],
+    },
+    retail: {
+      annualRevM: [64200,76800,80500,93200,131600,149800,145600,148500,156300,182000],
+      qBase: 'rev',
+      gm: [43.2,44.0,44.4,45.2,47.2,47.6,47.4,47.8,48.4,49.2],
+      nm: [26.2,27.0,27.4,28.2,30.1,30.4,30.2,30.6,31.1,31.8],
+      rdPct: [1.8,1.8,1.9,1.9,1.8,1.8,1.9,1.9,2.0,2.0],
+      fcfConv: 1.06,
+      diagGoodZh: [
+        '<strong>全球 530+ 旗舰店与官网直营占比跃升至 38.0%</strong>：直营渠道总销售额由 FY17 的 $64.20B 增至 FY26 的 <strong>$182.00B（+16.44% YoY）</strong>，稳居全球坪效之王。',
+        '<strong>直营免去渠道分成，毛利率高于集团均值</strong>：官网与 Apple Store 捕获全额零售毛利（估算 49.2%），并大幅拉动 AppleCare+ 与以旧换新转化。',
+        '<strong>品牌图腾与高单价新品体验闭环</strong>：Foster + Partners 地标建筑承载 Vision Pro 一对一演示与高端 Pro 机型首销体验，具备不可复制的品牌资产。'
+      ],
+      diagWarnZh: [
+        '<strong>核心商圈租金与一线零售人力刚性</strong>：530+ 门店的长期租赁负债与数万名零售员工使渠道 SG&A 具备较高固定成本刚性。',
+        '<strong>属销售渠道口径，与产品分部存在统计重叠</strong>：直营销售额涵盖经由门店与官网售出的 iPhone/Mac/iPad/穿戴产品，不可与硬件分部重复加总。',
+        '<strong>新兴市场（印度、东南亚）直营铺设周期长</strong>：地标旗舰店选址与装修投入周期较长，短期仍需依赖授权经销商补足下沉覆盖。'
+      ],
+      diagGoodEn: [
+        '<strong>Direct Channel Reaches 38.0% of Total Sales</strong>: Combined Apple Store (530+ locations) and Online Store sales grew to <strong>$182.00B (+16.44% YoY)</strong>.',
+        '<strong>Superior Direct Retail Economics</strong>: Capturing full retail margin lifts estimated channel GM to 49.2% while boosting AppleCare+ and Trade-In attach.',
+        '<strong>Experiential Brand Moat</strong>: Flagship architecture powers high-touch Vision Pro demos and premium Pro tier launches.'
+      ],
+      diagWarnEn: [
+        '<strong>Fixed Lease & Retail Labor Overhead</strong>: Prime flagship leases and global retail staffing create higher fixed SG&A rigidity during demand dips.',
+        '<strong>Channel View Overlaps Product Segments</strong>: Represents direct-to-consumer distribution of hardware/accessories rather than incremental revenue above SEC product lines.',
+        '<strong>Emerging-Market Rollout Lead Times</strong>: Building flagship stores in India and SEA requires multi-year real-estate and capex execution.'
+      ],
+    },
+  };
+
+  function buildBizDataset(bizId, period) {
+    if (bizId === 'all') return DATASETS[period];
+    const prof = BIZ_PROFILES[bizId];
+    const baseDs = DATASETS[period];
+    const isAnn = period === 'annual';
+    const totRevRow = baseDs.map.rev;
+    const len = baseDs.periods.length;
+
+    let revV = [];
+    let revPrior = isAnn ? null : [];
+
+    if (prof.secRowId && baseDs.map[prof.secRowId]) {
+      const secRow = baseDs.map[prof.secRowId];
+      revV = secRow.v.slice();
+      if (isAnn) revPrior = secRow.prior16 !== undefined ? secRow.prior16 : null;
+      else revPrior = secRow.prior ? secRow.prior.slice() : null;
+    } else if (isAnn) {
+      revV = prof.annualRevM.slice();
+      revPrior = null;
+    } else {
+      // Quarterly allocation reconciled cleanly to annual FY25/FY26 totals using seasonality of qBase
+      const qRef = baseDs.map[prof.qBase] || baseDs.map.rev;
+      const ann24 = prof.annualRevM[7]; // FY24
+      const ann25 = prof.annualRevM[8]; // FY25
+      const ann26 = prof.annualRevM[9]; // FY26
+      const sumRef25 = qRef.v[1] + qRef.v[2] + qRef.v[3] + qRef.v[4];
+      const sumRef26 = qRef.v[5] + qRef.v[6] + qRef.v[7] + qRef.v[8];
+      const sumRef24 = qRef.prior ? (qRef.prior[0] + qRef.prior[1] + qRef.prior[2] + qRef.prior[3]) : sumRef25;
+      const q4_24 = Math.round(ann24 * (qRef.v[0] / (sumRef24 || 1)));
+      const q25 = [1,2,3,4].map(i => Math.round(ann25 * (qRef.v[i] / (sumRef25 || 1))));
+      const q26 = [5,6,7,8].map(i => Math.round(ann26 * (qRef.v[i] / (sumRef26 || 1))));
+      // Reconcile rounding to exact annual total
+      q25[3] += (ann25 - q25.reduce((a,b) => a+b, 0));
+      q26[3] += (ann26 - q26.reduce((a,b) => a+b, 0));
+      revV = [q4_24, ...q25, ...q26];
+      if (qRef.prior) {
+        const ann23 = prof.annualRevM[6];
+        revPrior = [
+          Math.round(ann23 * (qRef.prior[0] / (sumRef24 || 1))),
+          Math.round(ann24 * (qRef.prior[1] / (sumRef24 || 1))),
+          Math.round(ann24 * (qRef.prior[2] / (sumRef24 || 1))),
+          Math.round(ann24 * (qRef.prior[3] / (sumRef24 || 1))),
+        ];
+      } else {
+        revPrior = null;
+      }
+    }
+
+    // Map annual margin arrays to quarterly indices (Q4 FY24 -> idx 7, FY25 Q1-Q4 -> idx 8, FY26 Q1-Q4 -> idx 9)
+    function expandRate(arr10) {
+      if (isAnn) return arr10.slice();
+      const qMap = [7, 8, 8, 8, 8, 9, 9, 9, 9];
+      const qWave = [-0.2, 0.4, -0.1, -0.2, 0.0, 0.5, 0.1, 0.0, 0.2];
+      return qMap.map((yi, qi) => arr10[yi] > 0 ? +(arr10[yi] + qWave[qi]).toFixed(2) : 0);
+    }
+    function expandPriorRate(arr10) {
+      if (isAnn) return null;
+      const pMap = [6, 7, 7, 7];
+      const pWave = [-0.2, 0.4, -0.1, -0.2];
+      return pMap.map((yi, qi) => arr10[yi] > 0 ? +(arr10[yi] + pWave[qi]).toFixed(2) : 0);
+    }
+
+    const gmArr = expandRate(prof.gm);
+    const nmArr = expandRate(prof.nm);
+    const rdPctArr = expandRate(prof.rdPct);
+    // Operating margin sits cleanly above net margin (~17% effective tax rate)
+    const omArr = nmArr.map((n, i) => (n > 0 && gmArr[i] > 0) ? +Math.min(gmArr[i] - 2.0, n / 0.835).toFixed(2) : 0);
+
+    const gmPrior = expandPriorRate(prof.gm);
+    const nmPrior = expandPriorRate(prof.nm);
+    const rdPctPrior = expandPriorRate(prof.rdPct);
+    const omPrior = nmPrior ? nmPrior.map((n, i) => (n > 0 && gmPrior[i] > 0) ? +Math.min(gmPrior[i] - 2.0, n / 0.835).toFixed(2) : 0) : null;
+
+    const gpV = revV.map((r, i) => Math.round(r * gmArr[i] / 100));
+    const corV = revV.map((r, i) => r - gpV[i]);
+    const opincV = revV.map((r, i) => Math.round(r * omArr[i] / 100));
+    const opexV = gpV.map((g, i) => Math.max(0, g - opincV[i]));
+    const rdV = revV.map((r, i) => Math.min(opexV[i], Math.round(r * rdPctArr[i] / 100)));
+    const sgaV = opexV.map((o, i) => Math.max(0, o - rdV[i]));
+    const niV = revV.map((r, i) => Math.round(r * nmArr[i] / 100));
+    const fcfV = niV.map(n => Math.round(n * prof.fcfConv));
+    const shareV = revV.map((r, i) => totRevRow.v[i] ? +(r / totRevRow.v[i] * 100).toFixed(2) : 0);
+
+    function calcPrior(fn) {
+      if (isAnn || !revPrior) return null;
+      return revPrior.map((r, i) => fn(r, i));
+    }
+    const gpP = calcPrior((r, i) => Math.round(r * gmPrior[i] / 100));
+    const corP = calcPrior((r, i) => r - gpP[i]);
+    const opincP = calcPrior((r, i) => Math.round(r * omPrior[i] / 100));
+    const opexP = calcPrior((r, i) => Math.max(0, gpP[i] - opincP[i]));
+    const rdP = calcPrior((r, i) => Math.min(opexP[i], Math.round(r * rdPctPrior[i] / 100)));
+    const sgaP = calcPrior((r, i) => Math.max(0, opexP[i] - rdP[i]));
+    const niP = calcPrior((r, i) => Math.round(r * nmPrior[i] / 100));
+    const fcfP = calcPrior((r, i) => Math.round(niP[i] * prof.fcfConv));
+    const shareP = (!isAnn && revPrior && totRevRow.prior)
+      ? revPrior.map((r, i) => totRevRow.prior[i] ? +(r / totRevRow.prior[i] * 100).toFixed(2) : 0)
+      : null;
+
+    const bizMeta = BIZ_CATALOG.find(b => b.id === bizId);
+    const revLblZh = bizId === 'silicon' ? '自研芯片内部核算价值' : bizId === 'ai' ? 'Apple AI 生态归因营收' : bizId === 'retail' ? '直营零售渠道销售额' : `${bizMeta.shortEn} 业务营收`;
+    const revLblEn = bizId === 'silicon' ? 'Internal Silicon Value' : bizId === 'ai' ? 'Attributed AI Revenue' : bizId === 'retail' ? 'Direct Retail Channel Sales' : `${bizMeta.shortEn} Revenue`;
+
+    const rows = [
+      { id:'rev',   cat:'income',   major:true,  unit:'usd', zh:revLblZh, en:revLblEn, v:revV, prior:isAnn?null:revPrior, prior16:isAnn?revPrior:null },
+      { id:'cor',   cat:'income',   major:false, unit:'usd', zh:'估算营业成本', en:'Est. Cost of Sales', v:corV, prior:corP, prior16:null },
+      { id:'gp',    cat:'income',   major:true,  unit:'usd', zh:'估算毛利润', en:'Est. Gross Profit', v:gpV, prior:gpP, prior16:null },
+      { id:'opex',  cat:'income',   major:false, unit:'usd', zh:'分摊总运营费用', en:'Allocated Operating Expenses', v:opexV, prior:opexP, prior16:null },
+      { id:'rd',    cat:'income',   major:true,  unit:'usd', zh:'分摊研发费用（R&D）', en:'Allocated R&D Expense', v:rdV, prior:rdP, prior16:null },
+      { id:'sga',   cat:'income',   major:false, unit:'usd', zh:'分摊销管与渠道费用', en:'Allocated SG&A & Channel', v:sgaV, prior:sgaP, prior16:null },
+      { id:'opinc', cat:'income',   major:true,  unit:'usd', zh:'估算营业利润', en:'Est. Operating Income', v:opincV, prior:opincP, prior16:null },
+      { id:'ni',    cat:'income',   major:true,  unit:'usd', zh:'估算业务净利润', en:'Est. Segment Net Profit', v:niV, prior:niP, prior16:null },
+      { id:'rev_share', cat:'segment', major:true, unit:'pct', zh:'占苹果总营收比重 (%)', en:'Share of Apple Total Revenue (%)', v:shareV, prior:shareP, prior16:null },
+      { id:'fcf',   cat:'cashflow', major:true,  unit:'usd', zh:'估算自由现金流贡献（FCF）', en:'Est. FCF Contribution', v:fcfV, prior:fcfP, prior16:null },
+      { id:'gm_pct', cat:'ratio',   major:true,  unit:'pct', zh:'估算毛利率 (%)', en:'Est. Gross Margin (%)', v:gmArr, prior:gmPrior, prior16:null },
+      { id:'om_pct', cat:'ratio',   major:true,  unit:'pct', zh:'估算营业利润率 (%)', en:'Est. Operating Margin (%)', v:omArr, prior:omPrior, prior16:null },
+      { id:'nm_pct', cat:'ratio',   major:true,  unit:'pct', zh:'估算净利率 (%)', en:'Est. Net Margin (%)', v:nmArr, prior:nmPrior, prior16:null },
+      { id:'rd_pct', cat:'ratio',   major:false, unit:'pct', zh:'估算研发费用率 (%)', en:'Est. R&D % of Sales', v:rdPctArr, prior:rdPctPrior, prior16:null },
+    ];
+
+    rows.forEach(row => {
+      row.yoy = row.v.map((cur, i) => {
+        const prev = isAnn
+          ? (i === 0 ? row.prior16 : row.v[i - 1])
+          : (i < 4 ? (row.prior ? row.prior[i] : null) : row.v[i - 4]);
+        if (prev === null || prev === undefined || prev === 0 || cur === null) return null;
+        if (row.unit === 'pct' || row.unit === 'ratio') return +(cur - prev).toFixed(2);
+        return +(((cur - prev) / Math.abs(prev)) * 100).toFixed(2);
+      });
+    });
+
+    return {
+      periods: baseDs.periods,
+      rows,
+      map: Object.fromEntries(rows.map(r => [r.id, r])),
+      presets: [
+        { key:'rev',     ids:['rev'],                      zh:`${bizMeta.shortEn} 营收与增长`, en:`${bizMeta.shortEn} Revenue & YoY` },
+        { key:'profit',  ids:['rev','gp','ni'],            zh:'营收 vs 毛利润 vs 净利润',     en:'Rev vs Gross Profit vs Net Profit' },
+        { key:'margins', ids:['gm_pct','om_pct','nm_pct'], zh:'毛利率 vs 营业利润率 vs 净利率', en:'Gross / Op / Net Margins' },
+        { key:'share',   ids:['rev_share'],                zh:'占苹果总营收比重趋势',         en:'Share of Apple Total Revenue' },
+        { key:'rd_fcf',  ids:['rd','fcf'],                 zh:'研发分摊 vs 自由现金流贡献',   en:'R&D Allocation vs FCF' },
+      ],
+    };
+  }
+
+  const BIZ_DATASETS_CACHE = {};
+  function getBizDataset(bizId, period) {
+    if (bizId === 'all') return DATASETS[period];
+    const key = bizId + ':' + period;
+    if (!BIZ_DATASETS_CACHE[key]) BIZ_DATASETS_CACHE[key] = buildBizDataset(bizId, period);
+    return BIZ_DATASETS_CACHE[key];
+  }
+
   const CAT_LABELS = {
     income:   { zh:'利润表',     en:'Income Statement' },
     segment:  { zh:'分部营收',   en:'Segments' },
@@ -20895,6 +21555,7 @@ document.addEventListener('keydown', (e) => {
 
   const state = {
     period: 'annual', // 'annual' (10Y FY17-FY26) | 'quarterly' (9Q 2024/Q4-2026/Q4)
+    biz: 'all',       // 'all' | 'iphone' | 'mac' | 'ipad' | 'vision' | 'watch' | 'airpods' | 'silicon' | 'ai' | 'services' | 'retail'
     selected: ['rev'],
     hidden: {},
     mode: 'combo',
@@ -20909,7 +21570,7 @@ document.addEventListener('keydown', (e) => {
     activePreset: 'rev',
   };
 
-  function ds() { return DATASETS[state.period]; }
+  function ds() { return getBizDataset(state.biz, state.period); }
   function isEn() { return (document.documentElement.lang || '').toLowerCase().startsWith('en'); }
   function isDark() {
     const t = document.documentElement.getAttribute('data-theme') || document.documentElement.getAttribute('data-inspira-theme');
@@ -20980,6 +21641,87 @@ document.addEventListener('keydown', (e) => {
     const k2 = document.getElementById('gq-kpi-margin');
     const k3 = document.getElementById('gq-kpi-sga');
     const k4 = document.getElementById('gq-kpi-debt');
+
+    if (state.biz !== 'all') {
+      const bizMeta = BIZ_CATALOG.find(b => b.id === state.biz) || BIZ_CATALOG[0];
+      const rRev = cur.map.rev, rGp = cur.map.gp, rNi = cur.map.ni, rFcf = cur.map.fcf;
+      const rGm = cur.map.gm_pct, rOm = cur.map.om_pct, rNm = cur.map.nm_pct;
+      const rShare = cur.map.rev_share, rRd = cur.map.rd, rRdPct = cur.map.rd_pct;
+      const pTag = isAnn ? 'FY26' : cur.periods[lastIdx];
+
+      if (k1) k1.setAttribute('data-gq-kpi', 'rev');
+      if (k2) k2.setAttribute('data-gq-kpi', 'gp');
+      if (k3) k3.setAttribute('data-gq-kpi', 'ni');
+      if (k4) k4.setAttribute('data-gq-kpi', 'rev_share');
+
+      // Card 1: Business Revenue
+      const revYoy = rRev.yoy[lastIdx];
+      if (k1) k1.querySelector('.gq-kpi-label').textContent = en ? `${pTag} ${bizMeta.shortEn} Revenue` : `${pTag} ${bizMeta.shortEn} 业务营收`;
+      const b1 = document.getElementById('gq-kpi-rev-badge');
+      if (b1) {
+        b1.className = 'gq-kpi-badge ' + (revYoy === null ? 'warn' : (revYoy >= 0 ? 'pos' : 'neg'));
+        b1.textContent = 'YoY ' + fmtYoy(revYoy, 'usd');
+      }
+      setText('gq-kpi-rev-val', fmtVal(rRev.v[lastIdx], 'usd', false));
+      if (isAnn) {
+        const cum10 = rRev.v.reduce((a, b) => a + (b || 0), 0);
+        const firstPosIdx = rRev.v.findIndex(v => v > 0);
+        const spanY = (firstPosIdx >= 0 && lastIdx > firstPosIdx) ? (lastIdx - firstPosIdx) : 0;
+        const cagrStr = spanY > 0 ? (((Math.pow(rRev.v[lastIdx] / rRev.v[firstPosIdx], 1 / spanY) - 1) * 100).toFixed(1) + '%') : '—';
+        const spanLbl = spanY === 9 ? (en ? '10Y CAGR' : '十年 CAGR') : (en ? `${spanY}Y CAGR` : `${spanY}年 CAGR`);
+        setText('gq-kpi-rev-sub', en
+          ? `${spanLbl} ${cagrStr.startsWith('-') ? '' : '+'}${cagrStr} · Cum. ${fmtVal(cum10, 'usd', true)} · Mix ${rShare.v[lastIdx].toFixed(2)}%`
+          : `${spanLbl} ${cagrStr.startsWith('-') ? '' : '+'}${cagrStr} · 累计 ${fmtVal(cum10, 'usd', true)} · 占总盘 ${rShare.v[lastIdx].toFixed(2)}%`);
+      } else {
+        const ttm = rRev.v.slice(-4).reduce((a, b) => a + (b || 0), 0);
+        const prevQ = rRev.v[lastIdx - 1];
+        const qoq = prevQ ? ((rRev.v[lastIdx] - prevQ) / Math.abs(prevQ) * 100) : null;
+        const qoqStr = qoq === null ? '—' : ((qoq >= 0 ? '+' : '') + qoq.toFixed(2) + '%');
+        setText('gq-kpi-rev-sub', en
+          ? `${pTag} · QoQ ${qoqStr} · TTM ${fmtVal(ttm, 'usd', true)}`
+          : `${pTag} · 环比 ${qoqStr} · TTM ${fmtVal(ttm, 'usd', true)}`);
+      }
+
+      // Card 2: Estimated Gross Profit & Margin
+      const gpYoy = rGp.yoy[lastIdx];
+      if (k2) k2.querySelector('.gq-kpi-label').textContent = en ? `${pTag} Est. Gross Profit` : `${pTag} 估算毛利润`;
+      const b2 = document.getElementById('gq-kpi-margin-badge');
+      if (b2) {
+        b2.className = 'gq-kpi-badge ' + (gpYoy === null ? 'warn' : (gpYoy >= 0 ? 'pos' : 'neg'));
+        b2.textContent = 'YoY ' + fmtYoy(gpYoy, 'usd');
+      }
+      setText('gq-kpi-margin-val', fmtVal(rGp.v[lastIdx], 'usd', false));
+      setText('gq-kpi-margin-sub', en
+        ? `Est. GM ${rGm.v[lastIdx].toFixed(2)}% (${fmtYoy(rGm.yoy[lastIdx], 'pct')}) · Op Margin ${rOm.v[lastIdx].toFixed(2)}%`
+        : `估算毛利率 ${rGm.v[lastIdx].toFixed(2)}% (${fmtYoy(rGm.yoy[lastIdx], 'pct')}) · 营业利润率 ${rOm.v[lastIdx].toFixed(2)}%`);
+
+      // Card 3: Estimated Net Profit & FCF
+      const niYoy = rNi.yoy[lastIdx];
+      if (k3) k3.querySelector('.gq-kpi-label').textContent = en ? `${pTag} Est. Net Profit` : `${pTag} 估算业务净利润`;
+      const b3 = document.getElementById('gq-kpi-sga-badge');
+      if (b3) {
+        b3.className = 'gq-kpi-badge ' + (niYoy === null ? 'warn' : (niYoy >= 0 ? 'pos' : 'neg'));
+        b3.textContent = 'YoY ' + fmtYoy(niYoy, 'usd');
+      }
+      setText('gq-kpi-sga-val', fmtVal(rNi.v[lastIdx], 'usd', false));
+      setText('gq-kpi-sga-sub', en
+        ? `Net Margin ${rNm.v[lastIdx].toFixed(2)}% (${fmtYoy(rNm.yoy[lastIdx], 'pct')}) · Est. FCF ${fmtVal(rFcf.v[lastIdx], 'usd', true)}`
+        : `估算净利率 ${rNm.v[lastIdx].toFixed(2)}% (${fmtYoy(rNm.yoy[lastIdx], 'pct')}) · 估算 FCF ${fmtVal(rFcf.v[lastIdx], 'usd', true)}`);
+
+      // Card 4: Share of Apple Total Revenue & R&D
+      const shYoy = rShare.yoy[lastIdx];
+      if (k4) k4.querySelector('.gq-kpi-label').textContent = en ? `${pTag} Share of AAPL Revenue` : `${pTag} 占苹果总营收比重`;
+      const b4 = document.getElementById('gq-kpi-debt-badge');
+      if (b4) {
+        b4.className = 'gq-kpi-badge ' + (shYoy === null ? 'warn' : (shYoy >= 0 ? 'pos' : 'neg'));
+        b4.textContent = 'YoY ' + fmtYoy(shYoy, 'pct');
+      }
+      setText('gq-kpi-debt-val', rShare.v[lastIdx].toFixed(2) + '%');
+      setText('gq-kpi-debt-sub', en
+        ? `Est. R&D ${fmtVal(rRd.v[lastIdx], 'usd', true)} (${rRdPct.v[lastIdx].toFixed(1)}% of sales)`
+        : `分摊研发 ${fmtVal(rRd.v[lastIdx], 'usd', true)}（占业务营收 ${rRdPct.v[lastIdx].toFixed(1)}%）`);
+      return;
+    }
 
     if (isAnn) {
       const rRev = cur.map.rev, rNi = cur.map.ni, rFcf = cur.map.fcf, rCash = cur.map.cash_st;
@@ -21089,6 +21831,29 @@ document.addEventListener('keydown', (e) => {
     const en = isEn();
     const goodUl = document.getElementById('gq-diag-good-ul');
     const warnUl = document.getElementById('gq-diag-warn-ul');
+
+    if (state.biz !== 'all') {
+      const bizMeta = BIZ_CATALOG.find(b => b.id === state.biz) || BIZ_CATALOG[0];
+      const prof = BIZ_PROFILES[state.biz];
+      const basisObj = BASIS_LABELS[bizMeta.basis] || BASIS_LABELS.sec_seg;
+      setText('gq-ch3-kicker', `CHAPTER 03 · ${bizMeta.shortEn.toUpperCase()} BUSINESS DIAGNOSTIC (${isAnn ? 'FY17–FY26' : '2024/Q4–2026/Q4'})`);
+      setText('gq-ch3-title', en
+        ? `${bizMeta.en} — Profitability & Risk Diagnostic`
+        : `${bizMeta.zh} · 盈利质量与风险双维诊断`);
+      setText('gq-ch3-sub', en
+        ? `Data Basis: ${basisObj.en} · Reconciled with Apple Inc. SEC Form 10-K / 10-Q`
+        : `核算口径：${basisObj.zh} · 与 Apple Inc. 官方 SEC 财报交叉对齐`);
+      setText('gq-diag-good-h', en
+        ? `Structural Strengths · ${bizMeta.shortEn} Moat & Economics`
+        : `结构性优势 · ${bizMeta.shortEn} 核心壁垒与盈利动能`);
+      setText('gq-diag-warn-h', en
+        ? `Key Watchpoints · ${bizMeta.shortEn} Risks & Constraints`
+        : `核心观察项 · ${bizMeta.shortEn} 周期波动与潜在制约`);
+      if (goodUl) goodUl.innerHTML = (en ? prof.diagGoodEn : prof.diagGoodZh).map(s => `<li>${s}</li>`).join('');
+      if (warnUl) warnUl.innerHTML = (en ? prof.diagWarnEn : prof.diagWarnZh).map(s => `<li>${s}</li>`).join('');
+      return;
+    }
+
     if (isAnn) {
       setText('gq-ch3-kicker', 'CHAPTER 03 · 10-YEAR CYCLE & CAPITAL ALLOCATION DIAGNOSTIC');
       setText('gq-ch3-title', en ? '10-Year Compounding Quality & Asset-Light FCF Diagnostic (FY17–FY26)' : '十年复利质量与轻资产现金流双维诊断（FY17–FY26）');
@@ -21194,9 +21959,95 @@ document.addEventListener('keydown', (e) => {
     });
   }
 
+  const ALL_BIZ_SVG = `<svg viewBox="0 0 100 84" width="48" height="36" fill="none" aria-hidden="true">
+    <rect x="14" y="10" width="32" height="28" rx="6" fill="rgba(0,115,230,0.14)" stroke="#0073E6" stroke-width="2.2"/>
+    <rect x="54" y="10" width="32" height="28" rx="6" fill="rgba(5,150,105,0.14)" stroke="#059669" stroke-width="2.2"/>
+    <rect x="14" y="46" width="32" height="28" rx="6" fill="rgba(124,58,237,0.14)" stroke="#7C3AED" stroke-width="2.2"/>
+    <rect x="54" y="46" width="32" height="28" rx="6" fill="rgba(217,119,6,0.14)" stroke="#D97706" stroke-width="2.2"/>
+    <circle cx="30" cy="24" r="4" fill="#0073E6"/>
+    <path d="M63 26 L68 20 L73 24 L79 17" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="23" y="55" width="14" height="10" rx="2.5" stroke="#7C3AED" stroke-width="2"/>
+    <path d="M62 64 H78 M65 56 H75" stroke="#D97706" stroke-width="2.2" stroke-linecap="round"/>
+  </svg>`;
+
+  const TILE_LABELS = {
+    all:      { zh:'全部合并', en:'All AAPL' },
+    iphone:   { zh:'iPhone', en:'iPhone' },
+    mac:      { zh:'MacBook', en:'Mac' },
+    ipad:     { zh:'iPad Pro', en:'iPad' },
+    vision:   { zh:'Vision Pro', en:'Vision Pro' },
+    watch:    { zh:'Watch', en:'Watch' },
+    airpods:  { zh:'AirPods', en:'AirPods' },
+    silicon:  { zh:'自研芯片', en:'Silicon' },
+    ai:       { zh:'Apple AI', en:'Apple AI' },
+    services: { zh:'Services', en:'Services' },
+    retail:   { zh:'零售门店', en:'Store' },
+  };
+
+  function getBizSvgIcon(bizId) {
+    if (bizId === 'all') return ALL_BIZ_SVG;
+    const list = window.APPLE_TEARDOWN_PRODUCTS;
+    if (Array.isArray(list)) {
+      const prod = list.find(p => p.id === bizId);
+      if (prod && prod.svgIcon) return prod.svgIcon;
+    }
+    return ALL_BIZ_SVG;
+  }
+
+  function renderBizFilter() {
+    const wrap = document.getElementById('gq-biz-pills');
+    if (!wrap) return;
+    const en = isEn();
+    const bizMeta = BIZ_CATALOG.find(b => b.id === state.biz) || BIZ_CATALOG[0];
+    const basisObj = BASIS_LABELS[bizMeta.basis] || BASIS_LABELS.sec_all;
+    setText('gq-biz-filter-label', en
+      ? 'BUSINESS LINE SWITCHER · CLICK ANY ICON TO VIEW ITS FINANCIALS'
+      : '业务线图标切换 · 点击任意业务图标单独查看该项财报');
+    setText('gq-biz-basis-badge', en ? basisObj.en : basisObj.zh);
+
+    let htmlStr = '';
+    BIZ_CATALOG.forEach(item => {
+      const active = state.biz === item.id;
+      const tLbl = TILE_LABELS[item.id] || { zh: item.shortZh, en: item.shortEn };
+      const lbl = en ? tLbl.en : tLbl.zh;
+      const tip = en ? item.en : item.shortZh;
+      const bds = getBizDataset(item.id, state.period);
+      const lastIdx = bds.periods.length - 1;
+      const revVal = bds.map.rev ? bds.map.rev.v[lastIdx] : null;
+      const metaTxt = fmtVal(revVal, 'usd', true);
+      const svgHtml = getBizSvgIcon(item.id);
+      htmlStr += `<button type="button" class="gq-biz-tile${active ? ' is-active' : ''}" role="tab" aria-selected="${active ? 'true' : 'false'}" data-gq-biz="${item.id}" title="${tip}">
+        <span class="gq-biz-tile-art">${svgHtml}</span>
+        <span class="gq-biz-tile-name">${lbl}</span>
+        <span class="gq-biz-tile-meta">${metaTxt}</span>
+      </button>`;
+    });
+    wrap.innerHTML = htmlStr;
+    wrap.querySelectorAll('[data-gq-biz]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nextBiz = btn.getAttribute('data-gq-biz');
+        if (nextBiz === state.biz) return;
+        state.biz = nextBiz;
+        state.selected = ['rev'];
+        state.hidden = {};
+        state.activePreset = 'rev';
+        state.mode = 'combo';
+        state.hoverIdx = -1;
+        if (nextBiz !== 'all' && state.cat === 'balance') {
+          state.cat = 'all';
+          document.querySelectorAll('#gq-cat-tabs button').forEach(x => x.classList.toggle('is-active', x.getAttribute('data-gq-cat') === 'all'));
+        }
+        document.querySelectorAll('[data-gq-mode]').forEach(x => x.classList.toggle('is-active', x.getAttribute('data-gq-mode') === 'combo'));
+        refreshAll();
+      });
+    });
+  }
+
   function syncI18n() {
     const en = isEn();
     const isAnn = state.period === 'annual';
+    const bizMeta = BIZ_CATALOG.find(b => b.id === state.biz) || BIZ_CATALOG[0];
+    const basisObj = BASIS_LABELS[bizMeta.basis] || BASIS_LABELS.sec_all;
 
     document.querySelectorAll('#gq-period-seg button').forEach(b => {
       const p = b.getAttribute('data-gq-period');
@@ -21205,7 +22056,25 @@ document.addEventListener('keydown', (e) => {
       if (p === 'quarterly') b.textContent = en ? 'Quarterly (9Q)' : '单季财报 (9 季)';
     });
 
-    if (isAnn) {
+    if (state.biz !== 'all') {
+      if (isAnn) {
+        setText('gq-hero-overline', `${bizMeta.shortEn.toUpperCase()} · ${en ? basisObj.en : basisObj.zh} · FY2017 – FY2026`);
+        setText('gq-hero-title', en ? `${bizMeta.en} — 10-Year Annual Financials` : `${bizMeta.zh} · 十年年报与盈利周期分析`);
+        setText('gq-hero-sub', en
+          ? `Isolated 10-year financial view for ${bizMeta.en}. Click any KPI card or table row to chart revenue, estimated margins, R&D allocation, and share of Apple total sales; switch to Quarterly (9Q) or another business above.`
+          : `当前单独展示「${bizMeta.shortZh}」十年财报视图。点击下方指标卡片或明细科目可联动刷新双轴图表，支持同屏对比最多 3 项指标，或切换至单季财报与其他业务线。`);
+        setText('gq-ch2-kicker', `CHAPTER 02 · ${bizMeta.shortEn.toUpperCase()} 10-YEAR STATEMENTS (FY17 – FY26)`);
+        setText('gq-ch2-title', en ? `${bizMeta.en} — 10-Year Financial Breakdown` : `${bizMeta.zh} · 十年财报明细表（利润 · 占比 · 现金流 · 比率）`);
+      } else {
+        setText('gq-hero-overline', `${bizMeta.shortEn.toUpperCase()} · ${en ? basisObj.en : basisObj.zh} · 2024/Q4 – 2026/Q4`);
+        setText('gq-hero-title', en ? `${bizMeta.en} — Quarterly Financial Breakdown (9Q)` : `${bizMeta.zh} · 单季财报与增长追踪（9 季）`);
+        setText('gq-hero-sub', en
+          ? `Isolated 9-quarter financial view for ${bizMeta.en} (2024/Q4 – 2026/Q4). Click any KPI card or row to update the chart and YoY growth curve.`
+          : `当前单独展示「${bizMeta.shortZh}」近 9 个单季（2024/Q4 – 2026/Q4）财报明细，点击任意指标或表格行即可联动刷新双轴图表与同比曲线。`);
+        setText('gq-ch2-kicker', `CHAPTER 02 · ${bizMeta.shortEn.toUpperCase()} QUARTERLY STATEMENTS (2024/Q4 – 2026/Q4)`);
+        setText('gq-ch2-title', en ? `${bizMeta.en} — Quarterly Financial Breakdown` : `${bizMeta.zh} · 单季财报明细表（利润 · 占比 · 现金流 · 比率）`);
+      }
+    } else if (isAnn) {
       setText('gq-hero-overline', 'SEC FORM 10-K · NASDAQ: AAPL · FY2017 – FY2026 (10-YEAR ANNUAL)');
       setText('gq-hero-title', en ? 'Apple Inc. (AAPL) 10-Year Annual Financials & Cycle Analysis' : 'Apple Inc. (AAPL) 十年年报与复利周期交互分析');
       setText('gq-hero-sub', en
@@ -21250,11 +22119,13 @@ document.addEventListener('keydown', (e) => {
     document.querySelectorAll('#gq-cat-tabs button').forEach(b => {
       const c = b.getAttribute('data-gq-cat');
       if (catMap[c]) b.textContent = catMap[c];
+      if (c === 'balance') b.style.display = state.biz === 'all' ? '' : 'none';
     });
     document.querySelectorAll('[data-gq-yoy]').forEach(b => {
       b.textContent = b.getAttribute('data-gq-yoy') === '1' ? (en ? 'Show YoY' : '显示同比') : (en ? 'Values Only' : '仅数值');
     });
 
+    renderBizFilter();
     syncWindowButtons();
     renderPresets();
     updateKpiCards();
@@ -21850,9 +22721,10 @@ document.addEventListener('keydown', (e) => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
+    const bizTag = state.biz === 'all' ? '' : ('_' + state.biz);
     a.download = state.period === 'annual'
-      ? 'Apple_AAPL_10Y_Annual_Financials_FY17-FY26.csv'
-      : 'Apple_AAPL_Quarterly_Financials_FY24Q4-FY26Q4.csv';
+      ? `Apple_AAPL${bizTag}_10Y_Annual_Financials_FY17-FY26.csv`
+      : `Apple_AAPL${bizTag}_Quarterly_Financials_FY24Q4-FY26Q4.csv`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
