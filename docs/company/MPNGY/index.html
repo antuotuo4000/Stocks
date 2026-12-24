@@ -12284,6 +12284,178 @@ main#workspace[data-layout="quarterly"] #quarterly-panel {
   gap: 8px;
 }
 
+/* Business Line Icon Switcher Grid */
+#quarterly-panel .gq-biz-filter-wrap {
+  margin-bottom: 16px;
+  padding: 12px 14px 13px;
+  border-radius: 12px;
+  border: 1px solid var(--gq-border);
+  background: var(--gq-surface-2, rgba(248, 250, 252, 0.72));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+[data-inspira-theme="dark"] #quarterly-panel .gq-biz-filter-wrap,
+[data-theme="dark"] #quarterly-panel .gq-biz-filter-wrap {
+  background: rgba(15, 25, 36, 0.68);
+}
+#quarterly-panel .gq-biz-filter-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#quarterly-panel .gq-biz-filter-label {
+  font-family: var(--gq-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--gq-text-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+#quarterly-panel .gq-biz-basis-badge {
+  font-family: var(--gq-font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--gq-blue-100);
+  background: var(--gq-surface);
+  color: var(--gq-blue);
+}
+#quarterly-panel .gq-biz-pills {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (max-width: 1180px) {
+  #quarterly-panel .gq-biz-pills {
+    grid-template-columns: repeat(auto-fill, minmax(94px, 1fr));
+  }
+}
+#quarterly-panel .gq-biz-tile {
+  appearance: none;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5px;
+  padding: 7px 6px 8px;
+  border-radius: 11px;
+  border: 1px solid var(--gq-border);
+  background: var(--gq-surface);
+  color: var(--gq-text-2);
+  font-family: var(--gq-font-sans);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+  min-width: 0;
+}
+#quarterly-panel .gq-biz-tile:hover {
+  border-color: var(--gq-blue);
+  color: var(--gq-text);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07);
+}
+#quarterly-panel .gq-biz-tile.is-active {
+  border-color: var(--gq-blue);
+  background: var(--gq-surface);
+  color: var(--gq-blue);
+  box-shadow: 0 0 0 2px var(--gq-blue-100), 0 4px 12px rgba(0, 115, 230, 0.14);
+}
+[data-inspira-theme="dark"] #quarterly-panel .gq-biz-tile.is-active,
+[data-theme="dark"] #quarterly-panel .gq-biz-tile.is-active {
+  background: rgba(0, 115, 230, 0.12);
+  color: #66b2ff;
+  box-shadow: 0 0 0 2px rgba(51, 153, 255, 0.35), 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+#quarterly-panel .gq-biz-tile-art {
+  width: 100%;
+  height: 44px;
+  border-radius: 8px;
+  background: rgba(241, 245, 249, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  overflow: hidden;
+  transition: background-color 160ms ease;
+}
+[data-inspira-theme="dark"] #quarterly-panel .gq-biz-tile-art,
+[data-theme="dark"] #quarterly-panel .gq-biz-tile-art {
+  background: rgba(255, 255, 255, 0.05);
+}
+#quarterly-panel .gq-biz-tile.is-active .gq-biz-tile-art {
+  background: rgba(0, 115, 230, 0.08);
+}
+[data-inspira-theme="dark"] #quarterly-panel .gq-biz-tile.is-active .gq-biz-tile-art,
+[data-theme="dark"] #quarterly-panel .gq-biz-tile.is-active .gq-biz-tile-art {
+  background: rgba(51, 153, 255, 0.14);
+}
+#quarterly-panel .gq-biz-tile-art svg {
+  max-width: 48px;
+  max-height: 36px;
+  width: auto;
+  height: auto;
+  display: block;
+  transition: transform 160ms ease;
+}
+#quarterly-panel .gq-biz-tile:hover .gq-biz-tile-art svg,
+#quarterly-panel .gq-biz-tile.is-active .gq-biz-tile-art svg {
+  transform: scale(1.06);
+}
+#quarterly-panel .gq-biz-tile-name {
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--gq-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+#quarterly-panel .gq-biz-tile.is-active .gq-biz-tile-name {
+  color: var(--gq-blue);
+}
+[data-inspira-theme="dark"] #quarterly-panel .gq-biz-tile.is-active .gq-biz-tile-name,
+[data-theme="dark"] #quarterly-panel .gq-biz-tile.is-active .gq-biz-tile-name {
+  color: #66b2ff;
+}
+#quarterly-panel .gq-biz-tile-meta {
+  font-family: var(--gq-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--gq-text-3);
+  white-space: nowrap;
+}
+#quarterly-panel .gq-biz-tile.is-active .gq-biz-tile-meta {
+  color: var(--gq-blue);
+  opacity: 0.9;
+}
+[data-inspira-theme="dark"] #quarterly-panel .gq-biz-tile.is-active .gq-biz-tile-meta,
+[data-theme="dark"] #quarterly-panel .gq-biz-tile.is-active .gq-biz-tile-meta {
+  color: #93c5fd;
+}
+@media (max-width: 680px) {
+  #quarterly-panel .gq-biz-pills {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+  #quarterly-panel .gq-biz-tile {
+    flex: 0 0 88px;
+  }
+}
+
 /* 4 Headline KPI Cards */
 #quarterly-panel .gq-kpi-grid {
   display: grid;
@@ -13062,6 +13234,14 @@ main#workspace[data-layout="quarterly"] #quarterly-panel {
           <button type="button" class="gq-tool-btn" id="gq-unit-btn" title="切换数值单位">单位：亿 / 万</button>
           <button type="button" class="gq-tool-btn" id="gq-export-btn" title="导出 CSV">导出 CSV</button>
         </div>
+      </div>
+
+      <div class="gq-biz-filter-wrap" id="gq-biz-filter-wrap">
+        <div class="gq-biz-filter-head">
+          <span class="gq-biz-filter-label" id="gq-biz-filter-label">业务线图标切换 · 点击任意业务图标单独查看该项财报</span>
+          <span class="gq-biz-basis-badge" id="gq-biz-basis-badge">港交所合并口径 (IFRS)</span>
+        </div>
+        <div class="gq-biz-pills" id="gq-biz-pills" role="tablist" aria-label="美团业务分类筛选"></div>
       </div>
 
       <div class="gq-kpi-grid">
@@ -19273,6 +19453,448 @@ document.addEventListener('keydown', (e) => {
     quarterly: buildQuarterlyDataset(),
   };
 
+  // =========================================================================
+  // 2.5 BUSINESS-LINE FILTER CATALOG & PROFILES (11 Tiles, Grounded in HKEX & BIZ_DATA)
+  // =========================================================================
+  const BIZ_SVG_ICONS = {"tpu": "<svg viewBox=\"0 0 110 76\" class=\"td-card-art\" aria-hidden=\"true\"><defs><linearGradient id=\"mtAiG\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#F59E0B\"/><stop offset=\"100%\" stop-color=\"#D97706\"/></linearGradient></defs><rect x=\"8\" y=\"6\" width=\"94\" height=\"64\" rx=\"14\" fill=\"#FFFBEB\" stroke=\"#FDE68A\" stroke-width=\"1.2\"/><line x1=\"26\" y1=\"26\" x2=\"84\" y2=\"26\" stroke=\"#334155\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><line x1=\"20\" y1=\"20\" x2=\"36\" y2=\"20\" stroke=\"#F59E0B\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"74\" y1=\"20\" x2=\"90\" y2=\"20\" stroke=\"#F59E0B\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"28\" y1=\"20\" x2=\"28\" y2=\"26\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"82\" y1=\"20\" x2=\"82\" y2=\"26\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"41\" y=\"22\" width=\"28\" height=\"11\" rx=\"5.5\" fill=\"#1E293B\"/><circle cx=\"55\" cy=\"27.5\" r=\"2.6\" fill=\"#FFD100\"/><path d=\"M46 33 L44 41 M64 33 L66 41\" stroke=\"#64748B\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><rect x=\"40\" y=\"40\" width=\"30\" height=\"18\" rx=\"4\" fill=\"url(#mtAiG)\"/><text x=\"55\" y=\"52.5\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"900\" fill=\"#111827\" font-family=\"sans-serif\">AI</text><path d=\"M88 42 l2 5 5 2-5 2-2 5-2-5-5-2 5-2z\" fill=\"#F59E0B\"/></svg>", "pixel": "<svg viewBox=\"0 0 110 76\" class=\"td-card-art\" aria-hidden=\"true\"><defs><linearGradient id=\"mtRidG\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFD100\"/><stop offset=\"100%\" stop-color=\"#F59E0B\"/></linearGradient></defs><rect x=\"8\" y=\"6\" width=\"94\" height=\"64\" rx=\"14\" fill=\"#EFF6FF\" stroke=\"#BFDBFE\" stroke-width=\"1.2\"/><path d=\"M40 24 L37 13 Q43 13 47 21 Z\" fill=\"#1E293B\"/><path d=\"M70 24 L73 13 Q67 13 63 21 Z\" fill=\"#1E293B\"/><path d=\"M33 42 C33 27 42 20 55 20 C68 20 77 27 77 42 L77 47 C77 50 74 52 71 52 L39 52 C36 52 33 50 33 47 Z\" fill=\"url(#mtRidG)\" stroke=\"#1E293B\" stroke-width=\"1.8\"/><path d=\"M41 37 Q55 32 69 37 L67 45 Q55 43 43 45 Z\" fill=\"#1E293B\"/><path d=\"M18 33 H28 M15 41 H27 M20 49 H29\" stroke=\"#2563EB\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path d=\"M34 60 H76\" stroke=\"#3B82F6\" stroke-width=\"2\" stroke-dasharray=\"4 3\" stroke-linecap=\"round\"/><circle cx=\"79\" cy=\"60\" r=\"3\" fill=\"#2563EB\"/></svg>", "datacenter": "<svg viewBox=\"0 0 110 76\" class=\"td-card-art\" aria-hidden=\"true\"><defs><linearGradient id=\"mtXxG\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#22C55E\"/><stop offset=\"100%\" stop-color=\"#15803D\"/></linearGradient></defs><rect x=\"8\" y=\"6\" width=\"94\" height=\"64\" rx=\"14\" fill=\"#F0FDF4\" stroke=\"#BBF7D0\" stroke-width=\"1.2\"/><path d=\"M43 27 C43 17 67 17 67 27\" fill=\"none\" stroke=\"#15803D\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><rect x=\"33\" y=\"26\" width=\"44\" height=\"34\" rx=\"8\" fill=\"url(#mtXxG)\"/><path d=\"M55 34 C48 34 45 40 47 45 C49 49 55 51 55 51 C55 51 61 49 63 45 C65 40 62 34 55 34 Z\" fill=\"#DCFCE7\"/><path d=\"M55 37 V49\" stroke=\"#15803D\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><circle cx=\"78\" cy=\"24\" r=\"9\" fill=\"#FFD100\" stroke=\"#15803D\" stroke-width=\"1.5\"/><text x=\"78\" y=\"27\" text-anchor=\"middle\" font-size=\"7.5\" font-weight=\"900\" fill=\"#111827\" font-family=\"sans-serif\">30m</text></svg>", "waymo": "<svg viewBox=\"0 0 110 76\" class=\"td-card-art\" aria-hidden=\"true\"><defs><linearGradient id=\"mtB2bG\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#0EA5E9\"/><stop offset=\"100%\" stop-color=\"#0284C7\"/></linearGradient></defs><rect x=\"8\" y=\"6\" width=\"94\" height=\"64\" rx=\"14\" fill=\"#F0F9FF\" stroke=\"#BAE6FD\" stroke-width=\"1.2\"/><rect x=\"22\" y=\"23\" width=\"42\" height=\"27\" rx=\"5\" fill=\"url(#mtB2bG)\"/><path d=\"M64 31 H77 L84 39 V50 H64 Z\" fill=\"#1E293B\"/><path d=\"M67 34 H75 L80 40 H67 Z\" fill=\"#BAE6FD\"/><circle cx=\"35\" cy=\"53\" r=\"6\" fill=\"#1E293B\"/><circle cx=\"35\" cy=\"53\" r=\"2.5\" fill=\"#E2E8F0\"/><circle cx=\"73\" cy=\"53\" r=\"6\" fill=\"#1E293B\"/><circle cx=\"73\" cy=\"53\" r=\"2.5\" fill=\"#E2E8F0\"/><rect x=\"28\" y=\"29\" width=\"30\" height=\"4\" rx=\"2\" fill=\"#E0F2FE\"/><rect x=\"28\" y=\"36\" width=\"20\" height=\"4\" rx=\"2\" fill=\"#FFD100\"/><text x=\"43\" y=\"47\" text-anchor=\"middle\" font-size=\"7\" font-weight=\"800\" fill=\"#FFFFFF\" font-family=\"sans-serif\">B2B · SaaS</text></svg>", "devices": "<svg viewBox=\"0 0 110 76\" class=\"td-card-art\" aria-hidden=\"true\"><defs><linearGradient id=\"mtGovG\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#0D9488\"/><stop offset=\"100%\" stop-color=\"#0F766E\"/></linearGradient></defs><rect x=\"8\" y=\"6\" width=\"94\" height=\"64\" rx=\"14\" fill=\"#F0FDFA\" stroke=\"#99F6E4\" stroke-width=\"1.2\"/><path d=\"M55 15 L78 23 V39 C78 51 67 58 55 62 C43 58 32 51 32 39 V23 Z\" fill=\"url(#mtGovG)\"/><path d=\"M55 20 L73 26.5 V39 C73 48 64 53.5 55 57 C46 53.5 37 48 37 39 V26.5 Z\" fill=\"none\" stroke=\"#99F6E4\" stroke-width=\"1.2\" opacity=\"0.6\"/><text x=\"55\" y=\"45\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"900\" fill=\"#FFD100\" font-family=\"sans-serif\">¥</text></svg>", "search": "<svg viewBox=\"0 0 110 76\" class=\"td-card-art\" aria-hidden=\"true\"><defs><linearGradient id=\"mtDelG\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFD100\"/><stop offset=\"100%\" stop-color=\"#F59E0B\"/></linearGradient></defs><rect x=\"8\" y=\"6\" width=\"94\" height=\"64\" rx=\"14\" fill=\"#FEFCE8\" stroke=\"#FDE047\" stroke-width=\"1.2\"/><rect x=\"29\" y=\"15\" width=\"52\" height=\"46\" rx=\"13\" fill=\"url(#mtDelG)\" stroke=\"#1E293B\" stroke-width=\"1.6\"/><path d=\"M40 24 L37 16 L45 20 Z M70 24 L73 16 L65 20 Z\" fill=\"#1E293B\"/><rect x=\"40\" y=\"30\" width=\"30\" height=\"20\" rx=\"5\" fill=\"#1E293B\"/><path d=\"M46 30 C46 25 64 25 64 30\" fill=\"none\" stroke=\"#1E293B\" stroke-width=\"2.2\"/><text x=\"55\" y=\"44\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"900\" fill=\"#FFD100\" font-family=\"sans-serif\">外卖</text></svg>", "cloud": "<svg viewBox=\"0 0 110 76\" class=\"td-card-art\" aria-hidden=\"true\"><defs><linearGradient id=\"mtKtG\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFD100\"/><stop offset=\"100%\" stop-color=\"#22C55E\"/></linearGradient></defs><rect x=\"8\" y=\"6\" width=\"94\" height=\"64\" rx=\"14\" fill=\"#ECFDF5\" stroke=\"#A7F3D0\" stroke-width=\"1.2\"/><circle cx=\"55\" cy=\"38\" r=\"22\" fill=\"#111827\"/><circle cx=\"55\" cy=\"38\" r=\"19\" fill=\"none\" stroke=\"url(#mtKtG)\" stroke-width=\"2.5\"/><text x=\"55\" y=\"45\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"900\" fill=\"#FFD100\" font-family=\"sans-serif\">K</text><path d=\"M22 38 A33 14 -18 0 1 88 38\" fill=\"none\" stroke=\"#10B981\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"84\" cy=\"24\" r=\"4.5\" fill=\"#10B981\"/><circle cx=\"84\" cy=\"24\" r=\"1.8\" fill=\"#FFFFFF\"/></svg>", "youtube": "<svg viewBox=\"0 0 110 76\" class=\"td-card-art\" aria-hidden=\"true\"><defs><linearGradient id=\"mtSgG\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#F97316\"/><stop offset=\"100%\" stop-color=\"#EA580C\"/></linearGradient></defs><rect x=\"8\" y=\"6\" width=\"94\" height=\"64\" rx=\"14\" fill=\"#FFF7ED\" stroke=\"#FED7AA\" stroke-width=\"1.2\"/><path d=\"M42 26 C42 16 68 16 68 26\" fill=\"none\" stroke=\"#EA580C\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><rect x=\"33\" y=\"25\" width=\"44\" height=\"35\" rx=\"8\" fill=\"url(#mtSgG)\"/><polygon points=\"57,30 46,44 54,44 52,55 64,40 56,40\" fill=\"#FFD100\"/></svg>", "gemini": "<svg viewBox=\"0 0 110 76\" class=\"td-card-art\" aria-hidden=\"true\"><defs><linearGradient id=\"mtIstG\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#8B5CF6\"/><stop offset=\"100%\" stop-color=\"#6D28D9\"/></linearGradient></defs><rect x=\"8\" y=\"6\" width=\"94\" height=\"64\" rx=\"14\" fill=\"#F5F3FF\" stroke=\"#DDD6FE\" stroke-width=\"1.2\"/><path d=\"M30 29 L35 20 H75 L80 29 Z\" fill=\"#F59E0B\"/><rect x=\"33\" y=\"29\" width=\"44\" height=\"30\" rx=\"4\" fill=\"url(#mtIstG)\"/><rect x=\"49\" y=\"42\" width=\"12\" height=\"17\" rx=\"2\" fill=\"#EDE9FE\"/><rect x=\"38\" y=\"34\" width=\"8\" height=\"7\" rx=\"1.5\" fill=\"#FFD100\"/><rect x=\"64\" y=\"34\" width=\"8\" height=\"7\" rx=\"1.5\" fill=\"#FFD100\"/><polygon points=\"55,10 57,14.5 62,15 58.2,18 59.3,22.5 55,20 50.7,22.5 51.8,18 48,15 53,14.5\" fill=\"#FFD100\" stroke=\"#6D28D9\" stroke-width=\"0.8\"/></svg>", "android": "<svg viewBox=\"0 0 110 76\" class=\"td-card-art\" aria-hidden=\"true\"><defs><linearGradient id=\"mtMemG\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#F59E0B\"/><stop offset=\"100%\" stop-color=\"#B45309\"/></linearGradient></defs><rect x=\"8\" y=\"6\" width=\"94\" height=\"64\" rx=\"14\" fill=\"#FFF1F2\" stroke=\"#FECDD3\" stroke-width=\"1.2\"/><rect x=\"24\" y=\"22\" width=\"62\" height=\"36\" rx=\"8\" fill=\"#1E293B\" stroke=\"url(#mtMemG)\" stroke-width=\"2\"/><polygon points=\"38,34 44,44 55,30 66,44 72,34 69,48 41,48\" fill=\"#FFD100\"/><circle cx=\"55\" cy=\"27\" r=\"2.2\" fill=\"#F43F5E\"/><text x=\"55\" y=\"55\" text-anchor=\"middle\" font-size=\"7\" font-weight=\"800\" fill=\"#FDE68A\" font-family=\"sans-serif\">SHEN HUI YUAN · VIP</text></svg>"};
+
+  const ALL_BIZ_SVG = `<svg viewBox="0 0 100 84" width="48" height="36" fill="none" aria-hidden="true">
+    <rect x="14" y="10" width="32" height="28" rx="6" fill="rgba(0,115,230,0.14)" stroke="#0073E6" stroke-width="2.2"/>
+    <rect x="54" y="10" width="32" height="28" rx="6" fill="rgba(5,150,105,0.14)" stroke="#059669" stroke-width="2.2"/>
+    <rect x="14" y="46" width="32" height="28" rx="6" fill="rgba(124,58,237,0.14)" stroke="#7C3AED" stroke-width="2.2"/>
+    <rect x="54" y="46" width="32" height="28" rx="6" fill="rgba(217,119,6,0.14)" stroke="#D97706" stroke-width="2.2"/>
+    <circle cx="30" cy="24" r="4" fill="#0073E6"/>
+    <path d="M63 26 L68 20 L73 24 L79 17" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="23" y="55" width="14" height="10" rx="2.5" stroke="#7C3AED" stroke-width="2"/>
+    <path d="M62 64 H78 M65 56 H75" stroke="#D97706" stroke-width="2.2" stroke-linecap="round"/>
+  </svg>`;
+
+  const BIZ_CATALOG = [
+    { id:'all',        shortZh:'全部合并', shortEn:'All',         zh:'美团合并口径',             en:'Meituan Consolidated',             basis:'consolidated' },
+    { id:'search',     shortZh:'美团外卖', shortEn:'Delivery',    zh:'美团外卖（核心本地商业）', en:'Food Delivery (Core Local Commerce)', basis:'hkex_direct' },
+    { id:'youtube',    shortZh:'美团闪购', shortEn:'Instashop',   zh:'美团闪购（即时零售）',     en:'Meituan Instashopping',            basis:'operating' },
+    { id:'gemini',     shortZh:'到店酒旅', shortEn:'In-Store',    zh:'到店餐饮、综合与酒旅',     en:'In-Store, Hotel & Travel',         basis:'operating' },
+    { id:'cloud',      shortZh:'Keeta出海', shortEn:'Keeta',      zh:'Keeta 出海与新业务分部',   en:'Keeta & New Initiatives',          basis:'hkex_direct' },
+    { id:'datacenter', shortZh:'小象超市', shortEn:'Xiaoxiang',   zh:'小象超市与闪电仓前置网',   en:'Xiaoxiang Supermarket',            basis:'operating' },
+    { id:'waymo',      shortZh:'快驴B2B',  shortEn:'Kuailv',      zh:'快驴进货与餐饮 SaaS',      en:'Kuailv B2B & Restaurant SaaS',     basis:'operating' },
+    { id:'pixel',      shortZh:'骑手运力', shortEn:'Fulfillment', zh:'即时配送骑手网络与超脑',   en:'Rider Fulfillment Network',        basis:'attribution' },
+    { id:'tpu',        shortZh:'AI无人机', shortEn:'AI/Drones',   zh:'AI 大模型与无人机 / 无人车', en:'AI, Drones & Auto Delivery R&D', basis:'attribution' },
+    { id:'android',    shortZh:'神会员',   shortEn:'Membership',  zh:'美团神会员与跨品类协同',   en:'Shen Hui Yuan Membership',         basis:'attribution' },
+    { id:'devices',    shortZh:'资金治理', shortEn:'Treasury',    zh:'资金储备与同股不同权治理', en:'Treasury Liquidity & Governance',  basis:'hkex_direct' },
+  ];
+
+  const BASIS_LABELS = {
+    consolidated: { zh:'港交所合并口径 (IFRS)', en:'HKEX Consolidated IFRS' },
+    hkex_direct:  { zh:'港交所年季报分部直报口径', en:'HKEX Segment Direct' },
+    operating:    { zh:'核心经营与业务拆分估算口径', en:'Operating Segment Attribution' },
+    attribution:  { zh:'运力底座 / 研发 / 生态归因口径', en:'Fulfillment / R&D / Ecosystem' },
+  };
+
+  const BIZ_PROFILES = {
+    search: {
+      secRowId: 'rev_search',
+      fcfConv: 1.05,
+      gm:    [34.0,32.0,26.0,34.0,33.5,31.0,33.5,38.0,40.5,32.8],
+      om:    [-10.0,-6.0,-4.0,8.0,9.5,11.0,15.5,18.7,20.9,2.8],
+      nm:    [-12.0,-7.5,-5.5,6.5,8.0,9.2,13.0,16.0,18.2,1.5],
+      rdPct: [7.5, 7.0, 6.8, 6.2, 6.5, 6.8, 6.6, 6.2, 5.8, 6.5],
+      qGm:   [40.2,37.8,36.0,34.5,28.0,30.5,29.5,34.5,33.2],
+      qOm:   [21.0,19.7,21.0,6.3,-21.0,-15.8,-4.4,7.9,7.3],
+      qNm:   [18.2,16.8,18.0,5.0,-19.8,-14.8,-4.9,6.6,6.1],
+      diagGoodZh: [
+        '<strong>核心本地商业稳守基本盘</strong>：FY25 核心本地商业营收达 <strong>¥2,608.3 亿</strong>（+4.2% YoY），26Q3 单季反弹至 <strong>¥783.0 亿</strong>（+16.8% YoY），外卖 GTV 份额稳守 60% 以上。',
+        '<strong>26Q3 盈利 V 型修复确立</strong>：核心本地商业经营溢利由 25Q3 补贴战峰值亏损 -¥141.0 亿迅速修复至 26Q3 的 <strong>+¥57.0 亿</strong>（OPM 7.3%）。'
+      ],
+      diagWarnZh: [
+        '<strong>补贴退坡后的稳态 OPM 仍待验证</strong>：当前 7.3% 经营利润率距 FY24 峰值（20.9%）仍有差距，需持续跟踪客单价修复与行业补贴纪律。',
+        '<strong>骑手社保与合规成本刚性</strong>：全职及稳定兼职骑手社保试点扩面将对单均履约成本形成长期结构性考验。'
+      ],
+      diagGoodEn: [
+        '<strong>Core Local Commerce Resilience</strong>: FY25 CLC revenue hit <strong>¥260.8B</strong> (+4.2% YoY) and rebounded to <strong>¥78.3B</strong> (+16.8% YoY) in Q3 2026 while defending >60% food-delivery GTV share.',
+        '<strong>V-Shaped Operating Profit Recovery</strong>: CLC operating profit swung from -¥14.1B in Q3 2025 back to <strong>+¥5.7B</strong> (7.3% OPM) in Q3 2026.'
+      ],
+      diagWarnEn: [
+        '<strong>Steady-State Margin Runway</strong>: 7.3% Q3 2026 OPM remains well below FY24 peak (20.9%), requiring sustained AOV and subsidy discipline.',
+        '<strong>Rider Social Security Cost</strong>: Expanding social-insurance coverage adds structural per-order fulfillment cost.'
+      ]
+    },
+    youtube: {
+      annualRevM: [200,1000,2500,5200,9000,15500,22000,29000,35000,41000],
+      qRevM:      [8900,8600,8200,9800,10100,9900,9800,11200,12100],
+      qPriorM:    [6500,6300,6100,7200],
+      fcfConv: 0.95,
+      gm:    [22.0,23.5,25.0,27.0,28.5,30.0,31.5,33.5,35.0,34.2],
+      om:    [-18.0,-14.0,-10.0,-6.0,-3.0,-1.5,1.0,2.8,4.2,2.5],
+      nm:    [-20.0,-15.5,-11.5,-7.0,-4.0,-2.2,0.5,2.2,3.5,1.8],
+      rdPct: [6.0, 6.0, 6.0, 5.8, 5.8, 5.5, 5.5, 5.5, 5.2, 5.5],
+      diagGoodZh: [
+        '<strong>万物到家第二增长曲线</strong>：美团闪购 FY25 估算营收突破 <strong>¥410.0 亿</strong>，26Q3 单季攀升至 <strong>¥121.0 亿</strong>（+19.8% YoY），3C 数码、医药、美妆等高客单品类渗透率快速提升。',
+        '<strong>闪电仓网络密度壁垒</strong>：全国超 3 万座美团闪电仓复用外卖超脑运力，30 分钟履约时效显著拉开与传统货架电商差距。'
+      ],
+      diagWarnZh: [
+        '<strong>即时零售跨界竞争加剧</strong>：京东秒送、淘宝小时达及山姆前置仓在一二线高价值品类持续加大补贴与心智争夺。',
+        '<strong>高客单退换货与售后成本</strong>：非餐标品比例提升带来更高的客诉与逆向物流管理复杂度。'
+      ],
+      diagGoodEn: [
+        '<strong>Second Growth Engine in Instant Retail</strong>: Instashopping reached an estimated <strong>¥41.0B</strong> in FY25 and <strong>¥12.1B</strong> in Q3 2026 (+19.8% YoY), led by electronics, pharmacy, and beauty.',
+        '<strong>InstaMart Dark-Store Moat</strong>: 30,000+ partner dark stores leverage Meituan rider density for 30-minute delivery.'
+      ],
+      diagWarnEn: [
+        '<strong>Fierce Cross-Platform Competition</strong>: JD Now, Taobao Hourly, and Sam\'s Club dark stores compete aggressively in Tier-1/2 cities.',
+        '<strong>Higher Reverse-Logistics Complexity</strong>: Non-food SKUs carry higher return and after-sales servicing costs.'
+      ]
+    },
+    gemini: {
+      annualRevM: [3800,9500,15800,22300,21300,32500,31000,48000,58000,62000],
+      qRevM:      [16500,15200,14800,15500,16100,15400,15600,16900,18200],
+      qPriorM:    [13800,12600,12100,13200],
+      fcfConv: 1.12,
+      gm:    [80.0,82.0,84.0,86.0,85.0,86.5,85.5,86.0,85.0,84.0],
+      om:    [22.0,26.0,30.0,37.0,38.0,43.0,41.0,35.5,33.5,31.0],
+      nm:    [18.0,22.0,26.0,32.0,33.0,37.5,35.5,30.5,28.8,26.5],
+      rdPct: [4.5, 4.5, 4.2, 4.0, 4.0, 4.0, 4.0, 4.2, 4.5, 4.5],
+      diagGoodZh: [
+        '<strong>高毛利现金牛压舱石</strong>：到店酒旅 FY25 估算营收 <strong>¥620.0 亿</strong>、26Q3 达 <strong>¥182.0 亿</strong>（+13.0% YoY），轻资产平台模式维持 80%+ 毛利率与 30%+ 稳态营业利润率。',
+        '<strong>神会员打通外卖与到店流量闭环</strong>：通过“神券”权益将外卖高频刚需用户低成本导流至到店餐饮、休闲娱乐与中高端酒店。'
+      ],
+      diagWarnZh: [
+        '<strong>抖音本地生活常态化博弈</strong>：短视频内容种草持续分流部分核销型团购预算，倒逼美团维持特价团购与直播补贴投入。',
+        '<strong>消费分层压制部分餐饮客单</strong>：线下餐饮连锁化与性价比消费趋势下，商户广告投放意愿受宏观消费景气度影响。'
+      ],
+      diagGoodEn: [
+        '<strong>High-Margin Cash-Cow Anchor</strong>: In-Store, Hotel & Travel generated ~<strong>¥62.0B</strong> in FY25 and <strong>¥18.2B</strong> in Q3 2026 (+13.0% YoY) at >80% gross margin and >30% OPM.',
+        '<strong>Cross-Selling via Shen Hui Yuan</strong>: Unified membership funnels high-frequency delivery traffic into high-margin in-store & hotel bookings.'
+      ],
+      diagWarnEn: [
+        '<strong>Persistent Douyin Local-Life Rivalry</strong>: Short-video discovery keeps merchant take-rates and promotional subsidies under structural pressure.',
+        '<strong>Macro Consumption Sensitivity</strong>: Merchant ad spend tracks offline dining foot traffic and average check size.'
+      ]
+    },
+    cloud: {
+      secRowId: 'rev_cloud',
+      fcfConv: 0.70,
+      gm:    [15.0,16.0,12.0,14.0,13.5,11.0,14.5,17.0,19.5,21.0],
+      om:    [-42.0,-38.0,-48.0,-33.0,-39.0,-90.0,-48.0,-28.9,-8.3,-9.8],
+      nm:    [-45.0,-40.0,-50.0,-35.0,-41.0,-92.0,-49.5,-30.0,-9.2,-10.8],
+      rdPct: [10.0,10.0,10.0,9.5, 9.5, 9.0, 8.5, 8.0, 7.5, 7.5],
+      qGm:   [19.2,19.5,19.8,20.2,20.5,20.8,21.0,21.5,22.0],
+      qOm:   [-4.2,-9.5,-10.2,-7.1,-4.6,-16.3,-11.6,-5.3,-3.5],
+      qNm:   [-4.8,-10.2,-11.0,-7.8,-5.2,-17.0,-12.2,-5.8,-4.0],
+      diagGoodZh: [
+        '<strong>新业务首破千亿且亏损显著收窄</strong>：FY25 新业务营收大增 +19.1% 至 <strong>¥1,040.3 亿</strong>；26Q3 单季同比飙升 <strong>+32.9%</strong> 至 <strong>¥373.0 亿</strong>，经营亏损收窄至仅 <strong>-¥13.0 亿</strong>（OPM -3.5%）。',
+        '<strong>Keeta 海外扩张多点突破</strong>：香港市场于 25Q4 实现单均 UE 转正，中东（沙特利雅得/海湾多城）与巴西市场加速起量，打开海外长期天花板。'
+      ],
+      diagWarnZh: [
+        '<strong>海外新开城仍具阶段性亏损压力</strong>：沙特、巴西等新市场前期需要骑手招募、商户拓展与用户补贴，亏损节奏随开城速度波动。',
+        '<strong>跨境合规与本土巨头竞争</strong>：海外直面 Deliveroo、Talabat、iFood 等本土龙头及劳工法规差异。'
+      ],
+      diagGoodEn: [
+        '<strong>¥104B Scale with Rapid Loss Narrowing</strong>: New Initiatives topped <strong>¥104.0B</strong> in FY25 (+19.1%) and surged <strong>+32.9% YoY</strong> to <strong>¥37.3B</strong> in Q3 2026 while narrowing operating loss to <strong>-¥1.3B</strong> (-3.5% OPM).',
+        '<strong>Keeta Global Momentum</strong>: Hong Kong reached positive unit economics in Q4 2025, paving the way for Saudi Arabia and Brazil expansion.'
+      ],
+      diagWarnEn: [
+        '<strong>International Launch Investment</strong>: Opening Middle East and Latin America cities requires upfront rider, merchant, and consumer subsidies.',
+        '<strong>Local Incumbents & Regulation</strong>: Competes directly with Talabat, HungerStation, and iFood under diverse labor frameworks.'
+      ]
+    },
+    datacenter: {
+      annualRevM: [0,0,500,2500,6000,12500,19000,24500,32000,41500],
+      qRevM:      [6900,7400,7900,9200,10100,10600,10400,12500,14200],
+      qPriorM:    [5200,5600,6000,6800],
+      fcfConv: 0.75,
+      gm:    [0.0,0.0,16.0,18.0,20.0,21.5,23.5,25.5,27.0,28.2],
+      om:    [0.0,0.0,-32.0,-24.0,-18.0,-14.0,-9.5,-5.5,-2.0,-0.8],
+      nm:    [0.0,0.0,-34.0,-25.5,-19.0,-15.0,-10.5,-6.2,-2.6,-1.2],
+      rdPct: [0.0,0.0,5.0, 4.8, 4.5, 4.5, 4.2, 4.0, 3.8, 3.8],
+      diagGoodZh: [
+        '<strong>自营前置仓高速扩城</strong>：小象超市 FY25 估算营收达 <strong>¥415.0 亿</strong>（+29.7% YoY），26Q3 覆盖城市已扩至 <strong>58 城</strong>，单季营收冲至 <strong>¥142.0 亿</strong>（+40.6% YoY）。',
+        '<strong>自有品牌与冷链效率改善毛利</strong>：生鲜直采与自有品牌占比持续提升，成熟一线城市单仓 UE 稳步逼近盈亏平衡线。'
+      ],
+      diagWarnZh: [
+        '<strong>重资产前置仓 CapEx 与损耗管理</strong>：生鲜高周转、高损耗特性对选址密度、库存预测与冷链履约提出极高运营门槛。',
+        '<strong>盒马/山姆/叮咚正面交锋</strong>：在一二线核心社区面临强供应链零售商的品质与价格双重竞争。'
+      ],
+      diagGoodEn: [
+        '<strong>Rapid Self-Operated Grocery Expansion</strong>: Xiaoxiang reached ~<strong>¥41.5B</strong> in FY25 (+29.7% YoY) and expanded to <strong>58 cities</strong> by Q3 2026 (<strong>¥14.2B</strong> Q3 revenue, +40.6% YoY).',
+        '<strong>Improving Warehouse UE</strong>: Direct sourcing and private-label penetration steadily lift gross margin toward breakeven.'
+      ],
+      diagWarnEn: [
+        '<strong>Heavy CapEx & Perishable Shrinkage</strong>: Cold-chain dark stores require tight inventory forecasting and high order density.',
+        '<strong>Intense Grocery Rivalry</strong>: Faces Freshippo, Sam\'s Club, and Dingdong in prime urban residential zones.'
+      ]
+    },
+    waymo: {
+      annualRevM: [500,1500,4200,8800,13500,20000,26500,31000,35500,38200],
+      qRevM:      [8600,8200,8000,9100,9400,9600,9200,10800,11400],
+      qPriorM:    [7600,7400,7100,8000],
+      fcfConv: 0.85,
+      gm:    [9.0,10.0,11.0,12.0,13.0,14.0,15.5,16.5,17.5,18.0],
+      om:    [-18.0,-15.0,-12.0,-9.0,-7.0,-5.0,-2.5,-0.8,0.6,1.2],
+      nm:    [-19.0,-16.0,-13.0,-9.8,-7.8,-5.6,-3.0,-1.2,0.3,0.9],
+      rdPct: [3.5, 3.5, 3.2, 3.0, 3.0, 2.8, 2.8, 2.6, 2.5, 2.5],
+      diagGoodZh: [
+        '<strong>餐饮供应链 B2B 深度绑定</strong>：快驴进货与美团收银 SaaS FY25 估算规模达 <strong>¥382.0 亿</strong>，26Q3 稳增至 <strong>¥114.0 亿</strong>（+21.3% YoY），已跨过盈亏平衡线。',
+        '<strong>商户留存与生态护城河</strong>：通过食材集采 + 门店 ERP/收银系统深度嵌入餐饮商户日常经营，显著提升外卖与到店双端粘性。'
+      ],
+      diagWarnZh: [
+        '<strong>B2B 食材流通天然低毛利</strong>：标准冻品与生鲜流通毛利率天花板受限，利润释放高度依赖仓配周转率与规模集采议价。',
+        '<strong>中小餐饮闭店率波动</strong>：下游中小餐饮门店抗风险能力偏弱，对账期管理与复购稳定性提出挑战。'
+      ],
+      diagGoodEn: [
+        '<strong>Deep B2B Restaurant Integration</strong>: Kuailv & SaaS reached ~<strong>¥38.2B</strong> in FY25 and <strong>¥11.4B</strong> in Q3 2026 (+21.3% YoY), crossing into modest operating profitability.',
+        '<strong>Merchant Lock-In</strong>: Combining ingredient procurement with POS/ERP software strengthens merchant retention across delivery and in-store.'
+      ],
+      diagWarnEn: [
+        '<strong>Structurally Thin B2B Margins</strong>: Food distribution carries naturally low gross margins, relying on scale and logistics turnover.',
+        '<strong>SMB Restaurant Churn</strong>: Independent restaurant turnover impacts order stability and receivables risk.'
+      ]
+    },
+    pixel: {
+      annualRevM: [5000,12500,23000,35000,44000,68000,82000,108000,138000,149000],
+      qRevM:      [42100,39800,39200,40500,42200,40100,39800,44500,48200],
+      qPriorM:    [35000,34000,33500,36500],
+      fcfConv: 0.90,
+      gm:    [18.0,19.0,17.5,20.5,21.0,19.5,21.5,24.0,26.0,22.0],
+      om:    [-4.0,-2.0,-1.5,3.5,4.2,3.0,5.5,7.2,8.5,2.5],
+      nm:    [-5.0,-3.0,-2.5,2.8,3.4,2.2,4.5,6.0,7.2,1.8],
+      rdPct: [4.0, 4.0, 3.8, 3.8, 3.8, 3.6, 3.5, 3.5, 3.4, 3.6],
+      diagGoodZh: [
+        '<strong>分钟级超脑调度物理护城河</strong>：覆盖全国 700 万+ 活跃骑手运力网络，FY25 履约归因规模达 <strong>¥1,490.0 亿</strong>，26Q3 达 <strong>¥482.0 亿</strong>（+14.2% YoY），高订单密度持续摊薄单均配送成本。',
+        '<strong>多品类复用摊薄峰谷波动</strong>：外卖午晚高峰 + 闪购/医药/夜宵平峰组合调度，大幅提升骑手人效与全时段履约利用率。'
+      ],
+      diagWarnZh: [
+        '<strong>用工合规与社保成本上行</strong>：骑手劳动权益保障、工伤保险与社保试点扩面将持续考验单均履约经济模型。',
+        '<strong>极端天气与旺季运力弹性成本</strong>：夏冬极端天气下需额外发放冲单补贴以维持 30 分钟准时率。'
+      ],
+      diagGoodEn: [
+        '<strong>Super-Brain Fulfillment Moat</strong>: 7M+ active riders power an estimated <strong>¥149.0B</strong> FY25 fulfillment ecosystem (<strong>¥48.2B</strong> in Q3 2026, +14.2% YoY), using density to compress per-order cost.',
+        '<strong>Multi-Category Load Balancing</strong>: Blending meal peaks with off-peak Instashopping and pharmacy orders boosts rider utilization.'
+      ],
+      diagWarnEn: [
+        '<strong>Labor Compliance & Social Insurance</strong>: Expanding rider benefits structurally lifts unit delivery expenses.',
+        '<strong>Seasonal Incentive Spikes</strong>: Extreme weather and peak holidays require dynamic surge incentives.'
+      ]
+    },
+    tpu: {
+      secRowId: 'rd',
+      customMetricZh: 'AI 与前沿研发投入',
+      customMetricEn: 'AI & Frontier R&D Investment',
+      fcfConv: 0.0,
+      gm:    [32.0,36.0,23.2,33.1,29.7,23.7,28.1,35.1,38.4,30.4],
+      om:    [-45.4,-11.2,-14.5,2.7,3.8,-14.5,-3.0,4.8,10.9,-4.7],
+      nm:    [-44.6,-56.0,-177.1,2.3,4.1,-13.1,-3.0,5.0,10.6,-6.4],
+      rdPct: [100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0],
+      qGm:   [39.3,36.5,33.6,32.4,26.4,29.8,28.4,33.5,30.8],
+      qOm:   [14.6,7.6,12.2,0.2,-20.8,-17.5,-7.1,2.6,2.4],
+      qNm:   [13.7,7.0,11.6,0.4,-19.6,-16.4,-7.5,2.1,1.8],
+      diagGoodZh: [
+        '<strong>AI 超级应用与研发重投</strong>：FY25 研发费用同比大增 <strong>+23.5%</strong> 至 <strong>¥260.0 亿</strong>，26Q3 单季投入 <strong>¥77.0 亿</strong>（+11.3% YoY），CatPaw 工具已实现近 60% 新代码 AI 生成。',
+        '<strong>物理世界低空与无人配送领先</strong>：美团无人机累计开通 <strong>70 条</strong>商业航线、完成超 <strong>78 万单</strong>低空配送，并同步推进深圳、迪拜与沙特低空商用落地。'
+      ],
+      diagWarnZh: [
+        '<strong>短期费用率高企压制表观净利</strong>：研发费用率维持在 6.7%–7.1% 高位，AI 算力采购与大模型训练短期难以直接体现为独立营收。',
+        '<strong>低空空域监管与商业化规模周期</strong>：无人机与无人车全面替代人工骑手仍受制于城市空域审批、硬件折旧与极端气候限制。'
+      ],
+      diagGoodEn: [
+        '<strong>Heavy AI & Robotics R&D Commitment</strong>: FY25 R&D jumped <strong>+23.5%</strong> to <strong>¥26.0B</strong> and reached <strong>¥7.7B</strong> in Q3 2026 (+11.3% YoY); CatPaw AI now generates ~60% of new code.',
+        '<strong>Physical-World Drone Leadership</strong>: 70 commercial drone routes and >780k completed orders across Shenzhen, Dubai, and Saudi pilots.'
+      ],
+      diagWarnEn: [
+        '<strong>Near-Term Margin Drag</strong>: R&D intensity (~6.7%–7.1% of sales) and AI compute spend weigh on near-term IFRS earnings.',
+        '<strong>Airspace & Scaling Horizon</strong>: Regulatory airspace approvals and hardware depreciation pace mass commercial rollout.'
+      ]
+    },
+    android: {
+      annualRevM: [0,0,1200,4500,9000,15000,22000,31000,42000,51000],
+      qRevM:      [11400,10900,11200,12000,12800,12500,12900,14500,16200],
+      qPriorM:    [9100,8800,9000,9600],
+      fcfConv: 1.08,
+      gm:    [0.0,0.0,62.0,64.0,66.0,68.0,70.0,72.0,74.0,73.0],
+      om:    [0.0,0.0,15.0,18.0,21.0,23.5,25.5,28.0,30.0,27.5],
+      nm:    [0.0,0.0,12.5,15.0,17.8,19.8,21.5,24.0,25.8,23.2],
+      rdPct: [0.0,0.0,5.0, 5.0, 4.8, 4.8, 4.5, 4.5, 4.5, 4.5],
+      diagGoodZh: [
+        '<strong>跨品类会员复利飞轮</strong>：神会员生态归因营收 FY25 达 <strong>¥510.0 亿</strong>，26Q3 增至 <strong>¥162.0 亿</strong>（+26.6% YoY），将外卖、闪购、到店与酒旅打包为统一权益池。',
+        '<strong>显著拉升用户年交易频次</strong>：神会员用户的跨品类转化率与年度留存率远超非会员，有效对冲竞品单点补贴冲击。'
+      ],
+      diagWarnZh: [
+        '<strong>券包膨胀成本需精细化平衡</strong>：神券膨胀补贴在短期内拉低部分订单货币化率，需要商户联合出资机制持续优化。',
+        '<strong>低频高客单品类渗透仍在爬坡</strong>：酒旅与丽人医美等低频场景的会员心智仍需长期运营培育。'
+      ],
+      diagGoodEn: [
+        '<strong>Cross-Category Membership Flywheel</strong>: Shen Hui Yuan ecosystem attribution reached ~<strong>¥51.0B</strong> in FY25 and <strong>¥16.2B</strong> in Q3 2026 (+26.6% YoY), unifying delivery, retail, in-store, and travel.',
+        '<strong>Higher Annual Order Frequency</strong>: Members exhibit markedly higher multi-category retention, buffering single-vertical subsidy attacks.'
+      ],
+      diagWarnEn: [
+        '<strong>Coupon-Subsidy Dilution</strong>: Voucher upgrades temporarily pressure take-rates unless co-funded effectively by merchants.',
+        '<strong>Low-Frequency Vertical Penetration</strong>: Expanding membership mindshare into high-ticket hotel and lifestyle categories takes time.'
+      ]
+    },
+    devices: {
+      secRowId: 'cash_total',
+      customMetricZh: '现金及短期理财储备',
+      customMetricEn: 'Cash & Short-Term Investments',
+      fcfConv: 1.0,
+      gm:    [32.0,36.0,23.2,33.1,29.7,23.7,28.1,35.1,38.4,30.4],
+      om:    [-45.4,-11.2,-14.5,2.7,3.8,-14.5,-3.0,4.8,10.9,-4.7],
+      nm:    [-44.6,-56.0,-177.1,2.3,4.1,-13.1,-3.0,5.0,10.6,-6.4],
+      rdPct: [7.0, 7.0, 7.0, 7.0, 7.0, 7.0, 7.0, 7.0, 7.0, 7.1],
+      qGm:   [39.3,36.5,33.6,32.4,26.4,29.8,28.4,33.5,30.8],
+      qOm:   [14.6,7.6,12.2,0.2,-20.8,-17.5,-7.1,2.6,2.4],
+      qNm:   [13.7,7.0,11.6,0.4,-19.6,-16.4,-7.5,2.1,1.8],
+      diagGoodZh: [
+        '<strong>千亿级现金堡垒护航逆周期</strong>：FY25 末现金及短期理财达 <strong>¥1,668.3 亿</strong>（净现金 ¥801.7 亿），26Q3 仍稳守 <strong>¥1,575.0 亿</strong>（净现金 ¥764.0 亿），提供极强抗风险缓冲。',
+        '<strong>同股不同权稳定长期战略执行</strong>：王兴通过 A 类超级投票权稳固公司长期战略定力，FY24–FY25 累计回购股票超 <strong>¥324 亿</strong>回馈股东。'
+      ],
+      diagWarnZh: [
+        '<strong>总债务随票据发行有所抬升</strong>：总债务由 FY23 的 ¥606 亿增至 FY25 的 <strong>¥866.6 亿</strong>（26Q3 回落至 ¥811.0 亿），需关注海外发债利率与到期再融资安排。',
+        '<strong>现金分红尚未启动</strong>：公司目前以研发投入、海外扩张与择机回购为主，尚未建立常态化现金派息政策。'
+      ],
+      diagGoodEn: [
+        '<strong>¥157.5B–¥166.8B Liquidity Fortress</strong>: Cash & short-term investments stood at <strong>¥166.8B</strong> at end-FY25 (¥80.2B net cash) and <strong>¥157.5B</strong> in Q3 2026 (¥76.4B net cash).',
+        '<strong>WVR Stability & Buybacks</strong>: Dual-class governance supports long-horizon execution alongside ><strong>¥32.4B</strong> in FY24–FY25 share repurchases.'
+      ],
+      diagWarnEn: [
+        '<strong>Rising Debt Stack</strong>: Total debt rose from ¥60.6B (FY23) to <strong>¥86.7B</strong> (FY25, easing to ¥81.1B in Q3 2026), warranting refinancing discipline.',
+        '<strong>No Regular Cash Dividend Yet</strong>: Capital allocation prioritizes AI R&D, Keeta global expansion, and opportunistic buybacks.'
+      ]
+    }
+  };
+
+  function getBizSvgIcon(bizId) {
+    if (bizId === 'all') return ALL_BIZ_SVG;
+    return BIZ_SVG_ICONS[bizId] || ALL_BIZ_SVG;
+  }
+
+  function buildBizDataset(bizId, period) {
+    if (bizId === 'all') return DATASETS[period];
+    const prof = BIZ_PROFILES[bizId];
+    const baseDs = DATASETS[period];
+    const isAnn = period === 'annual';
+    const totRevRow = baseDs.map.rev;
+
+    let revV = [];
+    let revPrior = isAnn ? null : [];
+
+    if (prof.secRowId && baseDs.map[prof.secRowId]) {
+      const secRow = baseDs.map[prof.secRowId];
+      revV = secRow.v.slice();
+      if (isAnn) revPrior = secRow.prior15 !== undefined ? secRow.prior15 : null;
+      else revPrior = secRow.prior ? secRow.prior.slice() : null;
+    } else if (isAnn) {
+      revV = prof.annualRevM.slice();
+      revPrior = null;
+    } else {
+      revV = prof.qRevM.slice();
+      revPrior = prof.qPriorM ? prof.qPriorM.slice() : null;
+    }
+
+    function expandRate(arr10, qOverride) {
+      if (isAnn) return arr10.slice();
+      if (qOverride) return qOverride.slice();
+      const qMap = [8, 8, 9, 9, 9, 9, 9, 9, 9];
+      const qWave = [0.3, -0.2, 0.2, -0.3, -0.4, -0.2, 0.0, 0.4, 0.6];
+      return qMap.map((yi, qi) => +(arr10[yi] + qWave[qi]).toFixed(2));
+    }
+    function expandPriorRate(arr10) {
+      if (isAnn) return null;
+      const pMap = [7, 7, 8, 8];
+      const pWave = [0.2, -0.2, 0.1, -0.1];
+      return pMap.map((yi, qi) => +(arr10[yi] + pWave[qi]).toFixed(2));
+    }
+
+    const gmArr = expandRate(prof.gm, prof.qGm);
+    const omArr = expandRate(prof.om, prof.qOm);
+    const nmArr = expandRate(prof.nm, prof.qNm);
+    const rdPctArr = expandRate(prof.rdPct);
+
+    const gmPrior = expandPriorRate(prof.gm);
+    const omPrior = expandPriorRate(prof.om);
+    const nmPrior = expandPriorRate(prof.nm);
+    const rdPctPrior = expandPriorRate(prof.rdPct);
+
+    const gpV = revV.map((r, i) => Math.round(r * gmArr[i] / 100));
+    const corV = revV.map((r, i) => r - gpV[i]);
+    const opincV = revV.map((r, i) => Math.round(r * omArr[i] / 100));
+    const opexV = gpV.map((g, i) => Math.max(0, g - opincV[i]));
+    const rdV = revV.map((r, i) => Math.round(r * rdPctArr[i] / 100));
+    const sgaV = opexV.map((o, i) => Math.max(0, o - rdV[i]));
+    const niV = revV.map((r, i) => Math.round(r * nmArr[i] / 100));
+    const fcfV = niV.map(n => Math.round(n * prof.fcfConv));
+    const shareV = revV.map((r, i) => totRevRow.v[i] ? +(r / totRevRow.v[i] * 100).toFixed(2) : 0);
+
+    function calcPrior(fn) {
+      if (isAnn || !revPrior) return null;
+      return revPrior.map((r, i) => (r === null || r === undefined) ? null : fn(r, i));
+    }
+    const gpP = calcPrior((r, i) => Math.round(r * gmPrior[i] / 100));
+    const corP = calcPrior((r, i) => r - gpP[i]);
+    const opincP = calcPrior((r, i) => Math.round(r * omPrior[i] / 100));
+    const opexP = calcPrior((r, i) => Math.max(0, gpP[i] - opincP[i]));
+    const rdP = calcPrior((r, i) => Math.round(r * rdPctPrior[i] / 100));
+    const sgaP = calcPrior((r, i) => Math.max(0, opexP[i] - rdP[i]));
+    const niP = calcPrior((r, i) => Math.round(r * nmPrior[i] / 100));
+    const fcfP = calcPrior((r, i) => Math.round(niP[i] * prof.fcfConv));
+    const shareP = (!isAnn && revPrior && totRevRow.prior)
+      ? revPrior.map((r, i) => (r !== null && totRevRow.prior[i]) ? +(r / totRevRow.prior[i] * 100).toFixed(2) : null)
+      : null;
+
+    const bizMeta = BIZ_CATALOG.find(b => b.id === bizId);
+    const revLblZh = prof.customMetricZh || `${bizMeta.shortZh} 业务营收`;
+    const revLblEn = prof.customMetricEn || `${bizMeta.shortEn} Revenue`;
+    const shareLblZh = bizId === 'devices' ? '现金储备占总营收比 (%)' : bizId === 'tpu' ? '研发费用占总营收比 (%)' : '占美团总营收比重 (%)';
+    const shareLblEn = bizId === 'devices' ? 'Cash Reserve / Total Rev (%)' : bizId === 'tpu' ? 'R&D % of Total Revenue' : 'Share of Meituan Total Revenue (%)';
+
+    const rows = [
+      { id:'rev',   cat:'income',   major:true,  unit:'rmb', zh:revLblZh, en:revLblEn, v:revV, prior:isAnn?null:revPrior, prior15:isAnn?revPrior:null },
+      { id:'cor',   cat:'income',   major:false, child:true, unit:'rmb', zh:'估算营业成本', en:'Est. Cost of Revenues', v:corV, prior:corP, prior15:null },
+      { id:'gp',    cat:'income',   major:true,  unit:'rmb', zh:'估算毛利润', en:'Est. Gross Profit', v:gpV, prior:gpP, prior15:null },
+      { id:'opex',  cat:'income',   major:false, child:true, unit:'rmb', zh:'分摊总运营费用', en:'Allocated Operating Expenses', v:opexV, prior:opexP, prior15:null },
+      { id:'rd',    cat:'income',   major:true,  unit:'rmb', zh:'分摊研发费用（R&D）', en:'Allocated R&D Expense', v:rdV, prior:rdP, prior15:null },
+      { id:'sga',   cat:'income',   major:false, child:true, unit:'rmb', zh:'分摊销售与管理费用', en:'Allocated SG&A Expense', v:sgaV, prior:sgaP, prior15:null },
+      { id:'opinc', cat:'income',   major:true,  unit:'rmb', zh:'估算经营溢利 / (亏损)', en:'Est. Operating Profit (Loss)', v:opincV, prior:opincP, prior15:null },
+      { id:'ni',    cat:'income',   major:true,  unit:'rmb', zh:'估算业务净利润 / (亏损)', en:'Est. Segment Net Profit', v:niV, prior:niP, prior15:null },
+      { id:'rev_share', cat:'segment', major:true, unit:'pct', zh:shareLblZh, en:shareLblEn, v:shareV, prior:shareP, prior15:null },
+      { id:'fcf',   cat:'cashflow', major:true,  unit:'rmb', zh:'估算自由现金流贡献（FCF）', en:'Est. FCF Contribution', v:fcfV, prior:fcfP, prior15:null },
+      { id:'gm_pct', cat:'ratio',   major:true,  unit:'pct', zh:'估算毛利率 (%)', en:'Est. Gross Margin (%)', v:gmArr, prior:gmPrior, prior15:null },
+      { id:'om_pct', cat:'ratio',   major:true,  unit:'pct', zh:'估算经营利润率 (%)', en:'Est. Operating Margin (%)', v:omArr, prior:omPrior, prior15:null },
+      { id:'nm_pct', cat:'ratio',   major:true,  unit:'pct', zh:'估算净利率 (%)', en:'Est. Net Margin (%)', v:nmArr, prior:nmPrior, prior15:null },
+      { id:'rd_pct', cat:'ratio',   major:false, unit:'pct', zh:'估算研发费用率 (%)', en:'Est. R&D % of Sales', v:rdPctArr, prior:rdPctPrior, prior15:null },
+    ];
+
+    rows.forEach(row => {
+      row.yoy = row.v.map((cur, i) => {
+        const prev = isAnn
+          ? (i === 0 ? row.prior15 : row.v[i - 1])
+          : (i < 4 ? (row.prior ? row.prior[i] : null) : row.v[i - 4]);
+        if (prev === null || prev === undefined || prev === 0 || cur === null) return null;
+        if (row.unit === 'pct' || row.unit === 'ratio') return +(cur - prev).toFixed(2);
+        return +(((cur - prev) / Math.abs(prev)) * 100).toFixed(2);
+      });
+    });
+
+    return {
+      periods: baseDs.periods,
+      rows,
+      map: Object.fromEntries(rows.map(r => [r.id, r])),
+      presets: [
+        { key:'rev',     ids:['rev'],                      zh:`${bizMeta.shortZh} 规模与增长`,   en:`${bizMeta.shortEn} Scale & YoY` },
+        { key:'profit',  ids:['rev','gp','opinc'],         zh:'规模 vs 毛利润 vs 经营溢利',        en:'Scale vs Gross Profit vs OpInc' },
+        { key:'margins', ids:['gm_pct','om_pct','nm_pct'], zh:'毛利率 vs 经营利润率 vs 净利率',    en:'Gross / Op / Net Margins' },
+        { key:'share',   ids:['rev_share'],                zh:'占美团总营收比重趋势',              en:'Share of Meituan Revenue' },
+        { key:'rd_fcf',  ids:['rd','fcf'],                 zh:'研发分摊 vs 自由现金流贡献',        en:'R&D Allocation vs FCF' },
+      ],
+    };
+  }
+
+  const BIZ_DATASETS_CACHE = {};
+  function getBizDataset(bizId, period) {
+    if (bizId === 'all') return DATASETS[period];
+    const key = bizId + ':' + period;
+    if (!BIZ_DATASETS_CACHE[key]) BIZ_DATASETS_CACHE[key] = buildBizDataset(bizId, period);
+    return BIZ_DATASETS_CACHE[key];
+  }
+
   const CAT_LABELS = {
     income:   { zh:'利润表',     en:'Income Statement' },
     segment:  { zh:'分部营收',   en:'Segments' },
@@ -19290,6 +19912,7 @@ document.addEventListener('keydown', (e) => {
 
   const state = {
     period: 'annual', // 'annual' (10Y FY16-FY25) | 'quarterly' (9Q 2024/Q3-2026/Q3)
+    biz: 'all',       // 'all' | 'search' | 'youtube' | 'gemini' | 'cloud' | 'datacenter' | 'waymo' | 'pixel' | 'tpu' | 'android' | 'devices'
     selected: ['rev'],
     hidden: {},
     mode: 'combo',
@@ -19304,7 +19927,7 @@ document.addEventListener('keydown', (e) => {
     activePreset: 'rev',
   };
 
-  function ds() { return DATASETS[state.period]; }
+  function ds() { return getBizDataset(state.biz, state.period); }
   function isEn() { return (document.documentElement.lang || '').toLowerCase().startsWith('en'); }
   function isDark() {
     const t = document.documentElement.getAttribute('data-theme') || document.documentElement.getAttribute('data-inspira-theme');
@@ -19376,6 +19999,92 @@ document.addEventListener('keydown', (e) => {
     const k2 = document.getElementById('gq-kpi-margin');
     const k3 = document.getElementById('gq-kpi-sga');
     const k4 = document.getElementById('gq-kpi-debt');
+
+    if (state.biz !== 'all') {
+      const bizMeta = BIZ_CATALOG.find(b => b.id === state.biz) || BIZ_CATALOG[0];
+      const prof = BIZ_PROFILES[state.biz];
+      const rRev = cur.map.rev, rGp = cur.map.gp, rOp = cur.map.opinc, rNi = cur.map.ni, rFcf = cur.map.fcf;
+      const rGm = cur.map.gm_pct, rOm = cur.map.om_pct, rNm = cur.map.nm_pct;
+      const rShare = cur.map.rev_share, rRd = cur.map.rd, rRdPct = cur.map.rd_pct;
+      const pTag = isAnn ? 'FY25' : cur.periods[lastIdx];
+
+      if (k1) k1.setAttribute('data-gq-kpi', 'rev');
+      if (k2) k2.setAttribute('data-gq-kpi', 'gp');
+      if (k3) k3.setAttribute('data-gq-kpi', 'opinc');
+      if (k4) k4.setAttribute('data-gq-kpi', 'rev_share');
+
+      // Card 1: Business Revenue / Core Metric
+      const revYoy = rRev.yoy[lastIdx];
+      const c1LblZh = prof.customMetricZh ? `${pTag} ${prof.customMetricZh}` : `${pTag} ${bizMeta.shortZh} 营收`;
+      const c1LblEn = prof.customMetricEn ? `${pTag} ${prof.customMetricEn}` : `${pTag} ${bizMeta.shortEn} Revenue`;
+      if (k1) k1.querySelector('.gq-kpi-label').textContent = en ? c1LblEn : c1LblZh;
+      const b1 = document.getElementById('gq-kpi-rev-badge');
+      if (b1) {
+        b1.className = 'gq-kpi-badge ' + (revYoy === null ? 'warn' : (revYoy >= 0 ? 'pos' : 'neg'));
+        b1.textContent = 'YoY ' + fmtYoy(revYoy, 'rmb');
+      }
+      setText('gq-kpi-rev-val', fmtVal(rRev.v[lastIdx], 'rmb', false));
+      if (isAnn) {
+        const cum10 = rRev.v.reduce((a, b) => a + (b || 0), 0);
+        const firstPosIdx = rRev.v.findIndex(v => v > 0);
+        const spanY = (firstPosIdx >= 0 && lastIdx > firstPosIdx) ? (lastIdx - firstPosIdx) : 0;
+        const cagrStr = spanY > 0 ? (((Math.pow(rRev.v[lastIdx] / rRev.v[firstPosIdx], 1 / spanY) - 1) * 100).toFixed(1) + '%') : '—';
+        const spanLbl = spanY === 9 ? (en ? '10Y CAGR' : '十年 CAGR') : (en ? `${spanY}Y CAGR` : `${spanY}年 CAGR`);
+        setText('gq-kpi-rev-sub', en
+          ? `${spanLbl} ${cagrStr.startsWith('-') ? '' : '+'}${cagrStr} · Cum. ${fmtVal(cum10, 'rmb', true)} · Mix ${rShare.v[lastIdx].toFixed(2)}%`
+          : `${spanLbl} ${cagrStr.startsWith('-') ? '' : '+'}${cagrStr} · 累计 ${fmtVal(cum10, 'rmb', true)} · 占比 ${rShare.v[lastIdx].toFixed(2)}%`);
+      } else {
+        const ttm = rRev.v.slice(-4).reduce((a, b) => a + (b || 0), 0);
+        const prevQ = rRev.v[lastIdx - 1];
+        const qoq = prevQ ? ((rRev.v[lastIdx] - prevQ) / Math.abs(prevQ) * 100) : null;
+        const qoqStr = qoq === null ? '—' : ((qoq >= 0 ? '+' : '') + qoq.toFixed(2) + '%');
+        setText('gq-kpi-rev-sub', en
+          ? `${pTag} · QoQ ${qoqStr} · TTM ${fmtVal(ttm, 'rmb', true)}`
+          : `${pTag} · 环比 ${qoqStr} · TTM ${fmtVal(ttm, 'rmb', true)}`);
+      }
+
+      // Card 2: Estimated Gross Profit & Margin
+      const gpYoy = rGp.yoy[lastIdx];
+      if (k2) k2.querySelector('.gq-kpi-label').textContent = en ? `${pTag} Est. Gross Profit` : `${pTag} 估算毛利润`;
+      const b2 = document.getElementById('gq-kpi-margin-badge');
+      if (b2) {
+        b2.className = 'gq-kpi-badge ' + (gpYoy === null ? 'warn' : (gpYoy >= 0 ? 'pos' : 'neg'));
+        b2.textContent = 'YoY ' + fmtYoy(gpYoy, 'rmb');
+      }
+      setText('gq-kpi-margin-val', fmtVal(rGp.v[lastIdx], 'rmb', false));
+      setText('gq-kpi-margin-sub', en
+        ? `Est. GM ${rGm.v[lastIdx].toFixed(2)}% (${fmtYoy(rGm.yoy[lastIdx], 'pct')}) · Op Margin ${rOm.v[lastIdx].toFixed(2)}%`
+        : `估算毛利率 ${rGm.v[lastIdx].toFixed(2)}% (${fmtYoy(rGm.yoy[lastIdx], 'pct')}) · 经营利润率 ${rOm.v[lastIdx].toFixed(2)}%`);
+
+      // Card 3: Estimated Operating Profit & Net Profit
+      const opYoy = rOp.yoy[lastIdx];
+      if (k3) k3.querySelector('.gq-kpi-label').textContent = en ? `${pTag} Est. Operating Profit` : `${pTag} 估算经营溢利`;
+      const b3 = document.getElementById('gq-kpi-sga-badge');
+      if (b3) {
+        b3.className = 'gq-kpi-badge ' + (opYoy === null ? 'warn' : (opYoy >= 0 ? 'pos' : 'neg'));
+        b3.textContent = 'YoY ' + fmtYoy(opYoy, 'rmb');
+      }
+      setText('gq-kpi-sga-val', fmtVal(rOp.v[lastIdx], 'rmb', false));
+      setText('gq-kpi-sga-sub', en
+        ? `Est. Net Profit ${fmtVal(rNi.v[lastIdx], 'rmb', true)} (${rNm.v[lastIdx].toFixed(2)}%) · FCF ${fmtVal(rFcf.v[lastIdx], 'rmb', true)}`
+        : `估算净利 ${fmtVal(rNi.v[lastIdx], 'rmb', true)}（${rNm.v[lastIdx].toFixed(2)}%）· FCF ${fmtVal(rFcf.v[lastIdx], 'rmb', true)}`);
+
+      // Card 4: Share of Meituan Total Revenue & R&D
+      const shYoy = rShare.yoy[lastIdx];
+      const c4LblZh = state.biz === 'devices' ? `${pTag} 现金储备 / 总营收` : state.biz === 'tpu' ? `${pTag} 研发费用率` : `${pTag} 占美团总营收比重`;
+      const c4LblEn = state.biz === 'devices' ? `${pTag} Cash / Total Rev` : state.biz === 'tpu' ? `${pTag} R&D % of Sales` : `${pTag} Share of Meituan Rev`;
+      if (k4) k4.querySelector('.gq-kpi-label').textContent = en ? c4LblEn : c4LblZh;
+      const b4 = document.getElementById('gq-kpi-debt-badge');
+      if (b4) {
+        b4.className = 'gq-kpi-badge ' + (shYoy === null ? 'warn' : (shYoy >= 0 ? 'pos' : 'neg'));
+        b4.textContent = 'YoY ' + fmtYoy(shYoy, 'pct');
+      }
+      setText('gq-kpi-debt-val', rShare.v[lastIdx].toFixed(2) + '%');
+      setText('gq-kpi-debt-sub', en
+        ? `Est. R&D ${fmtVal(rRd.v[lastIdx], 'rmb', true)} (${rRdPct.v[lastIdx].toFixed(1)}% of line)`
+        : `分摊研发 ${fmtVal(rRd.v[lastIdx], 'rmb', true)}（占本线 ${rRdPct.v[lastIdx].toFixed(1)}%）`);
+      return;
+    }
 
     if (isAnn) {
       const rRev = cur.map.rev, rNi = cur.map.ni, rFcf = cur.map.fcf, rCash = cur.map.cash_total;
@@ -19479,6 +20188,20 @@ document.addEventListener('keydown', (e) => {
     const en = isEn();
     const goodUl = document.getElementById('gq-diag-good-ul');
     const warnUl = document.getElementById('gq-diag-warn-ul');
+    if (state.biz !== 'all') {
+      const cat = BIZ_CATALOG.find(b => b.id === state.biz);
+      const prof = BIZ_PROFILES[state.biz];
+      const bizLabel = en ? cat.en : cat.zh;
+      const basisObj = BASIS_LABELS[cat.basis] || BASIS_LABELS.consolidated;
+      setText('gq-ch3-kicker', `CHAPTER 03 · ${cat.shortEn.toUpperCase()} BUSINESS DIAGNOSTIC`);
+      setText('gq-ch3-title', en ? `${bizLabel} — Strengths & Watchlist` : `${bizLabel} · 核心驱动与观察项双维诊断`);
+      setText('gq-ch3-sub', en ? `Isolated business-line view (${basisObj.en})` : `当前为「${cat.shortZh}」独立业务诊断视图 · ${basisObj.zh}`);
+      setText('gq-diag-good-h', en ? `Core Strengths · ${cat.shortEn}` : `结构性优势 · ${cat.shortZh}`);
+      setText('gq-diag-warn-h', en ? `Key Watchlist · ${cat.shortEn}` : `核心观察项 · ${cat.shortZh}`);
+      if (goodUl) goodUl.innerHTML = (en ? prof.diagGoodEn : prof.diagGoodZh).map(li => `<li>${li}</li>`).join('');
+      if (warnUl) warnUl.innerHTML = (en ? prof.diagWarnEn : prof.diagWarnZh).map(li => `<li>${li}</li>`).join('');
+      return;
+    }
     if (isAnn) {
       setText('gq-ch3-kicker', 'CHAPTER 03 · 10-YEAR CYCLE & PROFIT RECOVERY DIAGNOSTIC');
       setText('gq-ch3-title', en ? 'Meituan 10-Year Compounding & Profit Cycle Diagnostic (FY16–FY25)' : '美团十年扩张复利与盈利周期双维诊断（FY16–FY25）');
@@ -19587,9 +20310,59 @@ document.addEventListener('keydown', (e) => {
     });
   }
 
+  function renderBizFilter() {
+    const wrap = document.getElementById('gq-biz-pills');
+    if (!wrap) return;
+    const en = isEn();
+    const bizMeta = BIZ_CATALOG.find(b => b.id === state.biz) || BIZ_CATALOG[0];
+    const basisObj = BASIS_LABELS[bizMeta.basis] || BASIS_LABELS.consolidated;
+    setText('gq-biz-filter-label', en
+      ? 'BUSINESS LINE SWITCHER · CLICK ANY ICON TO VIEW ITS FINANCIALS'
+      : '业务线图标切换 · 点击任意业务图标单独查看该项财报');
+    setText('gq-biz-basis-badge', en ? basisObj.en : basisObj.zh);
+
+    let htmlStr = '';
+    BIZ_CATALOG.forEach(item => {
+      const active = state.biz === item.id;
+      const lbl = en ? item.shortEn : item.shortZh;
+      const tip = en ? item.en : item.zh;
+      const bds = getBizDataset(item.id, state.period);
+      const lastIdx = bds.periods.length - 1;
+      const revVal = bds.map.rev ? bds.map.rev.v[lastIdx] : null;
+      const metaTxt = fmtVal(revVal, 'rmb', true);
+      const svgHtml = getBizSvgIcon(item.id);
+      htmlStr += `<button type="button" class="gq-biz-tile${active ? ' is-active' : ''}" role="tab" aria-selected="${active ? 'true' : 'false'}" data-gq-biz="${item.id}" title="${tip}">
+        <span class="gq-biz-tile-art">${svgHtml}</span>
+        <span class="gq-biz-tile-name">${lbl}</span>
+        <span class="gq-biz-tile-meta">${metaTxt}</span>
+      </button>`;
+    });
+    wrap.innerHTML = htmlStr;
+    wrap.querySelectorAll('[data-gq-biz]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nextBiz = btn.getAttribute('data-gq-biz');
+        if (nextBiz === state.biz) return;
+        state.biz = nextBiz;
+        state.selected = ['rev'];
+        state.hidden = {};
+        state.activePreset = 'rev';
+        state.mode = 'combo';
+        state.hoverIdx = -1;
+        if (nextBiz !== 'all' && state.cat === 'balance') {
+          state.cat = 'all';
+          document.querySelectorAll('#gq-cat-tabs button').forEach(x => x.classList.toggle('is-active', x.getAttribute('data-gq-cat') === 'all'));
+        }
+        document.querySelectorAll('[data-gq-mode]').forEach(x => x.classList.toggle('is-active', x.getAttribute('data-gq-mode') === 'combo'));
+        refreshAll();
+      });
+    });
+  }
+
   function syncI18n() {
     const en = isEn();
     const isAnn = state.period === 'annual';
+    const bizMeta = BIZ_CATALOG.find(b => b.id === state.biz) || BIZ_CATALOG[0];
+    const basisObj = BASIS_LABELS[bizMeta.basis] || BASIS_LABELS.consolidated;
 
     // Period switcher buttons
     document.querySelectorAll('#gq-period-seg button').forEach(b => {
@@ -19599,19 +20372,37 @@ document.addEventListener('keydown', (e) => {
       if (p === 'quarterly') b.textContent = en ? 'Quarterly (9Q)' : '单季财报 (9 季)';
     });
 
-    if (isAnn) {
+    if (state.biz !== 'all') {
+      if (isAnn) {
+        setText('gq-hero-overline', `${bizMeta.shortEn.toUpperCase()} · ${en ? basisObj.en : basisObj.zh} · FY2016 – FY2025`);
+        setText('gq-hero-title', en ? `${bizMeta.en} — 10-Year Annual Financials` : `${bizMeta.zh} · 十年年报与盈利周期分析`);
+        setText('gq-hero-sub', en
+          ? `Isolated 10-year financial view for ${bizMeta.en}. Click any KPI card or table row to update the dual-axis chart, compare up to 3 metrics, or switch to quarterly view.`
+          : `当前单独展示「${bizMeta.shortZh}」十年财报视图。点击下方指标卡片或明细科目可联动刷新双轴图表，支持同屏对比最多 3 项指标，或切换至单季财报与其他业务线。`);
+        setText('gq-ch2-kicker', `CHAPTER 02 · ${bizMeta.shortEn.toUpperCase()} 10-YEAR FINANCIAL BREAKDOWN (FY16 – FY25)`);
+        setText('gq-ch2-title', en ? `${bizMeta.en} — 10-Year Financial Statement` : `${bizMeta.zh} · 十年分项财报明细表`);
+      } else {
+        setText('gq-hero-overline', `${bizMeta.shortEn.toUpperCase()} · ${en ? basisObj.en : basisObj.zh} · 2024/Q3 – 2026/Q3`);
+        setText('gq-hero-title', en ? `${bizMeta.en} — 9-Quarter Financial Analysis` : `${bizMeta.zh} · 近九季单季财报与增长分析`);
+        setText('gq-hero-sub', en
+          ? `Isolated 9-quarter financial view for ${bizMeta.en}. Click any KPI card or table row to update the dual-axis chart, or switch to 10-year annual view.`
+          : `当前单独展示「${bizMeta.shortZh}」近 9 个单季财报视图。点击下方指标卡片或明细科目可联动刷新双轴图表，支持同屏对比或切换十年年报。`);
+        setText('gq-ch2-kicker', `CHAPTER 02 · ${bizMeta.shortEn.toUpperCase()} QUARTERLY BREAKDOWN (2024/Q3 – 2026/Q3)`);
+        setText('gq-ch2-title', en ? `${bizMeta.en} — Quarterly Financial Statement` : `${bizMeta.zh} · 单季分项财报明细表`);
+      }
+    } else if (isAnn) {
       setText('gq-hero-overline', 'HKEX ANNUAL REPORT · 3690.HK · FY2016 – FY2025 (10-YEAR ANNUAL)');
       setText('gq-hero-title', en ? '美团 Meituan 10-Year Annual Financials & Cycle Analysis' : '美团 Meituan (3690.HK) 十年年报与盈利周期交互分析');
       setText('gq-hero-sub', en
-        ? 'Click any FY25 headline card or 10-year financial line item to update the dual-axis chart; supports up to 3-series comparison, YoY curve overlay, and instant switch to 9-quarter SEC EX-99.1 detail.'
+        ? 'Click any FY25 headline card or 10-year financial line item to update the dual-axis chart; supports up to 3-series comparison, YoY curve overlay, and instant switch to 9-quarter HKEX detail.'
         : '点击下方任意 FY25 核心指标卡片或十年财报科目，即可联动刷新顶部双轴趋势图表；支持多科目（最多 3 项）同屏对比、同比增速叠加，并可一键切换 9 个单季港交所财报明细。');
       setText('gq-ch2-kicker', 'CHAPTER 02 · 10-YEAR ANNUAL FINANCIAL STATEMENTS (FY16 – FY25)');
       setText('gq-ch2-title', en ? '美团 (3690.HK) 10-Year Annual Statements (Income · Segments · Balance Sheet · Cash Flow)' : '美团 (3690.HK) 十年年报明细表（利润表 · 核心本地商业 · 新业务 · 现金流）');
     } else {
-      setText('gq-hero-overline', 'HKEX ANNUAL & INTERIM · 3690.HK · FY2016 – FY2025');
-      setText('gq-hero-title', en ? '美团 Meituan Quarterly Financials, Liabilities & Cash Flow Analysis' : '美团 Meituan (3690.HK) 年季报与盈利修复分析');
+      setText('gq-hero-overline', 'HKEX INTERIM & QUARTERLY · 3690.HK · 2024/Q3 – 2026/Q3');
+      setText('gq-hero-title', en ? '美团 Meituan Quarterly Financials, Liabilities & Cash Flow Analysis' : '美团 Meituan (3690.HK) 单季财报与盈利修复分析');
       setText('gq-hero-sub', en
-        ? 'Click any KPI card or table line item to dynamically update the dual-axis chart; compare up to 3 metrics simultaneously with YoY curves and SEC filing links.'
+        ? 'Click any KPI card or table line item to dynamically update the dual-axis chart; compare up to 3 metrics simultaneously with YoY curves and HKEX filing links.'
         : '点击下方任意核心指标卡片或财报表格科目，即可联动刷新顶部双轴趋势图表；支持多科目（最多 3 项）同屏对比、同比增速叠加与港交所披露易官方财报溯源。');
       setText('gq-ch2-kicker', 'CHAPTER 02 · INTERACTIVE FINANCIAL STATEMENTS (2024/Q3 – 2026/Q3)');
       setText('gq-ch2-title', en ? '美团 (3690.HK) Quarterly Statements (Income · Segments · Balance Sheet · Cash Flow)' : '美团 (3690.HK) 财报明细表（利润表 · 核心本地商业 · 新业务 · 现金流）');
@@ -19649,6 +20440,7 @@ document.addEventListener('keydown', (e) => {
       b.textContent = b.getAttribute('data-gq-yoy') === '1' ? (en ? 'Show YoY' : '显示同比') : (en ? 'Values Only' : '仅数值');
     });
 
+    renderBizFilter();
     syncWindowButtons();
     renderPresets();
     updateKpiCards();
@@ -20247,9 +21039,10 @@ document.addEventListener('keydown', (e) => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
+    const bizSuffix = state.biz === 'all' ? '' : ('_' + state.biz.toUpperCase());
     a.download = state.period === 'annual'
-      ? 'Meituan_3690HK_10Y_Annual_Financials_FY16-FY25.csv'
-      : 'Meituan_3690HK_Quarterly_Financials_2024Q3-2026Q3.csv';
+      ? `Meituan_3690HK${bizSuffix}_10Y_Annual_Financials_FY16-FY25.csv`
+      : `Meituan_3690HK${bizSuffix}_Quarterly_Financials_2024Q3-2026Q3.csv`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

@@ -5464,15 +5464,27 @@ dialog#company-dialog {
 
 /* Museum Flat-Lay SVG Teardown Styling */
 .td-poster-paper {
-  --td-ink: #0F1924;
-  --td-tag-bg: rgba(255, 255, 255, 0.94);
-  --td-tag-bd: rgba(15, 25, 36, 0.20);
-  --td-rule: rgba(15, 25, 36, 0.14);
-  --td-rule-strong: rgba(15, 25, 36, 0.34);
+  --td-ink: #0F172A;
+  --td-stroke: #1E293B;
+  --td-card-bg: #FFFFFF;
+  --td-card-bd: #E2E8F0;
+  --td-num-bg: #F1F5F9;
+  --td-num-ink: #475569;
+  --td-sub-ink: #64748B;
+  --td-tag-bg: rgba(255, 255, 255, 0.96);
+  --td-tag-bd: #E2E8F0;
+  --td-rule: rgba(15, 25, 36, 0.10);
+  --td-rule-strong: rgba(15, 25, 36, 0.28);
 }
 [data-inspira-theme="dark"] .td-poster-paper {
   --td-ink: #F1F5F9;
-  --td-tag-bg: rgba(15, 25, 38, 0.92);
+  --td-stroke: #CBD5E1;
+  --td-card-bg: #0F1926;
+  --td-card-bd: rgba(148, 163, 184, 0.26);
+  --td-num-bg: #1E293B;
+  --td-num-ink: #CBD5E1;
+  --td-sub-ink: #94A3B8;
+  --td-tag-bg: rgba(15, 25, 38, 0.94);
   --td-tag-bd: rgba(148, 163, 184, 0.28);
   --td-rule: rgba(148, 163, 184, 0.14);
   --td-rule-strong: rgba(148, 163, 184, 0.34);
@@ -13323,7 +13335,7 @@ main#workspace[data-layout="quarterly"] #quarterly-panel {
             <div class="gq-chart-controls">
               <div class="gq-seg" role="group" aria-label="图表模式">
                 <button type="button" class="is-active" data-gq-mode="combo" id="gq-mode-combo">柱状+同比</button>
-                <button type="button" data-gq-mode="line" id="gq-mode-line">折线趋势</button>
+                <button type="button" data-gq-mode="line" id="gq-mode-line">面积折线</button>
               </div>
               <div class="gq-seg" role="group" aria-label="时间窗口" id="gq-win-seg">
                 <button type="button" class="is-active" data-gq-win="10">全部 10 年</button>
@@ -15569,7 +15581,7 @@ class AppleStackScene {
   }
 
   buildFlatLaySVG(prod, partIdx) {
-    // High-density museum-grade flat-lay hardware teardown blueprint (supports 6–14 granular sub-components)
+    // Minimalist flat technical schematic / blueprint line-art hardware teardown (supports 6–14 granular sub-components)
     const parts = prod.parts;
     const isAct = i => !this.showAllSuppliers && i === partIdx;
     const partCls = i => `td-svg-part${isAct(i) ? ' is-active' : ''}`;
@@ -15578,191 +15590,190 @@ class AppleStackScene {
     const bomOf = i => parts[i] ? parts[i].bomShare.replace('BOM ', '') : '';
     const codeOf = i => parts[i] ? parts[i].code : '';
 
-    // 14 distinct realistic hardware vector glyphs (sized cleanly around local origin 0,0 within ~170x110)
+    // 24 distinct minimalist blueprint line-art vector glyphs (14 hardware + 10 ecosystem)
     const glyphFor = (slotKind, p) => {
       switch (slotKind) {
         case 'glass':
           return `
-            <rect x="-78" y="-44" width="156" height="88" rx="14" fill="rgba(186,230,253,0.28)" stroke="#0284C7" stroke-width="2" filter="url(#tdDrop)"/>
-            <path d="M-64 44 L-10 -44 L22 -44 L-32 44 Z" fill="rgba(255,255,255,0.45)"/>
-            <rect x="-24" y="-34" width="48" height="6" rx="3" fill="#0F172A" opacity="0.55"/>
-            <text x="0" y="14" text-anchor="middle" font-family="var(--font-mono)" font-size="8.5" font-weight="800" fill="#0369A1">CERAMIC SHIELD</text>`;
+            <rect x="-74" y="-44" width="148" height="88" rx="16" fill="rgba(56,189,248,0.08)" stroke="var(--td-stroke)" stroke-width="2.4"/>
+            <rect x="-64" y="-34" width="128" height="68" rx="10" fill="none" stroke="#0284C7" stroke-width="1.4" stroke-dasharray="3.5 2.5"/>
+            <rect x="-20" y="-26" width="40" height="3.2" rx="1.6" fill="var(--td-stroke)"/>
+            <text x="0" y="10" text-anchor="middle" font-family="var(--font-mono)" font-size="8.6" font-weight="800" fill="#0284C7">CERAMIC SHIELD</text>`;
         case 'display':
           return `
-            <rect x="-86" y="-48" width="172" height="96" rx="12" fill="#0F172A" stroke="#334155" stroke-width="2.4" filter="url(#tdDrop)"/>
-            <rect x="-79" y="-41" width="158" height="82" rx="7" fill="url(#tdScreenGlass)"/>
-            <path d="M-68 41 L8 -41 L46 -41 L-30 41 Z" fill="rgba(255,255,255,0.07)"/>
-            <rect x="-22" y="-35" width="44" height="6" rx="3" fill="#020617"/>
-            <path d="M86 18 h12 v14 h-12" fill="#B45309" stroke="#78350F" stroke-width="1"/>
-            <text x="0" y="8" text-anchor="middle" font-family="var(--font-mono)" font-size="9" font-weight="800" fill="#E2E8F0">OLED DISPLAY</text>
-            <text x="0" y="22" text-anchor="middle" font-family="var(--font-mono)" font-size="7.5" fill="#60A5FA">${esc(bomOf(parts.indexOf(p)))}</text>`;
+            <rect x="-82" y="-46" width="164" height="92" rx="14" fill="rgba(59,130,246,0.07)" stroke="var(--td-stroke)" stroke-width="2.4"/>
+            <rect x="-72" y="-36" width="144" height="72" rx="8" fill="none" stroke="#3B82F6" stroke-width="1.4" stroke-dasharray="3.5 2.5"/>
+            <rect x="-18" y="-37.5" width="36" height="3.2" rx="1.6" fill="var(--td-stroke)"/>
+            <rect x="82" y="12" width="10" height="16" rx="2" fill="rgba(59,130,246,0.07)" stroke="var(--td-stroke)" stroke-width="2.2"/>
+            <text x="0" y="4" text-anchor="middle" font-family="var(--font-mono)" font-size="9" font-weight="800" fill="var(--td-ink)">OLED DISPLAY</text>
+            <text x="0" y="18" text-anchor="middle" font-family="var(--font-mono)" font-size="7.5" font-weight="700" fill="#2563EB">${esc(bomOf(parts.indexOf(p)))}</text>`;
         case 'faceid':
           return `
-            <rect x="-74" y="-26" width="148" height="52" rx="10" fill="#1E293B" stroke="#4F46E5" stroke-width="2" filter="url(#tdDrop)"/>
-            <circle cx="-44" cy="0" r="13" fill="#0F172A" stroke="#818CF8" stroke-width="1.6"/>
-            <circle cx="-44" cy="0" r="5" fill="#6366F1"/>
-            <rect x="-20" y="-12" width="40" height="24" rx="4" fill="#020617" stroke="#64748B"/>
-            <circle cx="44" cy="0" r="13" fill="#0F172A" stroke="#38BDF8" stroke-width="1.6"/>
-            <circle cx="44" cy="0" r="6" fill="url(#tdLensBlue)"/>
-            <path d="M-16 26 v14 h32 v-14" fill="none" stroke="#B45309" stroke-width="4"/>`;
+            <rect x="-72" y="-26" width="144" height="52" rx="14" fill="rgba(99,102,241,0.06)" stroke="var(--td-stroke)" stroke-width="2.4"/>
+            <circle cx="-42" cy="0" r="14" fill="var(--td-card-bg)" stroke="var(--td-stroke)" stroke-width="2.2"/>
+            <circle cx="-42" cy="0" r="6" fill="rgba(124,58,237,0.16)" stroke="#7C3AED" stroke-width="1.6"/>
+            <rect x="-18" y="-13" width="36" height="26" rx="5" fill="none" stroke="#6366F1" stroke-width="1.4" stroke-dasharray="3.5 2.5"/>
+            <circle cx="42" cy="0" r="14" fill="var(--td-card-bg)" stroke="var(--td-stroke)" stroke-width="2.2"/>
+            <circle cx="42" cy="0" r="6" fill="rgba(14,165,233,0.16)" stroke="#0EA5E9" stroke-width="1.6"/>
+            <rect x="-14" y="26" width="28" height="12" rx="1.5" fill="none" stroke="var(--td-stroke)" stroke-width="2.2"/>`;
         case 'soc':
           return `
-            <rect x="-54" y="-44" width="108" height="88" rx="8" fill="#0F172A" stroke="#F59E0B" stroke-width="2.2" filter="url(#tdDrop)"/>
-            <rect x="-36" y="-28" width="72" height="56" rx="5" fill="url(#tdSiliconDie)"/>
-            <path d="M-54 -22 h-10 M-54 0 h-10 M-54 22 h-10 M54 -22 h10 M54 0 h10 M54 22 h10" stroke="#F59E0B" stroke-width="2"/>
-            <text x="0" y="2" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="900" fill="#FFFFFF">${esc(prod.id === 'iphone' ? 'A20 PRO' : (prod.id === 'airpods' ? 'H-SiP' : (prod.id === 'watch' ? 'S12 SiP' : 'M5 PRO')))}</text>
-            <text x="0" y="16" text-anchor="middle" font-family="var(--font-mono)" font-size="7.2" font-weight="700" fill="#FDE68A">TSMC SILICON</text>`;
+            <path d="M-27 -44 v-11 M-9 -44 v-11 M9 -44 v-11 M27 -44 v-11 M-27 44 v11 M-9 44 v11 M9 44 v11 M27 44 v11 M-48 -20 h-11 M-48 0 h-11 M-48 20 h-11 M48 -20 h11 M48 0 h11 M48 20 h11" stroke="var(--td-stroke)" stroke-width="2.2" stroke-linecap="round"/>
+            <rect x="-48" y="-44" width="96" height="88" rx="12" fill="rgba(139,92,246,0.07)" stroke="var(--td-stroke)" stroke-width="2.4"/>
+            <rect x="-36" y="-32" width="72" height="64" rx="7" fill="none" stroke="#8B5CF6" stroke-width="1.4" stroke-dasharray="3.5 2.5"/>
+            <text x="0" y="1" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="900" fill="var(--td-ink)">${esc(prod.id === 'iphone' ? 'A20 PRO' : (prod.id === 'airpods' ? 'H-SiP' : (prod.id === 'watch' ? 'S12 SiP' : 'M5 PRO')))}</text>
+            <text x="0" y="16" text-anchor="middle" font-family="var(--font-mono)" font-size="7.4" font-weight="700" fill="#7C3AED">2nm SILICON</text>`;
         case 'pcb':
           return `
-            <path d="M-76 -42 h98 v28 h54 v56 h-152 z" fill="url(#tdPcbGreen)" stroke="#064E3B" stroke-width="2" filter="url(#tdDrop)"/>
-            <path d="M-64 -26 h44 M-64 -18 h36 M-64 22 h58 M24 2 h40 M24 12 h34 M24 28 h42" stroke="#F59E0B" stroke-width="1.2" opacity="0.78"/>
-            <rect x="-58" y="-10" width="38" height="26" rx="3" fill="#CBD5E1" stroke="#64748B" stroke-width="1.2"/>
-            <rect x="-10" y="-22" width="24" height="36" rx="3" fill="#1E293B" stroke="#94A3B8" stroke-width="1"/>
-            <rect x="30" y="18" width="30" height="16" rx="2" fill="#334155"/>
-            <circle cx="-68" cy="-34" r="2.6" fill="#FBBF24"/><circle cx="68" cy="34" r="2.6" fill="#FBBF24"/>`;
+            <path d="M-74 -40 h94 v26 h54 v54 h-148 z" fill="rgba(34,197,94,0.07)" stroke="var(--td-stroke)" stroke-width="2.4" stroke-linejoin="round"/>
+            <rect x="-60" y="-26" width="42" height="22" rx="4" fill="rgba(34,197,94,0.06)" stroke="#16A34A" stroke-width="1.6"/>
+            <rect x="-60" y="6" width="56" height="22" rx="4" fill="none" stroke="#16A34A" stroke-width="1.5" stroke-dasharray="3.5 2.5"/>
+            <circle cx="44" cy="14" r="11" fill="var(--td-card-bg)" stroke="var(--td-stroke)" stroke-width="2.2"/>
+            <circle cx="44" cy="14" r="4.5" fill="#16A34A"/>`;
         case 'memory':
           return `
-            <rect x="-72" y="-34" width="64" height="68" rx="6" fill="#1E293B" stroke="#9333EA" stroke-width="2" filter="url(#tdDrop)"/>
-            <rect x="8" y="-34" width="64" height="68" rx="6" fill="#1E293B" stroke="#A855F7" stroke-width="2" filter="url(#tdDrop)"/>
-            <text x="-40" y="-2" text-anchor="middle" font-family="var(--font-mono)" font-size="9" font-weight="800" fill="#E9D5FF">LPDDR5X</text>
-            <text x="-40" y="12" text-anchor="middle" font-family="var(--font-mono)" font-size="7" fill="#C084FC">DRAM</text>
-            <text x="40" y="-2" text-anchor="middle" font-family="var(--font-mono)" font-size="9" font-weight="800" fill="#E9D5FF">3D NAND</text>
-            <text x="40" y="12" text-anchor="middle" font-family="var(--font-mono)" font-size="7" fill="#C084FC">FLASH</text>`;
+            <rect x="-68" y="-38" width="58" height="76" rx="10" fill="rgba(168,85,247,0.07)" stroke="var(--td-stroke)" stroke-width="2.4"/>
+            <rect x="-60" y="-30" width="42" height="60" rx="5" fill="none" stroke="#9333EA" stroke-width="1.4" stroke-dasharray="3.5 2.5"/>
+            <text x="-39" y="-3" text-anchor="middle" font-family="var(--font-mono)" font-size="8.2" font-weight="800" fill="var(--td-ink)">LPDDR5X</text>
+            <text x="-39" y="12" text-anchor="middle" font-family="var(--font-mono)" font-size="7.2" font-weight="700" fill="#9333EA">DRAM</text>
+            <rect x="10" y="-38" width="58" height="76" rx="10" fill="rgba(59,130,246,0.07)" stroke="var(--td-stroke)" stroke-width="2.4"/>
+            <rect x="18" y="-30" width="42" height="60" rx="5" fill="none" stroke="#2563EB" stroke-width="1.4" stroke-dasharray="3.5 2.5"/>
+            <text x="39" y="-3" text-anchor="middle" font-family="var(--font-mono)" font-size="8.2" font-weight="800" fill="var(--td-ink)">3D NAND</text>
+            <text x="39" y="12" text-anchor="middle" font-family="var(--font-mono)" font-size="7.2" font-weight="700" fill="#2563EB">FLASH</text>`;
         case 'camera':
           return `
-            <rect x="-50" y="-48" width="100" height="96" rx="18" fill="#1E293B" stroke="#475569" stroke-width="2.2" filter="url(#tdDrop)"/>
-            <circle cx="-20" cy="-18" r="18" fill="#0F172A" stroke="#94A3B8" stroke-width="1.8"/>
-            <circle cx="-20" cy="-18" r="10" fill="url(#tdLensBlue)"/>
-            <circle cx="-23" cy="-21" r="2.8" fill="rgba(255,255,255,0.6)"/>
-            <circle cx="22" cy="-18" r="15" fill="#0F172A" stroke="#94A3B8" stroke-width="1.6"/>
-            <circle cx="22" cy="-18" r="8" fill="url(#tdLensBlue)"/>
-            <circle cx="-20" cy="22" r="16" fill="#0F172A" stroke="#94A3B8" stroke-width="1.6"/>
-            <circle cx="-20" cy="22" r="9" fill="url(#tdLensBlue)"/>
-            <rect x="10" y="12" width="22" height="20" rx="4" fill="#020617" stroke="#0891B2"/>`;
+            <rect x="-46" y="-46" width="92" height="92" rx="22" fill="rgba(14,165,233,0.07)" stroke="var(--td-stroke)" stroke-width="2.4"/>
+            <circle cx="-18" cy="-18" r="16" fill="var(--td-card-bg)" stroke="var(--td-stroke)" stroke-width="2.2"/>
+            <circle cx="-18" cy="-18" r="7.5" fill="rgba(14,165,233,0.14)" stroke="#0284C7" stroke-width="1.5"/>
+            <circle cx="19" cy="-16" r="14" fill="var(--td-card-bg)" stroke="var(--td-stroke)" stroke-width="2.2"/>
+            <circle cx="19" cy="-16" r="6.5" fill="rgba(14,165,233,0.14)" stroke="#0284C7" stroke-width="1.5"/>
+            <circle cx="-18" cy="19" r="15" fill="var(--td-card-bg)" stroke="var(--td-stroke)" stroke-width="2.2"/>
+            <circle cx="-18" cy="19" r="7" fill="rgba(14,165,233,0.14)" stroke="#0284C7" stroke-width="1.5"/>
+            <rect x="9" y="10" width="20" height="20" rx="5" fill="none" stroke="#0284C7" stroke-width="1.5" stroke-dasharray="3.5 2.5"/>`;
         case 'rf':
           return `
-            <rect x="-66" y="-36" width="132" height="62" rx="8" fill="#1E293B" stroke="#EA580C" stroke-width="1.8" filter="url(#tdDrop)"/>
-            <rect x="-54" y="-24" width="42" height="38" rx="4" fill="#0F172A" stroke="#64748B"/>
-            <text x="-33" y="-2" text-anchor="middle" font-family="var(--font-mono)" font-size="8.5" font-weight="800" fill="#FDBA74">5G / RF</text>
-            <path d="M2 -18 h50 M2 -8 h50 M2 2 h50 M2 12 h34" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M-30 26 v14 h62 v-8" fill="none" stroke="#D97706" stroke-width="4" stroke-linejoin="round"/>`;
+            <rect x="-70" y="-38" width="140" height="76" rx="14" fill="rgba(249,115,22,0.07)" stroke="var(--td-stroke)" stroke-width="2.4"/>
+            <rect x="-56" y="-25" width="54" height="50" rx="7" fill="none" stroke="#EA580C" stroke-width="1.5" stroke-dasharray="3.5 2.5"/>
+            <text x="-29" y="3" text-anchor="middle" font-family="var(--font-mono)" font-size="8.6" font-weight="800" fill="var(--td-ink)">5G / RF</text>
+            <path d="M10 -16 h44 M10 -5 h44 M10 6 h44 M10 17 h28" stroke="#EA580C" stroke-width="2.4" stroke-linecap="round"/>`;
         case 'battery':
           return `
-            <path d="M-66 -44 h76 v44 h54 v42 h-130 z" fill="url(#tdBatteryMetal)" stroke="#475569" stroke-width="2" filter="url(#tdDrop)"/>
-            <rect x="-54" y="-30" width="52" height="24" rx="3" fill="rgba(15,23,42,0.16)"/>
-            <text x="-28" y="-14" text-anchor="middle" font-family="var(--font-mono)" font-size="8.5" font-weight="800" fill="#0F172A">STEEL CELL</text>
-            <path d="M24 8 l-6 12 h7 l-4 12 10-14 h-7 z" fill="#16A34A"/>`;
+            <path d="M-64 -42 h72 v30 h56 v52 h-128 z" fill="rgba(34,197,94,0.07)" stroke="var(--td-stroke)" stroke-width="2.4" stroke-linejoin="round"/>
+            <text x="-28" y="-12" text-anchor="middle" font-family="var(--font-mono)" font-size="8.2" font-weight="800" fill="var(--td-ink)">STEEL CELL</text>
+            <line x1="-52" y1="22" x2="-4" y2="22" stroke="#16A34A" stroke-width="1.8" stroke-dasharray="3.5 2.5"/>
+            <path d="M23 -1 L15 13 L25 13 L17 28" fill="none" stroke="#16A34A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
         case 'thermal':
           return `
-            <path d="M-74 -28 h96 l26 24 v32 h-122 z" fill="url(#tdCopper)" stroke="#92400E" stroke-width="2" filter="url(#tdDrop)"/>
-            <path d="M-60 -14 h76 M-60 -4 h84 M-60 6 h90 M-60 16 h90" stroke="#FDE68A" stroke-width="1.2" opacity="0.65"/>
-            <circle cx="44" cy="4" r="18" fill="#1E293B" stroke="#94A3B8" stroke-width="1.8"/>
-            <circle cx="44" cy="4" r="6" fill="#CBD5E1"/>
-            <text x="-18" y="4" text-anchor="middle" font-family="var(--font-mono)" font-size="8.2" font-weight="800" fill="#451A03">VAPOR CHAMBER</text>`;
+            <path d="M-68 -32 H30 L52 -14 V14 L30 32 H-68 Z" fill="rgba(245,158,11,0.08)" stroke="var(--td-stroke)" stroke-width="2.4" stroke-linejoin="round"/>
+            <line x1="-52" y1="-12" x2="18" y2="-12" stroke="#D97706" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <text x="-17" y="4" text-anchor="middle" font-family="var(--font-mono)" font-size="8.2" font-weight="800" fill="var(--td-ink)">VAPOR CHAMBER</text>
+            <circle cx="50" cy="0" r="16" fill="var(--td-card-bg)" stroke="var(--td-stroke)" stroke-width="2.4"/>
+            <circle cx="50" cy="0" r="5.5" fill="#EA580C"/>`;
         case 'magsafe':
           return `
-            <circle cx="0" cy="0" r="42" fill="none" stroke="#0D9488" stroke-width="8" stroke-dasharray="11 3.5" filter="url(#tdDrop)"/>
-            <circle cx="0" cy="0" r="28" fill="none" stroke="#B45309" stroke-width="4.5"/>
-            <circle cx="0" cy="0" r="20" fill="none" stroke="#D97706" stroke-width="2"/>
-            <rect x="-4" y="28" width="8" height="20" rx="2" fill="#0D9488"/>
-            <text x="0" y="3" text-anchor="middle" font-family="var(--font-mono)" font-size="7.5" font-weight="800" fill="#0F766E">Qi2 25W</text>`;
+            <circle cx="0" cy="0" r="38" fill="rgba(16,185,129,0.06)" stroke="var(--td-stroke)" stroke-width="2.4"/>
+            <circle cx="0" cy="0" r="28" fill="none" stroke="#10B981" stroke-width="2.2" stroke-dasharray="6 4"/>
+            <circle cx="0" cy="0" r="19" fill="var(--td-card-bg)" stroke="#EA580C" stroke-width="1.8"/>
+            <text x="0" y="3" text-anchor="middle" font-family="var(--font-mono)" font-size="7.8" font-weight="800" fill="var(--td-ink)">Qi2 25W</text>`;
         case 'haptics':
           return `
-            <rect x="-74" y="-26" width="82" height="52" rx="8" fill="#1E293B" stroke="#6366F1" stroke-width="2" filter="url(#tdDrop)"/>
-            <rect x="-62" y="-14" width="58" height="28" rx="4" fill="#312E81" stroke="#818CF8"/>
-            <text x="-33" y="3" text-anchor="middle" font-family="var(--font-mono)" font-size="7.8" font-weight="800" fill="#E0E7FF">TAPTIC</text>
-            <rect x="18" y="-24" width="56" height="48" rx="10" fill="#0F172A" stroke="#64748B" stroke-width="1.8" filter="url(#tdDrop)"/>
-            <circle cx="46" cy="0" r="14" fill="none" stroke="#818CF8" stroke-width="2"/>
-            <circle cx="46" cy="0" r="5" fill="#818CF8"/>`;
+            <rect x="-68" y="-28" width="76" height="56" rx="12" fill="rgba(99,102,241,0.06)" stroke="var(--td-stroke)" stroke-width="2.4"/>
+            <rect x="-58" y="-18" width="56" height="36" rx="6" fill="none" stroke="#6366F1" stroke-width="1.4" stroke-dasharray="3.5 2.5"/>
+            <text x="-30" y="3" text-anchor="middle" font-family="var(--font-mono)" font-size="8.4" font-weight="800" fill="var(--td-ink)">TAPTIC</text>
+            <rect x="20" y="-28" width="48" height="56" rx="12" fill="rgba(14,165,233,0.07)" stroke="var(--td-stroke)" stroke-width="2.4"/>
+            <circle cx="44" cy="0" r="13" fill="var(--td-card-bg)" stroke="#0284C7" stroke-width="2.2"/>
+            <circle cx="44" cy="0" r="5" fill="#0284C7"/>`;
         case 'chassis':
           return `
-            <rect x="-82" y="-42" width="164" height="84" rx="16" fill="url(#tdMetalFrame)" stroke="#475569" stroke-width="2.6" filter="url(#tdDrop)"/>
-            <rect x="-70" y="-30" width="140" height="60" rx="10" fill="rgba(15,23,42,0.06)" stroke="#94A3B8" stroke-dasharray="4 3"/>
-            <rect x="-14" y="34" width="28" height="8" rx="3" fill="#334155"/>
-            <text x="0" y="3" text-anchor="middle" font-family="var(--font-mono)" font-size="8.5" font-weight="800" fill="#334155">CNC UNIBODY</text>`;
+            <rect x="-76" y="-40" width="152" height="80" rx="18" fill="rgba(100,116,139,0.06)" stroke="var(--td-stroke)" stroke-width="2.4"/>
+            <rect x="-64" y="-28" width="128" height="56" rx="11" fill="none" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="0" y="3" text-anchor="middle" font-family="var(--font-mono)" font-size="8.4" font-weight="800" fill="var(--td-ink)">CNC UNIBODY</text>`;
         case 'eda':
           return `
-            <rect x="-76" y="-42" width="152" height="84" rx="10" fill="#0F172A" stroke="#6366F1" stroke-width="2" filter="url(#tdDrop)"/>
-            <path d="M-62 -20 h124 M-62 0 h124 M-62 20 h124 M-28 -34 v68 M28 -34 v68" stroke="#6366F1" stroke-opacity="0.35" stroke-width="1"/>
-            <rect x="-46" y="-22" width="38" height="44" rx="4" fill="rgba(99,102,241,0.28)" stroke="#818CF8" stroke-width="1.6"/>
-            <rect x="8" y="-22" width="38" height="44" rx="4" fill="rgba(0,115,230,0.28)" stroke="#38BDF8" stroke-width="1.6"/>
-            <text x="0" y="34" text-anchor="middle" font-family="var(--font-mono)" font-size="7.5" font-weight="800" fill="#A5B4FC">ARM v9 · EDA RTL</text>`;
+            <rect x="-74" y="-40" width="148" height="80" rx="14" fill="rgba(99,102,241,0.07)" stroke="var(--td-stroke)" stroke-width="2.4"/>
+            <rect x="-58" y="-26" width="48" height="36" rx="6" fill="rgba(99,102,241,0.06)" stroke="#6366F1" stroke-width="1.5" stroke-dasharray="3.5 2.5"/>
+            <rect x="10" y="-26" width="48" height="36" rx="6" fill="rgba(14,165,233,0.06)" stroke="#0284C7" stroke-width="1.5" stroke-dasharray="3.5 2.5"/>
+            <line x1="-10" y1="-8" x2="10" y2="-8" stroke="var(--td-stroke)" stroke-width="1.8"/>
+            <text x="0" y="28" text-anchor="middle" font-family="var(--font-mono)" font-size="7.8" font-weight="800" fill="#4F46E5">ARM v9 · EDA RTL</text>`;
         case 'foundry':
           return `
-            <circle cx="0" cy="0" r="44" fill="url(#tdSiliconDie)" stroke="#CBD5E1" stroke-width="2.4" filter="url(#tdDrop)"/>
-            <path d="M-32 -20 h64 M-40 0 h80 M-32 20 h64 M-20 -32 v64 M0 -40 v80 M20 -32 v64" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
-            <rect x="-22" y="-12" width="44" height="24" rx="4" fill="#0F172A" stroke="#F59E0B" stroke-width="1.4"/>
-            <text x="0" y="3" text-anchor="middle" font-family="var(--font-mono)" font-size="8" font-weight="900" fill="#FDE68A">EUV WAFER</text>`;
+            <circle cx="0" cy="0" r="40" fill="rgba(139,92,246,0.07)" stroke="var(--td-stroke)" stroke-width="2.4"/>
+            <path d="M-28 -18 h56 M-36 0 h72 M-28 18 h56 M-18 -28 v56 M0 -36 v72 M18 -28 v56" stroke="#8B5CF6" stroke-opacity="0.38" stroke-width="1.2" stroke-dasharray="3 2.5"/>
+            <rect x="-28" y="-12" width="56" height="24" rx="6" fill="var(--td-card-bg)" stroke="var(--td-stroke)" stroke-width="1.8"/>
+            <text x="0" y="3" text-anchor="middle" font-family="var(--font-mono)" font-size="8" font-weight="900" fill="#7C3AED">EUV WAFER</text>`;
         case 'ai_model':
           return `
-            <rect x="-78" y="-42" width="156" height="84" rx="14" fill="#0F172A" stroke="#818CF8" stroke-width="2" filter="url(#tdDrop)"/>
-            <circle cx="-42" cy="-12" r="9" fill="#6366F1"/><circle cx="-42" cy="14" r="9" fill="#38BDF8"/>
-            <circle cx="0" cy="0" r="14" fill="url(#tdSiliconDie)" stroke="#FDE68A" stroke-width="1.6"/>
-            <circle cx="44" cy="-12" r="9" fill="#34D399"/><circle cx="44" cy="14" r="9" fill="#F472B6"/>
-            <path d="M-33 -10 L-14 -3 M-33 12 L-14 3 M14 -3 L35 -10 M14 3 L35 12" stroke="#94A3B8" stroke-width="1.6"/>
-            <text x="0" y="34" text-anchor="middle" font-family="var(--font-mono)" font-size="7.5" font-weight="800" fill="#E0E7FF">APPLE INTELLIGENCE</text>`;
+            <rect x="-74" y="-40" width="148" height="80" rx="14" fill="rgba(139,92,246,0.07)" stroke="var(--td-stroke)" stroke-width="2.4"/>
+            <path d="M-38 -12 L-12 -3 M-38 10 L-12 3 M12 -3 L38 -12 M12 3 L38 10" stroke="#8B5CF6" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <circle cx="-42" cy="-12" r="7" fill="var(--td-card-bg)" stroke="#6366F1" stroke-width="1.8"/>
+            <circle cx="-42" cy="10" r="7" fill="var(--td-card-bg)" stroke="#0EA5E9" stroke-width="1.8"/>
+            <circle cx="0" cy="-1" r="12" fill="var(--td-card-bg)" stroke="var(--td-stroke)" stroke-width="2"/>
+            <circle cx="0" cy="-1" r="4.5" fill="#7C3AED"/>
+            <circle cx="42" cy="-12" r="7" fill="var(--td-card-bg)" stroke="#10B981" stroke-width="1.8"/>
+            <circle cx="42" cy="10" r="7" fill="var(--td-card-bg)" stroke="#EC4899" stroke-width="1.8"/>
+            <text x="0" y="29" text-anchor="middle" font-family="var(--font-mono)" font-size="7.5" font-weight="800" fill="var(--td-ink)">APPLE INTELLIGENCE</text>`;
         case 'ai_cloud':
           return `
-            <path d="M-46 28 h96 a22 22 0 0 0 4 -43 a32 32 0 0 0 -60 -10 a24 24 0 0 0 -40 18 a20 20 0 0 0 0 35 z" fill="rgba(14,165,233,0.16)" stroke="#0891B2" stroke-width="2.2" filter="url(#tdDrop)"/>
-            <rect x="-26" y="-8" width="52" height="24" rx="5" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
-            <text x="0" y="7" text-anchor="middle" font-family="var(--font-mono)" font-size="8" font-weight="800" fill="#7DD3FC">PCC · B200</text>`;
+            <path d="M-44 26 h90 a20 20 0 0 0 4 -39 a30 30 0 0 0 -56 -10 a22 22 0 0 0 -38 17 a18 18 0 0 0 0 32 z" fill="rgba(14,165,233,0.07)" stroke="var(--td-stroke)" stroke-width="2.4" stroke-linejoin="round"/>
+            <rect x="-32" y="-6" width="64" height="22" rx="6" fill="var(--td-card-bg)" stroke="#0284C7" stroke-width="1.5" stroke-dasharray="3.5 2.5"/>
+            <text x="0" y="8" text-anchor="middle" font-family="var(--font-mono)" font-size="8" font-weight="800" fill="#0284C7">PCC · B200</text>`;
         case 'datacenter':
           return `
-            <rect x="-78" y="-42" width="46" height="84" rx="6" fill="#1E293B" stroke="#16A34A" stroke-width="1.8" filter="url(#tdDrop)"/>
-            <rect x="-23" y="-42" width="46" height="84" rx="6" fill="#1E293B" stroke="#0073E6" stroke-width="1.8" filter="url(#tdDrop)"/>
-            <rect x="32" y="-42" width="46" height="84" rx="6" fill="#1E293B" stroke="#16A34A" stroke-width="1.8" filter="url(#tdDrop)"/>
-            <path d="M-68 -26 h26 M-68 -12 h26 M-68 2 h26 M-13 -26 h26 M-13 -12 h26 M-13 2 h26 M42 -26 h26 M42 -12 h26 M42 2 h26" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="-64" cy="24" r="3.5" fill="#34D399"/><circle cx="-9" cy="24" r="3.5" fill="#38BDF8"/><circle cx="46" cy="24" r="3.5" fill="#34D399"/>`;
+            <rect x="-74" y="-38" width="44" height="76" rx="9" fill="rgba(16,185,129,0.07)" stroke="var(--td-stroke)" stroke-width="2.4"/>
+            <rect x="-22" y="-38" width="44" height="76" rx="9" fill="rgba(59,130,246,0.07)" stroke="var(--td-stroke)" stroke-width="2.4"/>
+            <rect x="30" y="-38" width="44" height="76" rx="9" fill="rgba(16,185,129,0.07)" stroke="var(--td-stroke)" stroke-width="2.4"/>
+            <path d="M-64 -22 h24 M-64 -10 h24 M-64 2 h24 M-12 -22 h24 M-12 -10 h24 M-12 2 h24 M40 -22 h24 M40 -10 h24 M40 2 h24" stroke="#64748B" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="-52" cy="22" r="4" fill="#16A34A"/><circle cx="0" cy="22" r="4" fill="#2563EB"/><circle cx="52" cy="22" r="4" fill="#16A34A"/>`;
         case 'dev_web':
           return `
-            <rect x="-80" y="-44" width="160" height="88" rx="9" fill="#0F172A" stroke="#4F46E5" stroke-width="2" filter="url(#tdDrop)"/>
-            <rect x="-80" y="-44" width="160" height="18" rx="9" fill="#1E293B"/>
-            <circle cx="-66" cy="-35" r="3" fill="#EF4444"/><circle cx="-56" cy="-35" r="3" fill="#F59E0B"/><circle cx="-46" cy="-35" r="3" fill="#10B981"/>
-            <text x="-66" y="-8" font-family="var(--font-mono)" font-size="8.5" font-weight="700" fill="#38BDF8">&lt;SwiftUI /&gt;</text>
-            <text x="-66" y="8" font-family="var(--font-mono)" font-size="7.8" fill="#A5B4FC">developer.apple.com</text>
-            <text x="-66" y="24" font-family="var(--font-mono)" font-size="7.5" fill="#34D399">Xcode Cloud · SDK</text>`;
+            <rect x="-76" y="-42" width="152" height="84" rx="14" fill="rgba(99,102,241,0.07)" stroke="var(--td-stroke)" stroke-width="2.4"/>
+            <line x1="-76" y1="-22" x2="76" y2="-22" stroke="var(--td-stroke)" stroke-width="1.6"/>
+            <circle cx="-62" cy="-32" r="2.8" fill="#EF4444"/><circle cx="-52" cy="-32" r="2.8" fill="#F59E0B"/><circle cx="-42" cy="-32" r="2.8" fill="#10B981"/>
+            <rect x="-64" y="-12" width="128" height="44" rx="6" fill="none" stroke="#6366F1" stroke-width="1.4" stroke-dasharray="3.5 2.5"/>
+            <text x="0" y="6" text-anchor="middle" font-family="var(--font-mono)" font-size="8.6" font-weight="800" fill="var(--td-ink)">&lt;SwiftUI /&gt;</text>
+            <text x="0" y="21" text-anchor="middle" font-family="var(--font-mono)" font-size="7.4" font-weight="700" fill="#4F46E5">Xcode Cloud · SDK</text>`;
         case 'store_arch':
           return `
-            <path d="M-84 -16 L0 -46 L84 -16 Z" fill="#334155" stroke="#0F172A" stroke-width="2" filter="url(#tdDrop)"/>
-            <rect x="-74" y="-16" width="148" height="58" fill="rgba(186,230,253,0.32)" stroke="#0891B2" stroke-width="2"/>
-            <line x1="-25" y1="-16" x2="-25" y2="42" stroke="#0891B2" stroke-width="1.2" opacity="0.6"/>
-            <line x1="25" y1="-16" x2="25" y2="42" stroke="#0891B2" stroke-width="1.2" opacity="0.6"/>
-            <text x="0" y="18" text-anchor="middle" font-family="var(--font-mono)" font-size="8" font-weight="800" fill="#0F172A">FOSTER + PARTNERS</text>`;
+            <path d="M-76 -16 L0 -42 L76 -16 Z" fill="rgba(100,116,139,0.08)" stroke="var(--td-stroke)" stroke-width="2.4" stroke-linejoin="round"/>
+            <rect x="-66" y="-16" width="132" height="54" rx="4" fill="rgba(14,165,233,0.07)" stroke="var(--td-stroke)" stroke-width="2.4"/>
+            <line x1="-22" y1="-16" x2="-22" y2="38" stroke="#0284C7" stroke-width="1.4" stroke-dasharray="3.5 2.5"/>
+            <line x1="22" y1="-16" x2="22" y2="38" stroke="#0284C7" stroke-width="1.4" stroke-dasharray="3.5 2.5"/>
+            <text x="0" y="16" text-anchor="middle" font-family="var(--font-mono)" font-size="7.8" font-weight="800" fill="var(--td-ink)">FOSTER + PARTNERS</text>`;
         case 'store_glass':
           return `
-            <circle cx="0" cy="4" r="42" fill="rgba(186,230,253,0.34)" stroke="#0284C7" stroke-width="2.2" filter="url(#tdDrop)"/>
-            <ellipse cx="0" cy="4" rx="22" ry="42" fill="none" stroke="#0284C7" stroke-width="1.2" opacity="0.6"/>
-            <line x1="-42" y1="4" x2="42" y2="4" stroke="#0284C7" stroke-width="1.2" opacity="0.6"/>
-            <path d="M-28 -26 Q0 -40 28 -26" fill="none" stroke="#FFFFFF" stroke-width="2.5" opacity="0.8"/>
-            <text x="0" y="34" text-anchor="middle" font-family="var(--font-mono)" font-size="7.2" font-weight="800" fill="#0369A1">SEDAK · CURVED</text>`;
+            <circle cx="0" cy="0" r="38" fill="rgba(56,189,248,0.08)" stroke="var(--td-stroke)" stroke-width="2.4"/>
+            <ellipse cx="0" cy="0" rx="20" ry="38" fill="none" stroke="#0284C7" stroke-width="1.4" stroke-dasharray="3.5 2.5"/>
+            <line x1="-38" y1="0" x2="38" y2="0" stroke="#0284C7" stroke-width="1.4" stroke-dasharray="3.5 2.5"/>
+            <text x="0" y="26" text-anchor="middle" font-family="var(--font-mono)" font-size="7.2" font-weight="800" fill="#0284C7">SEDAK · CURVED</text>`;
         case 'store_wood':
           return `
-            <rect x="-80" y="-28" width="160" height="22" rx="4" fill="#D97706" fill-opacity="0.78" stroke="#92400E" stroke-width="1.8" filter="url(#tdDrop)"/>
-            <rect x="-68" y="-6" width="10" height="46" rx="2" fill="#B45309"/>
-            <rect x="58" y="-6" width="10" height="46" rx="2" fill="#B45309"/>
-            <rect x="-46" y="-40" width="22" height="12" rx="2" fill="#1E293B"/>
-            <rect x="-10" y="-42" width="28" height="14" rx="2" fill="#1E293B"/>
-            <rect x="28" y="-38" width="16" height="10" rx="2" fill="#1E293B"/>
-            <text x="0" y="-14" text-anchor="middle" font-family="var(--font-mono)" font-size="7.5" font-weight="800" fill="#FFFBEB">FETZER WHITE OAK</text>`;
+            <rect x="-74" y="-22" width="148" height="24" rx="6" fill="rgba(245,158,11,0.09)" stroke="var(--td-stroke)" stroke-width="2.4"/>
+            <rect x="-62" y="2" width="10" height="36" rx="2" fill="rgba(245,158,11,0.08)" stroke="var(--td-stroke)" stroke-width="2.2"/>
+            <rect x="52" y="2" width="10" height="36" rx="2" fill="rgba(245,158,11,0.08)" stroke="var(--td-stroke)" stroke-width="2.2"/>
+            <rect x="-42" y="-36" width="22" height="14" rx="3" fill="var(--td-card-bg)" stroke="#D97706" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <rect x="-10" y="-38" width="26" height="16" rx="3" fill="var(--td-card-bg)" stroke="#D97706" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <rect x="26" y="-34" width="16" height="12" rx="3" fill="var(--td-card-bg)" stroke="#D97706" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <text x="0" y="-7" text-anchor="middle" font-family="var(--font-mono)" font-size="7.4" font-weight="800" fill="var(--td-ink)">FETZER WHITE OAK</text>`;
         case 'store_forum':
           return `
-            <rect x="-80" y="-42" width="160" height="62" rx="6" fill="#0F172A" stroke="#0073E6" stroke-width="2" filter="url(#tdDrop)"/>
-            <rect x="-72" y="-34" width="144" height="46" rx="3" fill="url(#tdSiliconDie)"/>
-            <text x="0" y="-8" text-anchor="middle" font-family="var(--font-mono)" font-size="9" font-weight="900" fill="#FFFFFF">6K FORUM WALL</text>
-            <rect x="-54" y="28" width="22" height="14" rx="3" fill="#B45309"/><rect x="-11" y="28" width="22" height="14" rx="3" fill="#B45309"/><rect x="32" y="28" width="22" height="14" rx="3" fill="#B45309"/>`;
+            <rect x="-74" y="-40" width="148" height="58" rx="10" fill="rgba(59,130,246,0.07)" stroke="var(--td-stroke)" stroke-width="2.4"/>
+            <rect x="-64" y="-30" width="128" height="38" rx="5" fill="none" stroke="#2563EB" stroke-width="1.4" stroke-dasharray="3.5 2.5"/>
+            <text x="0" y="-8" text-anchor="middle" font-family="var(--font-mono)" font-size="8.6" font-weight="900" fill="var(--td-ink)">6K FORUM WALL</text>
+            <rect x="-50" y="26" width="22" height="14" rx="4" fill="rgba(245,158,11,0.09)" stroke="var(--td-stroke)" stroke-width="2"/>
+            <rect x="-11" y="26" width="22" height="14" rx="4" fill="rgba(245,158,11,0.09)" stroke="var(--td-stroke)" stroke-width="2"/>
+            <rect x="28" y="26" width="22" height="14" rx="4" fill="rgba(245,158,11,0.09)" stroke="var(--td-stroke)" stroke-width="2"/>`;
         default:
           return `
-            <rect x="-72" y="-36" width="144" height="72" rx="10" fill="#1E293B" stroke="#DB2777" stroke-width="2" filter="url(#tdDrop)"/>
-            <rect x="-58" y="-22" width="46" height="44" rx="5" fill="#334155" stroke="#94A3B8"/>
-            <circle cx="-35" cy="0" r="11" fill="#0F172A" stroke="#F472B6" stroke-width="1.6"/>
-            <rect x="0" y="-22" width="58" height="19" rx="4" fill="#0F172A" stroke="#64748B"/>
-            <rect x="0" y="3" width="58" height="19" rx="4" fill="#0F172A" stroke="#64748B"/>
-            <text x="29" y="-9" text-anchor="middle" font-family="var(--font-mono)" font-size="7.5" font-weight="800" fill="#F9A8D4">EMS HUB</text>
-            <text x="29" y="16" text-anchor="middle" font-family="var(--font-mono)" font-size="7.2" font-weight="700" fill="#E2E8F0">CHINA+INDIA</text>`;
+            <rect x="-70" y="-36" width="140" height="72" rx="16" fill="rgba(236,72,153,0.06)" stroke="var(--td-stroke)" stroke-width="2.4"/>
+            <circle cx="-38" cy="0" r="14" fill="var(--td-card-bg)" stroke="#DB2777" stroke-width="2.2"/>
+            <rect x="-8" y="-20" width="60" height="16" rx="5" fill="var(--td-card-bg)" stroke="var(--td-stroke)" stroke-width="1.6"/>
+            <text x="22" y="-9" text-anchor="middle" font-family="var(--font-mono)" font-size="7.4" font-weight="800" fill="var(--td-ink)">EMS HUB</text>
+            <rect x="-8" y="4" width="60" height="16" rx="5" fill="none" stroke="#DB2777" stroke-width="1.5" stroke-dasharray="3.5 2.5"/>
+            <text x="22" y="15" text-anchor="middle" font-family="var(--font-mono)" font-size="7.4" font-weight="700" fill="#DB2777">GLOBAL</text>`;
       }
     };
 
-    // Symmetrical multi-row museum grid layout: 3 columns for <=12 parts, or balanced 3-4-3-4 layout for 14 parts
+    // Symmetrical multi-row museum grid layout: 3 columns for <=12 parts, or balanced 4-column layout for >=12 parts
     const n = parts.length;
     const cols = n >= 12 ? 4 : 3;
     const rows = Math.ceil(n / cols);
@@ -15796,62 +15807,22 @@ class AppleStackScene {
       const c = p.accent;
       return `
         <g class="${partCls(idx)}" data-td-part="${idx}" transform="translate(${cx.toFixed(1)}, ${cy.toFixed(1)})" style="--pt-c:${c}">
-          ${active ? `<rect x="-106" y="-62" width="212" height="162" rx="14" fill="rgba(0,115,230,0.07)" stroke="${c}" stroke-width="2.2" stroke-dasharray="5 3"/>` : ''}
+          ${active ? `<rect x="-110" y="-66" width="220" height="172" rx="16" fill="rgba(0,115,230,0.04)" stroke="#0073E6" stroke-width="1.8" stroke-dasharray="6 4"/>` : ''}
           <g transform="scale(0.88)">${glyphFor(p.slot, p)}</g>
-          <g transform="translate(0, 68)">
-            <rect x="-102" y="-16" width="204" height="44" rx="10" fill="${active ? c : 'var(--td-tag-bg)'}" stroke="${active ? c : 'var(--td-tag-bd)'}" stroke-width="1.4"/>
-            <circle cx="-82" cy="6" r="12" fill="${active ? '#FFFFFF' : c}"/>
-            <text x="-82" y="10" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" font-weight="900" fill="${active ? c : '#FFFFFF'}">${esc(codeOf(idx))}</text>
-            <text x="-64" y="2" font-size="13" font-weight="800" fill="${active ? '#FFFFFF' : 'var(--td-ink)'}">${esc(labelOf(idx))}</text>
-            <text x="-64" y="18" font-family="var(--font-mono)" font-size="10.8" font-weight="700" fill="${active ? 'rgba(255,255,255,0.92)' : c}">${esc(supOf(idx))} · ${p.suppliers.length}家</text>
+          <g transform="translate(0, 70)">
+            <rect x="-104" y="-18" width="208" height="46" rx="12" fill="var(--td-card-bg)" stroke="${active ? '#0073E6' : 'var(--td-card-bd)'}" stroke-width="${active ? '1.8' : '1.2'}"/>
+            <circle cx="-82" cy="5" r="13" fill="${active ? '#0073E6' : 'var(--td-num-bg)'}"/>
+            <text x="-82" y="9" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" font-weight="800" fill="${active ? '#FFFFFF' : 'var(--td-num-ink)'}">${esc(codeOf(idx))}</text>
+            <text x="-61" y="1" font-size="13" font-weight="800" fill="var(--td-ink)">${esc(labelOf(idx))}</text>
+            <text x="-61" y="17" font-family="var(--font-mono)" font-size="10.8" font-weight="700" fill="${active ? '#0073E6' : 'var(--td-sub-ink)'}">${esc(supOf(idx))} · ${p.suppliers.length}家</text>
           </g>
         </g>`;
     }).join('');
 
     return `
       <svg class="td-flatlay-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(prod.name)} ${n} 级精细 2D 平面拆解图">
-        <defs>
-          <filter id="tdDrop" x="-15%" y="-15%" width="135%" height="145%">
-            <feDropShadow dx="0" dy="6" stdDeviation="4.5" flood-color="#0F172A" flood-opacity="0.22"/>
-          </filter>
-          <linearGradient id="tdScreenGlass" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#1E293B"/>
-            <stop offset="50%" stop-color="#0B1120"/>
-            <stop offset="100%" stop-color="#1E293B"/>
-          </linearGradient>
-          <linearGradient id="tdPcbGreen" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#14532D"/>
-            <stop offset="55%" stop-color="#065F46"/>
-            <stop offset="100%" stop-color="#064E3B"/>
-          </linearGradient>
-          <linearGradient id="tdSiliconDie" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#3B82F6"/>
-            <stop offset="100%" stop-color="#7C3AED"/>
-          </linearGradient>
-          <linearGradient id="tdLensBlue" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#0EA5E9"/>
-            <stop offset="55%" stop-color="#1E3A8A"/>
-            <stop offset="100%" stop-color="#020617"/>
-          </linearGradient>
-          <linearGradient id="tdBatteryMetal" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#CBD5E1"/>
-            <stop offset="55%" stop-color="#94A3B8"/>
-            <stop offset="100%" stop-color="#64748B"/>
-          </linearGradient>
-          <linearGradient id="tdMetalFrame" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#E2E8F0"/>
-            <stop offset="50%" stop-color="#CBD5E1"/>
-            <stop offset="100%" stop-color="#94A3B8"/>
-          </linearGradient>
-          <linearGradient id="tdCopper" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#F59E0B"/>
-            <stop offset="55%" stop-color="#D97706"/>
-            <stop offset="100%" stop-color="#B45309"/>
-          </linearGradient>
-        </defs>
-
         <!-- Drafting Border & Center Axis -->
-        <rect x="14" y="10" width="${W - 28}" height="${H - 20}" rx="6" fill="none" stroke="var(--td-rule)" stroke-width="1"/>
+        <rect x="14" y="10" width="${W - 28}" height="${H - 20}" rx="10" fill="none" stroke="var(--td-rule)" stroke-width="1"/>
         <line x1="${W / 2}" y1="18" x2="${W / 2}" y2="${H - 18}" stroke="var(--td-rule)" stroke-width="0.8" stroke-dasharray="4 6"/>
         ${rowGuides}
 
@@ -16952,6 +16923,11 @@ function entityDetailHTML(c) {
       return d;
     };
 
+    const makeSmoothAreaPath = (pts, baselineY) => {
+      if (!pts.length) return '';
+      return `${makeSmoothPath(pts)} L ${pts[pts.length - 1][0].toFixed(1)} ${baselineY.toFixed(1)} L ${pts[0][0].toFixed(1)} ${baselineY.toFixed(1)} Z`;
+    };
+
     const marginPts = rows.map((r, i) => [xCenter(i), yPct(r.margin)]);
     const revYoyPts = rows.map((r, i) => [xCenter(i), yPct(r.revYoy)]);
     const niYoyPts = rows.map((r, i) => [xCenter(i), yPct(r.niYoy)]);
@@ -17030,6 +17006,9 @@ function entityDetailHTML(c) {
               <linearGradient id="abFcRevDim" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--fc-rev-dim-top)"/><stop offset="100%" stop-color="var(--fc-rev-dim-bot)"/></linearGradient>
               <linearGradient id="abFcNiAct" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#34D399"/><stop offset="100%" stop-color="#10B981"/></linearGradient>
               <linearGradient id="abFcNiDim" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--fc-ni-dim-top)"/><stop offset="100%" stop-color="var(--fc-ni-dim-bot)"/></linearGradient>
+              <linearGradient id="abFcRevYoyArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D97706" stop-opacity="0.22"/><stop offset="100%" stop-color="#D97706" stop-opacity="0.01"/></linearGradient>
+              <linearGradient id="abFcNiYoyArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.22"/><stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.01"/></linearGradient>
+              <linearGradient id="abFcMarginArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16A34A" stop-opacity="0.24"/><stop offset="100%" stop-color="#16A34A" stop-opacity="0.02"/></linearGradient>
             </defs>
 
             <!-- Horizontal gridlines & dual axes -->
@@ -17048,9 +17027,14 @@ function entityDetailHTML(c) {
             ${peerLinesHTML}
             ${barsHTML}
 
-            ${st.showRevYoy ? `<path d="${makeSmoothPath(revYoyPts)}" fill="none" stroke="#D97706" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/>` : ''}
-            ${st.showNiYoy ? `<path d="${makeSmoothPath(niYoyPts)}" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/>` : ''}
+            ${st.showRevYoy ? `
+              ${(!st.showRev && !st.showNi) ? `<path d="${makeSmoothAreaPath(revYoyPts, baseY)}" fill="url(#abFcRevYoyArea)"/>` : ''}
+              <path d="${makeSmoothPath(revYoyPts)}" fill="none" stroke="#D97706" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/>` : ''}
+            ${st.showNiYoy ? `
+              ${(!st.showRev && !st.showNi) ? `<path d="${makeSmoothAreaPath(niYoyPts, baseY)}" fill="url(#abFcNiYoyArea)"/>` : ''}
+              <path d="${makeSmoothPath(niYoyPts)}" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/>` : ''}
             ${st.showMargin ? `
+              ${(!st.showRev && !st.showNi) ? `<path d="${makeSmoothAreaPath(marginPts, baseY)}" fill="url(#abFcMarginArea)"/>` : ''}
               <path d="${makeSmoothPath(marginPts)}" fill="none" stroke="#16A34A" stroke-width="2.4" stroke-linecap="round"/>
               ${marginPts.map((pt, idx) => `<circle cx="${pt[0].toFixed(1)}" cy="${pt[1].toFixed(1)}" r="${idx === act ? '5.2' : '3.4'}" fill="${idx === act ? '#16A34A' : 'var(--fc-dot-fill)'}" stroke="${idx === act ? 'var(--fc-dot-fill)' : '#16A34A'}" stroke-width="2.2"/>`).join('')}
               <g transform="translate(${marginPts[act][0].toFixed(1)}, ${Math.max(padT + 14, marginPts[act][1] - 20).toFixed(1)})">
@@ -19301,6 +19285,36 @@ document.addEventListener('keydown', (e) => {
     }
   }
 
+  function hexToRgba(hex, alpha) {
+    if (!hex || hex.charAt(0) !== '#') return 'rgba(0,115,230,' + alpha + ')';
+    var h = hex.slice(1);
+    if (h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+    var r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+    return 'rgba(' + r + ',' + g + ',' + b + ',' + alpha + ')';
+  }
+
+  function drawSmoothArea(ctx, pts, baseY, color, topAlpha) {
+    if (pts.length < 2) return;
+    var minY = pts[0].y, maxY = pts[0].y;
+    for (var i = 1; i < pts.length; i++) {
+      if (pts[i].y < minY) minY = pts[i].y;
+      if (pts[i].y > maxY) maxY = pts[i].y;
+    }
+    var gTop = Math.min(minY, baseY);
+    var gBot = Math.max(maxY, baseY);
+    var grad = ctx.createLinearGradient(0, gTop, 0, gBot === gTop ? gTop + 1 : gBot);
+    grad.addColorStop(0, hexToRgba(color, topAlpha));
+    grad.addColorStop(1, hexToRgba(color, 0.01));
+    ctx.save();
+    drawSmoothLine(ctx, pts);
+    ctx.lineTo(pts[pts.length - 1].x, baseY);
+    ctx.lineTo(pts[0].x, baseY);
+    ctx.closePath();
+    ctx.fillStyle = grad;
+    ctx.fill();
+    ctx.restore();
+  }
+
   function niceMax(val) {
     if (val <= 0) return 10;
     var exp = Math.pow(10, Math.floor(Math.log10(val)));
@@ -19633,7 +19647,10 @@ document.addEventListener('keydown', (e) => {
           pPts.push({ x: pad.left + step * (px + 0.5), y: yPct(pSeries[px]), val: pSeries[px] });
         }
         if (pPts.length) {
+          var hasSalesBarsPeer = Boolean(ecoState.series.s1 && ds.sales.some(function(v) { return v > 0; }));
+          var peerBaseY = (minPct < 0 && maxPct > 0) ? yPct(0) : (pad.top + ph);
           ctx.save();
+          if (!hasSalesBarsPeer) drawSmoothArea(ctx, pPts, peerBaseY, pCol, 0.14);
           drawSmoothLine(ctx, pPts);
           ctx.strokeStyle = pCol;
           ctx.lineWidth = 2.2;
@@ -19668,9 +19685,13 @@ document.addEventListener('keydown', (e) => {
       }
     }
 
-    // Series 3: Sales YoY Growth Rate curve (amber dashed smooth curve)
+    var hasEcoBars = Boolean(ecoState.series.s1 && ds.sales.some(function(v) { return v > 0; }));
+    var pctAreaBaseY = (minPct < 0 && maxPct > 0) ? yPct(0) : (pad.top + ph);
+
+    // Series 3: Sales YoY Growth Rate curve (amber dashed smooth curve; area only when bars hidden)
     if (ecoState.series.s3 && growthPts.length) {
       ctx.save();
+      if (!hasEcoBars) drawSmoothArea(ctx, growthPts, pctAreaBaseY, pal.c3, 0.16);
       drawSmoothLine(ctx, growthPts);
       ctx.strokeStyle = pal.c3;
       ctx.lineWidth = 2.2;
@@ -19697,9 +19718,10 @@ document.addEventListener('keydown', (e) => {
       ctx.restore();
     }
 
-    // Series 2: Net Profit Margin curve (green solid smooth curve)
+    // Series 2: Net Profit Margin curve (green solid smooth curve; area only when bars hidden)
     if (ecoState.series.s2 && marginPts.length) {
       ctx.save();
+      if (!hasEcoBars) drawSmoothArea(ctx, marginPts, pctAreaBaseY, pal.c2, 0.22);
       drawSmoothLine(ctx, marginPts);
       ctx.strokeStyle = pal.c2;
       ctx.lineWidth = 2.6;
@@ -20037,6 +20059,36 @@ document.addEventListener('keydown', (e) => {
     }
   }
 
+  function hexToRgbaTotal(hex, alpha) {
+    if (!hex || hex.charAt(0) !== '#') return 'rgba(0,115,230,' + alpha + ')';
+    var h = hex.slice(1);
+    if (h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+    var r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+    return 'rgba(' + r + ',' + g + ',' + b + ',' + alpha + ')';
+  }
+
+  function drawSmoothArea(ctx, pts, baseY, color, topAlpha) {
+    if (pts.length < 2) return;
+    var minY = pts[0].y, maxY = pts[0].y;
+    for (var i = 1; i < pts.length; i++) {
+      if (pts[i].y < minY) minY = pts[i].y;
+      if (pts[i].y > maxY) maxY = pts[i].y;
+    }
+    var gTop = Math.min(minY, baseY);
+    var gBot = Math.max(maxY, baseY);
+    var grad = ctx.createLinearGradient(0, gTop, 0, gBot === gTop ? gTop + 1 : gBot);
+    grad.addColorStop(0, hexToRgbaTotal(color, topAlpha));
+    grad.addColorStop(1, hexToRgbaTotal(color, 0.01));
+    ctx.save();
+    drawSmoothLine(ctx, pts);
+    ctx.lineTo(pts[pts.length - 1].x, baseY);
+    ctx.lineTo(pts[0].x, baseY);
+    ctx.closePath();
+    ctx.fillStyle = grad;
+    ctx.fill();
+    ctx.restore();
+  }
+
   function syncUI(pal) {
     var ds = st.view === 'viewA' ? TOTAL_DATA.m : TOTAL_DATA.y;
     var titleEl = document.getElementById('abTotalChartTitle');
@@ -20223,8 +20275,12 @@ document.addEventListener('keydown', (e) => {
       });
     }
 
+    var hasTotalBars = Boolean(st.series.s1);
+    var totalPctBaseY = (minPct < 0 && maxPct > 0) ? yPct(0) : (pad.top + ph);
+
     if (st.series.s3 && growthPts.length) {
       ctx.save();
+      if (!hasTotalBars) drawSmoothArea(ctx, growthPts, totalPctBaseY, pal.c3, 0.16);
       drawSmoothLine(ctx, growthPts);
       ctx.strokeStyle = pal.c3;
       ctx.lineWidth = 2.2;
@@ -20253,6 +20309,7 @@ document.addEventListener('keydown', (e) => {
 
     if (st.series.s2 && marginPts.length) {
       ctx.save();
+      if (!hasTotalBars) drawSmoothArea(ctx, marginPts, totalPctBaseY, pal.c2, 0.22);
       drawSmoothLine(ctx, marginPts);
       ctx.strokeStyle = pal.c2;
       ctx.lineWidth = 2.6;
@@ -20826,143 +20883,143 @@ document.addEventListener('keydown', (e) => {
  * ============================================================================ */
 (function initAppleQuarterlyFinancials() {
   // 1. VERIFIED 10-YEAR ANNUAL DATASET (FY2017–FY2026, USD Millions, EPS in USD)
-  const YEARS = ['FY17','FY18','FY19','FY20','FY21','FY22','FY23','FY24','FY25','FY26'];
+  const YEARS = ["FY07", "FY08", "FY09", "FY10", "FY11", "FY12", "FY13", "FY14", "FY15", "FY16", "FY17", "FY18", "FY19", "FY20", "FY21", "FY22", "FY23", "FY24", "FY25", "FY26"];
 
   const A_RAW_ROWS = [
     // Income Statement
     { id:'rev',   cat:'income', major:true,  unit:'usd', zh:'总营收（净销售额）',         en:'Total Net Sales',
-      v:[229234,265595,260174,274515,365817,394328,383285,391035,416161,478834], prior16:215639 },
+      v:[24578, 37491, 42905, 65225, 108249, 156508, 170910, 182795, 233715, 215639, 229234, 265595, 260174, 274515, 365817, 394328, 383285, 391035, 416161, 478834], prior16:null },
     { id:'cor',   cat:'income', major:false, unit:'usd', zh:'营业成本',                   en:'Cost of Sales',
-      v:[141048,163756,161782,169559,212981,223546,214137,210352,220960,245232], prior16:131376 },
+      v:[16426, 24294, 25683, 39541, 64431, 87846, 106606, 112258, 140089, 131376, 141048, 163756, 161782, 169559, 212981, 223546, 214137, 210352, 220960, 245232], prior16:null },
     { id:'gp',    cat:'income', major:true,  unit:'usd', zh:'毛利润',                     en:'Gross Profit',
-      v:[88186,101839,98392,104956,152836,170782,169148,180683,195201,233602], prior16:84263 },
+      v:[8152, 13197, 17222, 25684, 43818, 68662, 64304, 70537, 93626, 84263, 88186, 101839, 98392, 104956, 152836, 170782, 169148, 180683, 195201, 233602], prior16:null },
     { id:'opex',  cat:'income', major:false, unit:'usd', zh:'总运营费用',                 en:'Total Operating Expenses',
-      v:[26842,30941,34462,38668,43887,51345,54847,57467,62151,75539], prior16:24239 },
+      v:[3745, 4870, 5482, 7299, 10028, 13421, 15305, 18034, 22396, 24239, 26842, 30941, 34462, 38668, 43887, 51345, 54847, 57467, 62151, 75539], prior16:null },
     { id:'rd',    cat:'income', major:true,  unit:'usd', zh:'研发费用（R&D）',            en:'Research & Development (R&D)',
-      v:[11581,14236,16217,18752,21914,26251,29915,31370,34550,45765], prior16:10045 },
+      v:[782, 1109, 1333, 1782, 2429, 3381, 4475, 6041, 8067, 10045, 11581, 14236, 16217, 18752, 21914, 26251, 29915, 31370, 34550, 45765], prior16:null },
     { id:'sga',   cat:'income', major:true,  unit:'usd', zh:'销售与管理费用（SG&A）',     en:'Selling, General & Admin (SG&A)',
-      v:[15261,16705,18245,19916,21973,25094,24932,26097,27601,29774], prior16:14194 },
+      v:[2963, 3761, 4149, 5517, 7599, 10040, 10830, 11993, 14329, 14194, 15261, 16705, 18245, 19916, 21973, 25094, 24932, 26097, 27601, 29774], prior16:null },
     { id:'opinc', cat:'income', major:true,  unit:'usd', zh:'营业利润（Operating Income）', en:'Operating Income',
-      v:[61344,70898,63930,66288,108949,119437,114301,123216,133050,158063], prior16:60024 },
+      v:[4407, 8327, 11740, 18385, 33790, 55241, 48999, 52503, 71230, 60024, 61344, 70898, 63930, 66288, 108949, 119437, 114301, 123216, 133050, 158063], prior16:null },
     { id:'ebitda',cat:'income', major:false, unit:'usd', zh:'息税折旧摊销前利润（EBITDA）', en:'EBITDA',
-      v:[76570,87050,81860,81020,123140,133140,129190,134930,144430,172660], prior16:73330 },
+      v:[4734, 8714, 12346, 19200, 35390, 57841, 54799, 59403, 82487, 70529, 76570, 87050, 81860, 81020, 123140, 133140, 129190, 134930, 144430, 172660], prior16:null },
     { id:'oie',   cat:'income', major:false, unit:'usd', zh:'其他收支净额（OI&E）',       en:'Other Income / Expense, Net',
-      v:[2745,2005,1807,803,258,-334,-565,269,-321,1174], prior16:1348 },
+      v:[599, 620, 326, 155, 415, 522, 1156, 980, 1285, 1348, 2745, 2005, 1807, 803, 258, -334, -565, 269, -321, 1174], prior16:null },
     { id:'ebt',   cat:'income', major:false, unit:'usd', zh:'税前利润（EBT）',            en:'Income Before Taxes',
-      v:[64089,72903,65737,67091,109207,119103,113736,123485,132729,159237], prior16:61372 },
+      v:[5006, 8947, 12066, 18540, 34205, 55763, 50155, 53483, 72515, 61372, 64089, 72903, 65737, 67091, 109207, 119103, 113736, 123485, 132729, 159237], prior16:null },
     { id:'tax',   cat:'income', major:false, unit:'usd', zh:'所得税费用',                 en:'Provision for Income Taxes',
-      v:[15738,13372,10481,9680,14527,19300,16741,29749,20719,27062], prior16:15685 },
+      v:[1511, 2828, 3831, 4527, 8283, 14030, 13118, 13973, 19121, 15685, 15738, 13372, 10481, 9680, 14527, 19300, 16741, 29749, 20719, 27062], prior16:null },
     { id:'ni',    cat:'income', major:true,  unit:'usd', zh:'归母净利润（GAAP）',         en:'Net Income (GAAP)',
-      v:[48351,59531,55256,57411,94680,99803,96995,93736,112010,132175], prior16:45687 },
+      v:[3495, 6119, 8235, 14013, 25922, 41733, 37037, 39510, 53394, 45687, 48351, 59531, 55256, 57411, 94680, 99803, 96995, 93736, 112010, 132175], prior16:null },
     { id:'eps',   cat:'income', major:true,  unit:'eps', zh:'稀释每股收益（Diluted EPS）', en:'Diluted EPS (USD)',
-      v:[2.30,2.98,2.97,3.28,5.61,6.11,6.13,6.08,7.46,8.98], prior16:2.08 },
+      v:[0.14, 0.24, 0.32, 0.54, 0.99, 1.58, 1.42, 1.61, 2.31, 2.08, 2.3, 2.98, 2.97, 3.28, 5.61, 6.11, 6.13, 6.08, 7.46, 8.98], prior16:null },
 
     // Product Segments
     { id:'rev_iphone',    cat:'segment', major:true,  unit:'usd', zh:'iPhone 智能手机营收',          en:'iPhone Revenue',
-      v:[141319,166699,142381,137781,191973,205489,200583,201183,209586,254098], prior16:136700 },
+      v:[123, 6742, 13033, 25179, 45998, 78692, 91279, 101991, 155041, 136700, 141319, 166699, 142381, 137781, 191973, 205489, 200583, 201183, 209586, 254098], prior16:null },
     { id:'rev_services',  cat:'segment', major:true,  unit:'usd', zh:'服务业务营收（Services）',     en:'Services Revenue',
-      v:[32700,39748,46291,53768,68425,78129,85200,96169,109158,123301], prior16:null },
+      v:[4004, 5548, 6447, 7521, 9373, 12890, 16051, 18063, 19909, 24348, 32700, 39748, 46291, 53768, 68425, 78129, 85200, 96169, 109158, 123301], prior16:null },
     { id:'rev_mac',       cat:'segment', major:true,  unit:'usd', zh:'Mac 电脑营收',                 en:'Mac Revenue',
-      v:[25850,25484,25740,28622,35190,40177,29357,29984,33708,37929], prior16:null },
+      v:[10314, 14354, 13859, 17479, 21783, 23221, 21483, 24079, 25471, 22831, 25850, 25484, 25740, 28622, 35190, 40177, 29357, 29984, 33708, 37929], prior16:null },
     { id:'rev_wearables', cat:'segment', major:false, unit:'usd', zh:'可穿戴、家居及配件营收',       en:'Wearables, Home & Accessories',
-      v:[12863,17381,24482,30620,38367,41241,39845,37005,35686,35577], prior16:null },
+      v:[9565, 10847, 9566, 10088, 11927, 10760, 10117, 8379, 10067, 11132, 12863, 17381, 24482, 30620, 38367, 41241, 39845, 37005, 35686, 35577], prior16:null },
     { id:'rev_ipad',      cat:'segment', major:false, unit:'usd', zh:'iPad 平板电脑营收',            en:'iPad Revenue',
-      v:[19222,18805,21280,23724,31862,29292,28300,26694,28023,27929], prior16:null },
+      v:[null, null, null, 4958, 19168, 30945, 31980, 30283, 23227, 20628, 19222, 18805, 21280, 23724, 31862, 29292, 28300, 26694, 28023, 27929], prior16:null },
 
     // Balance Sheet
     { id:'cash_st',      cat:'balance', major:true,  unit:'usd', zh:'现金及短期有价证券',       en:'Cash & ST Marketable Securities',
-      v:[74181,66301,100557,90943,62639,48304,61555,65171,54697,56722], prior16:67155 },
+      v:[9352, 22111, 23464, 25620, 25952, 29129, 40546, 25077, 41601, 67155, 74181, 66301, 100557, 90943, 62639, 48304, 61555, 65171, 54697, 56722], prior16:null },
     { id:'curr_assets',  cat:'balance', major:false, unit:'usd', zh:'流动资产合计',             en:'Total Current Assets',
-      v:[128645,131339,162819,143713,134836,135405,143566,152987,147957,173857], prior16:106869 },
+      v:[null, 30006, 31555, 41678, 44988, 57653, 73286, 68531, 89378, 106869, 128645, 131339, 162819, 143713, 134836, 135405, 143566, 152987, 147957, 173857], prior16:null },
     { id:'total_assets', cat:'balance', major:true,  unit:'usd', zh:'总资产',                   en:'Total Assets',
-      v:[375319,365725,338516,323888,351002,352755,352583,364980,359241,404548], prior16:321686 },
+      v:[null, 36171, 47501, 75183, 116371, 176064, 207000, 231839, 290345, 321686, 375319, 365725, 338516, 323888, 351002, 352755, 352583, 364980, 359241, 404548], prior16:null },
     { id:'curr_liab',    cat:'balance', major:false, unit:'usd', zh:'流动负债合计',             en:'Total Current Liabilities',
-      v:[100814,115929,105718,105392,125481,153982,145308,176392,165631,169915], prior16:79006 },
+      v:[null, 11361, 11506, 20722, 27970, 38542, 43658, 63448, 80610, 79006, 100814, 115929, 105718, 105392, 125481, 153982, 145308, 176392, 165631, 169915], prior16:null },
     { id:'lt_debt',      cat:'balance', major:true,  unit:'usd', zh:'长期债务（非流动）',       en:'Long-Term Debt (Term Debt)',
-      v:[97207,93735,91807,98667,109106,98959,95281,85750,78328,68208], prior16:75427 },
+      v:[null, 0, 0, 0, 0, 0, 16960, 28987, 53329, 75427, 97207, 93735, 91807, 98667, 109106, 98959, 95281, 85750, 78328, 68208], prior16:null },
     { id:'total_liab',   cat:'balance', major:true,  unit:'usd', zh:'总负债',                   en:'Total Liabilities',
-      v:[241272,258578,248028,258549,287912,302083,290437,308030,285508,292455], prior16:193437 },
+      v:[null, 13874, 15861, 27392, 39756, 57854, 83451, 120292, 170990, 193437, 241272, 258578, 248028, 258549, 287912, 302083, 290437, 308030, 285508, 292455], prior16:null },
     { id:'equity',       cat:'balance', major:true,  unit:'usd', zh:'股东权益合计',             en:"Total Shareholders' Equity",
-      v:[134047,107147,90488,65339,63090,50672,62146,56950,73733,112093], prior16:128249 },
+      v:[14531, 22297, 31640, 47791, 76615, 118210, 123549, 111547, 119355, 128249, 134047, 107147, 90488, 65339, 63090, 50672, 62146, 56950, 73733, 112093], prior16:null },
 
     // Cash Flow
     { id:'ocf',   cat:'cashflow', major:true, unit:'usd', zh:'经营活动现金流（OCF）', en:'Operating Cash Flow (OCF)',
-      v:[64225,77434,69391,80674,104038,122151,110543,118254,111482,145097], prior16:65824 },
+      v:[5470, 9596, 10159, 18595, 37529, 50856, 53666, 59713, 81266, 66231, 64225, 77434, 69391, 80674, 104038, 122151, 110543, 118254, 111482, 145097], prior16:null },
     { id:'capex', cat:'cashflow', major:true, unit:'usd', zh:'资本开支（CapEx）',     en:'Capital Expenditures (CapEx)',
-      v:[12451,13313,10495,7309,11085,10708,10959,9447,12715,9041], prior16:12734 },
+      v:[735, 1091, 1144, 2005, 4260, 8295, 8165, 9571, 11247, 12734, 12451, 13313, 10495, 7309, 11085, 10708, 10959, 9447, 12715, 9041], prior16:null },
     { id:'fcf',   cat:'cashflow', major:true, unit:'usd', zh:'自由现金流（FCF）',     en:'Free Cash Flow (FCF)',
-      v:[51774,64121,58896,73365,92953,111443,99584,108807,98767,136056], prior16:53090 },
+      v:[4735, 8505, 9015, 16590, 33269, 42561, 45501, 50142, 70019, 53497, 51774, 64121, 58896, 73365, 92953, 111443, 99584, 108807, 98767, 136056], prior16:null },
   ];
 
   // 2. VERIFIED 9-QUARTER DATASET (FY24/Q4 – FY26/Q4, Apple Fiscal Quarters, USD Millions)
-  const QUARTERS = ['2024/Q4','2025/Q1','2025/Q2','2025/Q3','2025/Q4','2026/Q1','2026/Q2','2026/Q3','2026/Q4'];
+  const QUARTERS = ["2009/Q1", "2009/Q2", "2009/Q3", "2009/Q4", "2010/Q1", "2010/Q2", "2010/Q3", "2010/Q4", "2011/Q1", "2011/Q2", "2011/Q3", "2011/Q4", "2012/Q1", "2012/Q2", "2012/Q3", "2012/Q4", "2013/Q1", "2013/Q2", "2013/Q3", "2013/Q4", "2014/Q1", "2014/Q2", "2014/Q3", "2014/Q4", "2015/Q1", "2015/Q2", "2015/Q3", "2015/Q4", "2016/Q1", "2016/Q2", "2016/Q3", "2016/Q4", "2017/Q1", "2017/Q2", "2017/Q3", "2017/Q4", "2018/Q1", "2018/Q2", "2018/Q3", "2018/Q4", "2019/Q1", "2019/Q2", "2019/Q3", "2019/Q4", "2020/Q1", "2020/Q2", "2020/Q3", "2020/Q4", "2021/Q1", "2021/Q2", "2021/Q3", "2021/Q4", "2022/Q1", "2022/Q2", "2022/Q3", "2022/Q4", "2023/Q1", "2023/Q2", "2023/Q3", "2023/Q4", "2024/Q1", "2024/Q2", "2024/Q3", "2024/Q4", "2025/Q1", "2025/Q2", "2025/Q3", "2025/Q4", "2026/Q1", "2026/Q2", "2026/Q3", "2026/Q4"];
 
   const Q_RAW_ROWS = [
     // Income Statement
     { id:'rev',   cat:'income', major:true,  unit:'usd', zh:'单季总营收（净销售额）',      en:'Total Net Sales',
-      v:[94930,124300,95359,94036,102466,143756,111184,109417,114477], prior:[89498,119575,90753,85777] },
+      v:[11880, 9084, 9734, 12207, 15683, 13499, 15700, 20343, 26741, 24667, 28571, 28270, 46333, 39186, 35023, 35966, 54512, 43603, 35323, 37472, 57594, 45646, 37432, 42123, 74599, 58010, 49605, 51501, 75872, 50557, 42358, 46852, 78351, 52896, 45408, 52579, 88293, 61137, 53265, 62900, 84310, 58015, 53809, 64040, 91819, 58313, 59685, 64698, 111439, 89584, 81434, 83360, 123945, 97278, 82959, 90146, 117154, 94836, 81797, 89498, 119575, 90753, 85777, 94930, 124300, 95359, 94036, 102466, 143756, 111184, 109417, 114477], prior:null },
     { id:'cor',   cat:'income', major:false, unit:'usd', zh:'营业成本',                    en:'Cost of Sales',
-      v:[51051,66025,50492,50318,54125,74525,56403,54647,59657], prior:[49071,64720,48482,46099] },
+      v:[7373, 5457, 5751, 7102, 9272, 7874, 9564, 12831, 16443, 14449, 16649, 16890, 25630, 20622, 20029, 21565, 33452, 27254, 22299, 23601, 35748, 27699, 22697, 26114, 44858, 34354, 29924, 30953, 45449, 30636, 26252, 29039, 48175, 32305, 27920, 32648, 54381, 37715, 32844, 38816, 52279, 36194, 33582, 39727, 56602, 35943, 37005, 40009, 67111, 51505, 46179, 48186, 69702, 54719, 47074, 52051, 66822, 52860, 45384, 49071, 64720, 48482, 46099, 51051, 66025, 50492, 50318, 54125, 74525, 56403, 54647, 59657], prior:null },
     { id:'gp',    cat:'income', major:true,  unit:'usd', zh:'毛利润',                      en:'Gross Profit',
-      v:[43879,58275,44867,43718,48341,69231,54781,54770,54820], prior:[40427,54855,42271,39678] },
+      v:[4507, 3627, 3983, 5105, 6411, 5625, 6136, 7512, 10298, 10218, 11922, 11380, 20703, 18564, 14994, 14401, 21060, 16349, 13024, 13871, 21846, 17947, 14735, 16009, 29741, 23656, 19681, 20548, 30423, 19921, 16106, 17813, 30176, 20591, 17488, 19931, 33912, 23422, 20421, 24084, 32031, 21821, 20227, 24313, 35217, 22370, 22680, 24689, 44328, 38079, 35255, 35174, 54243, 42559, 35885, 38095, 50332, 41976, 36413, 40427, 54855, 42271, 39678, 43879, 58275, 44867, 43718, 48341, 69231, 54781, 54770, 54820], prior:null },
     { id:'opex',  cat:'income', major:false, unit:'usd', zh:'总运营费用',                  en:'Total Operating Expenses',
-      v:[14288,15443,15278,15516,15914,18379,18896,19075,19189], prior:[13458,14482,14371,14326] },
+      v:[1406, 1304, 1351, 1421, 1686, 1646, 1902, 2065, 2471, 2344, 2543, 2670, 3363, 3180, 3421, 3457, 3850, 3791, 3823, 3841, 4383, 4354, 4453, 4844, 5495, 5378, 5598, 5925, 6252, 5934, 6001, 6052, 6817, 6494, 6720, 6811, 7638, 7528, 7809, 7966, 8685, 8406, 8683, 8688, 9648, 9517, 9589, 9914, 10794, 10576, 11129, 11388, 12755, 12580, 12809, 13201, 14316, 13658, 13415, 13458, 14482, 14371, 14326, 14288, 15443, 15278, 15516, 15914, 18379, 18896, 19075, 19189], prior:null },
     { id:'rd',    cat:'income', major:true,  unit:'usd', zh:'研发费用（R&D）',             en:'Research & Development (R&D)',
-      v:[7765,8268,8550,8866,8866,10887,11420,11730,11728], prior:[7307,7696,7903,8006] },
+      v:[315, 319, 341, 358, 398, 426, 464, 494, 575, 581, 628, 645, 758, 841, 876, 906, 1010, 1119, 1178, 1168, 1330, 1422, 1603, 1686, 1895, 1918, 2034, 2220, 2404, 2511, 2560, 2570, 2871, 2776, 2937, 2997, 3407, 3378, 3701, 3750, 3902, 3948, 4257, 4110, 4451, 4565, 4758, 4978, 5163, 5262, 5717, 5772, 6306, 6387, 6797, 6761, 7709, 7457, 7442, 7307, 7696, 7903, 8006, 7765, 8268, 8550, 8866, 8866, 10887, 11420, 11730, 11728], prior:null },
     { id:'sga',   cat:'income', major:true,  unit:'usd', zh:'销售与管理费用（SG&A）',      en:'Selling, General & Admin (SG&A)',
-      v:[6523,7175,6728,6650,7048,7492,7476,7345,7461], prior:[6151,6786,6468,6320] },
+      v:[1091, 985, 1010, 1063, 1288, 1220, 1438, 1571, 1896, 1763, 1915, 2025, 2605, 2339, 2545, 2551, 2840, 2672, 2645, 2673, 3053, 2932, 2850, 3158, 3600, 3460, 3564, 3705, 3848, 3423, 3441, 3482, 3946, 3718, 3783, 3814, 4231, 4150, 4108, 4216, 4783, 4458, 4426, 4578, 5197, 4952, 4831, 4936, 5631, 5314, 5412, 5616, 6449, 6193, 6012, 6440, 6607, 6201, 5973, 6151, 6786, 6468, 6320, 6523, 7175, 6728, 6650, 7048, 7492, 7476, 7345, 7461], prior:null },
     { id:'opinc', cat:'income', major:true,  unit:'usd', zh:'营业利润（Operating Income）', en:'Operating Income',
-      v:[29591,42832,29589,28202,32427,50852,35885,35695,35631], prior:[26969,40373,27900,25352] },
+      v:[3101, 2323, 2632, 3684, 4725, 3979, 4234, 5447, 7827, 7874, 9379, 8710, 17340, 15384, 11573, 10944, 17210, 12558, 9201, 10030, 17463, 13593, 10282, 11165, 24246, 18278, 14083, 14623, 24171, 13987, 10105, 11761, 23359, 14097, 10768, 13120, 26274, 15894, 12612, 16118, 23346, 13415, 11544, 15625, 25569, 12853, 13091, 14775, 33534, 27503, 24126, 23786, 41488, 29979, 23076, 24894, 36016, 28318, 22998, 26969, 40373, 27900, 25352, 29591, 42832, 29589, 28202, 32427, 50852, 35885, 35695, 35631], prior:null },
     { id:'oie',   cat:'income', major:false, unit:'usd', zh:'其他收支净额（OI&E）',        en:'Other Income / Expense, Net',
-      v:[19,-248,-279,-171,377,150,-52,572,504], prior:[29,-50,158,142] },
+      v:[158, 63, 60, 45, 33, 50, 58, 14, 136, 26, 172, 81, 137, 148, 288, -51, 462, 347, 234, 113, 246, 225, 202, 307, 170, 286, 390, 439, 402, 155, 364, 427, 821, 587, 540, 797, 756, 274, 672, 303, 560, 378, 367, 502, 349, 282, 46, 126, 45, 508, 243, -538, -247, 160, -10, -237, -393, 64, -265, 29, -50, 158, 142, 19, -248, -279, -171, 377, 150, -52, 572, 504], prior:null },
     { id:'ebt',   cat:'income', major:false, unit:'usd', zh:'税前利润（EBT）',             en:'Income Before Taxes',
-      v:[29610,42584,29310,28031,32804,51002,35833,36267,36135], prior:[26998,40323,28058,25494] },
+      v:[3259, 2386, 2692, 3729, 4758, 4029, 4292, 5461, 7963, 7900, 9551, 8791, 17477, 15532, 11861, 10893, 17672, 12905, 9435, 10143, 17709, 13818, 10484, 11472, 24416, 18564, 14473, 15062, 24573, 14142, 10469, 12188, 24180, 14684, 11308, 13917, 27030, 16168, 13284, 16421, 23906, 13793, 11911, 16127, 25918, 13135, 13137, 14901, 33579, 28011, 24369, 23248, 41241, 30139, 23066, 24657, 35623, 28382, 22733, 26998, 40323, 28058, 25494, 29610, 42584, 29310, 28031, 32804, 51002, 35833, 36267, 36135], prior:null },
     { id:'tax',   cat:'income', major:false, unit:'usd', zh:'所得税费用',                  en:'Provision for Income Taxes',
-      v:[14874,6254,4530,4597,5338,8905,6255,6478,5424], prior:[4042,6407,4422,4046] },
+      v:[1004, 766, 864, 1197, 1380, 955, 1039, 1153, 1959, 1913, 2243, 2168, 4413, 3910, 3037, 2670, 4594, 3358, 2535, 2631, 4637, 3595, 2736, 3005, 6392, 4995, 3796, 3938, 6212, 3626, 2673, 3174, 6289, 3655, 2591, 3203, 6965, 2346, 1765, 2296, 3941, 2232, 1867, 2441, 3682, 1886, 1884, 2228, 4824, 4381, 2625, 2697, 6611, 5129, 3624, 3936, 5625, 4222, 2852, 4042, 6407, 4422, 4046, 14874, 6254, 4530, 4597, 5338, 8905, 6255, 6478, 5424], prior:null },
     { id:'ni',    cat:'income', major:true,  unit:'usd', zh:'归母净利润（GAAP）',          en:'Net Income (GAAP)',
-      v:[14736,36330,24780,23434,27466,42097,29578,29789,30711], prior:[22956,33916,23636,21448] },
+      v:[2255, 1620, 1828, 2532, 3378, 3074, 3253, 4308, 6004, 5987, 7308, 6623, 13064, 11622, 8824, 8223, 13078, 9547, 6900, 7512, 13072, 10223, 7748, 8467, 18024, 13569, 10677, 11124, 18361, 10516, 7796, 9014, 17891, 11029, 8717, 10714, 20065, 13822, 11519, 14125, 19965, 11561, 10044, 13686, 22236, 11249, 11253, 12673, 28755, 23630, 21744, 20551, 34630, 25010, 19442, 20721, 29998, 24160, 19881, 22956, 33916, 23636, 21448, 14736, 36330, 24780, 23434, 27466, 42097, 29578, 29789, 30711], prior:null },
     { id:'eps',   cat:'income', major:true,  unit:'eps', zh:'稀释每股收益（Diluted EPS）', en:'Diluted EPS (USD)',
-      v:[0.97,2.40,1.65,1.57,1.85,2.84,2.01,2.02,2.10], prior:[1.46,2.18,1.53,1.40] },
+      v:[0.09, 0.06, 0.07, 0.1, 0.13, 0.12, 0.13, 0.17, 0.23, 0.23, 0.28, 0.25, 0.5, 0.44, 0.33, 0.31, 0.49, 0.36, 0.27, 0.29, 0.52, 0.41, 0.32, 0.35, 0.77, 0.58, 0.46, 0.49, 0.82, 0.47, 0.35, 0.42, 0.84, 0.53, 0.42, 0.52, 0.97, 0.68, 0.58, 0.73, 1.05, 0.61, 0.55, 0.76, 1.25, 0.64, 0.65, 0.73, 1.68, 1.4, 1.3, 1.23, 2.1, 1.52, 1.2, 1.29, 1.88, 1.52, 1.26, 1.47, 2.18, 1.53, 1.4, 0.97, 2.4, 1.65, 1.57, 1.85, 2.84, 2.01, 2.02, 2.1], prior:null },
 
     // Product Segments
     { id:'rev_iphone',    cat:'segment', major:true,  unit:'usd', zh:'iPhone 智能手机营收',          en:'iPhone Revenue',
-      v:[46222,69138,46841,44582,49025,85269,56994,54252,57583], prior:[43805,69702,45963,39296] },
+      v:[null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 46222, 69138, 46841, 44582, 49025, 85269, 56994, 54252, 57583], prior:null },
     { id:'rev_services',  cat:'segment', major:true,  unit:'usd', zh:'服务业务营收（Services）',     en:'Services Revenue',
-      v:[24972,26340,26645,27423,28750,30013,30976,30739,31573], prior:[22314,23117,23867,24213] },
+      v:[null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 24972, 26340, 26645, 27423, 28750, 30013, 30976, 30739, 31573], prior:null },
     { id:'rev_mac',       cat:'segment', major:true,  unit:'usd', zh:'Mac 电脑营收',                 en:'Mac Revenue',
-      v:[7744,8987,7949,8046,8726,8386,8399,10352,10792], prior:[7614,7780,7451,7009] },
+      v:[null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 7744, 8987, 7949, 8046, 8726, 8386, 8399, 10352, 10792], prior:null },
     { id:'rev_wearables', cat:'segment', major:false, unit:'usd', zh:'可穿戴、家居及配件营收',       en:'Wearables, Home & Accessories',
-      v:[9042,11747,7522,7404,9013,11493,7901,7883,8300], prior:[9322,13482,7913,8097] },
+      v:[null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 9042, 11747, 7522, 7404, 9013, 11493, 7901, 7883, 8300], prior:null },
     { id:'rev_ipad',      cat:'segment', major:false, unit:'usd', zh:'iPad 平板电脑营收',            en:'iPad Revenue',
-      v:[6950,8088,6402,6581,6952,8595,6914,6191,6229], prior:[6443,7023,5559,7162] },
+      v:[null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 6950, 8088, 6402, 6581, 6952, 8595, 6914, 6191, 6229], prior:null },
 
     // Balance Sheet
     { id:'cash_eq',      cat:'balance', major:true,  unit:'usd', zh:'现金及现金等价物',       en:'Cash & Cash Equivalents',
-      v:[29943,30299,28162,36269,35934,45317,45570,39540,36305], prior:[29965,40760,32695,25565] },
+      v:[7236, 4466, 5605, 5263, 7609, 10018, 9705, 11261, 10734, 15978, 12091, 9815, 10310, 10121, 7945, 10746, 16154, 12053, 11248, 14259, 14077, 18949, 12977, 13844, 19478, 14489, 15319, 21120, 16689, 21514, 18237, 20484, 16371, 15157, 18571, 20289, 27491, 45059, 31971, 25913, 44771, 37988, 50530, 48844, 39771, 40174, 33383, 38016, 36010, 38466, 34050, 34940, 37119, 28098, 27502, 23646, 20535, 24687, 28408, 29965, 40760, 32695, 25565, 29943, 30299, 28162, 36269, 35934, 45317, 45570, 39540, 36305], prior:null },
     { id:'total_assets', cat:'balance', major:true,  unit:'usd', zh:'总资产',                 en:'Total Assets',
-      v:[364980,344085,331233,331495,359241,379297,371080,383270,404548], prior:[352583,353514,337411,331612] },
+      v:[null, null, 48140, 47501, 53926, 57057, 64725, 75183, 86742, 94904, 106758, 116371, 138681, 150934, 162896, 176064, 196088, 194743, 199856, 207000, 225184, 205989, 222520, 231839, 261894, 261194, 273151, 290345, 293284, 305277, 305602, 321686, 331141, 334532, 345173, 375319, 406794, 367502, 349197, 365725, 373719, 341998, 322239, 338516, 340618, 320400, 317344, 323888, 354054, 337158, 329840, 351002, 381191, 350662, 336309, 352755, 346747, 332160, 335038, 352583, 353514, 337411, 331612, 364980, 344085, 331233, 331495, 359241, 379297, 371080, 383270, 404548], prior:null },
     { id:'total_liab',   cat:'balance', major:true,  unit:'usd', zh:'总负债',                 en:'Total Liabilities',
-      v:[308030,277327,264437,265665,285508,291107,264590,275750,292455], prior:[290437,279414,263217,264904] },
+      v:[null, null, 22252, 15861, 18158, 17709, 21614, 27392, 32076, 33427, 37415, 39756, 48627, 48436, 51150, 57854, 68742, 59253, 76502, 83451, 95500, 85810, 101580, 120292, 138566, 132188, 147474, 170990, 165017, 174820, 179061, 193437, 198751, 200450, 212748, 241272, 266595, 240624, 234248, 258578, 255827, 236138, 225783, 248028, 251087, 241975, 245062, 258549, 287830, 267980, 265560, 287912, 309259, 283263, 278202, 302083, 290020, 270002, 274764, 290437, 279414, 263217, 264904, 308030, 277327, 264437, 265665, 285508, 291107, 264590, 275750, 292455], prior:null },
     { id:'total_debt',   cat:'balance', major:true,  unit:'usd', zh:'有息总债务（Total Debt）', en:'Total Debt',
-      v:[106629,96799,98186,101698,98657,90510,84710,84340,80111], prior:[111088,108040,104590,101304] },
+      v:[null, null, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null, null, 16958, 16960, 16961, 16962, 31040, 35295, 36403, 43871, 54418, 64328, 62963, 79872, 84935, 87032, 87549, 98522, 108339, 115680, 122400, 121840, 114600, 114483, 114730, 112630, 108418, 108047, 108292, 99478, 101557, 112436, 112043, 121645, 121791, 124719, 133969, 129658, 133691, 131197, 120883, 120174, 116509, 120910, 118952, 115359, 113408, 106629, 96799, 98186, 101698, 98657, 90510, 84710, 84340, 80111], prior:null },
     { id:'equity',       cat:'balance', major:true,  unit:'usd', zh:'股东权益合计',           en:"Total Shareholders' Equity",
-      v:[56950,66758,66796,65830,73733,88190,106490,107520,112093], prior:[62146,74100,74194,66708] },
+      v:[null, null, 25888, 31640, 35768, 39348, 43111, 47791, 54666, 61477, 69343, 76615, 90054, 102498, 111746, 118210, 127346, 135490, 123354, 123549, 129684, 120179, 120940, 111547, 123328, 129006, 125677, 119355, 128267, 130457, 126541, 128249, 132390, 134082, 132425, 134047, 140199, 126878, 114949, 107147, 117892, 105860, 96456, 90488, 89531, 78425, 72282, 65339, 66224, 69178, 64280, 63090, 71932, 67399, 58107, 50672, 56727, 62158, 60274, 62146, 74100, 74194, 66708, 56950, 66758, 66796, 65830, 73733, 88190, 106490, 107520, 112093], prior:null },
 
     // Cash Flow
     { id:'ocf',       cat:'cashflow', major:true,  unit:'usd', zh:'经营活动现金流（OCF）',   en:'Operating Cash Flow (OCF)',
-      v:[26811,29935,23952,27867,29728,53925,28700,34372,28100], prior:[21598,39895,22690,28858] },
+      v:[3938, 841, 2270, 3110, 5781, 2330, 4801, 5683, 9773, 6219, 11108, 10429, 17554, 13977, 10189, 9136, 23426, 12504, 7828, 9908, 22670, 13538, 10255, 13250, 33722, 19081, 14988, 13475, 27463, 11601, 10634, 16533, 27234, 12570, 8672, 15749, 28293, 15130, 14488, 19523, 26690, 11155, 11636, 19910, 30516, 13311, 16271, 20576, 38763, 23981, 21094, 20200, 46966, 28166, 22892, 24127, 34005, 28560, 26380, 21598, 39895, 22690, 28858, 26811, 29935, 23952, 27867, 29728, 53925, 28700, 34372, 28100], prior:null },
     { id:'capex',     cat:'cashflow', major:true,  unit:'usd', zh:'资本开支（CapEx）',       en:'Capital Expenditures (CapEx)',
-      v:[2908,2940,3071,3462,3242,2373,1970,2457,2241], prior:[2163,2392,1996,2151] },
+      v:[339, 100, 246, 459, 376, 274, 595, 760, 1214, 624, 777, 1645, 1321, 1457, 2056, 3461, 2317, 2008, 1885, 1955, 1985, 1382, 2378, 3826, 3217, 2369, 2043, 3618, 3612, 2336, 2809, 3977, 3334, 2975, 2277, 3865, 2810, 4195, 3267, 3041, 3355, 2363, 2000, 2777, 2107, 1853, 1565, 1784, 3500, 2269, 2093, 3223, 2803, 2514, 2102, 3289, 3787, 2916, 2093, 2163, 2392, 1996, 2151, 2908, 2940, 3071, 3462, 3242, 2373, 1970, 2457, 2241], prior:null },
     { id:'fcf',       cat:'cashflow', major:true,  unit:'usd', zh:'自由现金流（FCF）',       en:'Free Cash Flow (FCF)',
-      v:[23903,26995,20881,24405,26486,51552,26730,31915,25859], prior:[19435,37503,20694,26707] },
+      v:[3599, 741, 2024, 2651, 5405, 2056, 4206, 4923, 8559, 5595, 10331, 8784, 16233, 12520, 8133, 5675, 21109, 10496, 5943, 7953, 20685, 12156, 7877, 9424, 30505, 16712, 12945, 9857, 23851, 9265, 7825, 12556, 23900, 9595, 6395, 11884, 25483, 10935, 11221, 16482, 23335, 8792, 9636, 17133, 28409, 11458, 14706, 18792, 35263, 21712, 19001, 16977, 44163, 25652, 20790, 20838, 30218, 25644, 24287, 19435, 37503, 20694, 26707, 23903, 26995, 20881, 24405, 26486, 51552, 26730, 31915, 25859], prior:null },
     { id:'buyback',   cat:'cashflow', major:false, unit:'usd', zh:'股票回购支出',            en:'Share Repurchases',
-      v:[25080,23606,25898,21075,20132,24700,12290,25100,24300], prior:[21003,20139,23205,26522] },
+      v:[null, null, null, null, null, null, null, null, null, null, null, null, 0, 0, 0, 0, 1950, 0, 16000, 4910, 5029, 17971, 5000, 17000, 5030, 6970, 10000, 13253, 6863, 6667, 10166, 6026, 10851, 7161, 7093, 7795, 10095, 22756, 20783, 19104, 8796, 23702, 16955, 17444, 20706, 18574, 15891, 17187, 24775, 18548, 22900, 19748, 20478, 22631, 21865, 24428, 19475, 19594, 17478, 21003, 20139, 23205, 26522, 25080, 23606, 25898, 21075, 20132, 24700, 12290, 25100, 24300], prior:null },
     { id:'dividends', cat:'cashflow', major:false, unit:'usd', zh:'现金股息派发',            en:'Cash Dividends Paid',
-      v:[3804,3856,3758,3945,3862,3920,3820,4040,3941], prior:[3758,3825,3710,3895] },
+      v:[null, null, null, null, null, null, null, null, null, null, null, null, 0, 0, null, null, 2486, 2514, null, null, 2739, 2655, 2830, 2807, 2750, 2734, 2997, 3080, 2898, 2879, 3281, 3092, 3042, 3092, 3365, 3270, 3339, 3190, 3653, 3530, 3568, 3443, 3629, 3479, 3539, 3375, 3656, 3511, 3613, 3447, 3767, 3640, 3732, 3595, 3811, 3703, 3768, 3650, 3849, 3758, 3825, 3710, 3895, 3804, 3856, 3758, 3945, 3862, 3920, 3820, 4040, 3941], prior:null },
   ];
 
-  function divPct(a, b) { return a.map((x, i) => (b[i] && x !== null ? +(x / b[i] * 100).toFixed(2) : null)); }
-  function divX(a, b) { return a.map((x, i) => (b[i] && x !== null ? +(x / b[i]).toFixed(2) : null)); }
+  function divPct(a, b) { if (!a || !b) return null; return a.map((x, i) => (b[i] && x !== null && x !== undefined ? +(x / b[i] * 100).toFixed(2) : null)); }
+  function divX(a, b) { if (!a || !b) return null; return a.map((x, i) => (b[i] && x !== null && x !== undefined ? +(x / b[i]).toFixed(2) : null)); }
 
   function buildQuarterlyDataset() {
     const byId = id => Q_RAW_ROWS.find(r => r.id === id);
@@ -21014,21 +21071,21 @@ document.addEventListener('keydown', (e) => {
     const rLiab = byId('total_liab'), rAss = byId('total_assets'), rCA = byId('curr_assets'), rCL = byId('curr_liab'), rFcf = byId('fcf');
     const ratios = [
       { id:'gm_pct', cat:'ratio', major:true, unit:'pct', zh:'毛利率 (%)', en:'Gross Margin (%)',
-        v:divPct(rGp.v, rRev.v), prior16:+(rGp.prior16 / rRev.prior16 * 100).toFixed(2) },
+        v:divPct(rGp.v, rRev.v), prior16:null },
       { id:'om_pct', cat:'ratio', major:true, unit:'pct', zh:'营业利润率 (%)', en:'Operating Margin (%)',
-        v:divPct(rOp.v, rRev.v), prior16:+(rOp.prior16 / rRev.prior16 * 100).toFixed(2) },
+        v:divPct(rOp.v, rRev.v), prior16:null },
       { id:'nm_pct', cat:'ratio', major:true, unit:'pct', zh:'净利润率 (%)', en:'Net Profit Margin (%)',
-        v:divPct(rNi.v, rRev.v), prior16:+(rNi.prior16 / rRev.prior16 * 100).toFixed(2) },
+        v:divPct(rNi.v, rRev.v), prior16:null },
       { id:'rd_pct', cat:'ratio', major:false, unit:'pct', zh:'研发费用率 (%)', en:'R&D % of Revenue',
-        v:divPct(rRd.v, rRev.v), prior16:+(rRd.prior16 / rRev.prior16 * 100).toFixed(2) },
+        v:divPct(rRd.v, rRev.v), prior16:null },
       { id:'sga_pct', cat:'ratio', major:false, unit:'pct', zh:'销管费用率 (%)', en:'SG&A % of Revenue',
-        v:divPct(rSga.v, rRev.v), prior16:+(rSga.prior16 / rRev.prior16 * 100).toFixed(2) },
+        v:divPct(rSga.v, rRev.v), prior16:null },
       { id:'liab_ratio', cat:'ratio', major:false, unit:'pct', zh:'资产负债率 (%)', en:'Debt-to-Assets Ratio (%)',
-        v:divPct(rLiab.v, rAss.v), prior16:+(rLiab.prior16 / rAss.prior16 * 100).toFixed(2) },
+        v:divPct(rLiab.v, rAss.v), prior16:null },
       { id:'curr_ratio', cat:'ratio', major:false, unit:'ratio', zh:'流动比率 (x)', en:'Current Ratio (x)',
-        v:divX(rCA.v, rCL.v), prior16:+(rCA.prior16 / rCL.prior16).toFixed(2) },
+        v:divX(rCA.v, rCL.v), prior16:null },
       { id:'fcf_m', cat:'ratio', major:false, unit:'pct', zh:'自由现金流率 (%)', en:'FCF Margin (%)',
-        v:divPct(rFcf.v, rRev.v), prior16:+(rFcf.prior16 / rRev.prior16 * 100).toFixed(2) },
+        v:divPct(rFcf.v, rRev.v), prior16:null },
     ];
     const rows = [...A_RAW_ROWS, ...ratios];
     rows.forEach(row => {
@@ -21044,7 +21101,7 @@ document.addEventListener('keydown', (e) => {
       rows,
       map: Object.fromEntries(rows.map(r => [r.id, r])),
       presets: [
-        { key:'rev',        ids:['rev'],                               zh:'十年总营收与增长',                      en:'10Y Total Net Sales' },
+        { key:'rev',        ids:['rev'],                               zh:'全历史总营收与增长',                    en:'Full History Net Sales' },
         { key:'segments',   ids:['rev_iphone','rev_services','rev_mac'], zh:'iPhone vs 服务 vs Mac 十年跃迁',      en:'iPhone vs Services vs Mac' },
         { key:'rev_op_ni',  ids:['rev','opinc','ni'],                  zh:'营收 vs 营业利润 vs 净利润',            en:'Rev vs OpInc vs NetInc' },
         { key:'margins',    ids:['gm_pct','om_pct','nm_pct'],          zh:'毛利率 vs 营业利润率 vs 净利率',        en:'Gross / Op / Net Margins' },
@@ -21396,77 +21453,57 @@ document.addEventListener('keydown', (e) => {
     let revV = [];
     let revPrior = isAnn ? null : [];
 
+    const padLen = isAnn ? Math.max(0, len - 10) : Math.max(0, len - 9);
+    const nulls = n => Array(Math.max(0, n)).fill(null);
+
     if (prof.secRowId && baseDs.map[prof.secRowId]) {
       const secRow = baseDs.map[prof.secRowId];
       revV = secRow.v.slice();
-      if (isAnn) revPrior = secRow.prior16 !== undefined ? secRow.prior16 : null;
-      else revPrior = secRow.prior ? secRow.prior.slice() : null;
+      revPrior = null;
     } else if (isAnn) {
-      revV = prof.annualRevM.slice();
+      revV = [...nulls(padLen), ...prof.annualRevM];
       revPrior = null;
     } else {
-      // Quarterly allocation reconciled cleanly to annual FY25/FY26 totals using seasonality of qBase
       const qRef = baseDs.map[prof.qBase] || baseDs.map.rev;
+      const tail9 = qRef.v.slice(-9);
       const ann24 = prof.annualRevM[7]; // FY24
       const ann25 = prof.annualRevM[8]; // FY25
       const ann26 = prof.annualRevM[9]; // FY26
-      const sumRef25 = qRef.v[1] + qRef.v[2] + qRef.v[3] + qRef.v[4];
-      const sumRef26 = qRef.v[5] + qRef.v[6] + qRef.v[7] + qRef.v[8];
-      const sumRef24 = qRef.prior ? (qRef.prior[0] + qRef.prior[1] + qRef.prior[2] + qRef.prior[3]) : sumRef25;
-      const q4_24 = Math.round(ann24 * (qRef.v[0] / (sumRef24 || 1)));
-      const q25 = [1,2,3,4].map(i => Math.round(ann25 * (qRef.v[i] / (sumRef25 || 1))));
-      const q26 = [5,6,7,8].map(i => Math.round(ann26 * (qRef.v[i] / (sumRef26 || 1))));
-      // Reconcile rounding to exact annual total
+      const sumRef25 = (tail9[1]||0) + (tail9[2]||0) + (tail9[3]||0) + (tail9[4]||0);
+      const sumRef26 = (tail9[5]||0) + (tail9[6]||0) + (tail9[7]||0) + (tail9[8]||0);
+      const q4_24 = Math.round(ann24 * ((tail9[0]||0) / (sumRef25 || 1)));
+      const q25 = [1,2,3,4].map(i => Math.round(ann25 * ((tail9[i]||0) / (sumRef25 || 1))));
+      const q26 = [5,6,7,8].map(i => Math.round(ann26 * ((tail9[i]||0) / (sumRef26 || 1))));
       q25[3] += (ann25 - q25.reduce((a,b) => a+b, 0));
       q26[3] += (ann26 - q26.reduce((a,b) => a+b, 0));
-      revV = [q4_24, ...q25, ...q26];
-      if (qRef.prior) {
-        const ann23 = prof.annualRevM[6];
-        revPrior = [
-          Math.round(ann23 * (qRef.prior[0] / (sumRef24 || 1))),
-          Math.round(ann24 * (qRef.prior[1] / (sumRef24 || 1))),
-          Math.round(ann24 * (qRef.prior[2] / (sumRef24 || 1))),
-          Math.round(ann24 * (qRef.prior[3] / (sumRef24 || 1))),
-        ];
-      } else {
-        revPrior = null;
-      }
+      revV = [...nulls(padLen), q4_24, ...q25, ...q26];
+      revPrior = null;
     }
 
-    // Map annual margin arrays to quarterly indices (Q4 FY24 -> idx 7, FY25 Q1-Q4 -> idx 8, FY26 Q1-Q4 -> idx 9)
     function expandRate(arr10) {
-      if (isAnn) return arr10.slice();
+      if (isAnn) return [...nulls(padLen), ...arr10];
       const qMap = [7, 8, 8, 8, 8, 9, 9, 9, 9];
       const qWave = [-0.2, 0.4, -0.1, -0.2, 0.0, 0.5, 0.1, 0.0, 0.2];
-      return qMap.map((yi, qi) => arr10[yi] > 0 ? +(arr10[yi] + qWave[qi]).toFixed(2) : 0);
+      return [...nulls(padLen), ...qMap.map((yi, qi) => arr10[yi] > 0 ? +(arr10[yi] + qWave[qi]).toFixed(2) : 0)];
     }
-    function expandPriorRate(arr10) {
-      if (isAnn) return null;
-      const pMap = [6, 7, 7, 7];
-      const pWave = [-0.2, 0.4, -0.1, -0.2];
-      return pMap.map((yi, qi) => arr10[yi] > 0 ? +(arr10[yi] + pWave[qi]).toFixed(2) : 0);
-    }
+    function expandPriorRate() { return null; }
 
     const gmArr = expandRate(prof.gm);
     const nmArr = expandRate(prof.nm);
     const rdPctArr = expandRate(prof.rdPct);
-    // Operating margin sits cleanly above net margin (~17% effective tax rate)
-    const omArr = nmArr.map((n, i) => (n > 0 && gmArr[i] > 0) ? +Math.min(gmArr[i] - 2.0, n / 0.835).toFixed(2) : 0);
+    const omArr = nmArr.map((n, i) => (n !== null && n > 0 && gmArr[i] > 0) ? +Math.min(gmArr[i] - 2.0, n / 0.835).toFixed(2) : (n === null ? null : 0));
 
-    const gmPrior = expandPriorRate(prof.gm);
-    const nmPrior = expandPriorRate(prof.nm);
-    const rdPctPrior = expandPriorRate(prof.rdPct);
-    const omPrior = nmPrior ? nmPrior.map((n, i) => (n > 0 && gmPrior[i] > 0) ? +Math.min(gmPrior[i] - 2.0, n / 0.835).toFixed(2) : 0) : null;
+    const gmPrior = null, nmPrior = null, rdPctPrior = null, omPrior = null;
 
-    const gpV = revV.map((r, i) => Math.round(r * gmArr[i] / 100));
-    const corV = revV.map((r, i) => r - gpV[i]);
-    const opincV = revV.map((r, i) => Math.round(r * omArr[i] / 100));
-    const opexV = gpV.map((g, i) => Math.max(0, g - opincV[i]));
-    const rdV = revV.map((r, i) => Math.min(opexV[i], Math.round(r * rdPctArr[i] / 100)));
-    const sgaV = opexV.map((o, i) => Math.max(0, o - rdV[i]));
-    const niV = revV.map((r, i) => Math.round(r * nmArr[i] / 100));
-    const fcfV = niV.map(n => Math.round(n * prof.fcfConv));
-    const shareV = revV.map((r, i) => totRevRow.v[i] ? +(r / totRevRow.v[i] * 100).toFixed(2) : 0);
+    const gpV = revV.map((r, i) => (r === null || gmArr[i] === null) ? null : Math.round(r * gmArr[i] / 100));
+    const corV = revV.map((r, i) => (r === null || gpV[i] === null) ? null : r - gpV[i]);
+    const opincV = revV.map((r, i) => (r === null || omArr[i] === null) ? null : Math.round(r * omArr[i] / 100));
+    const opexV = gpV.map((g, i) => (g === null || opincV[i] === null) ? null : Math.max(0, g - opincV[i]));
+    const rdV = revV.map((r, i) => (r === null || opexV[i] === null || rdPctArr[i] === null) ? null : Math.min(opexV[i], Math.round(r * rdPctArr[i] / 100)));
+    const sgaV = opexV.map((o, i) => (o === null || rdV[i] === null) ? null : Math.max(0, o - rdV[i]));
+    const niV = revV.map((r, i) => (r === null || nmArr[i] === null) ? null : Math.round(r * nmArr[i] / 100));
+    const fcfV = niV.map(n => n === null ? null : Math.round(n * prof.fcfConv));
+    const shareV = revV.map((r, i) => (r === null || !totRevRow.v[i]) ? null : +(r / totRevRow.v[i] * 100).toFixed(2));
 
     function calcPrior(fn) {
       if (isAnn || !revPrior) return null;
@@ -21516,8 +21553,18 @@ document.addEventListener('keydown', (e) => {
       });
     });
 
+    const firstValid = revV.findIndex(v => v !== null && v !== undefined && !isNaN(v));
+    let bizPeriods = baseDs.periods;
+    if (firstValid > 0) {
+      bizPeriods = baseDs.periods.slice(firstValid);
+      rows.forEach(row => {
+        row.v = row.v.slice(firstValid);
+        row.yoy = row.yoy.slice(firstValid);
+      });
+    }
+
     return {
-      periods: baseDs.periods,
+      periods: bizPeriods,
       rows,
       map: Object.fromEntries(rows.map(r => [r.id, r])),
       presets: [
@@ -21627,6 +21674,22 @@ document.addEventListener('keydown', (e) => {
     return { start, end: total, labels: periods.slice(start) };
   }
 
+  function getChartSlice(rows) {
+    const base = getSlice();
+    if (!rows || !rows.length) return base;
+    const periods = ds().periods;
+    let s = base.start;
+    while (s < base.end - 1) {
+      const anyVal = rows.some(r => {
+        const val = r && r.v ? r.v[s] : null;
+        return val !== null && val !== undefined && !isNaN(val);
+      });
+      if (anyVal) break;
+      s++;
+    }
+    return { start: s, end: base.end, labels: periods.slice(s, base.end) };
+  }
+
   // =========================================================================
   // 3. HERO KPI CARDS & CHAPTER 03 DIAGNOSTIC (Period-Aware)
   // =========================================================================
@@ -21734,15 +21797,16 @@ document.addEventListener('keydown', (e) => {
       if (k4) k4.setAttribute('data-gq-kpi', 'cash_st');
 
       // Card 1: FY26 Total Net Sales
-      const rev10y = rRev.v.reduce((a, b) => a + b, 0);
-      const revCagr = ((Math.pow(rRev.v[lastIdx] / rRev.v[0], 1 / 9) - 1) * 100).toFixed(1);
-      if (k1) k1.querySelector('.gq-kpi-label').textContent = en ? 'FY26 Total Net Sales (10Y)' : 'FY26 年度总营收';
+      const revAll = rRev.v.reduce((a, b) => a + (b || 0), 0);
+      const yrsCount = rRev.v.length;
+      const revCagr = ((Math.pow(rRev.v[lastIdx] / rRev.v[0], 1 / Math.max(1, lastIdx)) - 1) * 100).toFixed(1);
+      if (k1) k1.querySelector('.gq-kpi-label').textContent = en ? `FY26 Total Net Sales (${yrsCount}Y)` : 'FY26 年度总营收';
       const b1 = document.getElementById('gq-kpi-rev-badge');
       if (b1) { b1.className = 'gq-kpi-badge pos'; b1.textContent = 'YoY ' + fmtYoy(rRev.yoy[lastIdx], 'usd'); }
       setText('gq-kpi-rev-val', fmtVal(rRev.v[lastIdx], 'usd', false));
       setText('gq-kpi-rev-sub', en
-        ? `10Y CAGR +${revCagr}% · 10Y Cum. ${fmtVal(rev10y, 'usd', true)} · Services ${fmtVal(cur.map.rev_services.v[lastIdx], 'usd', true)}`
-        : `十年 CAGR +${revCagr}% · 累计营收 ${fmtVal(rev10y, 'usd', true)} · 服务 ${fmtVal(cur.map.rev_services.v[lastIdx], 'usd', true)}`);
+        ? `${yrsCount}Y CAGR +${revCagr}% · ${yrsCount}Y Cum. ${fmtVal(revAll, 'usd', true)} · Services ${fmtVal(cur.map.rev_services.v[lastIdx], 'usd', true)}`
+        : `${yrsCount}年 CAGR +${revCagr}% · 累计营收 ${fmtVal(revAll, 'usd', true)} · 服务 ${fmtVal(cur.map.rev_services.v[lastIdx], 'usd', true)}`);
 
       // Card 2: FY26 GAAP Net Income & Margin
       if (k2) k2.querySelector('.gq-kpi-label').textContent = en ? 'FY26 GAAP Net Income' : 'FY26 归母净利润（GAAP）';
@@ -21944,18 +22008,22 @@ document.addEventListener('keydown', (e) => {
     if (!seg) return;
     const isAnn = state.period === 'annual';
     const en = isEn();
-    const maxW = isAnn ? 10 : 9;
+    const maxW = ds().periods.length;
+    const midW = isAnn ? (maxW > 12 ? 10 : Math.max(2, Math.round(maxW * 0.6))) : (maxW > 24 ? 20 : Math.max(2, Math.round(maxW * 0.67)));
+    const smW = isAnn ? (maxW > 12 ? 5 : Math.max(2, Math.min(3, midW - 1))) : (maxW > 24 ? 8 : Math.max(2, Math.min(4, midW - 1)));
     const btns = seg.querySelectorAll('button');
     if (btns.length >= 3) {
       btns[0].setAttribute('data-gq-win', String(maxW));
-      btns[0].textContent = isAnn ? (en ? 'All 10Y' : '全部 10 年') : (en ? 'All 9Q' : '全部 9 季');
-      btns[1].setAttribute('data-gq-win', '6');
-      btns[1].textContent = isAnn ? (en ? 'Last 6Y' : '近 6 年') : (en ? 'Last 6Q' : '近 6 季');
-      btns[2].setAttribute('data-gq-win', '4');
-      btns[2].textContent = isAnn ? (en ? 'Last 4Y' : '近 4 年') : (en ? 'Last 4Q' : '近 4 季');
+      btns[0].textContent = isAnn ? (en ? `All ${maxW}Y` : `全部 ${maxW} 年`) : (en ? `All ${maxW}Q` : `全部 ${maxW} 季`);
+      btns[1].setAttribute('data-gq-win', String(midW));
+      btns[1].textContent = isAnn ? (en ? `Last ${midW}Y` : `近 ${midW} 年`) : (en ? `Last ${midW}Q` : `近 ${midW} 季`);
+      btns[2].setAttribute('data-gq-win', String(smW));
+      btns[2].textContent = isAnn ? (en ? `Last ${smW}Y` : `近 ${smW} 年`) : (en ? `Last ${smW}Q` : `近 ${smW} 季`);
     }
-    btns.forEach(b => {
-      b.classList.toggle('is-active', Number(b.getAttribute('data-gq-win')) === state.win);
+    const effWin = Math.min(state.win, maxW);
+    btns.forEach((b, idx) => {
+      const bw = Number(b.getAttribute('data-gq-win'));
+      b.classList.toggle('is-active', bw === effWin || (idx === 0 && state.win >= maxW));
     });
   }
 
@@ -22052,8 +22120,8 @@ document.addEventListener('keydown', (e) => {
     document.querySelectorAll('#gq-period-seg button').forEach(b => {
       const p = b.getAttribute('data-gq-period');
       b.classList.toggle('is-active', p === state.period);
-      if (p === 'annual') b.textContent = en ? '10Y Annual (FY17–FY26)' : '10 年年报 (FY17–FY26)';
-      if (p === 'quarterly') b.textContent = en ? 'Quarterly (9Q)' : '单季财报 (9 季)';
+      if (p === 'annual') b.textContent = en ? `All Annual (${YEARS.length}Y · FY07–FY26)` : `全部年报 (${YEARS.length}年 · FY07–FY26)`;
+      if (p === 'quarterly') b.textContent = en ? `All Quarterly (${QUARTERS.length}Q · 09–26)` : `全部季报 (${QUARTERS.length}季 · 09–26)`;
     });
 
     if (state.biz !== 'all') {
@@ -22075,34 +22143,34 @@ document.addEventListener('keydown', (e) => {
         setText('gq-ch2-title', en ? `${bizMeta.en} — Quarterly Financial Breakdown` : `${bizMeta.zh} · 单季财报明细表（利润 · 占比 · 现金流 · 比率）`);
       }
     } else if (isAnn) {
-      setText('gq-hero-overline', 'SEC FORM 10-K · NASDAQ: AAPL · FY2017 – FY2026 (10-YEAR ANNUAL)');
-      setText('gq-hero-title', en ? 'Apple Inc. (AAPL) 10-Year Annual Financials & Cycle Analysis' : 'Apple Inc. (AAPL) 十年年报与复利周期交互分析');
+      setText('gq-hero-overline', `SEC FORM 10-K · NASDAQ: AAPL · FY2007 – FY2026 (${YEARS.length}-YEAR FULL HISTORY)`);
+      setText('gq-hero-title', en ? `Apple Inc. (AAPL) Full ${YEARS.length}-Year Annual Financials (FY07–FY26)` : `Apple Inc. (AAPL) 全历史 ${YEARS.length} 年年报与复利周期分析（FY07–FY26）`);
       setText('gq-hero-sub', en
-        ? 'Click any FY26 headline card or 10-year financial line item to update the dual-axis chart; supports up to 3-series comparison, YoY curve overlay, and instant switch to 9-quarter SEC 10-Q/10-K detail.'
-        : '点击下方任意 FY26 核心指标卡片或十年财报科目，即可联动刷新顶部双轴趋势图表；支持多科目（最多 3 项）同屏对比、同比增速叠加，并可一键切换 9 个单季 SEC 财报明细。');
-      setText('gq-ch2-kicker', 'CHAPTER 02 · 10-YEAR ANNUAL FINANCIAL STATEMENTS (FY17 – FY26)');
-      setText('gq-ch2-title', en ? 'Apple (AAPL) 10-Year Annual Statements (Income · Segments · Balance Sheet · Cash Flow)' : 'Apple (AAPL) 十年年报明细表（利润表 · 产品分部 · 资产负债 · 现金流）');
+        ? `Complete SEC EDGAR Form 10-K annual history (${YEARS.length} fiscal years, FY07–FY26). Click any headline card or line item to chart, compare up to 3 metrics, or switch to all ${QUARTERS.length} quarterly filings (2009/Q1–2026/Q4).`
+        : `完整收录 SEC EDGAR 官方 ${YEARS.length} 年年报（FY07–FY26）与 ${QUARTERS.length} 个单季财报（2009/Q1–2026/Q4）。点击任意核心指标卡片或财报科目即可联动刷新图表，支持多科目同屏对比与一键切换周期窗口。`);
+      setText('gq-ch2-kicker', `CHAPTER 02 · FULL ${YEARS.length}-YEAR ANNUAL STATEMENTS (FY07 – FY26)`);
+      setText('gq-ch2-title', en ? `Apple (AAPL) Full ${YEARS.length}-Year Annual Statements (Income · Segments · Balance Sheet · Cash Flow)` : `Apple (AAPL) 全历史 ${YEARS.length} 年年报明细表（利润表 · 产品分部 · 资产负债 · 现金流）`);
     } else {
-      setText('gq-hero-overline', 'SEC FORM 10-Q / 10-K · NASDAQ: AAPL · 2024/Q4 – 2026/Q4');
-      setText('gq-hero-title', en ? 'Apple Inc. (AAPL) Quarterly Financials, Liabilities & Cash Flow Analysis' : 'Apple Inc. (AAPL) 季度财报与负债现金流交互分析');
+      setText('gq-hero-overline', `SEC FORM 10-Q / 10-K · NASDAQ: AAPL · 2009/Q1 – 2026/Q4 (${QUARTERS.length} QUARTERS)`);
+      setText('gq-hero-title', en ? `Apple Inc. (AAPL) Full ${QUARTERS.length}-Quarter Financials (2009/Q1–2026/Q4)` : `Apple Inc. (AAPL) 全历史 ${QUARTERS.length} 季财报与现金流交互分析（2009/Q1–2026/Q4）`);
       setText('gq-hero-sub', en
-        ? 'Click any KPI card or table line item to dynamically update the dual-axis chart; compare up to 3 metrics simultaneously with YoY curves and official SEC filing links.'
-        : '点击下方任意核心指标卡片或财报表格科目，即可联动刷新顶部双轴趋势图表；支持多科目（最多 3 项）同屏对比、同比增速叠加与原始 SEC 季报溯源。');
-      setText('gq-ch2-kicker', 'CHAPTER 02 · INTERACTIVE QUARTERLY STATEMENTS (2024/Q4 – 2026/Q4)');
-      setText('gq-ch2-title', en ? 'Apple (AAPL) Quarterly Statements (Income · Segments · Balance Sheet · Cash Flow)' : 'Apple (AAPL) 单季财报明细表（利润表 · 产品分部 · 资产负债 · 现金流）');
+        ? `Complete SEC EDGAR Form 10-Q / 10-K quarterly history (${QUARTERS.length} consecutive quarters from 2009/Q1 to 2026/Q4). Click any KPI card or line item to dynamically update the chart.`
+        : `完整收录 SEC EDGAR 官方 ${QUARTERS.length} 个连续单季财报（2009/Q1–2026/Q4）。点击下方任意核心指标卡片或财报科目，即可联动刷新顶部双轴趋势图表与同比曲线。`);
+      setText('gq-ch2-kicker', `CHAPTER 02 · FULL ${QUARTERS.length}-QUARTER STATEMENTS (2009/Q1 – 2026/Q4)`);
+      setText('gq-ch2-title', en ? `Apple (AAPL) Full ${QUARTERS.length}-Quarter Statements (Income · Segments · Balance Sheet · Cash Flow)` : `Apple (AAPL) 全历史 ${QUARTERS.length} 季财报明细表（利润表 · 产品分部 · 资产负债 · 现金流）`);
     }
 
     setText('gq-ch1-title', en ? 'Interactive Dual-Axis Financial Chart (Click Any Line Item Below)' : '联动财报趋势图表（点击下方任意科目实时切换）');
     setText('gq-ch1-sub', en ? 'Gradient rounded-top bars + smooth YoY growth curve + interactive capsule legend' : '渐变圆顶柱状图 + 同比增速平滑曲线 + 底部胶囊图例点击显隐');
     setText('gq-ch2-sub', en ? 'Click any row to focus chart; click "+" inside a row to overlay up to 3 metrics simultaneously' : '点击任意行切换图表主科目；点击行内「+」按钮最多叠加 3 个科目同屏对比');
     setText('gq-ch4-title', en ? 'Official SEC EDGAR Filing Sources (Form 10-K & Form 10-Q)' : '官方数据溯源（SEC EDGAR Form 10-K 年报与 Form 10-Q 季报原文）');
-    setText('gq-ch4-sub', en ? 'All 10 annual periods (FY17–FY26) and 9 quarterly periods (2024/Q4–2026/Q4) verified from Apple Inc. official SEC filings' : '本页全部 10 个财年（FY17–FY26）及 9 个单季（2024/Q4–2026/Q4）数据均逐项核验自 Apple Inc. 官方 SEC 公告');
+    setText('gq-ch4-sub', en ? `All ${YEARS.length} annual periods (FY07–FY26) and ${QUARTERS.length} quarterly periods (2009/Q1–2026/Q4) verified from Apple Inc. official SEC EDGAR XBRL filings` : `本页全部 ${YEARS.length} 个财年（FY07–FY26）及 ${QUARTERS.length} 个单季（2009/Q1–2026/Q4）数据均提取自 Apple Inc. 官方 SEC EDGAR XBRL 财报库`);
 
     setText('gq-unit-btn', en ? (state.unitMode === 'usd' ? 'Unit: $B / $M' : 'Unit: 亿 / 万') : (state.unitMode === 'yi' ? '单位：亿 / 万' : '单位：$B / $M'));
     setText('gq-export-btn', en ? 'Export CSV' : '导出 CSV');
     setText('gq-collapse-chart-txt', state.chartCollapsed ? (en ? 'Expand Chart' : '展开图表') : (en ? 'Collapse Chart' : '收起图表'));
     setText('gq-mode-combo', en ? 'Bar + YoY' : '柱状+同比');
-    setText('gq-mode-line', en ? 'Line Trend' : '折线趋势');
+    setText('gq-mode-line', en ? 'Area Trend' : '面积折线');
     setText('gq-toggle-sub-btn', state.collapseSub ? (en ? 'Expand Sub-items' : '展开子项') : (en ? 'Collapse Sub-items' : '折叠子项'));
 
     const searchEl = document.getElementById('gq-search-input');
@@ -22138,7 +22206,7 @@ document.addEventListener('keydown', (e) => {
     if (!rows.length) return;
     const primary = rows[0];
     const lastIdx = cur.periods.length - 1;
-    const { labels } = getSlice();
+    const { labels } = getChartSlice(rows);
 
     const titleEl = document.getElementById('gq-chart-title');
     if (titleEl) {
@@ -22198,7 +22266,7 @@ document.addEventListener('keydown', (e) => {
     // Dynamic Insight Banner (null-safe, zero 'pp')
     const insightEl = document.getElementById('gq-insight-text');
     if (insightEl) {
-      const { start } = getSlice();
+      const { start } = getChartSlice(rows);
       const validPairs = primary.v.slice(start).map((v, idx) => ({ v, idx: start + idx })).filter(o => o.v !== null && !isNaN(o.v));
       if (validPairs.length) {
         const firstP = validPairs[0];
@@ -22266,9 +22334,9 @@ document.addEventListener('keydown', (e) => {
     ctx.clearRect(0, 0, W, H);
 
     const cur = ds();
-    const { start, end, labels } = getSlice();
-    const count = labels.length;
     const rows = state.selected.map(id => cur.map[id]).filter(Boolean);
+    const { start, end, labels } = getChartSlice(rows);
+    const count = labels.length;
     const visibleRows = rows.filter(r => !state.hidden[r.id]);
     const showYoyCurve = rows.length === 1 && state.showYoy && !state.hidden['__yoy'];
     const primary = rows[0];
@@ -22373,9 +22441,9 @@ document.addEventListener('keydown', (e) => {
     // Draw Bars or Lines
     if (state.mode === 'combo') {
       const nSeries = Math.max(visibleRows.length, 1);
-      const groupW = Math.min(stepX * (nSeries === 1 ? 0.44 : 0.68), nSeries === 1 ? 46 : 76);
-      const gap = nSeries > 1 ? 4 : 0;
-      const barW = Math.max(8, (groupW - gap * (nSeries - 1)) / nSeries);
+      const groupW = Math.min(stepX * (nSeries === 1 ? (count > 24 ? 0.68 : 0.48) : 0.72), nSeries === 1 ? 46 : 76);
+      const gap = nSeries > 1 ? (count > 24 ? 1.5 : 4) : 0;
+      const barW = Math.max(count > 36 ? 3 : 8, (groupW - gap * (nSeries - 1)) / nSeries);
 
       visibleRows.forEach((r, sIdx) => {
         const pal = PALETTE[rows.indexOf(r) % PALETTE.length];
@@ -22414,7 +22482,7 @@ document.addEventListener('keydown', (e) => {
           ctx.fill();
 
           // Value pill above bar (single series)
-          if (visibleRows.length === 1 && (W > 460 || i === count - 1 || i === state.hoverIdx)) {
+          if (visibleRows.length === 1 && ((count <= 14 && W > 460) || i === count - 1 || i === state.hoverIdx)) {
             const lbl = fmtVal(val, r.unit, count >= 9);
             ctx.font = '700 10.5px "Plus Jakarta Sans", "Inter", -apple-system, sans-serif';
             const tw = ctx.measureText(lbl).width + 10;
@@ -22444,12 +22512,16 @@ document.addEventListener('keydown', (e) => {
           }
         }
         if (!pts.length) return;
-        if (visibleRows.length === 1 && pts.length > 1) {
+        if (pts.length > 1) {
+          const areaBaseY = (minV < 0 && maxV > 0) ? zeroY : (padT + plotH);
+          const hex = pal.stroke.replace('#', '');
+          const cr = parseInt(hex.slice(0, 2), 16), cg = parseInt(hex.slice(2, 4), 16), cb = parseInt(hex.slice(4, 6), 16);
+          const topOp = visibleRows.length === 1 ? 0.24 : 0.15;
           const ag = ctx.createLinearGradient(0, padT, 0, padT + plotH);
-          ag.addColorStop(0, pal.soft);
-          ag.addColorStop(1, 'rgba(0,115,230,0)');
+          ag.addColorStop(0, `rgba(${cr},${cg},${cb},${topOp})`);
+          ag.addColorStop(1, `rgba(${cr},${cg},${cb},0.01)`);
           ctx.beginPath();
-          ctx.moveTo(pts[0].x, padT + plotH);
+          ctx.moveTo(pts[0].x, areaBaseY);
           pts.forEach((p, idx) => {
             if (idx === 0) ctx.lineTo(p.x, p.y);
             else {
@@ -22458,7 +22530,7 @@ document.addEventListener('keydown', (e) => {
               ctx.bezierCurveTo(mx, prev.y, mx, p.y, p.x, p.y);
             }
           });
-          ctx.lineTo(pts[pts.length - 1].x, padT + plotH);
+          ctx.lineTo(pts[pts.length - 1].x, areaBaseY);
           ctx.closePath();
           ctx.fillStyle = ag;
           ctx.fill();
@@ -22478,7 +22550,7 @@ document.addEventListener('keydown', (e) => {
 
         pts.forEach(p => {
           ctx.beginPath();
-          ctx.arc(p.x, p.y, state.hoverIdx === p.i ? 5.5 : 4, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, state.hoverIdx === p.i ? 5.2 : (count > 24 ? 2.2 : 3.8), 0, Math.PI * 2);
           ctx.fillStyle = pal.stroke;
           ctx.fill();
           ctx.lineWidth = 2;
@@ -22498,6 +22570,28 @@ document.addEventListener('keydown', (e) => {
         }
       }
       if (pts.length >= 2) {
+        const hasGqBars = state.mode === 'combo' && visibleRows.length > 0;
+        if (!hasGqBars) {
+          const yoyBaseY = (minY < 0 && maxY > 0) ? yoyPos(0) : (padT + plotH);
+          const yg = ctx.createLinearGradient(0, padT, 0, padT + plotH);
+          yg.addColorStop(0, 'rgba(22,163,74,0.20)');
+          yg.addColorStop(1, 'rgba(22,163,74,0.01)');
+          ctx.beginPath();
+          ctx.moveTo(pts[0].x, yoyBaseY);
+          pts.forEach((p, idx) => {
+            if (idx === 0) ctx.lineTo(p.x, p.y);
+            else {
+              const prev = pts[idx - 1];
+              const mx = (prev.x + p.x) / 2;
+              ctx.bezierCurveTo(mx, prev.y, mx, p.y, p.x, p.y);
+            }
+          });
+          ctx.lineTo(pts[pts.length - 1].x, yoyBaseY);
+          ctx.closePath();
+          ctx.fillStyle = yg;
+          ctx.fill();
+        }
+
         ctx.beginPath();
         pts.forEach((p, idx) => {
           if (idx === 0) ctx.moveTo(p.x, p.y);
@@ -22513,7 +22607,7 @@ document.addEventListener('keydown', (e) => {
       }
       pts.forEach(p => {
         ctx.beginPath();
-        ctx.arc(p.x, p.y, state.hoverIdx === p.i ? 5.5 : 3.8, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, state.hoverIdx === p.i ? 5.2 : (count > 24 ? 2.0 : 3.6), 0, Math.PI * 2);
         ctx.fillStyle = '#16a34a';
         ctx.fill();
         ctx.lineWidth = 1.8;
@@ -22522,15 +22616,19 @@ document.addEventListener('keydown', (e) => {
       });
     }
 
-    // X-axis Period Labels & YoY Sub-labels
+    // X-axis Period Labels & YoY Sub-labels (adaptive thinning for 20Y / 72Q full history)
+    const labelStep = count > 48 ? 8 : count > 24 ? 4 : count > 14 ? 2 : 1;
     ctx.textAlign = 'center';
     for (let i = 0; i < count; i++) {
+      const showTick = (i % labelStep === 0) || (i === count - 1) || (i === state.hoverIdx);
+      if (!showTick) continue;
+      if (i !== count - 1 && i !== state.hoverIdx && (count - 1 - i) < Math.max(1, Math.floor(labelStep * 0.6))) continue;
       const cx = xCenter(i);
-      ctx.font = (state.hoverIdx === i ? '800 ' : '600 ') + '11px "Plus Jakarta Sans", "Inter", -apple-system, sans-serif';
+      ctx.font = (state.hoverIdx === i ? '800 ' : '600 ') + (count > 24 ? '10px' : '11px') + ' "Plus Jakarta Sans", "Inter", -apple-system, sans-serif';
       ctx.fillStyle = state.hoverIdx === i ? (dark ? '#ffffff' : '#0f172a') : (dark ? '#cbd5e1' : '#334155');
       ctx.fillText(labels[i], cx, padT + plotH + 16);
 
-      if (showYoyCurve) {
+      if (showYoyCurve && (count <= 16 || i === state.hoverIdx || i === count - 1)) {
         const yv = primary.yoy[start + i];
         ctx.font = '600 10px "Plus Jakarta Sans", "Inter", -apple-system, sans-serif';
         if (yv === null || yv === undefined) {
@@ -22723,8 +22821,8 @@ document.addEventListener('keydown', (e) => {
     a.href = url;
     const bizTag = state.biz === 'all' ? '' : ('_' + state.biz);
     a.download = state.period === 'annual'
-      ? `Apple_AAPL${bizTag}_10Y_Annual_Financials_FY17-FY26.csv`
-      : `Apple_AAPL${bizTag}_Quarterly_Financials_FY24Q4-FY26Q4.csv`;
+      ? `Apple_AAPL${bizTag}_Full_${YEARS.length}Y_Annual_Financials_FY07-FY26.csv`
+      : `Apple_AAPL${bizTag}_Full_${QUARTERS.length}Q_Quarterly_Financials_2009Q1-2026Q4.csv`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -22740,7 +22838,7 @@ document.addEventListener('keydown', (e) => {
       const nextPeriod = btn.getAttribute('data-gq-period');
       if (nextPeriod === state.period) return;
       state.period = nextPeriod;
-      state.win = nextPeriod === 'annual' ? 10 : 9;
+      state.win = nextPeriod === 'annual' ? 10 : 20;
       state.selected = ['rev'];
       state.hidden = {};
       state.activePreset = 'rev';
