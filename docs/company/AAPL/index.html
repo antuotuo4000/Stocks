@@ -558,7 +558,7 @@ html[data-theme="dark"] .glass-card {
   border-radius: inherit;
   padding: 1.5px;
   pointer-events: none;
-  z-index: 2;
+  z-index: 0;
   background: conic-gradient(
     from 210deg at 50% 50%,
     rgba(255, 255, 255, 0.92) 0deg,
@@ -584,7 +584,7 @@ html[data-theme="dark"] .glass-card::after {
 }
 .glass-card > * {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 .glass-card.is-clickable { cursor: pointer; text-align: left; }
 .glass-card.is-clickable:hover {
@@ -1941,7 +1941,7 @@ html[data-theme="dark"] .share-sheet {
   border-radius: inherit;
   padding: 1.5px;
   pointer-events: none;
-  z-index: 3;
+  z-index: 0;
   background: conic-gradient(
     from 210deg at 50% 50%,
     rgba(255, 255, 255, 0.94) 0deg,
@@ -1958,7 +1958,7 @@ html[data-theme="dark"] .share-sheet {
   mask-composite: exclude;
   opacity: 0.92;
 }
-.share-sheet > * { position: relative; z-index: 1; }
+.share-sheet > * { position: relative; z-index: 2; }
 .share-backdrop.open .share-sheet { transform: translateY(0) scale(1); }
 .share-sheet-head {
   display: flex;
@@ -2953,6 +2953,51 @@ html[data-theme="dark"] .row-add-btn {
 }
 html[data-theme="dark"] .radar-pill.focused {
   background: linear-gradient(180deg, rgba(41, 151, 255, 0.34) 0%, rgba(41, 151, 255, 0.16) 100%) !important;
+}
+
+/* =========================================================================
+   iOS SAFARI FULL-PAGE SCREENSHOT ("整页" PDF) COLOR & CONTRAST PRESERVATION
+   Prevents WebKit PDF renderer from ignoring mask-composite & washing out cards
+   ========================================================================= */
+@media print {
+  html, body, * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .glass-card::before,
+  .glass-card::after,
+  .share-sheet::after,
+  .seg::before,
+  #region-chips::before {
+    display: none !important;
+    content: none !important;
+  }
+  .glass-card,
+  .supply-col {
+    background: rgba(255, 255, 255, 0.78) !important;
+    border: 1px solid rgba(255, 255, 255, 0.88) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    opacity: 1 !important;
+  }
+  html[data-theme="dark"] .glass-card,
+  html[data-theme="dark"] .supply-col {
+    background: rgba(22, 26, 36, 0.86) !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  }
+  .glass-card *,
+  .prod-card *,
+  .kpi-card * {
+    opacity: 1;
+  }
+  .lg-tab-bar {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(255, 255, 255, 0.88) !important;
+  }
+  html[data-theme="dark"] .lg-tab-bar {
+    background: rgba(24, 28, 38, 0.90) !important;
+  }
 }
 </style>
 </head>
