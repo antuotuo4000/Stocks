@@ -13316,7 +13316,7 @@ html[data-inspira-theme="dark"] .share-toast { color: #34D399; }
     <button type="button" data-layout="linked" aria-pressed="false">联动</button>
     <button type="button" data-layout="management" aria-pressed="false">高管</button>
     <button type="button" data-layout="culture" aria-pressed="false">财报</button>
-    <button type="button" data-layout="quarterly" aria-pressed="true">年季报</button>
+    <button type="button" data-layout="quarterly" aria-pressed="true">年报</button>
   </nav>
 
   <div class="header-right">
@@ -16105,7 +16105,7 @@ class AppleStackScene {
             </div>
           </div>
           <div id="tdEcoAxisMeta" class="td-eco-axis-meta">
-            <span style="color:#0073E6;">■ 左轴：销售额 ($B)</span>
+            <span style="color:#0073E6;">● 左轴：销售额 ($B)</span>
             <span style="color:#16A34A;">● 右轴：净利润率 (%) · 销售额增长率 (%)</span>
           </div>
           <div class="td-eco-stage">
@@ -19536,7 +19536,7 @@ document.addEventListener('keydown', (e) => {
     var metaEl = document.getElementById('tdEcoAxisMeta');
     if (metaEl) {
       var nextMeta =
-        '<span style="color:' + pal.c1 + ';">■ 左轴：' + biz.label + '销售额 ($B)</span>' +
+        '<span style="color:' + pal.c1 + ';">● 左轴：' + biz.label + '销售额 ($B)</span>' +
         '<span><span style="color:' + pal.c2 + ';">● 净利润率 (%)</span></span>';
       if (metaEl.dataset.lastMeta !== nextMeta) {
         metaEl.dataset.lastMeta = nextMeta;
@@ -19569,7 +19569,7 @@ document.addEventListener('keydown', (e) => {
           rightMeta += ' &nbsp;<span style="color:' + PEER_COLORS[1].stroke + ';">● ' + (en ? actPeers[1].enName.split(' ')[0] : actPeers[1].name.split(' ')[0]) + (en ? ' Margin' : '净利率') + '</span>';
         }
         var comboMeta =
-          '<span><span style="color:' + pal.c1 + ';">■ ' + (en ? 'Left Axis: Sales ($B)' : '左轴：销售额 ($B)') + '</span></span>' +
+          '<span><span style="color:' + pal.c1 + ';">● ' + (en ? 'Left Axis: Sales ($B)' : '左轴：销售额 ($B)') + '</span></span>' +
           '<span>' + rightMeta + '</span>';
         if (metaEl.dataset.lastMeta !== comboMeta) {
           metaEl.dataset.lastMeta = comboMeta;
@@ -19695,7 +19695,7 @@ document.addEventListener('keydown', (e) => {
     }
 
     var step = pw / n;
-    var barW = Math.min(26, Math.max(11, step * 0.48));
+    var salesPts = [];
     var marginPts = [];
     var growthPts = [];
 
@@ -19711,27 +19711,9 @@ document.addEventListener('keydown', (e) => {
         ctx.restore();
       }
 
-      // Series 1: Sales bars
+      // Series 1: Sales smooth area-line points
       if (ecoState.series.s1 && ds.sales[i] > 0) {
-        var bY = ySales(ds.sales[i]);
-        var zeroY = ySales(0);
-        var bH = Math.max(2, zeroY - bY);
-        var bX = cx - barW / 2;
-        var grad = ctx.createLinearGradient(0, bY, 0, pad.top + ph);
-        if (ecoState.hoverIdx === i) {
-          grad.addColorStop(0, '#60A5FA');
-          grad.addColorStop(1, '#0073E6');
-        } else {
-          grad.addColorStop(0, '#3399FF');
-          grad.addColorStop(1, '#0066CC');
-        }
-        ctx.fillStyle = grad;
-        topRoundedBar(ctx, bX, bY, barW, bH, 4.5);
-        ctx.fill();
-
-        if (ecoState.hoverIdx === i || i === n - 1) {
-          drawValueBadge(ctx, fmtSalesVal(ds.sales[i]), cx, Math.max(pad.top + 8, bY - 11), pal.c1, pal);
-        }
+        salesPts.push({ idx: i, x: cx, y: ySales(ds.sales[i]), val: ds.sales[i] });
       }
 
       marginPts.push({ x: cx, y: yPct(ds.margin[i]), val: ds.margin[i] });
@@ -19806,10 +19788,9 @@ document.addEventListener('keydown', (e) => {
           pPts.push({ x: pad.left + step * (px + 0.5), y: yPct(pSeries[px]), val: pSeries[px] });
         }
         if (pPts.length) {
-          var hasSalesBarsPeer = Boolean(ecoState.series.s1 && ds.sales.some(function(v) { return v > 0; }));
           var peerBaseY = (minPct < 0 && maxPct > 0) ? yPct(0) : (pad.top + ph);
           ctx.save();
-          if (!hasSalesBarsPeer) drawSmoothArea(ctx, pPts, peerBaseY, pCol, 0.14);
+          drawSmoothArea(ctx, pPts, peerBaseY, pCol, 0.11);
           drawSmoothLine(ctx, pPts);
           ctx.strokeStyle = pCol;
           ctx.lineWidth = 2.2;
@@ -19844,13 +19825,39 @@ document.addEventListener('keydown', (e) => {
       }
     }
 
-    var hasEcoBars = Boolean(ecoState.series.s1 && ds.sales.some(function(v) { return v > 0; }));
+    // Series 1: Sales smooth area-line curve (Left Axis, blue)
+    if (ecoState.series.s1 && salesPts.length) {
+      ctx.save();
+      drawSmoothArea(ctx, salesPts, ySales(0), pal.c1, 0.24);
+      drawSmoothLine(ctx, salesPts);
+      ctx.strokeStyle = pal.c1;
+      ctx.lineWidth = 2.8;
+      ctx.stroke();
+
+      for (var si = 0; si < salesPts.length; si++) {
+        var sp = salesPts[si];
+        var isHoverS = ecoState.hoverIdx === sp.idx;
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, isHoverS ? 5.2 : 3.8, 0, Math.PI * 2);
+        ctx.fillStyle = pal.c1;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = pal.isDark ? '#0F1924' : '#FFFFFF';
+        ctx.stroke();
+
+        if (isHoverS || sp.idx === n - 1) {
+          drawValueBadge(ctx, fmtSalesVal(sp.val), sp.x, Math.max(pad.top + 8, sp.y - 13), pal.c1, pal);
+        }
+      }
+      ctx.restore();
+    }
+
     var pctAreaBaseY = (minPct < 0 && maxPct > 0) ? yPct(0) : (pad.top + ph);
 
-    // Series 3: Sales YoY Growth Rate curve (amber dashed smooth curve; area only when bars hidden)
+    // Series 3: Sales YoY Growth Rate area-line curve (amber dashed smooth curve)
     if (ecoState.series.s3 && growthPts.length) {
       ctx.save();
-      if (!hasEcoBars) drawSmoothArea(ctx, growthPts, pctAreaBaseY, pal.c3, 0.16);
+      drawSmoothArea(ctx, growthPts, pctAreaBaseY, pal.c3, 0.13);
       drawSmoothLine(ctx, growthPts);
       ctx.strokeStyle = pal.c3;
       ctx.lineWidth = 2.2;
@@ -19877,10 +19884,10 @@ document.addEventListener('keydown', (e) => {
       ctx.restore();
     }
 
-    // Series 2: Net Profit Margin curve (green solid smooth curve; area only when bars hidden)
+    // Series 2: Net Profit Margin area-line curve (green solid smooth curve)
     if (ecoState.series.s2 && marginPts.length) {
       ctx.save();
-      if (!hasEcoBars) drawSmoothArea(ctx, marginPts, pctAreaBaseY, pal.c2, 0.22);
+      drawSmoothArea(ctx, marginPts, pctAreaBaseY, pal.c2, 0.16);
       drawSmoothLine(ctx, marginPts);
       ctx.strokeStyle = pal.c2;
       ctx.lineWidth = 2.6;
@@ -20372,7 +20379,7 @@ document.addEventListener('keydown', (e) => {
     }
 
     var step = pw / n;
-    var barW = Math.min(34, Math.max(14, step * 0.44));
+    var salesPts = [];
     var marginPts = [];
     var growthPts = [];
 
@@ -20389,24 +20396,7 @@ document.addEventListener('keydown', (e) => {
       }
 
       if (st.series.s1) {
-        var bY = ySales(ds.sales[i]);
-        var bH = Math.max(2, pad.top + ph - bY);
-        var bX = cx - barW / 2;
-        var grad = ctx.createLinearGradient(0, bY, 0, pad.top + ph);
-        if (st.hoverIdx === i) {
-          grad.addColorStop(0, '#60A5FA');
-          grad.addColorStop(1, '#0073E6');
-        } else {
-          grad.addColorStop(0, '#3399FF');
-          grad.addColorStop(1, '#0066CC');
-        }
-        ctx.fillStyle = grad;
-        topRoundedBar(ctx, bX, bY, barW, bH, 5);
-        ctx.fill();
-
-        if (st.hoverIdx === i || i === n - 1) {
-          drawValueBadge(ctx, '$' + ds.sales[i].toFixed(1) + 'B', cx, Math.max(pad.top + 8, bY - 11), pal.c1, pal);
-        }
+        salesPts.push({ idx: i, x: cx, y: ySales(ds.sales[i]), val: ds.sales[i] });
       }
 
       marginPts.push({ x: cx, y: yPct(ds.margin[i]), val: ds.margin[i] });
@@ -20434,12 +20424,37 @@ document.addEventListener('keydown', (e) => {
       });
     }
 
-    var hasTotalBars = Boolean(st.series.s1);
+    if (st.series.s1 && salesPts.length) {
+      ctx.save();
+      drawSmoothArea(ctx, salesPts, pad.top + ph, pal.c1, 0.24);
+      drawSmoothLine(ctx, salesPts);
+      ctx.strokeStyle = pal.c1;
+      ctx.lineWidth = 2.8;
+      ctx.stroke();
+
+      for (var si = 0; si < salesPts.length; si++) {
+        var sp = salesPts[si];
+        var isHoverS = st.hoverIdx === sp.idx;
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, isHoverS ? 5.2 : 3.8, 0, Math.PI * 2);
+        ctx.fillStyle = pal.c1;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = pal.isDark ? '#0F1924' : '#FFFFFF';
+        ctx.stroke();
+
+        if (isHoverS || sp.idx === n - 1) {
+          drawValueBadge(ctx, '$' + sp.val.toFixed(1) + 'B', sp.x, Math.max(pad.top + 8, sp.y - 13), pal.c1, pal);
+        }
+      }
+      ctx.restore();
+    }
+
     var totalPctBaseY = (minPct < 0 && maxPct > 0) ? yPct(0) : (pad.top + ph);
 
     if (st.series.s3 && growthPts.length) {
       ctx.save();
-      if (!hasTotalBars) drawSmoothArea(ctx, growthPts, totalPctBaseY, pal.c3, 0.16);
+      drawSmoothArea(ctx, growthPts, totalPctBaseY, pal.c3, 0.13);
       drawSmoothLine(ctx, growthPts);
       ctx.strokeStyle = pal.c3;
       ctx.lineWidth = 2.2;
@@ -20468,7 +20483,7 @@ document.addEventListener('keydown', (e) => {
 
     if (st.series.s2 && marginPts.length) {
       ctx.save();
-      if (!hasTotalBars) drawSmoothArea(ctx, marginPts, totalPctBaseY, pal.c2, 0.22);
+      drawSmoothArea(ctx, marginPts, totalPctBaseY, pal.c2, 0.16);
       drawSmoothLine(ctx, marginPts);
       ctx.strokeStyle = pal.c2;
       ctx.lineWidth = 2.6;
@@ -20639,7 +20654,7 @@ document.addEventListener('keydown', (e) => {
     '联动': 'Graph',
     '高管': 'Execs',
     '财报': 'Financials',
-    '年季报': 'Filings',
+    '年报': 'Filings',
     // Business tab filters & headers
     '全部业务': 'All',
     '6 大硬件拆解': '6 Hardware',
@@ -23486,7 +23501,7 @@ document.addEventListener('keydown', (e) => {
       linked:     { num: '02', eyebrow: '02 / APPLE BUSINESS & EXECUTIVE LINKED MATRIX', titleZh: '苹果业务线与核心高管权责联动图谱', titleEn: 'Apple Business & Executive Linked Matrix', secZh: '12 大业务 × 13 位高管 × 32 条汇报协同链路', secEn: '12 Businesses × 13 Executives × 32 Reporting Links', metaZh: '职能制协同网络 · 软硬一体化权责穿透', metaEn: 'Functional Synergy Network · Hardware & Ecosystem Ownership', pillZh: '权责联动', pillEn: 'Linked' },
       management: { num: '03', eyebrow: '03 / APPLE LEADERSHIP & GOVERNANCE ATLAS', titleZh: '苹果核心高管与单一损益表治理体系', titleEn: 'Apple Leadership & Functional Governance Atlas', secZh: '16.7 万名员工撬动 $478.8B 营收的职能制组织', secEn: '167k Employees Powering $478.8B Functional Organization', metaZh: '单一 P&L 架构 · 核心接棒梯队与技术委员会', metaEn: 'Single P&L Structure · Succession & Tech Leadership', pillZh: '治理架构', pillEn: 'Leadership' },
       culture:    { num: '04', eyebrow: '04 / APPLE MOAT QUALITY & FUNDAMENTAL AUDIT', titleZh: '苹果护城河质量与基本面深度研究', titleEn: 'Apple Moat Quality & Fundamental Audit', secZh: '五维商业质量雷达 · 轻资产现金流与资本回报', secEn: '5D Quality Radar · Asset-Light FCF & Buyback Discipline', metaZh: 'SEC 10-K 穿透审计 · 生态锁定与资本配置纪律', metaEn: 'SEC 10-K Audit · Ecosystem Lock-In & Capital Allocation', pillZh: '护城河评级', pillEn: 'Moat Audit' },
-      quarterly:  { num: '05', eyebrow: '05 / APPLE 20Y & 72Q FINANCIAL DATA ATLAS', titleZh: 'Apple (AAPL) 全历史年季报与业务矩阵', titleEn: 'Apple (AAPL) Full-History Financials & Matrix', secZh: 'SEC EDGAR 官方 FY07–FY26 年报与 72 季财报', secEn: 'SEC EDGAR FY07–FY26 Annual & 72 Quarterly Filings', metaZh: '覆盖 6 大硬件 + 4 大生态归因营收 · 20年复利轨迹', metaEn: '6 Hardware + 4 Ecosystem Lines · 20Y Compounding Track', pillZh: '年季报', pillEn: 'Financials' }
+      quarterly:  { num: '05', eyebrow: '05 / APPLE 20Y & 72Q FINANCIAL DATA ATLAS', titleZh: 'Apple (AAPL) 全历史年季报与业务矩阵', titleEn: 'Apple (AAPL) Full-History Financials & Matrix', secZh: 'SEC EDGAR 官方 FY07–FY26 年报与 72 季财报', secEn: 'SEC EDGAR FY07–FY26 Annual & 72 Quarterly Filings', metaZh: '覆盖 6 大硬件 + 4 大生态归因营收 · 20年复利轨迹', metaEn: '6 Hardware + 4 Ecosystem Lines · 20Y Compounding Track', pillZh: '年报', pillEn: 'Financials' }
     };
     const info = tabMap[tab] || tabMap.facility;
     return {
