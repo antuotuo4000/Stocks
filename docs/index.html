@@ -12,6 +12,7 @@
    ============================================================================ */
 :root,
 html[data-theme="light"] {
+  --rail-gutter: max(24px, calc((100vw - 1180px) / 2 + 24px));
   --bg-base: #F5F5F7;
   --ink: #1D1D1F;
   --ink-2: #515154;
@@ -693,6 +694,9 @@ html[data-theme="dark"] .pill-btn {
    ============================================================================ */
 .prod-rail-shell {
   position: relative;
+  width: 100vw;
+  left: 50%;
+  margin-left: -50vw;
   margin-bottom: 26px;
 }
 .prod-rail-nav {
@@ -721,8 +725,8 @@ html[data-theme="dark"] .prod-rail-nav {
   background: rgba(26, 26, 32, 0.72);
   box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 0 0 0.75px rgba(255, 255, 255, 0.16);
 }
-.prod-rail-nav.prev { left: -14px; }
-.prod-rail-nav.next { right: -14px; }
+.prod-rail-nav.prev { left: 18px; }
+.prod-rail-nav.next { right: 18px; }
 .prod-rail-nav:hover:not(:disabled) { transform: translateY(-50%) scale(1.08); color: var(--accent); }
 .prod-rail-nav:disabled { opacity: 0.22; pointer-events: none; }
 .prod-rail-nav svg { width: 18px; height: 18px; pointer-events: none; }
@@ -737,8 +741,9 @@ html[data-theme="dark"] .prod-rail-nav {
   scroll-snap-type: x proximity;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
-  padding: 6px 4px 14px;
-  margin: -6px -4px -8px;
+  padding: 8px var(--rail-gutter) 16px;
+  margin: 0;
+  scroll-padding-left: var(--rail-gutter);
 }
 .prod-rail::-webkit-scrollbar { display: none; }
 
@@ -765,7 +770,7 @@ html[data-theme="dark"] .prod-rail-nav {
 .prod-logo-stage {
   position: relative;
   width: 100%;
-  height: 92px;
+  height: 104px;
   border-radius: 18px;
   display: flex;
   align-items: center;
@@ -783,8 +788,8 @@ html[data-theme="dark"] .prod-logo-stage {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), inset 0 0 0 0.75px rgba(255, 255, 255, 0.14);
 }
 .prod-logo-wrap {
-  width: 72px;
-  height: 70px;
+  width: 84px;
+  height: 82px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -796,7 +801,7 @@ html[data-theme="dark"] .prod-logo-stage {
 .prod-card.is-active .prod-logo-wrap {
   transform: translateY(-2px) scale(1.08);
 }
-.prod-logo-wrap svg { width: 64px; height: 64px; display: block; }
+.prod-logo-wrap svg { width: 76px; height: 76px; display: block; }
 
 .prod-stage-arrow {
   position: absolute;
@@ -938,33 +943,42 @@ html[data-theme="dark"] .variant-chip {
 }
 .variant-chip:hover { transform: translateY(-2px); color: var(--accent); }
 
-/* Quick Matrix Grid below Spotlight */
-.matrix-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 12px;
-  margin-top: 18px;
+/* Horizontal Scrollable & Draggable Directory Rail below Spotlight */
+.prod-rail,
+.matrix-rail {
+  cursor: grab;
 }
-.matrix-tile {
+.prod-rail.is-dragging,
+.matrix-rail.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+.matrix-rail {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 12px 14px;
-  border-radius: 18px;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 14px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 8px var(--rail-gutter) 16px;
+  margin: 0;
+  scroll-padding-left: var(--rail-gutter);
+}
+.matrix-rail::-webkit-scrollbar { display: none; }
+.matrix-sections { margin-top: 28px; display: flex; flex-direction: column; gap: 6px; }
+.matrix-group-block .prod-rail-shell { margin-bottom: 18px; }
+.matrix-tile {
   text-decoration: none;
   color: var(--ink);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.07) 100%);
-  box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.88), 0 0 0 0.75px rgba(255, 255, 255, 0.52);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-html[data-theme="dark"] .matrix-tile {
-  background: rgba(255, 255, 255, 0.06);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 0 0.75px rgba(255, 255, 255, 0.12);
-}
-.matrix-tile:hover { transform: translateY(-2px); }
 .matrix-tile.is-selected {
-  box-shadow: inset 0 0 0 1.5px var(--accent), 0 8px 20px -8px var(--accent-glow);
+  box-shadow:
+    0 18px 36px -14px color-mix(in srgb, var(--prod-accent) 34%, transparent),
+    inset 0 0 0 1.5px color-mix(in srgb, var(--prod-accent) 48%, transparent) !important;
 }
 .matrix-dot {
   width: 10px; height: 10px; border-radius: 999px; flex-shrink: 0;
@@ -1102,14 +1116,16 @@ html[data-surface="clear"] .lg-tab-lens {
 
 @media (max-width: 900px) {
   .spotlight-grid { grid-template-columns: 1fr; }
-  .prod-rail-nav.prev { left: 4px; }
-  .prod-rail-nav.next { right: 4px; }
+  .prod-rail-nav.prev { left: 8px; }
+  .prod-rail-nav.next { right: 8px; }
 }
 @media (max-width: 640px) {
+  :root, html[data-theme="light"], html[data-theme="dark"] { --rail-gutter: 14px; }
   .app-main { padding: 72px 14px 108px; }
   .prod-card { flex: 0 0 186px; width: 186px; min-height: 204px; padding: 11px 12px 13px !important; }
+
   .prod-logo-stage { height: 76px; }
-  .prod-logo-wrap svg { width: 52px; height: 52px; }
+  .prod-logo-wrap svg { width: 62px; height: 62px; }
   .prod-hero-num { font-size: 18px; }
   .lg-tab-bar { width: calc(100vw - 24px); max-width: 396px; grid-template-columns: repeat(5, minmax(0, 1fr)); height: 60px; }
   .lg-tab-lens, .lg-tab-item { height: 50px; }
@@ -1242,18 +1258,8 @@ html[data-surface="clear"] .lg-tab-lens {
 
   <div class="glass-card" id="spotlight-card"></div>
 
-  <!-- Complete Directory Matrix GlassCard -->
-  <div class="section-heading" style="margin-top:28px">
-    <div>
-      <span class="kicker">COMPLETE DIRECTORY · DOCS/</span>
-      <h2 id="matrix-heading">当前分区全部目录（点击快速直达）</h2>
-    </div>
-    <span class="badge blue" id="matrix-count">18 项</span>
-  </div>
-
-  <div class="glass-card" style="padding:18px 20px">
-    <div class="matrix-grid" id="matrix-grid"></div>
-  </div>
+  <!-- Grouped Directory Rails by Sector/Industry -->
+  <div id="matrix-sections" class="matrix-sections"></div>
 </main>
 
 <!-- Floating Bottom Liquid Glass v4.0.2 Tab Bar -->
@@ -1545,12 +1551,17 @@ html[data-surface="clear"] .lg-tab-lens {
   }
 
   function updateRailArrows() {
-    const rail = document.getElementById('portal-rail');
-    const prev = document.getElementById('rail-prev');
-    const next = document.getElementById('rail-next');
-    if (!rail || !prev || !next) return;
-    prev.disabled = rail.scrollLeft <= 4;
-    next.disabled = (rail.scrollLeft + rail.clientWidth) >= (rail.scrollWidth - 4);
+    document.querySelectorAll('.prod-rail-shell').forEach(shell => {
+      const rail = shell.querySelector('.prod-rail, .matrix-rail');
+      const prev = shell.querySelector('.prod-rail-nav.prev');
+      const next = shell.querySelector('.prod-rail-nav.next');
+      if (!rail || !prev || !next) return;
+      const canScroll = rail.scrollWidth > rail.clientWidth + 6;
+      prev.style.display = canScroll ? 'grid' : 'none';
+      next.style.display = canScroll ? 'grid' : 'none';
+      prev.disabled = rail.scrollLeft <= 4;
+      next.disabled = (rail.scrollLeft + rail.clientWidth) >= (rail.scrollWidth - 4);
+    });
   }
 
   function render() {
@@ -1592,8 +1603,7 @@ html[data-surface="clear"] .lg-tab-lens {
         <button id="reset-empty-btn" class="pill-btn primary" type="button">返回全部 18 项</button>
       </div>`;
       document.getElementById('spotlight-card').innerHTML = '<div style="font-size:13.5px;color:var(--ink-2)">请选择一个有效的研究项目以查看入口详情。</div>';
-      document.getElementById('matrix-grid').innerHTML = '';
-      document.getElementById('matrix-count').textContent = '0 项';
+      document.getElementById('matrix-sections').innerHTML = '';
       updateRailArrows();
       return;
     }
@@ -1673,20 +1683,72 @@ html[data-surface="clear"] .lg-tab-lens {
       ${variantsHtml}
     `;
 
-    // Render full browsable directory matrix below
-    document.getElementById('matrix-count').textContent = `${list.length} 项`;
-    document.getElementById('matrix-grid').innerHTML = list.map(item => `
-      <a class="matrix-tile ${item.id === state.activeId ? 'is-selected' : ''}" href="${esc(resolveHref(item.relPath))}" target="_blank" rel="noopener noreferrer">
-        <div style="display:flex;align-items:center;gap:10px;min-width:0">
-          <span class="matrix-dot" style="background:${item.accent}"></span>
-          <div style="min-width:0">
-            <div style="font-size:13.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(item.code)} · ${esc(item.title.split('·')[1] ? item.title.split('·')[1].trim() : item.title)}</div>
-            <div style="font-size:11px;color:var(--ink-3);font-family:ui-monospace,SFMono-Regular,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">./${esc(item.relPath)}</div>
+    // Render directory grouped by industry/sector with individual headings & draggable rails
+    const sectorMeta = {
+      '科技巨头': { kicker: 'SECTOR · BIG TECH', title: '科技巨头' },
+      '中国互联网': { kicker: 'SECTOR · CHINA INTERNET', title: '中国互联网' },
+      '消费与零售': { kicker: 'SECTOR · CONSUMER & RETAIL', title: '消费与零售' },
+      '媒体与文娱': { kicker: 'SECTOR · MEDIA & ENTERTAINMENT', title: '媒体与文娱' },
+      '工业与地产': { kicker: 'SECTOR · INDUSTRIALS & HOUSING', title: '工业与地产' },
+      '行业图谱': { kicker: 'DOCS / INDUSTRY · SECTOR ATLASES', title: '行业产业链图谱' },
+      '年度专题': { kicker: 'DOCS / YEAR · ANNUAL REPORTS', title: '年度专题研究' }
+    };
+    const sectorOrder = Object.keys(sectorMeta);
+    const grouped = new Map();
+    list.forEach(item => {
+      if (!grouped.has(item.sector)) grouped.set(item.sector, []);
+      grouped.get(item.sector).push(item);
+    });
+    const orderedKeys = [
+      ...sectorOrder.filter(k => grouped.has(k)),
+      ...[...grouped.keys()].filter(k => !sectorOrder.includes(k))
+    ];
+    const sectionsHost = document.getElementById('matrix-sections');
+    sectionsHost.innerHTML = orderedKeys.map(sec => {
+      const items = grouped.get(sec);
+      const meta = sectorMeta[sec] || { kicker: 'SECTOR DIRECTORY', title: sec };
+      return `
+        <section class="matrix-group-block">
+          <div class="section-heading">
+            <div>
+              <span class="kicker">${esc(meta.kicker)}</span>
+              <h2>${esc(meta.title)}</h2>
+            </div>
+            <span class="badge blue">${items.length} 项</span>
           </div>
-        </div>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--ink-3);flex-shrink:0"><path d="M7 17 17 7M8 7h9v9"/></svg>
-      </a>
-    `).join('');
+          <div class="prod-rail-shell">
+            <button type="button" class="prod-rail-nav prev" data-rail-nav="prev" aria-label="向左滑动${esc(meta.title)}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <div class="matrix-rail">
+              ${items.map(item => `
+                <a class="glass-card is-clickable prod-card matrix-tile ${item.id === state.activeId ? 'is-selected' : ''}" href="${esc(resolveHref(item.relPath))}" target="_blank" rel="noopener noreferrer" draggable="false" style="--prod-accent:${item.accent}">
+                  <div class="prod-logo-stage">
+                    <div class="prod-logo-wrap" aria-hidden="true">${ICONS[item.code] || ICONS.AAPL}</div>
+                    <span class="prod-stage-arrow" aria-hidden="true">${navArrow}</span>
+                  </div>
+                  <div class="prod-body">
+                    <div class="prod-title">${esc(item.title)}</div>
+                    <div class="prod-hero-num">${esc(item.code)}</div>
+                  </div>
+                  <div class="prod-foot">
+                    <div class="prod-foot-status">${esc(item.status)}</div>
+                    <div class="prod-foot-sub">./${esc(item.relPath)}</div>
+                  </div>
+                </a>
+              `).join('')}
+            </div>
+            <button type="button" class="prod-rail-nav next" data-rail-nav="next" aria-label="向右滑动${esc(meta.title)}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </section>
+      `;
+    }).join('');
+    sectionsHost.querySelectorAll('.matrix-rail').forEach(el => {
+      el.addEventListener('scroll', updateRailArrows, { passive: true });
+      enableDragScroll(el);
+    });
 
     requestAnimationFrame(updateRailArrows);
   }
@@ -1854,6 +1916,17 @@ html[data-surface="clear"] .lg-tab-lens {
       return;
     }
 
+    const navBtn = t.closest('[data-rail-nav]');
+    if (navBtn) {
+      const shell = navBtn.closest('.prod-rail-shell');
+      const mRail = shell && shell.querySelector('.matrix-rail');
+      if (mRail) {
+        const dir = navBtn.dataset.railNav === 'prev' ? -1 : 1;
+        mRail.scrollBy({ left: dir * Math.max(250, Math.round(mRail.clientWidth * 0.72)), behavior: 'smooth' });
+      }
+      return;
+    }
+
     const cardBtn = t.closest('[data-select-id]');
     if (cardBtn) {
       state.activeId = cardBtn.dataset.selectId;
@@ -1907,7 +1980,38 @@ html[data-surface="clear"] .lg-tab-lens {
     }
   });
 
-  document.getElementById('portal-rail').addEventListener('scroll', updateRailArrows, { passive: true });
+  function enableDragScroll(el) {
+    if (!el) return;
+    let isDown = false, startX = 0, startScroll = 0, dragged = false;
+    el.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      isDown = true;
+      dragged = false;
+      startX = e.clientX;
+      startScroll = el.scrollLeft;
+      el.classList.add('is-dragging');
+    });
+    window.addEventListener('pointermove', e => {
+      if (!isDown) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 5) dragged = true;
+      if (dragged) el.scrollLeft = startScroll - dx;
+    });
+    window.addEventListener('pointerup', () => {
+      if (!isDown) return;
+      isDown = false;
+      el.classList.remove('is-dragging');
+    });
+    el.addEventListener('click', e => {
+      if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; }
+    }, true);
+  }
+
+  const topRail = document.getElementById('portal-rail');
+  if (topRail) {
+    topRail.addEventListener('scroll', updateRailArrows, { passive: true });
+    enableDragScroll(topRail);
+  }
   document.getElementById('search-input').addEventListener('input', e => { state.query = e.target.value; render(); });
   document.getElementById('cmd-input').addEventListener('input', () => { state.cmdIdx = 0; renderCmd(); });
   document.getElementById('cmd-input').addEventListener('keydown', e => {
