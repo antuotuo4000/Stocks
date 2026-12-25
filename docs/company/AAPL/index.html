@@ -3769,7 +3769,7 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
     showYoY: true,
     chartPreset: 'rev_growth',
     chartCollapsed: false,
-    hiddenSeries: {},
+    hiddenSeries: { __yoy: true },
     peerOn: { p0: true, p1: false },
     tdChartMode: 'line',
     tdChartWin: '10',
@@ -3777,7 +3777,7 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
     tdChartPreset: 'biz_solo',
     tdChartCollapsed: false,
     tdMetrics: ['rev_iphone'],
-    tdHiddenSeries: {},
+    tdHiddenSeries: { __yoy: true },
     tdPeerOn: { p0: true, p1: false },
     cat: 'all',
     finQuery: '',
@@ -7113,7 +7113,7 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
         state.chartPreset = firstPreset.key;
         state.selectedMetrics = [...firstPreset.metrics];
       }
-      state.hiddenSeries = {};
+      state.hiddenSeries = { __yoy: true };
       renderAnnualPresetMenu();
       requestAnimationFrame(() => positionTabBarLens(state.view));
   renderBizStrip(); renderAnnualKPIs(); renderFinTable(); drawMainChart();
@@ -7123,7 +7123,7 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
     // KPI Card click
     const kpiBtn = t.closest('[data-kpi-id]');
     if (kpiBtn) {
-      state.selectedMetrics = [kpiBtn.getAttribute('data-kpi-id')]; state.chartPreset = null; state.hiddenSeries = {}; document.querySelectorAll('#chart-presets .preset-option').forEach(b => b.classList.remove('active')); const lbl = document.getElementById('chart-preset-label'); if (lbl) lbl.textContent = '单科目视图';
+      state.selectedMetrics = [kpiBtn.getAttribute('data-kpi-id')]; state.chartPreset = null; state.hiddenSeries = { __yoy: true }; document.querySelectorAll('#chart-presets .preset-option').forEach(b => b.classList.remove('active')); const lbl = document.getElementById('chart-preset-label'); if (lbl) lbl.textContent = '单科目视图';
       renderAnnualKPIs(); renderFinTable(); drawMainChart();
       return;
     }
@@ -7192,7 +7192,7 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
       if (p) {
         state.chartPreset = key;
         state.selectedMetrics = [...p.metrics];
-        state.hiddenSeries = {};
+        state.hiddenSeries = { __yoy: true };
         document.querySelectorAll('#chart-presets .preset-option').forEach(b => b.classList.toggle('active', b === presetBtn));
         const lbl = document.getElementById('chart-preset-label');
         if (lbl) lbl.textContent = p.shortZh;
@@ -7245,7 +7245,7 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
     if (rowEl) {
       state.selectedMetrics = [rowEl.getAttribute('data-row-id')];
       state.chartPreset = null;
-      state.hiddenSeries = {};
+      state.hiddenSeries = { __yoy: true };
       document.querySelectorAll('#chart-presets .preset-option').forEach(b => b.classList.remove('active')); const lbl = document.getElementById('chart-preset-label'); if (lbl) lbl.textContent = '单科目视图';
       renderAnnualKPIs(); renderFinTable(); drawMainChart();
       return;
@@ -7278,7 +7278,7 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
       const tdFirst = getBusinessPresets(state.activeProdId)[0];
       state.tdMetrics = tdFirst ? [...tdFirst.metrics] : [PROD_TO_METRIC[state.activeProdId] || 'rev'];
       state.tdChartPreset = tdFirst ? tdFirst.key : 'biz_solo';
-      state.tdHiddenSeries = {};
+      state.tdHiddenSeries = { __yoy: true };
       renderBusinessView();
       document.getElementById('teardown-detail').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       return;
@@ -7321,7 +7321,7 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
       if (p) {
         state.tdChartPreset = key;
         state.tdMetrics = [...p.metrics];
-        state.tdHiddenSeries = {};
+        state.tdHiddenSeries = { __yoy: true };
         document.querySelectorAll('#td-chart-presets .preset-option').forEach(b => b.classList.toggle('active', b === tdPresetBtn));
         const lbl = document.getElementById('td-chart-preset-label');
         if (lbl) lbl.textContent = p.shortZh;
@@ -7812,23 +7812,7 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
     });
   }
 
-  // Mobile horizontal swipe between views
-  let tx = 0, ty = 0, blocked = false;
-  document.addEventListener('touchstart', e => {
-    if (window.innerWidth > 860 || e.touches.length !== 1) return;
-    blocked = Boolean(e.target.closest && e.target.closest('.table-scroll, .biz-strip, canvas, .lg-tab-bar'));
-    tx = e.touches[0].clientX; ty = e.touches[0].clientY;
-  }, { passive: true });
-  document.addEventListener('touchend', e => {
-    if (window.innerWidth > 860 || blocked || !e.changedTouches.length) return;
-    const dx = e.changedTouches[0].clientX - tx;
-    const dy = e.changedTouches[0].clientY - ty;
-    if (Math.abs(dx) > 68 && Math.abs(dx) > Math.abs(dy) * 1.8) {
-      const i = VIEW_ORDER.indexOf(state.view);
-      const next = dx < 0 ? Math.min(VIEW_ORDER.length - 1, i + 1) : Math.max(0, i - 1);
-      if (next !== i) setView(VIEW_ORDER[next], true);
-    }
-  }, { passive: true });
+  // Page-level horizontal swipe view switching disabled to avoid accidental tab changes on mobile
 
 
   // Supply chain live hover preview (pins linked rows in other columns to top) & scroll wire redraw
