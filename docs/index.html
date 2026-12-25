@@ -1,0 +1,1978 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-surface="clear">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stocks Atlas · Liquid Glass 导航中心</title>
+<style>
+/* ============================================================================
+   APPLE LIQUID GLASS v4.0 DESIGN SYSTEM
+   Exact visual parity: 6-Orb Luminous Ambient Mesh + Clear Refractive Glass
+   + Chromatic Fresnel Rim + Horizontal Card Rail + Floating Sliding-Lens TabBar
+   ============================================================================ */
+:root,
+html[data-theme="light"] {
+  --bg-base: #F5F5F7;
+  --ink: #1D1D1F;
+  --ink-2: #515154;
+  --ink-3: #86868B;
+  --accent: #0071E3;
+  --accent-soft: rgba(0, 113, 227, 0.10);
+  --accent-glow: rgba(0, 113, 227, 0.24);
+  --green: #16A34A;
+  --green-soft: rgba(22, 163, 74, 0.11);
+  --amber: #D97706;
+  --amber-soft: rgba(217, 119, 6, 0.11);
+  --sep: rgba(15, 23, 42, 0.10);
+  --row-sep: rgba(15, 23, 42, 0.06);
+
+  /* GlassCard v4.0 (Frosted Base) */
+  --card-bg: rgba(255, 255, 255, 0.46);
+  --card-bg-active: rgba(240, 247, 255, 0.72);
+  --card-blur: 26px;
+  --card-sat: 235%;
+  --card-shadow:
+    0 12px 34px -10px rgba(15, 23, 42, 0.10),
+    0 2px 8px -2px rgba(15, 23, 42, 0.04),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.68);
+  --card-shadow-hover:
+    0 20px 46px -12px rgba(15, 35, 75, 0.15),
+    0 4px 12px -2px rgba(15, 23, 42, 0.06),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.86);
+
+  --group-bg: rgba(255, 255, 255, 0.56);
+  --group-bg-hover: rgba(255, 255, 255, 0.72);
+  --group-shadow:
+    0 12px 32px -10px rgba(15, 23, 42, 0.14),
+    0 2px 8px -2px rgba(15, 23, 42, 0.06),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.78);
+
+  --seg-track: rgba(15, 23, 42, 0.055);
+  --seg-active: rgba(255, 255, 255, 0.92);
+  --pill-bg: rgba(255, 255, 255, 0.54);
+  --pill-hover: rgba(255, 255, 255, 0.82);
+  --sheen: rgba(255, 255, 255, 0.52);
+}
+
+html[data-theme="dark"] {
+  --bg-base: #000000;
+  --ink: #F5F5F7;
+  --ink-2: #A1A1A6;
+  --ink-3: #86868B;
+  --accent: #2997FF;
+  --accent-soft: rgba(41, 151, 255, 0.16);
+  --accent-glow: rgba(41, 151, 255, 0.34);
+  --green: #34D399;
+  --green-soft: rgba(52, 211, 153, 0.15);
+  --amber: #FBBF24;
+  --amber-soft: rgba(251, 191, 36, 0.15);
+  --sep: rgba(255, 255, 255, 0.16);
+  --row-sep: rgba(255, 255, 255, 0.08);
+
+  --card-bg: rgba(20, 22, 30, 0.38);
+  --card-bg-active: rgba(41, 151, 255, 0.20);
+  --card-blur: 26px;
+  --card-sat: 245%;
+  --card-shadow:
+    0 18px 44px -12px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(0, 0, 0, 0.52),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.34),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.44);
+  --card-shadow-hover:
+    0 24px 54px -12px rgba(0, 0, 0, 0.82),
+    0 0 0 1px rgba(0, 0, 0, 0.58),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.46),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.56);
+
+  --group-bg: rgba(34, 36, 44, 0.58);
+  --group-bg-hover: rgba(46, 48, 58, 0.68);
+  --group-shadow:
+    0 16px 40px -10px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(0, 0, 0, 0.50),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.30),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+
+  --seg-track: rgba(255, 255, 255, 0.08);
+  --seg-active: rgba(255, 255, 255, 0.18);
+  --pill-bg: rgba(255, 255, 255, 0.08);
+  --pill-hover: rgba(255, 255, 255, 0.15);
+  --sheen: rgba(255, 255, 255, 0.16);
+}
+
+/* Clear (Ultra-Refractive) & Hybrid Surface Overrides */
+html[data-surface="clear"][data-theme="light"] {
+  --card-bg: rgba(255, 255, 255, 0.14);
+  --card-blur: 5px;
+  --card-sat: 205%;
+  --group-bg: rgba(255, 255, 255, 0.14);
+  --group-bg-hover: rgba(255, 255, 255, 0.24);
+  --pill-bg: rgba(255, 255, 255, 0.14);
+  --pill-hover: rgba(255, 255, 255, 0.26);
+}
+html[data-surface="clear"][data-theme="dark"] {
+  --card-bg: rgba(16, 20, 30, 0.16);
+  --card-blur: 5px;
+  --card-sat: 215%;
+  --group-bg: rgba(18, 22, 34, 0.18);
+  --group-bg-hover: rgba(30, 36, 50, 0.28);
+  --pill-bg: rgba(255, 255, 255, 0.07);
+  --pill-hover: rgba(255, 255, 255, 0.14);
+}
+html[data-surface="hybrid"][data-theme="light"] {
+  --card-bg: rgba(255, 255, 255, 0.66);
+  --card-blur: 32px;
+  --card-sat: 210%;
+}
+html[data-surface="hybrid"][data-theme="dark"] {
+  --card-bg: rgba(28, 30, 38, 0.56);
+  --card-blur: 32px;
+  --card-sat: 215%;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg-base);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.011em;
+  overflow-x: hidden;
+}
+button, input { font-family: inherit; color: inherit; }
+
+/* ============================================================================
+   6-ORB LUMINOUS APPLE AMBIENT MESH BACKDROP (Exact Match)
+   ============================================================================ */
+@keyframes orbDriftA {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(4%, 3%, 0) scale(1.06); }
+}
+@keyframes orbDriftB {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-4%, -3%, 0) scale(1.07); }
+}
+
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: linear-gradient(155deg, #EAEFF8 0%, #F4F6FB 45%, #EEF4F8 100%);
+}
+html[data-theme="dark"] .ambient-bg {
+  background: radial-gradient(circle at 50% 0%, #11131C 0%, #07080D 58%, #040508 100%);
+}
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(56px);
+  opacity: 0.44;
+  will-change: transform;
+}
+html[data-theme="dark"] .orb {
+  filter: blur(50px);
+  opacity: 0.62;
+}
+.orb-1 {
+  width: 42vw; height: 26vw; max-width: 540px; max-height: 320px; min-width: 220px; min-height: 150px;
+  top: 4%; left: -6%;
+  background: linear-gradient(135deg, #22C55E 0%, #10B981 65%, #34D399 100%);
+  animation: orbDriftA 18s ease-in-out infinite;
+}
+.orb-2 {
+  width: 38vw; height: 24vw; max-width: 500px; max-height: 300px; min-width: 200px; min-height: 140px;
+  top: 6%; right: -4%;
+  background: linear-gradient(135deg, #FACC15 0%, #F59E0B 70%, #FB923C 100%);
+  animation: orbDriftB 21s ease-in-out infinite;
+}
+.orb-3 {
+  width: 34vw; height: 24vw; max-width: 460px; max-height: 300px; min-width: 190px; min-height: 140px;
+  top: 38%; left: 12%;
+  background: linear-gradient(135deg, #FF3B6B 0%, #F43F5E 65%, #FB7185 100%);
+  animation: orbDriftB 24s ease-in-out infinite reverse;
+}
+.orb-4 {
+  width: 38vw; height: 25vw; max-width: 500px; max-height: 310px; min-width: 210px; min-height: 145px;
+  top: 42%; right: -6%;
+  background: linear-gradient(135deg, #A855F7 0%, #8B5CF6 65%, #C084FC 100%);
+  animation: orbDriftA 22s ease-in-out infinite reverse;
+}
+.orb-5 {
+  width: 36vw; height: 24vw; max-width: 480px; max-height: 300px; min-width: 200px; min-height: 140px;
+  bottom: 4%; left: -4%;
+  background: linear-gradient(135deg, #FB923C 0%, #F97316 65%, #FBBF24 100%);
+  animation: orbDriftA 26s ease-in-out infinite;
+}
+.orb-6 {
+  width: 40vw; height: 26vw; max-width: 520px; max-height: 320px; min-width: 210px; min-height: 150px;
+  bottom: 2%; right: 8%;
+  background: linear-gradient(135deg, #0A84FF 0%, #38BDF8 65%, #2DD4BF 100%);
+  animation: orbDriftB 25s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb { animation: none !important; }
+}
+
+/* ============================================================================
+   MINIMALIST FLOATING TOPBAR (Left Brand Pill + Right Single ⋮ Menu)
+   ============================================================================ */
+.topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 120;
+  padding: 14px 22px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.glass-group {
+  pointer-events: auto;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  border: none;
+  background: var(--group-bg);
+  backdrop-filter: blur(22px) saturate(210%);
+  -webkit-backdrop-filter: blur(22px) saturate(210%);
+  box-shadow: var(--group-shadow);
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.24s ease;
+}
+.glass-group:hover {
+  transform: scale(1.028);
+  background: var(--group-bg-hover);
+}
+.brand-pill {
+  padding: 0 16px 0 14px;
+  gap: 8px;
+  cursor: pointer;
+}
+.brand-name { font-size: 14px; font-weight: 700; letter-spacing: -0.02em; }
+.brand-sep { width: 1px; height: 15px; background: var(--sep); }
+.brand-ticker { font-size: 12px; font-weight: 600; color: var(--ink-3); letter-spacing: 0.04em; }
+
+/* Top-right single trigger + dropdown */
+.util-menu-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  pointer-events: auto;
+  z-index: 160;
+}
+.util-menu-trigger {
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  border: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--ink);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.07) 55%, rgba(255, 255, 255, 0.17) 100%);
+  -webkit-backdrop-filter: blur(4px) saturate(205%) brightness(1.04);
+  backdrop-filter: blur(4px) saturate(205%) brightness(1.04);
+  box-shadow:
+    0 10px 24px -10px rgba(15, 23, 42, 0.18),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.94),
+    inset 0 -1.5px 1.5px rgba(255, 255, 255, 0.52),
+    0 0 0 0.75px rgba(255, 255, 255, 0.64);
+  transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.24s ease;
+}
+html[data-theme="dark"] .util-menu-trigger {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(16, 20, 30, 0.24) 100%);
+  box-shadow:
+    0 12px 28px -10px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    0 0 0 0.75px rgba(255, 255, 255, 0.18);
+}
+.util-menu-trigger:hover { transform: scale(1.05); }
+.util-menu-trigger:active { transform: scale(0.95); }
+.util-menu-wrap.is-open .util-menu-trigger { color: var(--accent); }
+.util-menu-trigger svg {
+  width: 19px; height: 19px;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.util-menu-wrap.is-open .util-menu-trigger svg { transform: rotate(90deg); }
+
+.util-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 242px;
+  padding: 8px;
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: blur(42px) saturate(220%);
+  backdrop-filter: blur(42px) saturate(220%);
+  box-shadow:
+    0 24px 52px -16px rgba(15, 23, 42, 0.28),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.94),
+    0 0 0 1px rgba(255, 255, 255, 0.58);
+  transform-origin: top right;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-10px) scale(0.92);
+  transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.30s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.22s ease;
+}
+html[data-theme="dark"] .util-dropdown-menu {
+  background: rgba(20, 20, 24, 0.84);
+  box-shadow:
+    0 26px 56px -14px rgba(0, 0, 0, 0.78),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.22),
+    0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+.util-menu-wrap.is-open .util-dropdown-menu {
+  opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0) scale(1);
+}
+.util-menu-item {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  padding: 10px 12px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  text-decoration: none;
+  transition: background 0.18s ease, transform 0.16s ease;
+}
+.util-menu-item:hover { background: rgba(15, 23, 42, 0.065); }
+html[data-theme="dark"] .util-menu-item:hover { background: rgba(255, 255, 255, 0.10); }
+.util-menu-item-left { display: inline-flex; align-items: center; gap: 10px; pointer-events: none; }
+.util-menu-item svg { width: 17px; height: 17px; opacity: 0.85; flex-shrink: 0; }
+.util-menu-badge {
+  font-size: 11.5px; font-weight: 600; color: var(--ink-2);
+  padding: 2px 8px; border-radius: 999px;
+  background: rgba(15, 23, 42, 0.06);
+  pointer-events: none;
+}
+html[data-theme="dark"] .util-menu-badge { background: rgba(255, 255, 255, 0.11); }
+.util-menu-sep { height: 1px; margin: 5px 10px; background: rgba(15, 23, 42, 0.09); }
+html[data-theme="dark"] .util-menu-sep { background: rgba(255, 255, 255, 0.12); }
+
+/* ============================================================================
+   CORE GLASSCARD v4.0 WITH CHROMATIC FRESNEL RIM
+   ============================================================================ */
+.glass-card {
+  position: relative;
+  border-radius: 26px;
+  border: none;
+  background: var(--card-bg);
+  background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.02) 52%, rgba(255, 255, 255, 0.12) 100%);
+  backdrop-filter: blur(var(--card-blur)) saturate(var(--card-sat)) brightness(1.04);
+  -webkit-backdrop-filter: blur(var(--card-blur)) saturate(var(--card-sat)) brightness(1.04);
+  box-shadow: var(--card-shadow);
+  padding: 24px 26px;
+  isolation: isolate;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease, background 0.25s ease;
+  --mx: 50%; --my: 50%;
+}
+html[data-theme="dark"] .glass-card {
+  background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.02) 48%, rgba(255, 255, 255, 0.06) 100%);
+  backdrop-filter: blur(var(--card-blur)) saturate(var(--card-sat)) brightness(1.08);
+  -webkit-backdrop-filter: blur(var(--card-blur)) saturate(var(--card-sat)) brightness(1.08);
+}
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(340px circle at var(--mx) var(--my), var(--sheen) 0%, transparent 68%);
+  transition: opacity 0.28s ease;
+  z-index: 0;
+}
+.glass-card:hover::before { opacity: 1; }
+/* Chromatic Fresnel optical dispersion rim */
+.glass-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  z-index: 2;
+  background: conic-gradient(
+    from 210deg at 50% 50%,
+    rgba(255, 255, 255, 0.92) 0deg,
+    rgba(250, 204, 21, 0.44) 55deg,
+    rgba(255, 59, 107, 0.42) 125deg,
+    rgba(168, 85, 247, 0.38) 195deg,
+    rgba(34, 197, 94, 0.42) 265deg,
+    rgba(56, 189, 248, 0.48) 315deg,
+    rgba(255, 255, 255, 0.92) 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0.72;
+  transition: opacity 0.25s ease;
+}
+html[data-theme="dark"] .glass-card::after { opacity: 0.88; }
+.glass-card:hover::after { opacity: 1; }
+.glass-card > * { position: relative; z-index: 1; }
+
+/* Clear Surface unified low-blur refraction */
+html[data-surface="clear"] .glass-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 55%, rgba(255, 255, 255, 0.16) 100%) !important;
+  backdrop-filter: blur(var(--card-blur)) saturate(var(--card-sat)) brightness(1.03) !important;
+  -webkit-backdrop-filter: blur(var(--card-blur)) saturate(var(--card-sat)) brightness(1.03) !important;
+  box-shadow:
+    0 18px 42px -18px rgba(15, 23, 42, 0.14),
+    0 2px 10px -2px rgba(15, 23, 42, 0.05),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.94),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.52),
+    inset 1px 0 1.5px rgba(255, 255, 255, 0.50),
+    inset -1px 0 1.5px rgba(255, 255, 255, 0.44),
+    0 0 0 0.75px rgba(255, 255, 255, 0.62) !important;
+}
+html[data-surface="clear"][data-theme="dark"] .glass-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(16, 20, 30, 0.14) 55%, rgba(255, 255, 255, 0.06) 100%) !important;
+  box-shadow:
+    0 20px 46px -14px rgba(0, 0, 0, 0.62),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.36),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.14),
+    inset 1px 0 1px rgba(255, 255, 255, 0.18),
+    inset -1px 0 1px rgba(255, 255, 255, 0.14),
+    0 0 0 0.75px rgba(255, 255, 255, 0.18) !important;
+}
+
+.glass-card.is-clickable { cursor: pointer; text-align: left; }
+.glass-card.is-clickable:hover {
+  transform: translateY(-2.5px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+/* ============================================================================
+   MAIN EDITORIAL WORKSPACE
+   ============================================================================ */
+.app-main {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 84px 24px 124px;
+}
+
+.hero-header {
+  padding: 6px 4px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.kicker {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.hero-title {
+  margin: 0;
+  font-size: clamp(24px, 2.8vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.16;
+}
+.hero-sub {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.56;
+  color: var(--ink-2);
+  max-width: 760px;
+}
+.hero-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* Liquid Glass v4.0.2 Segmented Button Group (.seg) */
+.seg {
+  --btn-x: 50%; --btn-y: 50%;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  min-height: 36px;
+  padding: 3px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.06) 55%, rgba(255, 255, 255, 0.16) 100%);
+  backdrop-filter: blur(4px) saturate(205%) brightness(1.04);
+  -webkit-backdrop-filter: blur(4px) saturate(205%) brightness(1.04);
+  box-shadow:
+    0 10px 26px -10px rgba(15, 23, 42, 0.16),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+    inset 0 -1.5px 1.5px rgba(255, 255, 255, 0.54),
+    0 0 0 0.75px rgba(255, 255, 255, 0.64);
+  transition: transform 0.32s cubic-bezier(0.22, 1.25, 0.36, 1);
+  overflow-x: auto;
+  scrollbar-width: none;
+  max-width: 100%;
+}
+.seg::-webkit-scrollbar { display: none; }
+html[data-theme="dark"] .seg {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(16, 20, 30, 0.16) 55%, rgba(255, 255, 255, 0.07) 100%);
+  box-shadow:
+    0 12px 28px -10px rgba(0, 0, 0, 0.62),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.38),
+    0 0 0 0.75px rgba(255, 255, 255, 0.20);
+}
+.seg:hover { transform: scale(1.018); }
+.seg button {
+  position: relative;
+  z-index: 1;
+  height: 30px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.18s ease, background 0.22s ease;
+}
+.seg button:hover { color: var(--ink); }
+.seg button:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: 0; top: 25%; height: 50%; width: 1px;
+  background: rgba(15, 23, 42, 0.12);
+  pointer-events: none;
+}
+html[data-theme="dark"] .seg button:not(:last-child)::after { background: rgba(255, 255, 255, 0.16); }
+.seg button.active::after,
+.seg button:has(+ button.active)::after { opacity: 0; }
+.seg button.active {
+  color: var(--ink);
+  font-weight: 600;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.28) 100%);
+  box-shadow:
+    0 4px 12px -4px rgba(15, 23, 42, 0.14),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+    0 0 0 0.75px rgba(255, 255, 255, 0.72);
+}
+html[data-theme="dark"] .seg button.active {
+  color: #FFFFFF;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.10) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 0 0 0.75px rgba(255, 255, 255, 0.22);
+}
+
+/* Search Pill */
+.search-pill-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 10px 0 13px;
+  border-radius: 9999px;
+  gap: 7px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.07) 100%);
+  backdrop-filter: blur(4px) saturate(200%);
+  -webkit-backdrop-filter: blur(4px) saturate(200%);
+  box-shadow:
+    0 8px 20px -8px rgba(15, 23, 42, 0.12),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
+    0 0 0 0.75px rgba(255, 255, 255, 0.62);
+}
+html[data-theme="dark"] .search-pill-wrap {
+  background: rgba(20, 24, 34, 0.26);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 0 0 0.75px rgba(255, 255, 255, 0.16);
+}
+.search-pill-wrap:focus-within {
+  box-shadow: 0 0 0 2.5px var(--accent-soft), inset 0 1.5px 1px rgba(255, 255, 255, 0.96);
+}
+.search-pill-input {
+  border: 0; outline: 0; background: transparent;
+  font-size: 12.5px; color: var(--ink);
+  width: 196px;
+}
+.search-pill-input::placeholder { color: var(--ink-3); }
+.kbd-chip {
+  border: 0;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: rgba(15, 23, 42, 0.06);
+  cursor: pointer;
+}
+html[data-theme="dark"] .kbd-chip { background: rgba(255, 255, 255, 0.12); }
+
+/* Standalone Pill Buttons */
+.pill-btn {
+  height: 36px;
+  padding: 0 15px;
+  border-radius: 9999px;
+  border: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.07) 55%, rgba(255, 255, 255, 0.17) 100%);
+  backdrop-filter: blur(4px) saturate(205%) brightness(1.04);
+  -webkit-backdrop-filter: blur(4px) saturate(205%) brightness(1.04);
+  box-shadow:
+    0 10px 24px -10px rgba(15, 23, 42, 0.16),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+    inset 0 -1.5px 1.5px rgba(255, 255, 255, 0.52),
+    0 0 0 0.75px rgba(255, 255, 255, 0.64);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  transition: transform 0.26s cubic-bezier(0.22, 1.25, 0.36, 1), box-shadow 0.2s ease;
+}
+html[data-theme="dark"] .pill-btn {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(16, 20, 30, 0.18) 55%, rgba(255, 255, 255, 0.07) 100%);
+  box-shadow:
+    0 12px 26px -10px rgba(0, 0, 0, 0.60),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.36),
+    0 0 0 0.75px rgba(255, 255, 255, 0.20);
+}
+.pill-btn:hover { transform: scale(1.036); }
+.pill-btn:active { transform: scale(0.965); }
+.pill-btn.primary {
+  background: linear-gradient(180deg, rgba(0, 128, 255, 0.86) 0%, rgba(0, 108, 224, 0.92) 100%);
+  color: #FFFFFF;
+  box-shadow:
+    0 10px 24px -8px rgba(0, 113, 227, 0.44),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.56),
+    0 0 0 0.75px rgba(120, 195, 255, 0.55);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.badge.blue { background: var(--accent-soft); color: var(--accent); }
+.badge.pos { background: var(--green-soft); color: var(--green); }
+.badge.amber { background: var(--amber-soft); color: var(--amber); }
+
+/* ============================================================================
+   HORIZONTAL PRODUCT/PORTAL GLASS CARD RAIL (Exact Match to Screenshot!)
+   ============================================================================ */
+.prod-rail-shell {
+  position: relative;
+  margin-bottom: 26px;
+}
+.prod-rail-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 12;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--ink);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.10) 100%);
+  -webkit-backdrop-filter: blur(8px) saturate(210%);
+  backdrop-filter: blur(8px) saturate(210%);
+  box-shadow:
+    0 10px 24px -8px rgba(15, 23, 42, 0.20),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+    0 0 0 0.75px rgba(255, 255, 255, 0.66);
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+}
+html[data-theme="dark"] .prod-rail-nav {
+  background: rgba(26, 26, 32, 0.72);
+  box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 0 0 0.75px rgba(255, 255, 255, 0.16);
+}
+.prod-rail-nav.prev { left: -14px; }
+.prod-rail-nav.next { right: -14px; }
+.prod-rail-nav:hover:not(:disabled) { transform: translateY(-50%) scale(1.08); color: var(--accent); }
+.prod-rail-nav:disabled { opacity: 0.22; pointer-events: none; }
+.prod-rail-nav svg { width: 18px; height: 18px; pointer-events: none; }
+
+.prod-rail {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 14px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 6px 4px 14px;
+  margin: -6px -4px -8px;
+}
+.prod-rail::-webkit-scrollbar { display: none; }
+
+.prod-card {
+  position: relative;
+  overflow: hidden;
+  flex: 0 0 248px;
+  width: 248px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 232px;
+  padding: 14px 16px 16px !important;
+  text-align: left;
+  --prod-accent: var(--accent);
+}
+.prod-card.is-active {
+  box-shadow:
+    0 18px 36px -14px color-mix(in srgb, var(--prod-accent) 34%, transparent),
+    inset 0 0 0 1.5px color-mix(in srgb, var(--prod-accent) 48%, transparent) !important;
+}
+.prod-logo-stage {
+  position: relative;
+  width: 100%;
+  height: 92px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.04) 100%);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.86),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.38),
+    inset 0 0 0 0.75px rgba(255, 255, 255, 0.48);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-theme="dark"] .prod-logo-stage {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), inset 0 0 0 0.75px rgba(255, 255, 255, 0.14);
+}
+.prod-logo-wrap {
+  width: 72px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--prod-accent);
+  filter: drop-shadow(0 6px 12px color-mix(in srgb, var(--prod-accent) 26%, transparent));
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.prod-card:hover .prod-logo-wrap,
+.prod-card.is-active .prod-logo-wrap {
+  transform: translateY(-2px) scale(1.08);
+}
+.prod-logo-wrap svg { width: 64px; height: 64px; display: block; }
+
+.prod-stage-arrow {
+  position: absolute;
+  top: 9px; right: 10px;
+  width: 24px; height: 24px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  color: var(--ink-2);
+  background: rgba(255, 255, 255, 0.56);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  opacity: 0.78;
+  transition: transform 0.25s ease, color 0.2s ease, opacity 0.2s ease;
+}
+html[data-theme="dark"] .prod-stage-arrow {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--ink);
+}
+.prod-card:hover .prod-stage-arrow,
+.prod-card.is-active .prod-stage-arrow {
+  opacity: 1; color: var(--prod-accent); transform: translate(1px, -1px);
+}
+.prod-body { display: flex; flex-direction: column; gap: 3px; padding: 0 2px; }
+.prod-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.prod-hero-num {
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--ink);
+  margin: 2px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.prod-foot { padding: 0 2px; display: flex; flex-direction: column; gap: 2px; }
+.prod-foot-status {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--prod-accent);
+  line-height: 1.32;
+}
+.prod-foot-sub {
+  font-size: 11.5px;
+  color: var(--ink-2);
+  opacity: 0.85;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ============================================================================
+   LOWER SPOTLIGHT STAGE + FULL DIRECTORY BENTO (Exact Match to Screenshot!)
+   ============================================================================ */
+.section-heading {
+  margin: 10px 4px 14px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.section-heading h2 {
+  margin: 4px 0 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.024em;
+}
+
+.spotlight-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 20px;
+  align-items: center;
+}
+.spotlight-meta-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.kv-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.08) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82), 0 0 0 0.75px rgba(255, 255, 255, 0.48);
+  font-size: 12.5px;
+}
+html[data-theme="dark"] .kv-pill {
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+.kv-lbl { color: var(--ink-3); font-weight: 600; flex-shrink: 0; }
+.kv-val {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: var(--ink);
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.variant-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+.variant-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 16px;
+  text-decoration: none;
+  color: var(--ink);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.09) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 0 0 0.75px rgba(255, 255, 255, 0.56);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+html[data-theme="dark"] .variant-chip {
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+.variant-chip:hover { transform: translateY(-2px); color: var(--accent); }
+
+/* Quick Matrix Grid below Spotlight */
+.matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+.matrix-tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  text-decoration: none;
+  color: var(--ink);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.07) 100%);
+  box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.88), 0 0 0 0.75px rgba(255, 255, 255, 0.52);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+html[data-theme="dark"] .matrix-tile {
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 0 0.75px rgba(255, 255, 255, 0.12);
+}
+.matrix-tile:hover { transform: translateY(-2px); }
+.matrix-tile.is-selected {
+  box-shadow: inset 0 0 0 1.5px var(--accent), 0 8px 20px -8px var(--accent-glow);
+}
+.matrix-dot {
+  width: 10px; height: 10px; border-radius: 999px; flex-shrink: 0;
+}
+
+/* ============================================================================
+   FLOATING BOTTOM LIQUID GLASS v4.0.2 TAB BAR (Exact Match!)
+   ============================================================================ */
+.lg-tab-bar {
+  --tab-bar-accent: var(--accent);
+  --bar-tx: 0px;
+  --bar-scale: 1;
+  --press-x: 50%;
+  --press-y: 50%;
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 160;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(62px, 86px));
+  align-items: center;
+  height: 64px;
+  padding: 5px;
+  border-radius: 9999px;
+  max-width: calc(100vw - 24px);
+  background: rgba(255, 255, 255, 0.66);
+  -webkit-backdrop-filter: blur(32px) saturate(215%);
+  backdrop-filter: blur(32px) saturate(215%);
+  box-shadow:
+    0 20px 44px -14px rgba(15, 23, 42, 0.24),
+    0 4px 12px -4px rgba(15, 23, 42, 0.10),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.94),
+    0 0 0 1px rgba(255, 255, 255, 0.60);
+  transform: translate3d(calc(-50% + var(--bar-tx)), 0, 0) scale(var(--bar-scale));
+  transition: transform 0.42s cubic-bezier(0.22, 1.25, 0.36, 1), background 0.24s ease;
+  touch-action: none;
+  user-select: none;
+  overflow: hidden;
+}
+html[data-theme="dark"] .lg-tab-bar {
+  background: rgba(24, 24, 30, 0.66);
+  box-shadow: 0 22px 48px -12px rgba(0, 0, 0, 0.78), inset 0 1.5px 0 rgba(255, 255, 255, 0.24), 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+html[data-surface="clear"] .lg-tab-bar {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 52%, rgba(255, 255, 255, 0.16) 100%);
+  -webkit-backdrop-filter: blur(3px) saturate(195%) brightness(1.05);
+  backdrop-filter: url(#lg-pill-refract) blur(2.2px) saturate(195%) brightness(1.05);
+  box-shadow:
+    0 20px 44px -14px rgba(15, 23, 42, 0.22),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.62),
+    0 0 0 0.75px rgba(255, 255, 255, 0.68);
+}
+html[data-theme="dark"][data-surface="clear"] .lg-tab-bar {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(16, 20, 30, 0.14) 52%, rgba(255, 255, 255, 0.08) 100%);
+  -webkit-backdrop-filter: blur(3px) saturate(210%) brightness(1.08);
+  backdrop-filter: url(#lg-pill-refract) blur(2.2px) saturate(210%) brightness(1.08);
+  box-shadow: 0 22px 48px -12px rgba(0, 0, 0, 0.72), inset 0 1.5px 1px rgba(255, 255, 255, 0.44), 0 0 0 0.75px rgba(255, 255, 255, 0.22);
+}
+.lg-tab-bar.is-pressed { --bar-scale: 1.018; }
+.lg-tab-bar.is-dragging { transition: background 0.24s ease; }
+
+.lg-tab-glow {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0; opacity: 0;
+  background: radial-gradient(140px circle at var(--press-x) var(--press-y), rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.14) 48%, transparent 76%);
+  transition: opacity 0.28s ease;
+}
+.lg-tab-bar.is-pressed .lg-tab-glow { opacity: 1; }
+
+.lg-tab-lens {
+  position: absolute; top: 5px; left: 0; height: 54px; border-radius: 9999px;
+  pointer-events: none; z-index: 1;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(245, 248, 255, 0.72) 100%);
+  box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.18), inset 0 1.5px 0 rgba(255, 255, 255, 0.98), 0 0 0 1px rgba(255, 255, 255, 0.80);
+  transition: transform 0.42s cubic-bezier(0.22, 1.18, 0.36, 1), width 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-theme="dark"] .lg-tab-lens {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.09) 100%);
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.62), inset 0 1.5px 0 rgba(255, 255, 255, 0.30);
+}
+html[data-surface="clear"] .lg-tab-lens {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.08) 52%, rgba(255, 255, 255, 0.24) 100%);
+  -webkit-backdrop-filter: blur(2px) saturate(210%) brightness(1.06);
+  backdrop-filter: blur(2px) saturate(210%) brightness(1.06);
+  box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.14), inset 0 1.5px 1px rgba(255, 255, 255, 0.98), 0 0 0 0.75px rgba(255, 255, 255, 0.72);
+}
+.lg-tab-bar.is-dragging .lg-tab-lens { transition: none; }
+
+.lg-tab-item {
+  position: relative; z-index: 2; height: 54px; border: 0; border-radius: 9999px;
+  background: transparent; color: var(--ink-2);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 3px; padding: 0 6px; cursor: pointer;
+  transition: color 0.22s ease;
+}
+.lg-tab-item svg { width: 22px; height: 22px; stroke-width: 1.9; pointer-events: none; transition: transform 0.24s ease; }
+.lg-tab-item span { font-size: 11px; font-weight: 600; pointer-events: none; }
+.lg-tab-item:hover { color: var(--ink); }
+.lg-tab-item[aria-selected="true"] { color: var(--tab-bar-accent); }
+.lg-tab-item[aria-selected="true"] svg { transform: scale(1.10); stroke-width: 2.15; }
+
+/* Command Palette Modal (⌘K) & Toast */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 200;
+  display: none; align-items: flex-start; justify-content: center;
+  padding: 11vh 16px 24px;
+  background: rgba(15, 23, 42, 0.24);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.modal-backdrop.open { display: flex; }
+.cmd-dialog { width: 100%; max-width: 560px; padding: 16px 18px !important; max-height: 74vh; display: flex; flex-direction: column; gap: 12px; }
+.cmd-list { display: flex; flex-direction: column; gap: 4px; overflow-y: auto; max-height: 360px; }
+.cmd-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 12px; border-radius: 14px; text-decoration: none; color: var(--ink);
+  transition: background 0.14s ease;
+}
+.cmd-item:hover, .cmd-item.selected { background: var(--accent-soft); }
+
+.glass-toast {
+  position: fixed; top: 72px; left: 50%;
+  transform: translateX(-50%) scale(0.92);
+  z-index: 220;
+  padding: 8px 16px; border-radius: 9999px;
+  background: var(--group-bg-hover);
+  backdrop-filter: blur(20px) saturate(210%);
+  -webkit-backdrop-filter: blur(20px) saturate(210%);
+  box-shadow: var(--group-shadow);
+  font-size: 12.5px; font-weight: 600;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.glass-toast.show { opacity: 1; transform: translateX(-50%) scale(1); }
+
+@media (max-width: 900px) {
+  .spotlight-grid { grid-template-columns: 1fr; }
+  .prod-rail-nav.prev { left: 4px; }
+  .prod-rail-nav.next { right: 4px; }
+}
+@media (max-width: 640px) {
+  .app-main { padding: 72px 14px 108px; }
+  .prod-card { flex: 0 0 186px; width: 186px; min-height: 204px; padding: 11px 12px 13px !important; }
+  .prod-logo-stage { height: 76px; }
+  .prod-logo-wrap svg { width: 52px; height: 52px; }
+  .prod-hero-num { font-size: 18px; }
+  .lg-tab-bar { width: calc(100vw - 24px); max-width: 396px; grid-template-columns: repeat(5, minmax(0, 1fr)); height: 60px; }
+  .lg-tab-lens, .lg-tab-item { height: 50px; }
+}
+</style>
+</head>
+<body>
+<!-- Procedural Optical Liquid Glass Convex-Pill Displacement Filter -->
+<svg id="lg-optical-svg" aria-hidden="true" style="position:fixed;width:0;height:0;pointer-events:none;overflow:hidden">
+  <defs>
+    <filter id="lg-pill-refract" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+      <feImage id="lg-pill-disp-img" result="dispMap" preserveAspectRatio="none" x="0" y="0" width="100%" height="100%"/>
+      <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="18" xChannelSelector="R" yChannelSelector="G" result="refracted"/>
+    </filter>
+  </defs>
+</svg>
+
+<!-- 6-Orb Luminous Apple Ambient Mesh Backdrop -->
+<div class="ambient-bg" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="orb orb-4"></div>
+  <div class="orb orb-5"></div>
+  <div class="orb orb-6"></div>
+</div>
+
+<!-- Minimalist Floating Topbar -->
+<header class="topbar" role="banner">
+  <button id="home-btn" class="glass-group brand-pill" type="button" aria-label="Stocks Atlas 首页">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/>
+    </svg>
+    <span class="brand-name">Stocks</span>
+    <span class="brand-sep" aria-hidden="true"></span>
+    <span class="brand-ticker">ATLAS</span>
+  </button>
+
+  <div id="util-menu-wrap" class="util-menu-wrap">
+    <button id="util-menu-btn" class="util-menu-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="更多操作">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="5" r="1.4" fill="currentColor" stroke="none"/>
+        <circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/>
+        <circle cx="12" cy="19" r="1.4" fill="currentColor" stroke="none"/>
+      </svg>
+    </button>
+    <div id="util-dropdown-menu" class="util-dropdown-menu" role="menu" aria-label="界面与路径设置">
+      <button id="menu-cmd-btn" class="util-menu-item" type="button" role="menuitem">
+        <span class="util-menu-item-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span>快速跳转</span>
+        </span>
+        <span class="util-menu-badge">⌘K</span>
+      </button>
+      <button id="path-btn" class="util-menu-item" type="button" role="menuitem">
+        <span class="util-menu-item-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span>链接模式</span>
+        </span>
+        <span id="path-val" class="util-menu-badge">相对 ./</span>
+      </button>
+      <button id="surface-btn" class="util-menu-item" type="button" role="menuitem">
+        <span class="util-menu-item-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          <span>玻璃材质</span>
+        </span>
+        <span id="surface-val" class="util-menu-badge">通透</span>
+      </button>
+      <div class="util-menu-sep" role="separator"></div>
+      <button id="theme-btn" class="util-menu-item" type="button" role="menuitem">
+        <span class="util-menu-item-left">
+          <svg id="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="ico-sun" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+          <span id="theme-label">深色模式</span>
+        </span>
+      </button>
+      <a class="util-menu-item" href="https://github.com/antuotuo4000/Stocks/tree/main/docs" target="_blank" rel="noopener noreferrer" role="menuitem">
+        <span class="util-menu-item-left">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          <span>GitHub 仓库</span>
+        </span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="app-main">
+  <!-- Open-Canvas Editorial Hero Header -->
+  <div class="hero-header">
+    <span class="kicker" id="hero-kicker">ANTUOTUO4000 / STOCKS · 18 RESEARCH PORTALS</span>
+    <h1 class="hero-title" id="hero-title">股票研究全矩阵与行业图谱导航</h1>
+    <p class="hero-sub" id="hero-sub">完整收录仓库内 13 家公司研究、3 大产业链图谱与 2 篇年度专题。点击任意通透玻璃卡片即可在下方预览路径与多版本入口，并一键直达。</p>
+
+    <div class="hero-controls">
+      <div class="seg" id="sector-seg" role="group" aria-label="板块筛选">
+        <button type="button" class="active" data-sector="全部">全部 18 项</button>
+        <button type="button" data-sector="科技巨头">科技巨头</button>
+        <button type="button" data-sector="中国互联网">中国互联网</button>
+        <button type="button" data-sector="消费与零售">消费零售</button>
+        <button type="button" data-sector="媒体与文娱">媒体文娱</button>
+        <button type="button" data-sector="工业与地产">工业地产</button>
+      </div>
+
+      <div class="search-pill-wrap">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--ink-3);flex-shrink:0"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search-input" class="search-pill-input" type="search" placeholder="搜索 AAPL、DataCenter、GPT..." aria-label="搜索研究项目" autocomplete="off">
+        <button id="open-cmd-btn" class="kbd-chip" type="button" title="打开命令面板">⌘K</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Horizontal Scrollable Liquid Glass Card Rail -->
+  <div class="prod-rail-shell">
+    <button type="button" class="prod-rail-nav prev" id="rail-prev" aria-label="向左滑动卡片">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <div class="prod-rail" id="portal-rail"></div>
+    <button type="button" class="prod-rail-nav next" id="rail-next" aria-label="向右滑动卡片">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+
+  <!-- Selected Item Spotlight & Quick-Launch GlassCard -->
+  <div class="section-heading">
+    <div>
+      <span class="kicker" id="spot-kicker">SELECTED PORTAL · READY TO LAUNCH</span>
+      <h2 id="spot-heading">Apple Inc. (AAPL) · 入口详情与多版本直达</h2>
+    </div>
+  </div>
+
+  <div class="glass-card" id="spotlight-card"></div>
+
+  <!-- Complete Directory Matrix GlassCard -->
+  <div class="section-heading" style="margin-top:28px">
+    <div>
+      <span class="kicker">COMPLETE DIRECTORY · DOCS/</span>
+      <h2 id="matrix-heading">当前分区全部目录（点击快速直达）</h2>
+    </div>
+    <span class="badge blue" id="matrix-count">18 项</span>
+  </div>
+
+  <div class="glass-card" style="padding:18px 20px">
+    <div class="matrix-grid" id="matrix-grid"></div>
+  </div>
+</main>
+
+<!-- Floating Bottom Liquid Glass v4.0.2 Tab Bar -->
+<nav id="lg-tab-bar" class="lg-tab-bar" role="tablist" aria-label="主分区切换">
+  <span class="lg-tab-glow" aria-hidden="true"></span>
+  <span class="lg-tab-lens" id="lg-tab-lens" aria-hidden="true"></span>
+
+  <button type="button" class="lg-tab-item" role="tab" data-section="all" aria-selected="true" tabindex="0">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>
+    <span>全部</span>
+  </button>
+  <button type="button" class="lg-tab-item" role="tab" data-section="company" aria-selected="false" tabindex="-1">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+    <span>公司</span>
+  </button>
+  <button type="button" class="lg-tab-item" role="tab" data-section="industry" aria-selected="false" tabindex="-1">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.2 7.2L10.8 15.6M15.8 7.2L13.2 15.6M8.5 6h7"/></svg>
+    <span>行业</span>
+  </button>
+  <button type="button" class="lg-tab-item" role="tab" data-section="year" aria-selected="false" tabindex="-1">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M8 10h8M8 14h5"/></svg>
+    <span>年度</span>
+  </button>
+  <button type="button" class="lg-tab-item" role="tab" data-section="fav" aria-selected="false" tabindex="-1">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    <span>收藏</span>
+  </button>
+</nav>
+
+<!-- ⌘K Command Palette Modal -->
+<div id="cmd-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="快速跳转命令面板">
+  <div class="glass-card cmd-dialog">
+    <div style="display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--row-sep);padding-bottom:10px">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="cmd-input" type="text" style="flex:1;border:0;outline:0;background:transparent;font-size:14px;color:var(--ink)" placeholder="输入代码、公司名或文件路径，回车直达..." autocomplete="off">
+      <button id="cmd-close-btn" class="kbd-chip" type="button">ESC</button>
+    </div>
+    <div id="cmd-list" class="cmd-list"></div>
+  </div>
+</div>
+
+<div id="glass-toast" class="glass-toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  const REPO_PAGES = 'https://antuotuo4000.github.io/Stocks/';
+  const REPO_GITHUB = 'https://github.com/antuotuo4000/Stocks/blob/main/docs/';
+
+  /* Bespoke Vector Line-Art Icons for every repo entry */
+  const ICONS = {
+    AAPL: `<svg viewBox="0 0 80 80" fill="none"><rect x="24" y="10" width="32" height="60" rx="8" stroke="currentColor" stroke-width="2.2"/><rect x="28" y="15" width="24" height="50" rx="5" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2"/><rect x="35" y="18" width="10" height="3" rx="1.5" fill="currentColor" opacity="0.8"/><circle cx="40" cy="40" r="7" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 2"/></svg>`,
+    AMZN: `<svg viewBox="0 0 80 80" fill="none"><path d="M18 26l22-12 22 12v28L40 66 18 54V26z" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M18 26l22 12 22-12M40 38v28" stroke="currentColor" stroke-width="1.7"/><path d="M26 50c7 5 21 5 28 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+    BABA: `<svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="24" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="2.1"/><ellipse cx="40" cy="40" rx="11" ry="24" stroke="currentColor" stroke-width="1.5"/><path d="M17 33h46M17 47h46" stroke="currentColor" stroke-width="1.5"/></svg>`,
+    BIRK: `<svg viewBox="0 0 80 80" fill="none"><path d="M26 16c9-3 18 2 22 12 4 10 8 22 4 32-3 7-13 9-20 5-7-4-10-16-10-28 0-11 1-19 4-21z" fill="currentColor" fill-opacity="0.09" stroke="currentColor" stroke-width="2.1"/><path d="M24 32h24M24 44h26" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+    DIS: `<svg viewBox="0 0 80 80" fill="none"><path d="M18 58h44v6H18zM24 58V34l6-12 6 12v24M44 58V34l6-12 6 12v24M36 58V28l4-10 4 10v30" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M14 26c14-12 38-12 52 0" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 3" stroke-linecap="round"/></svg>`,
+    GOOGL: `<svg viewBox="0 0 80 80" fill="none"><circle cx="36" cy="36" r="19" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="2.2"/><path d="M50 50l14 14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="36" cy="36" r="8" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 2"/></svg>`,
+    LEN: `<svg viewBox="0 0 80 80" fill="none"><path d="M14 38L40 16l26 22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 33v30h36V33" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><rect x="34" y="45" width="12" height="18" rx="2" stroke="currentColor" stroke-width="1.8"/></svg>`,
+    MPNGY: `<svg viewBox="0 0 80 80" fill="none"><rect x="16" y="22" width="48" height="36" rx="10" fill="currentColor" fill-opacity="0.09" stroke="currentColor" stroke-width="2.1"/><circle cx="29" cy="40" r="5" stroke="currentColor" stroke-width="1.8"/><circle cx="51" cy="40" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M34 40h12M24 22l4-8h24l4 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+    MSFT: `<svg viewBox="0 0 80 80" fill="none"><rect x="16" y="16" width="21" height="21" rx="4" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2"/><rect x="43" y="16" width="21" height="21" rx="4" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="2"/><rect x="16" y="43" width="21" height="21" rx="4" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="2"/><rect x="43" y="43" width="21" height="21" rx="4" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2"/></svg>`,
+    NFLX: `<svg viewBox="0 0 80 80" fill="none"><rect x="14" y="18" width="52" height="44" rx="8" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="2.1"/><polygon points="34,30 52,40 34,50" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
+    PDD: `<svg viewBox="0 0 80 80" fill="none"><path d="M22 28h36l4 34H18l4-34z" fill="currentColor" fill-opacity="0.09" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M30 28v-4a10 10 0 0 1 20 0v4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><circle cx="33" cy="42" r="2.2" fill="currentColor"/><circle cx="47" cy="42" r="2.2" fill="currentColor"/></svg>`,
+    PMRTY: `<svg viewBox="0 0 80 80" fill="none"><rect x="20" y="20" width="40" height="40" rx="12" fill="currentColor" fill-opacity="0.09" stroke="currentColor" stroke-width="2.1"/><path d="M20 36h40M40 20v40" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 2"/><circle cx="40" cy="40" r="8" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8"/></svg>`,
+    XRX: `<svg viewBox="0 0 80 80" fill="none"><rect x="22" y="14" width="36" height="52" rx="6" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="2.1"/><path d="M30 28h20M30 38h20M30 48h13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+    DC: `<svg viewBox="0 0 80 80" fill="none"><rect x="18" y="14" width="44" height="14" rx="4" fill="currentColor" fill-opacity="0.10" stroke="currentColor" stroke-width="2"/><rect x="18" y="33" width="44" height="14" rx="4" fill="currentColor" fill-opacity="0.10" stroke="currentColor" stroke-width="2"/><rect x="18" y="52" width="44" height="14" rx="4" fill="currentColor" fill-opacity="0.10" stroke="currentColor" stroke-width="2"/><circle cx="27" cy="21" r="2.2" fill="currentColor"/><circle cx="27" cy="40" r="2.2" fill="currentColor"/><circle cx="27" cy="59" r="2.2" fill="currentColor"/></svg>`,
+    FW: `<svg viewBox="0 0 80 80" fill="none"><path d="M14 48c0-10 8-18 16-24l8 10c6 4 16 4 24 8 4 2 6 6 6 10H14v-4z" fill="currentColor" fill-opacity="0.10" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M14 56h54" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+    GM: `<svg viewBox="0 0 80 80" fill="none"><rect x="14" y="24" width="52" height="32" rx="14" fill="currentColor" fill-opacity="0.09" stroke="currentColor" stroke-width="2.1"/><path d="M28 34v12M22 40h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="50" cy="37" r="2.4" fill="currentColor"/><circle cx="56" cy="43" r="2.4" fill="currentColor"/></svg>`,
+    GPT: `<svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="22" fill="currentColor" fill-opacity="0.09" stroke="currentColor" stroke-width="2.1"/><path d="M40 18v44M18 40h44M24.5 24.5l31 31M55.5 24.5l-31 31" stroke="currentColor" stroke-width="1.5" opacity="0.65"/><circle cx="40" cy="40" r="8" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8"/></svg>`,
+    GEM: `<svg viewBox="0 0 80 80" fill="none"><path d="M40 12c2 14 14 26 28 28-14 2-26 14-28 28-2-14-14-26-28-28 14-2 26-14 28-28z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg>`
+  };
+
+  /* Grounded Repository Inventory: antuotuo4000/Stocks/tree/main/docs */
+  const PORTALS = [
+    {
+      id: 'AAPL', category: 'company', code: 'AAPL', title: 'Apple Inc. · 苹果',
+      sector: '科技巨头', status: '科技巨头 · 3 个 HTML 版本', accent: '#0071E3',
+      relPath: 'company/AAPL/index.html',
+      desc: '苹果公司全景研究图谱，目录内同时包含主入口、Liquid Glass UI 版与 20 年深度研究版。',
+      variants: [
+        { label: '主入口 · index.html', relPath: 'company/AAPL/index.html' },
+        { label: 'Liquid Glass UI 版', relPath: 'company/AAPL/apple_atlas_liquid_glass_ui.html' },
+        { label: '20 年深度研究版', relPath: 'company/AAPL/apple_inc_aapl_20.html' }
+      ]
+    },
+    {
+      id: 'AMZN', category: 'company', code: 'AMZN', title: 'Amazon.com · 亚马逊',
+      sector: '科技巨头', status: '科技巨头 · 公司图谱', accent: '#EA580C',
+      relPath: 'company/AMZN/index.html',
+      desc: '亚马逊电商履约、AWS 云基础设施与广告业务全景交互图谱。'
+    },
+    {
+      id: 'BABA', category: 'company', code: 'BABA', title: 'Alibaba · 阿里巴巴',
+      sector: '中国互联网', status: '中国互联网 · 公司图谱', accent: '#F97316',
+      relPath: 'company/BABA/index.html',
+      desc: '阿里巴巴集团淘天、阿里云与国际数字商业全景研究页面。'
+    },
+    {
+      id: 'BIRK', category: 'company', code: 'BIRK', title: 'Birkenstock · 勃肯',
+      sector: '消费与零售', status: '消费与零售 · 公司图谱', accent: '#2563EB',
+      relPath: 'company/BIRK/index.html',
+      desc: '勃肯鞋履 DTC 渠道、欧洲工厂垂直整合与财务表现深度研究。'
+    },
+    {
+      id: 'DIS', category: 'company', code: 'DIS', title: 'Disney · 迪士尼',
+      sector: '媒体与文娱', status: '媒体与文娱 · 公司图谱', accent: '#7C3AED',
+      relPath: 'company/DIS/index.html',
+      desc: '华特迪士尼体验乐园、流媒体与 IP 商业变现全景研究。'
+    },
+    {
+      id: 'GOOGL', category: 'company', code: 'GOOGL', title: 'Alphabet · 谷歌',
+      sector: '科技巨头', status: '科技巨头 · 公司图谱', accent: '#0891B2',
+      relPath: 'company/GOOGL/index.html',
+      desc: 'Alphabet 搜索、YouTube、Google Cloud 与 AI 基础设施全景图谱。'
+    },
+    {
+      id: 'LEN', category: 'company', code: 'LEN', title: 'Lennar · 莱纳建筑',
+      sector: '工业与地产', status: '工业与地产 · 公司图谱', accent: '#0284C7',
+      relPath: 'company/LEN/index.html',
+      desc: '美国头部住宅建筑商 Lennar 轻资产土地期权与周期财务分析。'
+    },
+    {
+      id: 'MPNGY', category: 'company', code: 'MPNGY', title: 'Meituan · 美团',
+      sector: '中国互联网', status: '中国互联网 · 3690.HK', accent: '#D97706',
+      relPath: 'company/MPNGY/index.html',
+      desc: '美团即时配送、到店酒旅与新业务全景研究图谱。'
+    },
+    {
+      id: 'MSFT', category: 'company', code: 'MSFT', title: 'Microsoft · 微软',
+      sector: '科技巨头', status: '科技巨头 · 公司图谱', accent: '#0EA5E9',
+      relPath: 'company/MSFT/index.html',
+      desc: '微软智能云 Azure、生产力套件与企业级 AI 商业化全景分析。'
+    },
+    {
+      id: 'NFLX', category: 'company', code: 'NFLX', title: 'Netflix · 奈飞',
+      sector: '媒体与文娱', status: '媒体与文娱 · 公司图谱', accent: '#E11D48',
+      relPath: 'company/NFLX/index.html',
+      desc: '奈飞全球流媒体订阅飞轮、广告层级与现金流复利分析。'
+    },
+    {
+      id: 'PDD', category: 'company', code: 'PDD', title: 'PDD Holdings · 拼多多',
+      sector: '中国互联网', status: '中国互联网 · 公司图谱', accent: '#DC2626',
+      relPath: 'company/PDD/index.html',
+      desc: '拼多多主站电商与 Temu 跨境业务财务拆解研究。'
+    },
+    {
+      id: 'PMRTY', category: 'company', code: 'PMRTY', title: 'Pop Mart · 泡泡玛特',
+      sector: '消费与零售', status: '消费与零售 · 9992.HK', accent: '#DB2777',
+      relPath: 'company/PMRTY/index.html',
+      desc: '泡泡玛特潮玩 IP 矩阵、海外门店扩张与毛利结构研究。'
+    },
+    {
+      id: 'XRX', category: 'company', code: 'XRX', title: 'Xerox · 施乐',
+      sector: '工业与地产', status: '工业与地产 · 20Y 深度', accent: '#B91C1C',
+      relPath: 'company/XRX/xerox_holdings_xrx_20.html',
+      desc: '施乐控股 20 年历史财务演变与办公打印业务周期深度研究。'
+    },
+    // Industry (3)
+    {
+      id: 'IND-DC', category: 'industry', code: 'DC', title: 'DataCenter · 数据中心',
+      sector: '行业图谱', status: '行业产业链 · DataCenter', accent: '#0891B2',
+      relPath: 'Industry/DataCenter/index.html',
+      desc: '数据中心算力、液冷散热、供电配电与光通信产业链全景图谱。'
+    },
+    {
+      id: 'IND-FW', category: 'industry', code: 'FW', title: 'Footwear · 鞋履产业',
+      sector: '行业图谱', status: '行业产业链 · Footwear', accent: '#7C3AED',
+      relPath: 'Industry/Footwear/index.html',
+      desc: '全球鞋履品牌、代工制造与材料供应链全景图谱。'
+    },
+    {
+      id: 'IND-GM', category: 'industry', code: 'GM', title: 'Game · 游戏产业',
+      sector: '行业图谱', status: '行业产业链 · Game', accent: '#16A34A',
+      relPath: 'Industry/Game/index.html',
+      desc: '全球游戏引擎、发行平台与头部厂商产业链全景图谱。'
+    },
+    // Year (2)
+    {
+      id: 'YEAR-GPT', category: 'year', code: 'GPT', title: 'GPT 年度专题报告',
+      sector: '年度专题', status: '年度专题 · GPT.html', accent: '#10B981',
+      relPath: 'Year/GPT.html',
+      desc: '收录于 docs/Year/GPT.html 的年度专题研究报告。'
+    },
+    {
+      id: 'YEAR-GEM', category: 'year', code: 'GEM', title: 'Gemini 年度专题报告',
+      sector: '年度专题', status: '年度专题 · Gemini.html', accent: '#4F46E5',
+      relPath: 'Year/Gemini.html',
+      desc: '收录于 docs/Year/Gemini.html 的年度专题研究报告。'
+    }
+  ];
+
+  const state = {
+    section: 'all',
+    sector: '全部',
+    query: '',
+    activeId: 'AAPL',
+    surface: 'clear',
+    theme: 'light',
+    pathMode: 'relative',
+    favorites: new Set(),
+    cmdIdx: 0
+  };
+
+  function loadSaved() {
+    try {
+      const th = localStorage.getItem('stocks_lg2_theme');
+      if (th === 'light' || th === 'dark') state.theme = th;
+      const sf = localStorage.getItem('stocks_lg2_surface');
+      if (['clear', 'hybrid', 'frosted'].includes(sf)) state.surface = sf;
+      const pm = localStorage.getItem('stocks_lg2_path');
+      if (['relative', 'pages', 'github'].includes(pm)) state.pathMode = pm;
+      const fv = JSON.parse(localStorage.getItem('stocks_lg2_favs') || '[]');
+      if (Array.isArray(fv)) state.favorites = new Set(fv);
+    } catch (_) {}
+  }
+  function saveState() {
+    try {
+      localStorage.setItem('stocks_lg2_theme', state.theme);
+      localStorage.setItem('stocks_lg2_surface', state.surface);
+      localStorage.setItem('stocks_lg2_path', state.pathMode);
+      localStorage.setItem('stocks_lg2_favs', JSON.stringify(Array.from(state.favorites)));
+    } catch (_) {}
+  }
+
+  function resolveHref(relPath) {
+    if (state.pathMode === 'pages') return REPO_PAGES + relPath;
+    if (state.pathMode === 'github') return REPO_GITHUB + relPath;
+    return './' + relPath;
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('glass-toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+  }
+
+  function copyText(text, label) {
+    const done = () => showToast(label || '已复制');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+  function fallbackCopy(text, cb) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (_) {}
+    document.body.removeChild(ta); cb();
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  }
+
+  function getFiltered() {
+    const q = state.query.trim().toLowerCase();
+    return PORTALS.filter(item => {
+      if (state.section === 'fav') {
+        if (!state.favorites.has(item.id)) return false;
+      } else if (state.section !== 'all' && item.category !== state.section) {
+        return false;
+      }
+      if ((state.section === 'all' || state.section === 'company') && state.sector !== '全部') {
+        if (item.sector !== state.sector) return false;
+      }
+      if (q) {
+        const hay = [item.code, item.title, item.sector, item.relPath, item.desc, ...(item.variants ? item.variants.map(v => v.label + ' ' + v.relPath) : [])].join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function syncPrefsUI() {
+    document.documentElement.setAttribute('data-theme', state.theme);
+    document.documentElement.setAttribute('data-surface', state.surface);
+    const surfLabels = { clear: '通透', hybrid: '混合', frosted: '磨砂' };
+    document.getElementById('surface-val').textContent = surfLabels[state.surface];
+    const pathLabels = { relative: '相对 ./', pages: 'Pages', github: '源码' };
+    document.getElementById('path-val').textContent = pathLabels[state.pathMode];
+    document.getElementById('ico-moon').style.display = state.theme === 'light' ? 'block' : 'none';
+    document.getElementById('ico-sun').style.display = state.theme === 'dark' ? 'block' : 'none';
+    document.getElementById('theme-label').textContent = state.theme === 'light' ? '深色模式' : '浅色模式';
+  }
+
+  function updateRailArrows() {
+    const rail = document.getElementById('portal-rail');
+    const prev = document.getElementById('rail-prev');
+    const next = document.getElementById('rail-next');
+    if (!rail || !prev || !next) return;
+    prev.disabled = rail.scrollLeft <= 4;
+    next.disabled = (rail.scrollLeft + rail.clientWidth) >= (rail.scrollWidth - 4);
+  }
+
+  function render() {
+    syncPrefsUI();
+
+    const sectionTitles = {
+      all: ['ANTUOTUO4000 / STOCKS · 18 RESEARCH PORTALS', '股票研究全矩阵与行业图谱导航'],
+      company: ['DOCS / COMPANY · 13 COMPANIES', '公司深度研究全矩阵（13 家）'],
+      industry: ['DOCS / INDUSTRY · 3 INDUSTRY ATLASES', '行业产业链全景图谱（3 大赛道）'],
+      year: ['DOCS / YEAR · 2 ANNUAL REPORTS', '年度专题研究报告（2 篇）'],
+      fav: ['PINNED PORTALS · FAVORITES', '已收藏的研究入口']
+    };
+    const [kicker, heading] = sectionTitles[state.section] || sectionTitles.all;
+    document.getElementById('hero-kicker').textContent = kicker;
+    document.getElementById('hero-title').textContent = heading;
+
+    const showSectorSeg = state.section === 'all' || state.section === 'company';
+    document.getElementById('sector-seg').style.display = showSectorSeg ? 'inline-flex' : 'none';
+
+    const list = getFiltered();
+    if (list.length && !list.some(x => x.id === state.activeId)) {
+      state.activeId = list[0].id;
+    }
+
+    // Update bottom TabBar
+    document.querySelectorAll('#lg-tab-bar .lg-tab-item').forEach(btn => {
+      const act = btn.dataset.section === state.section;
+      btn.setAttribute('aria-selected', String(act));
+      btn.tabIndex = act ? 0 : -1;
+    });
+    positionTabBarLens();
+
+    const navArrow = '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 11.2L20.5 3.5 12.8 21l-1.9-7.9L3 11.2z"/></svg>';
+    const rail = document.getElementById('portal-rail');
+    if (!list.length) {
+      rail.innerHTML = `<div class="glass-card" style="width:100%;text-align:center;padding:34px 20px">
+        <div style="font-size:16px;font-weight:700;margin-bottom:6px">暂无匹配入口</div>
+        <div style="font-size:13px;color:var(--ink-2);margin-bottom:14px">${state.section === 'fav' ? '点击下方详情区的「收藏」即可把常用研究固定到这里。' : '尝试清空搜索词或切换到全部板块。'}</div>
+        <button id="reset-empty-btn" class="pill-btn primary" type="button">返回全部 18 项</button>
+      </div>`;
+      document.getElementById('spotlight-card').innerHTML = '<div style="font-size:13.5px;color:var(--ink-2)">请选择一个有效的研究项目以查看入口详情。</div>';
+      document.getElementById('matrix-grid').innerHTML = '';
+      document.getElementById('matrix-count').textContent = '0 项';
+      updateRailArrows();
+      return;
+    }
+
+    rail.innerHTML = list.map(item => `
+      <button type="button" class="glass-card is-clickable prod-card ${state.activeId === item.id ? 'is-active' : ''}" data-select-id="${item.id}" style="--prod-accent:${item.accent}">
+        <div class="prod-logo-stage">
+          <div class="prod-logo-wrap" aria-hidden="true">${ICONS[item.code] || ICONS.AAPL}</div>
+          <span class="prod-stage-arrow" aria-hidden="true">${navArrow}</span>
+        </div>
+        <div class="prod-body">
+          <div class="prod-title">${esc(item.title)}</div>
+          <div class="prod-hero-num">${esc(item.code)}</div>
+        </div>
+        <div class="prod-foot">
+          <div class="prod-foot-status">${esc(item.status)}</div>
+          <div class="prod-foot-sub">./${esc(item.relPath)}</div>
+        </div>
+      </button>
+    `).join('');
+
+    // Render Spotlight Card for active item
+    const active = list.find(x => x.id === state.activeId) || list[0];
+    const href = resolveHref(active.relPath);
+    const pagesUrl = REPO_PAGES + active.relPath;
+    const ghUrl = REPO_GITHUB + active.relPath;
+    const isFav = state.favorites.has(active.id);
+
+    document.getElementById('spot-kicker').textContent = `SELECTED PORTAL · DOCS/${active.relPath.toUpperCase()}`;
+    document.getElementById('spot-heading').textContent = `${active.title} · 入口详情与快速启动`;
+
+    const variantsHtml = active.variants ? `
+      <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--row-sep)">
+        <div style="font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:8px">目录内全部 HTML 版本（点击直接打开）</div>
+        <div class="variant-list">
+          ${active.variants.map(v => `
+            <a class="variant-chip" href="${esc(resolveHref(v.relPath))}" target="_blank" rel="noopener noreferrer">
+              <div style="min-width:0">
+                <div style="font-size:13px;font-weight:600">${esc(v.label)}</div>
+                <div style="font-size:11px;color:var(--ink-3);font-family:ui-monospace,SFMono-Regular,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">./${esc(v.relPath)}</div>
+              </div>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          `).join('')}
+        </div>
+      </div>
+    ` : '';
+
+    document.getElementById('spotlight-card').innerHTML = `
+      <div class="spotlight-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+            <span class="badge blue">${esc(active.sector)}</span>
+            <span class="badge pos">${esc(active.code)}</span>
+          </div>
+          <h3 style="margin:0 0 8px;font-size:22px;font-weight:700;letter-spacing:-0.02em">${esc(active.title)}</h3>
+          <p style="margin:0 0 18px;font-size:14px;line-height:1.6;color:var(--ink-2)">${esc(active.desc)}</p>
+          <div style="display:flex;flex-wrap:wrap;gap:9px">
+            <a class="pill-btn primary" href="${esc(href)}" target="_blank" rel="noopener noreferrer">
+              <span>打开研究页</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+            <button type="button" class="pill-btn" data-toggle-fav="${active.id}">
+              <span>${isFav ? '★ 已收藏' : '☆ 收藏'}</span>
+            </button>
+            <button type="button" class="pill-btn" data-copy-url="${esc(href)}">复制当前链接</button>
+            <a class="pill-btn" href="${esc(ghUrl)}" target="_blank" rel="noopener noreferrer">GitHub 源码</a>
+          </div>
+        </div>
+
+        <div class="spotlight-meta-rows">
+          <div class="kv-pill"><span class="kv-lbl">相对路径</span><span class="kv-val" title="./${esc(active.relPath)}">./${esc(active.relPath)}</span></div>
+          <div class="kv-pill"><span class="kv-lbl">Pages 地址</span><span class="kv-val" title="${esc(pagesUrl)}">${esc(pagesUrl)}</span></div>
+          <div class="kv-pill"><span class="kv-lbl">当前生效链接</span><span class="kv-val" title="${esc(href)}">${esc(href)}</span></div>
+        </div>
+      </div>
+      ${variantsHtml}
+    `;
+
+    // Render full browsable directory matrix below
+    document.getElementById('matrix-count').textContent = `${list.length} 项`;
+    document.getElementById('matrix-grid').innerHTML = list.map(item => `
+      <a class="matrix-tile ${item.id === state.activeId ? 'is-selected' : ''}" href="${esc(resolveHref(item.relPath))}" target="_blank" rel="noopener noreferrer">
+        <div style="display:flex;align-items:center;gap:10px;min-width:0">
+          <span class="matrix-dot" style="background:${item.accent}"></span>
+          <div style="min-width:0">
+            <div style="font-size:13.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(item.code)} · ${esc(item.title.split('·')[1] ? item.title.split('·')[1].trim() : item.title)}</div>
+            <div style="font-size:11px;color:var(--ink-3);font-family:ui-monospace,SFMono-Regular,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">./${esc(item.relPath)}</div>
+          </div>
+        </div>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--ink-3);flex-shrink:0"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </a>
+    `).join('');
+
+    requestAnimationFrame(updateRailArrows);
+  }
+
+  /* Command Palette */
+  function getAllCmdEntries() {
+    const out = [];
+    PORTALS.forEach(p => {
+      out.push({ title: `${p.code} · ${p.title}`, sub: p.sector, relPath: p.relPath, accent: p.accent });
+      if (p.variants) {
+        p.variants.slice(1).forEach(v => {
+          out.push({ title: `${p.code} · ${v.label}`, sub: '扩展版本', relPath: v.relPath, accent: p.accent });
+        });
+      }
+    });
+    return out;
+  }
+  function renderCmd() {
+    const q = document.getElementById('cmd-input').value.trim().toLowerCase();
+    const list = getAllCmdEntries().filter(x => !q || (x.title + ' ' + x.sub + ' ' + x.relPath).toLowerCase().includes(q));
+    if (state.cmdIdx >= list.length) state.cmdIdx = 0;
+    document.getElementById('cmd-list').innerHTML = list.map((x, idx) => `
+      <a class="cmd-item ${idx === state.cmdIdx ? 'selected' : ''}" href="${esc(resolveHref(x.relPath))}" target="_blank" rel="noopener noreferrer">
+        <div style="display:flex;align-items:center;gap:10px;min-width:0">
+          <span class="matrix-dot" style="background:${x.accent}"></span>
+          <div style="min-width:0">
+            <div style="font-size:13.5px;font-weight:600">${esc(x.title)}</div>
+            <div style="font-size:11.5px;color:var(--ink-3)">${esc(x.sub)}</div>
+          </div>
+        </div>
+        <span style="font-family:ui-monospace,SFMono-Regular,monospace;font-size:11px;color:var(--ink-3)">./${esc(x.relPath)}</span>
+      </a>
+    `).join('') || '<div style="padding:18px;text-align:center;color:var(--ink-3);font-size:13px">无匹配结果</div>';
+  }
+  function openCmd() {
+    document.getElementById('util-menu-wrap').classList.remove('is-open');
+    document.getElementById('cmd-backdrop').classList.add('open');
+    document.getElementById('cmd-input').value = '';
+    state.cmdIdx = 0;
+    renderCmd();
+    setTimeout(() => document.getElementById('cmd-input').focus(), 20);
+  }
+  function closeCmd() { document.getElementById('cmd-backdrop').classList.remove('open'); }
+
+  /* Floating Bottom Liquid Glass Tab Bar Physics */
+  const tabBarEl = document.getElementById('lg-tab-bar');
+  const tabLensEl = document.getElementById('lg-tab-lens');
+  function positionTabBarLens() {
+    const act = tabBarEl.querySelector(`.lg-tab-item[data-section="${state.section}"]`);
+    if (!act) return;
+    tabLensEl.style.width = act.offsetWidth + 'px';
+    tabLensEl.style.transform = `translate3d(${act.offsetLeft}px, 0, 0)`;
+  }
+
+  let dragSt = null;
+  const tabBtns = () => Array.from(tabBarEl.querySelectorAll('.lg-tab-item'));
+  const pickTab = (clientX) => {
+    let best = tabBtns()[0], bestD = Infinity;
+    tabBtns().forEach(b => {
+      const r = b.getBoundingClientRect();
+      const d = Math.abs(clientX - (r.left + r.width / 2));
+      if (d < bestD) { bestD = d; best = b; }
+    });
+    return best;
+  };
+  tabBarEl.addEventListener('pointerdown', e => {
+    if (e.button !== undefined && e.button !== 0) return;
+    const r = tabBarEl.getBoundingClientRect();
+    tabBarEl.classList.add('is-pressed');
+    tabBarEl.style.setProperty('--press-x', (e.clientX - r.left) + 'px');
+    tabBarEl.style.setProperty('--press-y', (e.clientY - r.top) + 'px');
+    dragSt = { id: e.pointerId, sx: e.clientX, dragging: false, hover: pickTab(e.clientX) };
+  });
+  tabBarEl.addEventListener('pointermove', e => {
+    if (!dragSt || dragSt.id !== e.pointerId) return;
+    const r = tabBarEl.getBoundingClientRect();
+    tabBarEl.style.setProperty('--press-x', (e.clientX - r.left) + 'px');
+    tabBarEl.style.setProperty('--press-y', (e.clientY - r.top) + 'px');
+    if (!dragSt.dragging && Math.abs(e.clientX - dragSt.sx) > 6) {
+      dragSt.dragging = true;
+      tabBarEl.classList.add('is-dragging');
+      try { tabBarEl.setPointerCapture(e.pointerId); } catch (_) {}
+    }
+    if (!dragSt.dragging) return;
+    const btns = tabBtns();
+    const lensW = btns[0].offsetWidth;
+    const minX = btns[0].offsetLeft, maxX = btns[btns.length - 1].offsetLeft;
+    const rawX = (e.clientX - r.left) - lensW / 2;
+    let stretch = 0, cx = rawX;
+    if (rawX < minX) { stretch = -Math.min(20, Math.pow(minX - rawX, 0.72)); cx = minX; }
+    else if (rawX > maxX) { stretch = Math.min(20, Math.pow(rawX - maxX, 0.72)); cx = maxX; }
+    tabBarEl.style.setProperty('--bar-tx', stretch.toFixed(1) + 'px');
+    tabLensEl.style.width = lensW + 'px';
+    tabLensEl.style.transform = `translate3d(${cx.toFixed(1)}px, 0, 0) scale(1.05, 0.96)`;
+    dragSt.hover = pickTab(e.clientX);
+  });
+  function endTabDrag(e, cancelled) {
+    if (!dragSt || (e && dragSt.id !== e.pointerId)) return;
+    const st = dragSt; dragSt = null;
+    tabBarEl.classList.remove('is-pressed', 'is-dragging');
+    tabBarEl.style.setProperty('--bar-tx', '0px');
+    if (!cancelled) {
+      const direct = (!st.dragging && e && e.target.closest) ? e.target.closest('.lg-tab-item') : null;
+      const chosen = direct || st.hover;
+      if (chosen && chosen.dataset.section && chosen.dataset.section !== state.section) {
+        state.section = chosen.dataset.section;
+        render();
+        return;
+      }
+    }
+    positionTabBarLens();
+  }
+  tabBarEl.addEventListener('pointerup', e => endTabDrag(e, false));
+  tabBarEl.addEventListener('pointercancel', e => endTabDrag(e, true));
+
+  /* Pointer Sheen on GlassCards */
+  document.addEventListener('pointermove', e => {
+    const card = e.target && e.target.closest ? e.target.closest('.glass-card') : null;
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    card.style.setProperty('--mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
+    card.style.setProperty('--my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
+  }, { passive: true });
+
+  /* Global Click Delegation */
+  document.addEventListener('click', e => {
+    const t = e.target;
+
+    // Util dropdown toggle
+    const uw = document.getElementById('util-menu-wrap');
+    const ub = document.getElementById('util-menu-btn');
+    if (t.closest('#util-menu-btn')) {
+      const open = !uw.classList.contains('is-open');
+      uw.classList.toggle('is-open', open);
+      ub.setAttribute('aria-expanded', String(open));
+      return;
+    }
+    if (uw.classList.contains('is-open') && !t.closest('#util-menu-wrap')) {
+      uw.classList.remove('is-open');
+      ub.setAttribute('aria-expanded', 'false');
+    }
+
+    if (t.closest('#home-btn')) {
+      state.section = 'all'; state.sector = '全部'; state.query = '';
+      document.getElementById('search-input').value = '';
+      document.querySelectorAll('#sector-seg button').forEach(b => b.classList.toggle('active', b.dataset.sector === '全部'));
+      render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    const secBtn = t.closest('#sector-seg button');
+    if (secBtn) {
+      state.sector = secBtn.dataset.sector;
+      document.querySelectorAll('#sector-seg button').forEach(b => b.classList.toggle('active', b === secBtn));
+      document.getElementById('portal-rail').scrollLeft = 0;
+      render();
+      return;
+    }
+
+    if (t.closest('#rail-prev') || t.closest('#rail-next')) {
+      const rail = document.getElementById('portal-rail');
+      const dir = t.closest('#rail-prev') ? -1 : 1;
+      rail.scrollBy({ left: dir * Math.max(260, Math.round(rail.clientWidth * 0.72)), behavior: 'smooth' });
+      return;
+    }
+
+    const cardBtn = t.closest('[data-select-id]');
+    if (cardBtn) {
+      state.activeId = cardBtn.dataset.selectId;
+      render();
+      return;
+    }
+
+    const favBtn = t.closest('[data-toggle-fav]');
+    if (favBtn) {
+      const id = favBtn.dataset.toggleFav;
+      if (state.favorites.has(id)) { state.favorites.delete(id); showToast('已移出收藏'); }
+      else { state.favorites.add(id); showToast('已加入收藏'); }
+      saveState(); render();
+      return;
+    }
+
+    const cpBtn = t.closest('[data-copy-url]');
+    if (cpBtn) { copyText(cpBtn.dataset.copyUrl, '链接已复制'); return; }
+
+    if (t.closest('#reset-empty-btn')) {
+      state.section = 'all'; state.sector = '全部'; state.query = '';
+      document.getElementById('search-input').value = '';
+      document.querySelectorAll('#sector-seg button').forEach(b => b.classList.toggle('active', b.dataset.sector === '全部'));
+      render();
+      return;
+    }
+
+    if (t.closest('#open-cmd-btn') || t.closest('#menu-cmd-btn')) { openCmd(); return; }
+    if (t.closest('#cmd-close-btn') || t.id === 'cmd-backdrop') { closeCmd(); return; }
+
+    if (t.closest('#surface-btn')) {
+      const order = ['clear', 'hybrid', 'frosted'];
+      state.surface = order[(order.indexOf(state.surface) + 1) % order.length];
+      saveState(); syncPrefsUI();
+      showToast('玻璃材质 · ' + document.getElementById('surface-val').textContent);
+      return;
+    }
+
+    if (t.closest('#path-btn')) {
+      const order = ['relative', 'pages', 'github'];
+      state.pathMode = order[(order.indexOf(state.pathMode) + 1) % order.length];
+      saveState(); render();
+      showToast('链接模式 · ' + document.getElementById('path-val').textContent);
+      return;
+    }
+
+    if (t.closest('#theme-btn')) {
+      state.theme = state.theme === 'light' ? 'dark' : 'light';
+      saveState(); syncPrefsUI();
+      return;
+    }
+  });
+
+  document.getElementById('portal-rail').addEventListener('scroll', updateRailArrows, { passive: true });
+  document.getElementById('search-input').addEventListener('input', e => { state.query = e.target.value; render(); });
+  document.getElementById('cmd-input').addEventListener('input', () => { state.cmdIdx = 0; renderCmd(); });
+  document.getElementById('cmd-input').addEventListener('keydown', e => {
+    const items = document.querySelectorAll('#cmd-list .cmd-item');
+    if (!items.length) return;
+    if (e.key === 'ArrowDown') { e.preventDefault(); state.cmdIdx = (state.cmdIdx + 1) % items.length; renderCmd(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); state.cmdIdx = (state.cmdIdx - 1 + items.length) % items.length; renderCmd(); }
+    else if (e.key === 'Enter') {
+      e.preventDefault();
+      const sel = document.querySelector('#cmd-list .cmd-item.selected');
+      if (sel) { window.open(sel.href, '_blank', 'noopener,noreferrer'); closeCmd(); }
+    }
+  });
+
+  document.addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (document.getElementById('cmd-backdrop').classList.contains('open')) closeCmd();
+      else openCmd();
+    } else if (e.key === 'Escape') {
+      closeCmd();
+      document.getElementById('util-menu-wrap').classList.remove('is-open');
+    }
+  });
+
+  window.addEventListener('resize', () => { positionTabBarLens(); updateRailArrows(); });
+
+  /* Procedural Convex-Pill Optical Displacement Map (Exact from Apple Atlas) */
+  (function initRefractionMap() {
+    const imgEl = document.getElementById('lg-pill-disp-img');
+    if (!imgEl) return;
+    const W = 440, H = 64, R = H / 2, bevel = 14;
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const g = c.getContext('2d');
+    const img = g.createImageData(W, H), d = img.data;
+    const halfW = W / 2, halfH = H / 2, innerHalfW = halfW - R;
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        const px = x - halfW, py = y - halfH;
+        const qx = Math.max(Math.abs(px) - innerHalfW, 0);
+        const distFromSpine = Math.hypot(qx, py);
+        const distToEdge = R - distFromSpine;
+        let dx = 0, dy = 0;
+        if (distToEdge > 0 && distToEdge < bevel) {
+          const mag = Math.pow(1 - (distToEdge / bevel), 2.2);
+          const nx = distFromSpine > 0.001 ? ((px >= 0 ? qx : -qx) / distFromSpine) : 0;
+          const ny = distFromSpine > 0.001 ? (py / distFromSpine) : 0;
+          dx = -nx * mag; dy = -ny * mag;
+        }
+        const idx = (y * W + x) * 4;
+        d[idx] = Math.max(0, Math.min(255, Math.round(128 + dx * 127)));
+        d[idx + 1] = Math.max(0, Math.min(255, Math.round(128 + dy * 127)));
+        d[idx + 2] = 128; d[idx + 3] = 255;
+      }
+    }
+    g.putImageData(img, 0, 0);
+    const url = c.toDataURL('image/png');
+    imgEl.setAttribute('href', url);
+    imgEl.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', url);
+  })();
+
+  loadSaved();
+  render();
+  requestAnimationFrame(positionTabBarLens);
+})();
+</script>
+</body>
+</html>
