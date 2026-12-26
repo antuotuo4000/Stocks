@@ -3617,7 +3617,7 @@ html[data-theme="dark"] .radar-pill.focused {
   <section id="view-supply" class="view-pane" aria-label="供应链 BOM 热力图与全球供应商">
     <div class="hero-header">
       <span class="kicker">GLOBAL SUPPLY CHAIN · BOM TREEMAP &amp; SUPPLIERS</span>
-      <h1 class="hero-title">业务线 ⟷ BOM 成本热力图 ⟷ 全球供应商</h1>
+      <h1 class="hero-title">苹果全球供应链全景与 BOM 成本图谱</h1>
       <p class="hero-sub">滑动切换 10 大业务线，通过 BOM 占比热力图一眼锁定核心成本环节，点击任意零件块即时查看全球核心供应商与跨业务供货关系。</p>
     </div>
 
@@ -7749,7 +7749,7 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
         state.chartPreset = firstPreset.key;
         state.selectedMetrics = [...firstPreset.metrics];
       }
-      state.hiddenSeries = { __yoy: true };
+      state.hiddenSeries = { __yoy: Boolean(state.hiddenSeries['__yoy']) };
       renderAnnualPresetMenu();
       requestAnimationFrame(() => positionTabBarLens(state.view));
   renderBizStrip(); renderAnnualKPIs(); renderFinTable(); drawMainChart();
@@ -7759,7 +7759,7 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
     // KPI Card click
     const kpiBtn = t.closest('[data-kpi-id]');
     if (kpiBtn) {
-      state.selectedMetrics = [kpiBtn.getAttribute('data-kpi-id')]; state.chartPreset = null; state.hiddenSeries = { __yoy: true }; document.querySelectorAll('#chart-presets .preset-option').forEach(b => b.classList.remove('active')); const lbl = document.getElementById('chart-preset-label'); if (lbl) lbl.textContent = '单科目视图';
+      state.selectedMetrics = [kpiBtn.getAttribute('data-kpi-id')]; state.chartPreset = null; state.hiddenSeries = { __yoy: Boolean(state.hiddenSeries['__yoy']) }; document.querySelectorAll('#chart-presets .preset-option').forEach(b => b.classList.remove('active')); const lbl = document.getElementById('chart-preset-label'); if (lbl) lbl.textContent = '单科目视图';
       renderAnnualKPIs(); renderFinTable(); drawMainChart();
       return;
     }
@@ -7828,7 +7828,7 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
       if (p) {
         state.chartPreset = key;
         state.selectedMetrics = [...p.metrics];
-        state.hiddenSeries = { __yoy: true };
+        state.hiddenSeries = { __yoy: Boolean(state.hiddenSeries['__yoy']) };
         document.querySelectorAll('#chart-presets .preset-option').forEach(b => b.classList.toggle('active', b === presetBtn));
         const lbl = document.getElementById('chart-preset-label');
         if (lbl) lbl.textContent = p.shortZh;
@@ -7881,7 +7881,7 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
     if (rowEl) {
       state.selectedMetrics = [rowEl.getAttribute('data-row-id')];
       state.chartPreset = null;
-      state.hiddenSeries = { __yoy: true };
+      state.hiddenSeries = { __yoy: Boolean(state.hiddenSeries['__yoy']) };
       document.querySelectorAll('#chart-presets .preset-option').forEach(b => b.classList.remove('active')); const lbl = document.getElementById('chart-preset-label'); if (lbl) lbl.textContent = '单科目视图';
       renderAnnualKPIs(); renderFinTable(); drawMainChart();
       return;
