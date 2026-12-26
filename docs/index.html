@@ -1386,6 +1386,38 @@ html[data-surface="clear"] .lg-tab-lens {
 }
 .glass-toast.show { opacity: 1; transform: translateX(-50%) scale(1); }
 
+/* Liquid Glass Footer & Research Disclaimer */
+.atlas-footer {
+  margin-top: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+.disclaimer-card {
+  width: 100%;
+  padding: 18px 24px !important;
+  border-radius: 20px !important;
+}
+.disclaimer-text {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.68;
+  color: var(--ink-2);
+}
+.disclaimer-text strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+.footer-copy {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-3);
+  text-align: center;
+  letter-spacing: 0.01em;
+}
+
 @media (max-width: 900px) {
   .spotlight-grid { grid-template-columns: 1fr; }
   .prod-rail-nav.prev { left: 8px; }
@@ -1536,6 +1568,14 @@ html[data-surface="clear"] .lg-tab-lens {
 
   <!-- Grouped Directory Rails by Sector/Industry -->
   <div id="matrix-sections" class="matrix-sections"></div>
+
+  <!-- Liquid Glass Research Disclaimer & Copyright Footer -->
+  <footer class="atlas-footer" role="contentinfo">
+    <div class="glass-card disclaimer-card">
+      <p class="disclaimer-text"><strong>研究免责声明：</strong>本站刊载的所有公司分析、高管档案、企业文化研究及估值讨论均为作者个人公开资料整理与独立思考笔记，仅用于学术交流与投资复盘，不构成任何形式的证券买卖建议。</p>
+    </div>
+    <p class="footer-copy">© 2026 王安安数据中心 · Anan Research. All rights reserved.</p>
+  </footer>
 </main>
 
 <!-- Floating Bottom Liquid Glass v4.0.2 Tab Bar -->
