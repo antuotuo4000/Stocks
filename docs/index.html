@@ -221,6 +221,9 @@ html[data-theme="dark"] .orb {
 @media (prefers-reduced-motion: reduce) {
   .orb { animation: none !important; }
 }
+@media print {
+  .glass-card::before, .glass-card::after { display: none !important; }
+}
 
 /* ============================================================================
    MINIMALIST FLOATING TOPBAR (Left Brand Pill + Right Single ⋮ Menu)
@@ -943,6 +946,39 @@ html[data-theme="dark"] .variant-chip {
 }
 .variant-chip:hover { transform: translateY(-2px); color: var(--accent); }
 
+
+.prod-fav-btn {
+  position: absolute;
+  top: 9px;
+  left: 10px;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 0;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--ink-2);
+  background: rgba(255, 255, 255, 0.56);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  opacity: 0.72;
+  transition: transform 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+  z-index: 3;
+}
+html[data-theme="dark"] .prod-fav-btn {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--ink);
+}
+.prod-fav-btn:hover,
+.prod-fav-btn.is-fav {
+  opacity: 1;
+  color: var(--amber);
+  transform: scale(1.08);
+}
+
+
 /* Horizontal Scrollable & Draggable Directory Rail below Spotlight */
 .prod-rail,
 .matrix-rail {
@@ -969,7 +1005,7 @@ html[data-theme="dark"] .variant-chip {
   scroll-padding-left: var(--rail-gutter);
 }
 .matrix-rail::-webkit-scrollbar { display: none; }
-.matrix-sections { margin-top: 28px; display: flex; flex-direction: column; gap: 6px; }
+.matrix-sections { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
 .matrix-group-block .prod-rail-shell { margin-bottom: 18px; }
 .matrix-tile {
   text-decoration: none;
@@ -1194,6 +1230,13 @@ html[data-surface="clear"] .lg-tab-lens {
         </span>
         <span id="surface-val" class="util-menu-badge">通透</span>
       </button>
+      <button id="sync-github-btn" class="util-menu-item" type="button" role="menuitem">
+        <span class="util-menu-item-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+          <span>同步仓库目录</span>
+        </span>
+        <span id="sync-val" class="util-menu-badge">实时</span>
+      </button>
       <div class="util-menu-sep" role="separator"></div>
       <button id="theme-btn" class="util-menu-item" type="button" role="menuitem">
         <span class="util-menu-item-left">
@@ -1215,14 +1258,15 @@ html[data-surface="clear"] .lg-tab-lens {
 <main class="app-main">
   <!-- Open-Canvas Editorial Hero Header -->
   <div class="hero-header">
-    <span class="kicker" id="hero-kicker">ANTUOTUO4000 / STOCKS · 18 RESEARCH PORTALS</span>
+    <span class="kicker" id="hero-kicker">ANTUOTUO4000 / STOCKS · 20 RESEARCH PORTALS · 23 PAGES</span>
     <h1 class="hero-title" id="hero-title">股票研究全矩阵与行业图谱导航</h1>
-    <p class="hero-sub" id="hero-sub">完整收录仓库内 13 家公司研究、3 大产业链图谱与 2 篇年度专题。点击任意通透玻璃卡片即可在下方预览路径与多版本入口，并一键直达。</p>
+    <p class="hero-sub" id="hero-sub">完整收录仓库内 15 家公司研究、3 大产业链图谱与 2 篇年度专题（共 23 个研究页面）。点击任意卡片即可直达，或按 ⌘K 快速跳转。</p>
 
     <div class="hero-controls">
       <div class="seg" id="sector-seg" role="group" aria-label="板块筛选">
-        <button type="button" class="active" data-sector="全部">全部 18 项</button>
+        <button type="button" class="active" data-sector="全部" id="seg-all-btn">全部 20 项</button>
         <button type="button" data-sector="科技巨头">科技巨头</button>
+        <button type="button" data-sector="硬件与半导体">硬件半导体</button>
         <button type="button" data-sector="中国互联网">中国互联网</button>
         <button type="button" data-sector="消费与零售">消费零售</button>
         <button type="button" data-sector="媒体与文娱">媒体文娱</button>
@@ -1231,7 +1275,7 @@ html[data-surface="clear"] .lg-tab-lens {
 
       <div class="search-pill-wrap">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--ink-3);flex-shrink:0"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="search-input" class="search-pill-input" type="search" placeholder="搜索 AAPL、DataCenter、GPT..." aria-label="搜索研究项目" autocomplete="off">
+        <input id="search-input" class="search-pill-input" type="search" placeholder="筛选列表 AAPL、CBRS、WDC..." aria-label="筛选研究项目" autocomplete="off">
         <button id="open-cmd-btn" class="kbd-chip" type="button" title="打开命令面板">⌘K</button>
       </div>
     </div>
@@ -1247,16 +1291,6 @@ html[data-surface="clear"] .lg-tab-lens {
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
     </button>
   </div>
-
-  <!-- Selected Item Spotlight & Quick-Launch GlassCard -->
-  <div class="section-heading">
-    <div>
-      <span class="kicker" id="spot-kicker">SELECTED PORTAL · READY TO LAUNCH</span>
-      <h2 id="spot-heading">Apple Inc. (AAPL) · 入口详情与多版本直达</h2>
-    </div>
-  </div>
-
-  <div class="glass-card" id="spotlight-card"></div>
 
   <!-- Grouped Directory Rails by Sector/Industry -->
   <div id="matrix-sections" class="matrix-sections"></div>
@@ -1329,7 +1363,10 @@ html[data-surface="clear"] .lg-tab-lens {
     FW: `<svg viewBox="0 0 80 80" fill="none"><path d="M14 48c0-10 8-18 16-24l8 10c6 4 16 4 24 8 4 2 6 6 6 10H14v-4z" fill="currentColor" fill-opacity="0.10" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M14 56h54" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`,
     GM: `<svg viewBox="0 0 80 80" fill="none"><rect x="14" y="24" width="52" height="32" rx="14" fill="currentColor" fill-opacity="0.09" stroke="currentColor" stroke-width="2.1"/><path d="M28 34v12M22 40h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="50" cy="37" r="2.4" fill="currentColor"/><circle cx="56" cy="43" r="2.4" fill="currentColor"/></svg>`,
     GPT: `<svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="22" fill="currentColor" fill-opacity="0.09" stroke="currentColor" stroke-width="2.1"/><path d="M40 18v44M18 40h44M24.5 24.5l31 31M55.5 24.5l-31 31" stroke="currentColor" stroke-width="1.5" opacity="0.65"/><circle cx="40" cy="40" r="8" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8"/></svg>`,
-    GEM: `<svg viewBox="0 0 80 80" fill="none"><path d="M40 12c2 14 14 26 28 28-14 2-26 14-28 28-2-14-14-26-28-28 14-2 26-14 28-28z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg>`
+    CBRS: `<svg viewBox="0 0 80 80" fill="none"><rect x="18" y="18" width="44" height="44" rx="7" fill="currentColor" fill-opacity="0.09" stroke="currentColor" stroke-width="2.1"/><rect x="27" y="27" width="26" height="26" rx="4" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.6"/><path d="M27 36h26M27 44h26M36 27v26M44 27v26" stroke="currentColor" stroke-width="1.2" opacity="0.65"/><path d="M28 18v-6M40 18v-6M52 18v-6M28 68v-6M40 68v-6M52 68v-6M18 28h-6M18 40h-6M18 52h-6M68 28h-6M68 40h-6M68 52h-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>`,
+    WDC: `<svg viewBox="0 0 80 80" fill="none"><rect x="18" y="12" width="44" height="56" rx="8" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="2.1"/><circle cx="40" cy="36" r="15" fill="currentColor" fill-opacity="0.10" stroke="currentColor" stroke-width="1.9"/><circle cx="40" cy="36" r="4.5" stroke="currentColor" stroke-width="1.8"/><path d="M28 58l14-15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="27" cy="59" r="3" fill="currentColor"/></svg>`,
+    GEM: `<svg viewBox="0 0 80 80" fill="none"><path d="M40 12c2 14 14 26 28 28-14 2-26 14-28 28-2-14-14-26-28-28 14-2 26-14 28-28z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg>`,
+    DEFAULT: `<svg viewBox="0 0 80 80" fill="none"><rect x="18" y="16" width="44" height="48" rx="9" fill="currentColor" fill-opacity="0.09" stroke="currentColor" stroke-width="2.1"/><path d="M27 48l9-10 7 6 10-12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="53" cy="32" r="2.5" fill="currentColor"/></svg>`
   };
 
   /* Grounded Repository Inventory: antuotuo4000/Stocks/tree/main/docs */
@@ -1364,6 +1401,12 @@ html[data-surface="clear"] .lg-tab-lens {
       desc: '勃肯鞋履 DTC 渠道、欧洲工厂垂直整合与财务表现深度研究。'
     },
     {
+      id: 'CBRS', category: 'company', code: 'CBRS', title: 'Cerebras · 晶圆级 AI 芯片',
+      sector: '硬件与半导体', status: '硬件与半导体 · 公司图谱', accent: '#6366F1',
+      relPath: 'company/CBRS/index.html',
+      desc: 'Cerebras Systems (NASDAQ: CBRS) 晶圆级引擎 WSE、AI 推理集群与算力供应链全景图谱。'
+    },
+    {
       id: 'DIS', category: 'company', code: 'DIS', title: 'Disney · 迪士尼',
       sector: '媒体与文娱', status: '媒体与文娱 · 公司图谱', accent: '#7C3AED',
       relPath: 'company/DIS/index.html',
@@ -1371,9 +1414,13 @@ html[data-surface="clear"] .lg-tab-lens {
     },
     {
       id: 'GOOGL', category: 'company', code: 'GOOGL', title: 'Alphabet · 谷歌',
-      sector: '科技巨头', status: '科技巨头 · 公司图谱', accent: '#0891B2',
+      sector: '科技巨头', status: '科技巨头 · 2 个 HTML 版本', accent: '#0891B2',
       relPath: 'company/GOOGL/index.html',
-      desc: 'Alphabet 搜索、YouTube、Google Cloud 与 AI 基础设施全景图谱。'
+      desc: 'Alphabet 搜索、YouTube、Google Cloud 与 AI 基础设施全景图谱，含 Liquid Glass 主入口与 Inspira UI 深度图谱版。',
+      variants: [
+        { label: '主入口 · Liquid Glass Atlas', relPath: 'company/GOOGL/index.html' },
+        { label: 'Inspira UI 深度图谱版', relPath: 'company/GOOGL/alphabet_inc_googl_liquid_glass_atlas.html.html' }
+      ]
     },
     {
       id: 'LEN', category: 'company', code: 'LEN', title: 'Lennar · 莱纳建筑',
@@ -1410,6 +1457,12 @@ html[data-surface="clear"] .lg-tab-lens {
       sector: '消费与零售', status: '消费与零售 · 9992.HK', accent: '#DB2777',
       relPath: 'company/PMRTY/index.html',
       desc: '泡泡玛特潮玩 IP 矩阵、海外门店扩张与毛利结构研究。'
+    },
+    {
+      id: 'WDC', category: 'company', code: 'WDC', title: 'Western Digital · 西部数据',
+      sector: '硬件与半导体', status: '硬件与半导体 · 公司图谱', accent: '#0D9488',
+      relPath: 'company/WDC/index.html',
+      desc: '西部数据（WDC）全景财报、数据中心大容量 HDD 拆解与供应链图谱。'
     },
     {
       id: 'XRX', category: 'company', code: 'XRX', title: 'Xerox · 施乐',
@@ -1567,24 +1620,30 @@ html[data-surface="clear"] .lg-tab-lens {
   function render() {
     syncPrefsUI();
 
+    const totalPortals = PORTALS.length;
+    const totalPages = PORTALS.reduce((sum, p) => sum + (p.variants ? p.variants.length : 1), 0);
+    const companyCount = PORTALS.filter(p => p.category === 'company').length;
+    const industryCount = PORTALS.filter(p => p.category === 'industry').length;
+    const yearCount = PORTALS.filter(p => p.category === 'year').length;
+
     const sectionTitles = {
-      all: ['ANTUOTUO4000 / STOCKS · 18 RESEARCH PORTALS', '股票研究全矩阵与行业图谱导航'],
-      company: ['DOCS / COMPANY · 13 COMPANIES', '公司深度研究全矩阵（13 家）'],
-      industry: ['DOCS / INDUSTRY · 3 INDUSTRY ATLASES', '行业产业链全景图谱（3 大赛道）'],
-      year: ['DOCS / YEAR · 2 ANNUAL REPORTS', '年度专题研究报告（2 篇）'],
+      all: [`ANTUOTUO4000 / STOCKS · ${totalPortals} RESEARCH PORTALS · ${totalPages} PAGES`, '股票研究全矩阵与行业图谱导航'],
+      company: [`DOCS / COMPANY · ${companyCount} COMPANIES`, `公司深度研究全矩阵（${companyCount} 家）`],
+      industry: [`DOCS / INDUSTRY · ${industryCount} INDUSTRY ATLASES`, `行业产业链全景图谱（${industryCount} 大赛道）`],
+      year: [`DOCS / YEAR · ${yearCount} ANNUAL REPORTS`, `年度专题研究报告（${yearCount} 篇）`],
       fav: ['PINNED PORTALS · FAVORITES', '已收藏的研究入口']
     };
     const [kicker, heading] = sectionTitles[state.section] || sectionTitles.all;
     document.getElementById('hero-kicker').textContent = kicker;
     document.getElementById('hero-title').textContent = heading;
+    document.getElementById('hero-sub').textContent = `完整收录仓库内 ${companyCount} 家公司研究、${industryCount} 大产业链图谱与 ${yearCount} 篇年度专题（共 ${totalPages} 个研究页面）。点击任意卡片即可直达，或按 ⌘K 快速跳转。`;
+    const segAllBtn = document.getElementById('seg-all-btn');
+    if (segAllBtn) segAllBtn.textContent = `全部 ${totalPortals} 项`;
 
     const showSectorSeg = state.section === 'all' || state.section === 'company';
     document.getElementById('sector-seg').style.display = showSectorSeg ? 'inline-flex' : 'none';
 
     const list = getFiltered();
-    if (list.length && !list.some(x => x.id === state.activeId)) {
-      state.activeId = list[0].id;
-    }
 
     // Update bottom TabBar
     document.querySelectorAll('#lg-tab-bar .lg-tab-item').forEach(btn => {
@@ -1599,99 +1658,46 @@ html[data-surface="clear"] .lg-tab-lens {
     if (!list.length) {
       rail.innerHTML = `<div class="glass-card" style="width:100%;text-align:center;padding:34px 20px">
         <div style="font-size:16px;font-weight:700;margin-bottom:6px">暂无匹配入口</div>
-        <div style="font-size:13px;color:var(--ink-2);margin-bottom:14px">${state.section === 'fav' ? '点击下方详情区的「收藏」即可把常用研究固定到这里。' : '尝试清空搜索词或切换到全部板块。'}</div>
-        <button id="reset-empty-btn" class="pill-btn primary" type="button">返回全部 18 项</button>
+        <div style="font-size:13px;color:var(--ink-2);margin-bottom:14px">${state.section === 'fav' ? '点击任意卡片左上角「☆」即可把常用研究固定到这里。' : '尝试清空搜索词或切换到全部板块。'}</div>
+        <button id="reset-empty-btn" class="pill-btn primary" type="button">返回全部 ${totalPortals} 项</button>
       </div>`;
-      document.getElementById('spotlight-card').innerHTML = '<div style="font-size:13.5px;color:var(--ink-2)">请选择一个有效的研究项目以查看入口详情。</div>';
       document.getElementById('matrix-sections').innerHTML = '';
       updateRailArrows();
       return;
     }
 
-    rail.innerHTML = list.map(item => `
-      <button type="button" class="glass-card is-clickable prod-card ${state.activeId === item.id ? 'is-active' : ''}" data-select-id="${item.id}" style="--prod-accent:${item.accent}">
-        <div class="prod-logo-stage">
-          <div class="prod-logo-wrap" aria-hidden="true">${ICONS[item.code] || ICONS.AAPL}</div>
-          <span class="prod-stage-arrow" aria-hidden="true">${navArrow}</span>
-        </div>
-        <div class="prod-body">
-          <div class="prod-title">${esc(item.title)}</div>
-          <div class="prod-hero-num">${esc(item.code)}</div>
-        </div>
-        <div class="prod-foot">
-          <div class="prod-foot-status">${esc(item.status)}</div>
-          <div class="prod-foot-sub">./${esc(item.relPath)}</div>
-        </div>
-      </button>
-    `).join('');
-
-    // Render Spotlight Card for active item
-    const active = list.find(x => x.id === state.activeId) || list[0];
-    const href = resolveHref(active.relPath);
-    const pagesUrl = REPO_PAGES + active.relPath;
-    const ghUrl = REPO_GITHUB + active.relPath;
-    const isFav = state.favorites.has(active.id);
-
-    document.getElementById('spot-kicker').textContent = `SELECTED PORTAL · DOCS/${active.relPath.toUpperCase()}`;
-    document.getElementById('spot-heading').textContent = `${active.title} · 入口详情与快速启动`;
-
-    const variantsHtml = active.variants ? `
-      <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--row-sep)">
-        <div style="font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:8px">目录内全部 HTML 版本（点击直接打开）</div>
-        <div class="variant-list">
-          ${active.variants.map(v => `
-            <a class="variant-chip" href="${esc(resolveHref(v.relPath))}" target="_blank" rel="noopener noreferrer">
-              <div style="min-width:0">
-                <div style="font-size:13px;font-weight:600">${esc(v.label)}</div>
-                <div style="font-size:11px;color:var(--ink-3);font-family:ui-monospace,SFMono-Regular,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">./${esc(v.relPath)}</div>
-              </div>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg>
-            </a>
-          `).join('')}
-        </div>
-      </div>
-    ` : '';
-
-    document.getElementById('spotlight-card').innerHTML = `
-      <div class="spotlight-grid">
-        <div>
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-            <span class="badge blue">${esc(active.sector)}</span>
-            <span class="badge pos">${esc(active.code)}</span>
+    rail.innerHTML = list.map(item => {
+      const isFav = state.favorites.has(item.id);
+      return `
+        <a class="glass-card is-clickable prod-card matrix-tile" href="${esc(resolveHref(item.relPath))}" target="_blank" rel="noopener noreferrer" draggable="false" style="--prod-accent:${item.accent}">
+          <div class="prod-logo-stage">
+            <button type="button" class="prod-fav-btn ${isFav ? 'is-fav' : ''}" data-toggle-fav="${item.id}" aria-label="${isFav ? '取消收藏' : '收藏'} ${esc(item.code)}" title="${isFav ? '取消收藏' : '加入收藏'}">${isFav ? '★' : '☆'}</button>
+            <div class="prod-logo-wrap" aria-hidden="true">${ICONS[item.code] || ICONS.DEFAULT}</div>
+            <span class="prod-stage-arrow" aria-hidden="true">${navArrow}</span>
           </div>
-          <h3 style="margin:0 0 8px;font-size:22px;font-weight:700;letter-spacing:-0.02em">${esc(active.title)}</h3>
-          <p style="margin:0 0 18px;font-size:14px;line-height:1.6;color:var(--ink-2)">${esc(active.desc)}</p>
-          <div style="display:flex;flex-wrap:wrap;gap:9px">
-            <a class="pill-btn primary" href="${esc(href)}" target="_blank" rel="noopener noreferrer">
-              <span>打开研究页</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M7 17 17 7M8 7h9v9"/></svg>
-            </a>
-            <button type="button" class="pill-btn" data-toggle-fav="${active.id}">
-              <span>${isFav ? '★ 已收藏' : '☆ 收藏'}</span>
-            </button>
-            <button type="button" class="pill-btn" data-copy-url="${esc(href)}">复制当前链接</button>
-            <a class="pill-btn" href="${esc(ghUrl)}" target="_blank" rel="noopener noreferrer">GitHub 源码</a>
+          <div class="prod-body">
+            <div class="prod-title">${esc(item.title)}</div>
+            <div class="prod-hero-num">${esc(item.code)}</div>
           </div>
-        </div>
-
-        <div class="spotlight-meta-rows">
-          <div class="kv-pill"><span class="kv-lbl">相对路径</span><span class="kv-val" title="./${esc(active.relPath)}">./${esc(active.relPath)}</span></div>
-          <div class="kv-pill"><span class="kv-lbl">Pages 地址</span><span class="kv-val" title="${esc(pagesUrl)}">${esc(pagesUrl)}</span></div>
-          <div class="kv-pill"><span class="kv-lbl">当前生效链接</span><span class="kv-val" title="${esc(href)}">${esc(href)}</span></div>
-        </div>
-      </div>
-      ${variantsHtml}
-    `;
+          <div class="prod-foot">
+            <div class="prod-foot-status">${esc(item.status)}</div>
+            <div class="prod-foot-sub">./${esc(item.relPath)}</div>
+          </div>
+        </a>
+      `;
+    }).join('');
 
     // Render directory grouped by industry/sector with individual headings & draggable rails
     const sectorMeta = {
       '科技巨头': { kicker: 'SECTOR · BIG TECH', title: '科技巨头' },
+      '硬件与半导体': { kicker: 'SECTOR · SEMICONDUCTORS & HARDWARE', title: '硬件与半导体' },
       '中国互联网': { kicker: 'SECTOR · CHINA INTERNET', title: '中国互联网' },
       '消费与零售': { kicker: 'SECTOR · CONSUMER & RETAIL', title: '消费与零售' },
       '媒体与文娱': { kicker: 'SECTOR · MEDIA & ENTERTAINMENT', title: '媒体与文娱' },
       '工业与地产': { kicker: 'SECTOR · INDUSTRIALS & HOUSING', title: '工业与地产' },
       '行业图谱': { kicker: 'DOCS / INDUSTRY · SECTOR ATLASES', title: '行业产业链图谱' },
-      '年度专题': { kicker: 'DOCS / YEAR · ANNUAL REPORTS', title: '年度专题研究' }
+      '年度专题': { kicker: 'DOCS / YEAR · ANNUAL REPORTS', title: '年度专题研究' },
+      '新增研究': { kicker: 'GITHUB SYNC · NEWLY DISCOVERED', title: '同步发现的新页面' }
     };
     const sectorOrder = Object.keys(sectorMeta);
     const grouped = new Map();
@@ -1721,22 +1727,26 @@ html[data-surface="clear"] .lg-tab-lens {
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
             </button>
             <div class="matrix-rail">
-              ${items.map(item => `
-                <a class="glass-card is-clickable prod-card matrix-tile ${item.id === state.activeId ? 'is-selected' : ''}" href="${esc(resolveHref(item.relPath))}" target="_blank" rel="noopener noreferrer" draggable="false" style="--prod-accent:${item.accent}">
-                  <div class="prod-logo-stage">
-                    <div class="prod-logo-wrap" aria-hidden="true">${ICONS[item.code] || ICONS.AAPL}</div>
-                    <span class="prod-stage-arrow" aria-hidden="true">${navArrow}</span>
-                  </div>
-                  <div class="prod-body">
-                    <div class="prod-title">${esc(item.title)}</div>
-                    <div class="prod-hero-num">${esc(item.code)}</div>
-                  </div>
-                  <div class="prod-foot">
-                    <div class="prod-foot-status">${esc(item.status)}</div>
-                    <div class="prod-foot-sub">./${esc(item.relPath)}</div>
-                  </div>
-                </a>
-              `).join('')}
+              ${items.map(item => {
+                const isFav = state.favorites.has(item.id);
+                return `
+                  <a class="glass-card is-clickable prod-card matrix-tile" href="${esc(resolveHref(item.relPath))}" target="_blank" rel="noopener noreferrer" draggable="false" style="--prod-accent:${item.accent}">
+                    <div class="prod-logo-stage">
+                      <button type="button" class="prod-fav-btn ${isFav ? 'is-fav' : ''}" data-toggle-fav="${item.id}" aria-label="${isFav ? '取消收藏' : '收藏'} ${esc(item.code)}" title="${isFav ? '取消收藏' : '加入收藏'}">${isFav ? '★' : '☆'}</button>
+                      <div class="prod-logo-wrap" aria-hidden="true">${ICONS[item.code] || ICONS.DEFAULT}</div>
+                      <span class="prod-stage-arrow" aria-hidden="true">${navArrow}</span>
+                    </div>
+                    <div class="prod-body">
+                      <div class="prod-title">${esc(item.title)}</div>
+                      <div class="prod-hero-num">${esc(item.code)}</div>
+                    </div>
+                    <div class="prod-foot">
+                      <div class="prod-foot-status">${esc(item.status)}</div>
+                      <div class="prod-foot-sub">./${esc(item.relPath)}</div>
+                    </div>
+                  </a>
+                `;
+              }).join('')}
             </div>
             <button type="button" class="prod-rail-nav next" data-rail-nav="next" aria-label="向右滑动${esc(meta.title)}">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
@@ -1757,10 +1767,10 @@ html[data-surface="clear"] .lg-tab-lens {
   function getAllCmdEntries() {
     const out = [];
     PORTALS.forEach(p => {
-      out.push({ title: `${p.code} · ${p.title}`, sub: p.sector, relPath: p.relPath, accent: p.accent });
+      out.push({ code: p.code, title: p.title, sub: p.sector, relPath: p.relPath, accent: p.accent, desc: p.desc, isVariant: false });
       if (p.variants) {
         p.variants.slice(1).forEach(v => {
-          out.push({ title: `${p.code} · ${v.label}`, sub: '扩展版本', relPath: v.relPath, accent: p.accent });
+          out.push({ code: p.code, title: `${p.title}（${v.label}）`, sub: `${p.sector} · 扩展版本`, relPath: v.relPath, accent: p.accent, desc: p.desc, isVariant: true });
         });
       }
     });
@@ -1936,6 +1946,8 @@ html[data-surface="clear"] .lg-tab-lens {
 
     const favBtn = t.closest('[data-toggle-fav]');
     if (favBtn) {
+      e.preventDefault();
+      e.stopPropagation();
       const id = favBtn.dataset.toggleFav;
       if (state.favorites.has(id)) { state.favorites.delete(id); showToast('已移出收藏'); }
       else { state.favorites.add(id); showToast('已加入收藏'); }
@@ -1973,12 +1985,131 @@ html[data-surface="clear"] .lg-tab-lens {
       return;
     }
 
+    if (t.closest('#sync-github-btn')) {
+      syncFromGitHub();
+      return;
+    }
+
     if (t.closest('#theme-btn')) {
       state.theme = state.theme === 'light' ? 'dark' : 'light';
       saveState(); syncPrefsUI();
       return;
     }
   });
+
+  async function syncFromGitHub() {
+    const badge = document.getElementById('sync-val');
+    if (badge) badge.textContent = '同步中...';
+    document.getElementById('util-menu-wrap').classList.remove('is-open');
+    document.getElementById('util-menu-btn').setAttribute('aria-expanded', 'false');
+    try {
+      const resp = await fetch('https://api.github.com/repos/antuotuo4000/Stocks/git/trees/main?recursive=1', {
+        headers: { 'Accept': 'application/vnd.github+json' }
+      });
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const data = await resp.json();
+      const files = (data.tree || [])
+        .filter(n => n.type === 'blob' && n.path.startsWith('docs/') && n.path.endsWith('.html') && n.path !== 'docs/index.html')
+        .map(n => n.path.slice(5));
+
+      const knownPaths = new Set();
+      PORTALS.forEach(p => {
+        knownPaths.add(p.relPath);
+        if (p.variants) p.variants.forEach(v => knownPaths.add(v.relPath));
+      });
+
+      const palette = ['#0071E3', '#6366F1', '#0D9488', '#EA580C', '#7C3AED', '#E11D48', '#16A34A'];
+      let added = 0;
+
+      files.forEach(relPath => {
+        if (knownPaths.has(relPath)) return;
+        const parts = relPath.split('/');
+        if (parts[0] === 'company' && parts.length >= 3) {
+          const ticker = parts[1].toUpperCase();
+          const existing = PORTALS.find(p => p.category === 'company' && p.code.toUpperCase() === ticker);
+          if (existing) {
+            if (!existing.variants) {
+              existing.variants = [{ label: '主入口 · ' + existing.relPath.split('/').pop(), relPath: existing.relPath }];
+            }
+            existing.variants.push({ label: parts.slice(2).join('/'), relPath });
+            existing.status = `${existing.sector} · ${existing.variants.length} 个 HTML 版本`;
+          } else {
+            PORTALS.push({
+              id: ticker,
+              category: 'company',
+              code: ticker,
+              title: `${ticker} · 新增公司研究`,
+              sector: '新增研究',
+              status: '新增研究 · 公司图谱',
+              accent: palette[PORTALS.length % palette.length],
+              relPath,
+              desc: `从 GitHub 仓库 docs/${relPath} 自动同步发现的公司研究页面。`
+            });
+          }
+          knownPaths.add(relPath);
+          added++;
+        } else if (parts[0] === 'Industry' && parts.length >= 2) {
+          const slug = parts[1].replace(/\.html$/i, '');
+          const code = slug.slice(0, 4).toUpperCase();
+          PORTALS.push({
+            id: 'IND-' + slug.toUpperCase(),
+            category: 'industry',
+            code,
+            title: `${slug} · 行业图谱`,
+            sector: '行业图谱',
+            status: `行业产业链 · ${slug}`,
+            accent: palette[PORTALS.length % palette.length],
+            relPath,
+            desc: `从 GitHub 仓库 docs/${relPath} 自动同步发现的行业产业链图谱。`
+          });
+          knownPaths.add(relPath);
+          added++;
+        } else if (parts[0] === 'Year' && parts.length >= 2) {
+          const slug = parts[1].replace(/\.html$/i, '');
+          const code = slug.slice(0, 4).toUpperCase();
+          PORTALS.push({
+            id: 'YEAR-' + slug.toUpperCase(),
+            category: 'year',
+            code,
+            title: `${slug} · 年度专题`,
+            sector: '年度专题',
+            status: `年度专题 · ${parts[1]}`,
+            accent: palette[PORTALS.length % palette.length],
+            relPath,
+            desc: `从 GitHub 仓库 docs/${relPath} 自动同步发现的年度专题研究报告。`
+          });
+          knownPaths.add(relPath);
+          added++;
+        } else {
+          const slug = parts[parts.length - 1].replace(/\.html$/i, '');
+          PORTALS.push({
+            id: 'EXTRA-' + slug.toUpperCase(),
+            category: 'company',
+            code: slug.slice(0, 5).toUpperCase(),
+            title: slug,
+            sector: '新增研究',
+            status: '仓库同步 · 扩展页面',
+            accent: palette[PORTALS.length % palette.length],
+            relPath,
+            desc: `从 GitHub 仓库 docs/${relPath} 自动同步发现的研究页面。`
+          });
+          knownPaths.add(relPath);
+          added++;
+        }
+      });
+
+      if (badge) badge.textContent = '已同步';
+      render();
+      if (added > 0) {
+        showToast(`同步完成：新增 ${added} 个页面`);
+      } else {
+        showToast(`目录已是最新（${PORTALS.length} 项 · ${files.length} 页）`);
+      }
+    } catch (err) {
+      if (badge) badge.textContent = '重试';
+      showToast('同步失败，当前展示内置最新目录');
+    }
+  }
 
   function enableDragScroll(el) {
     if (!el) return;
