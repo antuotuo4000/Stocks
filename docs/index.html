@@ -805,6 +805,43 @@ html[data-theme="dark"] .prod-logo-stage {
   transform: translateY(-2px) scale(1.08);
 }
 .prod-logo-wrap svg { width: 76px; height: 76px; display: block; }
+.prod-logo-badge {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.24);
+  box-shadow:
+    0 12px 24px -8px color-mix(in srgb, var(--prod-accent) 36%, rgba(15, 23, 42, 0.22)),
+    0 0 0 1px rgba(255, 255, 255, 0.72);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+.prod-logo-badge.is-png-fallback {
+  padding: 7px;
+  background: rgba(255, 255, 255, 0.90);
+}
+html[data-theme="dark"] .prod-logo-badge {
+  box-shadow:
+    0 14px 28px -8px rgba(0, 0, 0, 0.68),
+    0 0 0 1px rgba(255, 255, 255, 0.26);
+}
+.prod-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.prod-logo-badge.is-png-fallback .prod-logo-img {
+  object-fit: contain;
+}
+.prod-card:hover .prod-logo-badge,
+.prod-card.is-active .prod-logo-badge {
+  transform: translateY(-2px) scale(1.07);
+}
 
 .prod-stage-arrow {
   position: absolute;
@@ -998,6 +1035,219 @@ html[data-theme="dark"] .prod-fav-btn {
   color: var(--accent);
   font-weight: 600;
 }
+.prod-files-btn {
+  position: absolute;
+  top: 9px;
+  right: 10px;
+  height: 24px;
+  padding: 0 8px 0 7px;
+  border-radius: 999px;
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 4px 10px -4px rgba(15, 23, 42, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 0 0 0.75px rgba(255, 255, 255, 0.76);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.18s ease, background 0.18s ease;
+  z-index: 4;
+}
+html[data-theme="dark"] .prod-files-btn {
+  background: rgba(28, 30, 38, 0.72);
+  color: var(--ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 0 0.75px rgba(255, 255, 255, 0.18);
+}
+.prod-files-btn:hover,
+.prod-files-btn.is-open {
+  transform: scale(1.07);
+  color: var(--accent);
+  background: rgba(255, 255, 255, 0.94);
+}
+html[data-theme="dark"] .prod-files-btn:hover,
+html[data-theme="dark"] .prod-files-btn.is-open {
+  background: rgba(45, 48, 60, 0.92);
+}
+
+/* Floating Liquid Glass Multi-Level Folder Menu */
+.lg-cascade-host {
+  position: fixed;
+  inset: 0;
+  z-index: 260;
+  pointer-events: none;
+  display: none;
+}
+.lg-cascade-host.is-open {
+  display: block;
+}
+.lg-cascade-menu {
+  position: fixed;
+  min-width: 236px;
+  max-width: min(320px, calc(100vw - 24px));
+  padding: 7px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  pointer-events: auto;
+  background: rgba(255, 255, 255, 0.84);
+  -webkit-backdrop-filter: blur(42px) saturate(225%);
+  backdrop-filter: blur(42px) saturate(225%);
+  box-shadow:
+    0 24px 54px -16px rgba(15, 23, 42, 0.30),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    0 0 0 1px rgba(255, 255, 255, 0.64);
+  animation: lgMenuPop 0.20s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-theme="dark"] .lg-cascade-menu {
+  background: rgba(22, 24, 30, 0.88);
+  box-shadow:
+    0 26px 58px -14px rgba(0, 0, 0, 0.82),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.24),
+    0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+@keyframes lgMenuPop {
+  from { opacity: 0; transform: translateY(-6px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.lg-cascade-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px 7px;
+  margin-bottom: 3px;
+  border-bottom: 1px solid var(--row-sep);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-3);
+  letter-spacing: 0.03em;
+}
+.lg-cascade-node {
+  position: relative;
+}
+.lg-cascade-row {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  padding: 8px 10px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+.lg-cascade-row:hover,
+.lg-cascade-node.is-sub-open > .lg-cascade-row {
+  background: rgba(15, 23, 42, 0.065);
+  color: var(--accent);
+}
+html[data-theme="dark"] .lg-cascade-row:hover,
+html[data-theme="dark"] .lg-cascade-node.is-sub-open > .lg-cascade-row {
+  background: rgba(255, 255, 255, 0.11);
+}
+.lg-cascade-row-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+.lg-cascade-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lg-cascade-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  color: var(--ink-3);
+  font-size: 11px;
+  font-weight: 600;
+}
+.lg-cascade-pin {
+  border: 0;
+  background: transparent;
+  color: var(--ink-3);
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-size: 11px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.lg-cascade-pin:hover,
+.lg-cascade-pin.is-default {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.lg-cascade-sub {
+  position: absolute;
+  top: -7px;
+  left: calc(100% + 6px);
+  min-width: 220px;
+  max-width: min(300px, calc(100vw - 24px));
+  padding: 7px;
+  border-radius: 18px;
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(42px) saturate(225%);
+  backdrop-filter: blur(42px) saturate(225%);
+  box-shadow:
+    0 24px 54px -16px rgba(15, 23, 42, 0.30),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    0 0 0 1px rgba(255, 255, 255, 0.64);
+  z-index: 10;
+}
+html[data-theme="dark"] .lg-cascade-sub {
+  background: rgba(22, 24, 30, 0.92);
+  box-shadow:
+    0 26px 58px -14px rgba(0, 0, 0, 0.84),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.24),
+    0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+.lg-cascade-sub.flip-left {
+  left: auto;
+  right: calc(100% + 6px);
+}
+.lg-cascade-node.is-sub-open > .lg-cascade-sub {
+  display: flex;
+}
+@media (max-width: 640px) {
+  .lg-cascade-sub,
+  .lg-cascade-sub.flip-left {
+    position: static;
+    margin: 2px 0 4px 12px;
+    padding: 4px 0 4px 8px;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-left: 1.5px solid var(--sep);
+    min-width: 0;
+  }
+}
 .prod-fav-btn:hover,
 .prod-fav-btn.is-fav {
   opacity: 1;
@@ -1189,6 +1439,7 @@ html[data-surface="clear"] .lg-tab-lens {
 
   .prod-logo-stage { height: 76px; }
   .prod-logo-wrap svg { width: 62px; height: 62px; }
+  .prod-logo-badge { width: 52px; height: 52px; border-radius: 14px; padding: 5px; }
   .prod-hero-num { font-size: 18px; }
   .lg-tab-bar { width: calc(100vw - 24px); max-width: 396px; grid-template-columns: repeat(5, minmax(0, 1fr)); height: 60px; }
   .lg-tab-lens, .lg-tab-item { height: 50px; }
@@ -1368,6 +1619,7 @@ html[data-surface="clear"] .lg-tab-lens {
   </div>
 </div>
 
+<div id="lg-cascade-host" class="lg-cascade-host" role="presentation"></div>
 <div id="glass-toast" class="glass-toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1524,9 +1776,13 @@ html[data-surface="clear"] .lg-tab-lens {
     },
     {
       id: 'UBER', category: 'company', code: 'UBER', title: 'Uber · 优步',
-      sector: '科技与软件', status: '科技巨头 · 出行与自动驾驶', accent: '#0F766E',
+      sector: '科技与软件', status: '科技与软件 · 2 个 HTML 版本', accent: '#0F766E',
       relPath: 'company/UBER/index.html',
-      desc: 'Uber Technologies 全景财报、网约车与外卖履约拆解及自动驾驶生态图谱。'
+      desc: 'Uber Technologies 全景财报、网约车与外卖履约拆解及自动驾驶生态图谱，含主入口与 Gemini 目录版。',
+      variants: [
+        { label: 'index.html', relPath: 'company/UBER/index.html' },
+        { label: 'Gemini/uber_liquid_glass.html', relPath: 'company/UBER/Gemini/uber_liquid_glass.html' }
+      ]
     },
     {
       id: 'WDC', category: 'company', code: 'WDC', title: 'Western Digital · 西部数据',
@@ -1634,6 +1890,8 @@ html[data-surface="clear"] .lg-tab-lens {
     theme: 'light',
     pathMode: 'relative',
     favorites: new Set(),
+    defaultPaths: {},
+    openMenuId: null,
     cmdIdx: 0
   };
 
@@ -1647,6 +1905,8 @@ html[data-surface="clear"] .lg-tab-lens {
       if (['relative', 'pages', 'github'].includes(pm)) state.pathMode = pm;
       const fv = JSON.parse(localStorage.getItem('stocks_lg2_favs') || '[]');
       if (Array.isArray(fv)) state.favorites = new Set(fv);
+      const dp = JSON.parse(localStorage.getItem('stocks_lg2_defaults') || '{}');
+      if (dp && typeof dp === 'object') state.defaultPaths = dp;
     } catch (_) {}
   }
   function saveState() {
@@ -1655,6 +1915,7 @@ html[data-surface="clear"] .lg-tab-lens {
       localStorage.setItem('stocks_lg2_surface', state.surface);
       localStorage.setItem('stocks_lg2_path', state.pathMode);
       localStorage.setItem('stocks_lg2_favs', JSON.stringify(Array.from(state.favorites)));
+      localStorage.setItem('stocks_lg2_defaults', JSON.stringify(state.defaultPaths));
     } catch (_) {}
   }
 
@@ -1782,16 +2043,34 @@ html[data-surface="clear"] .lg-tab-lens {
     positionTabBarLens();
 
     const navArrow = '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 11.2L20.5 3.5 12.8 21l-1.9-7.9L3 11.2z"/></svg>';
+    const getActiveRelPath = (item) => {
+      const saved = state.defaultPaths[item.id];
+      if (saved && item.variants && item.variants.some(v => v.relPath === saved)) return saved;
+      return item.relPath;
+    };
+
     const renderCard = (item) => {
       const isFav = state.favorites.has(item.id);
+      const activePath = getActiveRelPath(item);
+      const fileCount = item.variants ? item.variants.length : 1;
       const iconSvg = ICONS[item.code] || (item.iconKey && ICONS[item.iconKey]) || ICONS.DEFAULT;
-      const footSub = item.hasReport ? `./${item.relPath}` : (item.subText || `./${item.relPath}`);
+      const footSub = item.hasReport ? `./${activePath}` : (item.subText || `./${activePath}`);
+      const isCompanyLogo = item.category === 'company';
+      const symEnc = encodeURIComponent(item.code);
+      const logoPrimary = `https://assets.parqet.com/logos/symbol/${symEnc}?format=svg`;
+      const logoFallback = `https://images.financialmodelingprep.com/symbol/${symEnc}.png`;
+      const logoStageInner = isCompanyLogo
+        ? `<div class="prod-logo-badge"><img class="prod-logo-img" src="${logoPrimary}" data-fallback="${logoFallback}" alt="${esc(item.code)} logo" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div><div class="prod-logo-wrap prod-logo-fallback" style="display:none" aria-hidden="true">${iconSvg}</div>`
+        : `<div class="prod-logo-wrap" aria-hidden="true">${iconSvg}</div>`;
+      const topRightCtrl = fileCount > 1
+        ? `<button type="button" class="prod-files-btn ${state.openMenuId === item.id ? 'is-open' : ''}" data-files-menu="${esc(item.id)}" aria-haspopup="menu" aria-expanded="${state.openMenuId === item.id ? 'true' : 'false'}" title="查看并切换全部 ${fileCount} 个文件"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span>${fileCount}</span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></button>`
+        : `<span class="prod-stage-arrow" aria-hidden="true">${navArrow}</span>`;
       return `
-        <a class="glass-card is-clickable prod-card matrix-tile" href="${esc(resolveHref(item.relPath))}" target="_blank" rel="noopener noreferrer" draggable="false" style="--prod-accent:${item.accent}">
+        <a class="glass-card is-clickable prod-card matrix-tile" href="${esc(resolveHref(activePath))}" target="_blank" rel="noopener noreferrer" draggable="false" style="--prod-accent:${item.accent}">
           <div class="prod-logo-stage">
             <button type="button" class="prod-fav-btn ${isFav ? 'is-fav' : ''}" data-toggle-fav="${item.id}" aria-label="${isFav ? '取消收藏' : '收藏'} ${esc(item.code)}" title="${isFav ? '取消收藏' : '加入收藏'}">${isFav ? '★' : '☆'}</button>
-            <div class="prod-logo-wrap" aria-hidden="true">${iconSvg}</div>
-            <span class="prod-stage-arrow" aria-hidden="true">${navArrow}</span>
+            ${logoStageInner}
+            ${topRightCtrl}
             ${item.hasReport ? '<span class="prod-live-pill">已上线</span>' : ''}
           </div>
           <div class="prod-body">
@@ -1894,6 +2173,157 @@ html[data-surface="clear"] .lg-tab-lens {
     });
 
     requestAnimationFrame(updateRailArrows);
+  }
+
+  /* Multi-Level Folder Tree Menu for Multi-File Companies & Industries */
+  function buildFolderTree(item) {
+    const root = { dirs: new Map(), files: [] };
+    const variants = item.variants && item.variants.length ? item.variants : [{ label: item.relPath.split('/').pop(), relPath: item.relPath }];
+    const baseParts = item.relPath.split('/');
+    // Base folder prefix (e.g. "company/UBER/" or "Industry/DataCenter/")
+    const basePrefix = baseParts.length >= 2 ? baseParts.slice(0, 2).join('/') + '/' : '';
+
+    variants.forEach(v => {
+      const subPath = basePrefix && v.relPath.startsWith(basePrefix)
+        ? v.relPath.slice(basePrefix.length)
+        : v.relPath;
+      const segs = subPath.split('/').filter(Boolean);
+      let node = root;
+      for (let i = 0; i < segs.length - 1; i++) {
+        const dirName = segs[i];
+        if (!node.dirs.has(dirName)) node.dirs.set(dirName, { dirs: new Map(), files: [] });
+        node = node.dirs.get(dirName);
+      }
+      node.files.push({
+        name: segs[segs.length - 1] || v.label,
+        relPath: v.relPath
+      });
+    });
+    return root;
+  }
+
+  function countTreeFiles(node) {
+    let n = node.files.length;
+    node.dirs.forEach(child => { n += countTreeFiles(child); });
+    return n;
+  }
+
+  function renderTreeNodes(node, itemId, activeRelPath, flipLeft) {
+    const folderIcon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent);flex-shrink:0"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>';
+    const fileIcon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.78;flex-shrink:0"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>';
+    const chevRight = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>';
+
+    let out = '';
+    const sortedDirs = Array.from(node.dirs.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+    sortedDirs.forEach(([dirName, childNode]) => {
+      const cnt = countTreeFiles(childNode);
+      out += `
+        <div class="lg-cascade-node" data-cascade-folder>
+          <button type="button" class="lg-cascade-row" data-toggle-subfolder aria-haspopup="menu" aria-expanded="false">
+            <span class="lg-cascade-row-left">
+              ${folderIcon}
+              <span class="lg-cascade-name" title="${esc(dirName)}">${esc(dirName)}</span>
+            </span>
+            <span class="lg-cascade-meta"><span>${cnt}</span>${chevRight}</span>
+          </button>
+          <div class="lg-cascade-sub ${flipLeft ? 'flip-left' : ''}" role="menu">
+            ${renderTreeNodes(childNode, itemId, activeRelPath, flipLeft)}
+          </div>
+        </div>
+      `;
+    });
+
+    const sortedFiles = [...node.files].sort((a, b) => {
+      if (a.name === 'index.html') return -1;
+      if (b.name === 'index.html') return 1;
+      return a.name.localeCompare(b.name);
+    });
+    sortedFiles.forEach(f => {
+      const isDef = f.relPath === activeRelPath;
+      out += `
+        <div class="lg-cascade-node">
+          <div class="lg-cascade-row" style="padding:2px 4px">
+            <a class="lg-cascade-row" style="padding:6px 6px;flex:1;min-width:0" href="${esc(resolveHref(f.relPath))}" target="_blank" rel="noopener noreferrer" data-cascade-jump>
+              <span class="lg-cascade-row-left">
+                ${fileIcon}
+                <span class="lg-cascade-name" title="${esc(f.name)}">${esc(f.name)}</span>
+              </span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="opacity:0.65;flex-shrink:0"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+            <button type="button" class="lg-cascade-pin ${isDef ? 'is-default' : ''}" data-set-default-item="${esc(itemId)}" data-set-default-path="${esc(f.relPath)}" title="${isDef ? '当前卡片默认打开此文件' : '设为卡片默认打开文件'}" aria-label="设为默认文件">${isDef ? '✓' : '◎'}</button>
+          </div>
+        </div>
+      `;
+    });
+    return out;
+  }
+
+  function closeFilesMenu() {
+    const host = document.getElementById('lg-cascade-host');
+    if (host) {
+      host.classList.remove('is-open');
+      host.innerHTML = '';
+    }
+    if (state.openMenuId) {
+      document.querySelectorAll('.prod-files-btn.is-open').forEach(b => {
+        b.classList.remove('is-open');
+        b.setAttribute('aria-expanded', 'false');
+      });
+      state.openMenuId = null;
+    }
+  }
+
+  function openFilesMenu(itemId, anchorBtn) {
+    const item = PORTALS.find(p => p.id === itemId);
+    if (!item) return;
+    if (state.openMenuId === itemId) {
+      closeFilesMenu();
+      return;
+    }
+    closeFilesMenu();
+    state.openMenuId = itemId;
+    anchorBtn.classList.add('is-open');
+    anchorBtn.setAttribute('aria-expanded', 'true');
+
+    const host = document.getElementById('lg-cascade-host');
+    const rect = anchorBtn.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const menuW = 264;
+    const flipLeft = (rect.right + menuW) > vw - 16;
+    const left = Math.max(12, Math.min(vw - menuW - 12, rect.right - menuW));
+    const top = Math.min(vh - 220, rect.bottom + 8);
+
+    const activePath = (state.defaultPaths[item.id] && item.variants && item.variants.some(v => v.relPath === state.defaultPaths[item.id]))
+      ? state.defaultPaths[item.id]
+      : item.relPath;
+    const tree = buildFolderTree(item);
+    const total = countTreeFiles(tree);
+
+    host.innerHTML = `
+      <div class="lg-cascade-menu" role="menu" aria-label="${esc(item.code)} 文件目录" style="top:${Math.max(66, top)}px;left:${left}px;width:${menuW}px">
+        <div class="lg-cascade-head">
+          <span>${esc(item.code)} · 文件夹目录</span>
+          <span>${total} 个文件</span>
+        </div>
+        ${renderTreeNodes(tree, item.id, activePath, flipLeft)}
+      </div>
+    `;
+    host.classList.add('is-open');
+
+    // Hover-to-open submenus on desktop pointer devices
+    host.querySelectorAll('[data-cascade-folder]').forEach(folderEl => {
+      folderEl.addEventListener('pointerenter', e => {
+        if (e.pointerType !== 'mouse') return;
+        const parent = folderEl.parentElement;
+        if (parent) {
+          Array.from(parent.children).forEach(sib => {
+            if (sib !== folderEl && sib.classList) sib.classList.remove('is-sub-open');
+          });
+        }
+        folderEl.classList.add('is-sub-open');
+      });
+    });
   }
 
   /* Command Palette */
@@ -2009,6 +2439,24 @@ html[data-surface="clear"] .lg-tab-lens {
   tabBarEl.addEventListener('pointerup', e => endTabDrag(e, false));
   tabBarEl.addEventListener('pointercancel', e => endTabDrag(e, true));
 
+  /* 2-Tier Company Logo Fallback (Parqet SVG -> FMP PNG -> Vector SVG) */
+  document.addEventListener('error', e => {
+    const img = e.target;
+    if (!img || img.tagName !== 'IMG' || !img.classList.contains('prod-logo-img')) return;
+    if (!img.dataset.triedFallback && img.dataset.fallback) {
+      img.dataset.triedFallback = '1';
+      const badge = img.closest('.prod-logo-badge');
+      if (badge) badge.classList.add('is-png-fallback');
+      img.src = img.dataset.fallback;
+      return;
+    }
+    const badge = img.closest('.prod-logo-badge');
+    const stage = img.closest('.prod-logo-stage');
+    if (badge) badge.style.display = 'none';
+    const fb = stage && stage.querySelector('.prod-logo-fallback');
+    if (fb) fb.style.display = 'flex';
+  }, true);
+
   /* Pointer Sheen on GlassCards */
   document.addEventListener('pointermove', e => {
     const card = e.target && e.target.closest ? e.target.closest('.glass-card') : null;
@@ -2090,6 +2538,56 @@ html[data-surface="clear"] .lg-tab-lens {
       state.activeId = cardBtn.dataset.selectId;
       render();
       return;
+    }
+
+    const filesMenuBtn = t.closest('[data-files-menu]');
+    if (filesMenuBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      openFilesMenu(filesMenuBtn.dataset.filesMenu, filesMenuBtn);
+      return;
+    }
+
+    const subToggleBtn = t.closest('[data-toggle-subfolder]');
+    if (subToggleBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      const node = subToggleBtn.closest('[data-cascade-folder]');
+      if (node) {
+        const willOpen = !node.classList.contains('is-sub-open');
+        const parent = node.parentElement;
+        if (parent) {
+          Array.from(parent.children).forEach(sib => {
+            if (sib !== node && sib.classList) sib.classList.remove('is-sub-open');
+          });
+        }
+        node.classList.toggle('is-sub-open', willOpen);
+        subToggleBtn.setAttribute('aria-expanded', String(willOpen));
+      }
+      return;
+    }
+
+    const pinDefBtn = t.closest('[data-set-default-item]');
+    if (pinDefBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      const pid = pinDefBtn.dataset.setDefaultItem;
+      const ppath = pinDefBtn.dataset.setDefaultPath;
+      state.defaultPaths[pid] = ppath;
+      saveState();
+      closeFilesMenu();
+      render();
+      showToast('已切换默认打开文件');
+      return;
+    }
+
+    if (t.closest('[data-cascade-jump]')) {
+      setTimeout(closeFilesMenu, 60);
+      return;
+    }
+
+    if (state.openMenuId && !t.closest('.lg-cascade-menu')) {
+      closeFilesMenu();
     }
 
     const favBtn = t.closest('[data-toggle-fav]');
@@ -2201,18 +2699,29 @@ html[data-surface="clear"] .lg-tab-lens {
           added++;
         } else if (parts[0] === 'Industry' && parts.length >= 2) {
           const slug = parts[1].replace(/\.html$/i, '');
-          const code = slug.slice(0, 4).toUpperCase();
-          PORTALS.push({
-            id: 'IND-' + slug.toUpperCase(),
-            category: 'industry',
-            code,
-            title: `${slug} · 行业图谱`,
-            sector: '行业图谱',
-            status: `行业产业链 · ${slug}`,
-            accent: palette[PORTALS.length % palette.length],
-            relPath,
-            desc: `从 GitHub 仓库 docs/${relPath} 自动同步发现的行业产业链图谱。`
-          });
+          const existingInd = PORTALS.find(p => p.category === 'industry' && p.relPath.startsWith(`Industry/${slug}/`));
+          if (existingInd) {
+            existingInd.hasReport = true;
+            if (!existingInd.variants) {
+              existingInd.variants = [{ label: existingInd.relPath.split('/').slice(2).join('/'), relPath: existingInd.relPath }];
+            }
+            existingInd.variants.push({ label: parts.slice(2).join('/'), relPath });
+            existingInd.status = `行业产业链 · ${existingInd.variants.length} 个 HTML 版本`;
+          } else {
+            const code = slug.slice(0, 4).toUpperCase();
+            PORTALS.push({
+              id: 'IND-' + slug.toUpperCase(),
+              category: 'industry',
+              code,
+              title: `${slug} · 行业图谱`,
+              sector: '行业图谱',
+              status: `行业产业链 · ${slug}`,
+              accent: palette[PORTALS.length % palette.length],
+              relPath,
+              hasReport: true,
+              desc: `从 GitHub 仓库 docs/${relPath} 自动同步发现的行业产业链图谱。`
+            });
+          }
           knownPaths.add(relPath);
           added++;
         } else if (parts[0] === 'Year' && parts.length >= 2) {
@@ -2315,11 +2824,13 @@ html[data-surface="clear"] .lg-tab-lens {
       else openCmd();
     } else if (e.key === 'Escape') {
       closeCmd();
+      closeFilesMenu();
       document.getElementById('util-menu-wrap').classList.remove('is-open');
     }
   });
 
-  window.addEventListener('resize', () => { positionTabBarLens(); updateRailArrows(); });
+  window.addEventListener('resize', () => { closeFilesMenu(); positionTabBarLens(); updateRailArrows(); });
+  window.addEventListener('scroll', () => { if (state.openMenuId) closeFilesMenu(); }, { passive: true });
 
   /* Procedural Convex-Pill Optical Displacement Map (Exact from Apple Atlas) */
   (function initRefractionMap() {
