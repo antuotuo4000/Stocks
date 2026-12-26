@@ -976,17 +976,23 @@ html[data-theme="dark"] .prod-fav-btn {
   color: var(--accent);
   box-shadow: inset 0 0 0 1.25px color-mix(in srgb, var(--accent) 42%, transparent);
 }
-.prod-live-pill {
+.prod-pending-pill {
   position: absolute;
   bottom: 8px;
   right: 8px;
   padding: 2px 7px;
   border-radius: 999px;
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.02em;
-  background: var(--green-soft);
-  color: var(--green);
+  background: rgba(15, 23, 42, 0.07);
+  color: var(--ink-3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+html[data-theme="dark"] .prod-pending-pill {
+  background: rgba(255, 255, 255, 0.10);
+  color: var(--ink-2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
 .prod-files-btn {
   position: absolute;
@@ -2102,7 +2108,7 @@ html[data-surface="clear"] .lg-tab-lens {
             <button type="button" class="prod-fav-btn ${isFav ? 'is-fav' : ''}" data-toggle-fav="${item.id}" aria-label="${isFav ? '取消收藏' : '收藏'} ${esc(item.code)}" title="${isFav ? '取消收藏' : '加入收藏'}">${isFav ? '★' : '☆'}</button>
             ${logoStageInner}
             ${topRightCtrl}
-            ${item.hasReport ? '<span class="prod-live-pill">已上线</span>' : ''}
+            ${!item.hasReport ? '<span class="prod-pending-pill">未上线</span>' : ''}
           </div>
           <div class="prod-body">
             <div class="prod-title" title="${esc(item.title)}">${esc(item.title)}</div>
