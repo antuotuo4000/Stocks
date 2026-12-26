@@ -1490,6 +1490,220 @@ html[data-theme="dark"] .bf-card-note {
   }
 }
 
+/* Supply View Redesign: Full-Bleed Product Rail + Proportional BOM Treemap + Supplier Card Flow */
+.bom-treemap-stage {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.bom-tile {
+  position: absolute;
+  box-sizing: border-box;
+  padding: 5px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.22s cubic-bezier(0.22, 1.25, 0.36, 1), opacity 0.2s ease;
+}
+.bom-tile-inner {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 12px 13px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  background: linear-gradient(155deg,
+    color-mix(in srgb, var(--tm-color) 20%, rgba(255, 255, 255, 0.84)) 0%,
+    color-mix(in srgb, var(--tm-color) 10%, rgba(255, 255, 255, 0.56)) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 0 0 1px color-mix(in srgb, var(--tm-color) 28%, rgba(255, 255, 255, 0.50)),
+    0 6px 18px -8px color-mix(in srgb, var(--tm-color) 24%, transparent);
+  transition: box-shadow 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+html[data-theme="dark"] .bom-tile-inner {
+  background: linear-gradient(155deg,
+    color-mix(in srgb, var(--tm-color) 28%, rgba(28, 32, 44, 0.72)) 0%,
+    color-mix(in srgb, var(--tm-color) 14%, rgba(18, 20, 28, 0.68)) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 0 0 1px color-mix(in srgb, var(--tm-color) 36%, rgba(255, 255, 255, 0.14)),
+    0 8px 20px -8px rgba(0, 0, 0, 0.55);
+}
+.bom-tile:hover .bom-tile-inner {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 0 0 1.5px color-mix(in srgb, var(--tm-color) 56%, transparent),
+    0 14px 26px -10px color-mix(in srgb, var(--tm-color) 38%, transparent);
+}
+.bom-tile.is-active .bom-tile-inner {
+  background: linear-gradient(155deg,
+    color-mix(in srgb, var(--tm-color) 32%, rgba(255, 255, 255, 0.90)) 0%,
+    color-mix(in srgb, var(--tm-color) 18%, rgba(255, 255, 255, 0.70)) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 0 0 2px var(--tm-color),
+    0 16px 32px -10px color-mix(in srgb, var(--tm-color) 46%, transparent);
+}
+html[data-theme="dark"] .bom-tile.is-active .bom-tile-inner {
+  background: linear-gradient(155deg,
+    color-mix(in srgb, var(--tm-color) 42%, rgba(28, 32, 44, 0.86)) 0%,
+    color-mix(in srgb, var(--tm-color) 24%, rgba(18, 20, 28, 0.80)) 100%);
+}
+.bom-tile.is-dim {
+  opacity: 0.34;
+}
+.bom-tile-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.28;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.bom-tile-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+.bom-tile-pct {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--tm-color);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.bom-tile-sub {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sup-cards-rail > .glass-card.sup-flow-card {
+  flex: 0 0 340px;
+  width: 340px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sup-flow-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sup-flow-name {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.sup-flow-ticker {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-3);
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.sup-flow-part {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.sup-flow-desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.sup-flow-cross {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid rgba(15, 23, 42, 0.07);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+html[data-theme="dark"] .sup-flow-cross {
+  border-top-color: rgba(255, 255, 255, 0.09);
+}
+.sup-flow-cross-lbl {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-3);
+  margin-right: 2px;
+}
+.sup-cross-chip {
+  border: 0;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  background: rgba(0, 113, 227, 0.10);
+  color: var(--accent);
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+.sup-cross-chip:hover {
+  transform: translateY(-1px);
+  background: rgba(0, 113, 227, 0.18);
+}
+.sup-cross-chip.is-current {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+@media (max-width: 720px) {
+  .bom-treemap-stage {
+    height: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    overflow: visible;
+  }
+  .bom-tile {
+    position: static !important;
+    left: auto !important; top: auto !important;
+    width: auto !important; height: auto !important;
+    padding: 0;
+  }
+  .bom-tile.is-hero-mob {
+    grid-column: span 2;
+  }
+  .bom-tile-inner {
+    min-height: 86px;
+    padding: 10px 11px;
+  }
+  #sup-prod-rail,
+  #sup-cards-rail,
+  #biz-sup-cards-rail {
+    gap: 10px;
+    padding: 18px 14px 42px;
+    scroll-padding-left: 14px;
+    margin: -16px 0 -32px;
+  }
+  .sup-cards-rail > .glass-card.sup-flow-card {
+    flex: 0 0 286px;
+    width: 286px;
+  }
+}
+
 /* Chart Card */
 .card-head {
   display: flex;
@@ -3399,17 +3613,40 @@ html[data-theme="dark"] .radar-pill.focused {
     </div>
   </section>
 
-  <!-- VIEW 2: INTERCONNECTED SUPPLY CHAIN EXPLORER -->
-  <section id="view-supply" class="view-pane" aria-label="三栏供应链实时联动">
+  <!-- VIEW 2: FULL-BLEED BUSINESS RAIL + BOM TREEMAP + SUPPLIER CARD FLOW -->
+  <section id="view-supply" class="view-pane" aria-label="供应链 BOM 热力图与全球供应商">
     <div class="hero-header">
-      <span class="kicker">GLOBAL SUPPLY CHAIN · LIVE CROSS-LINK</span>
-      <h1 class="hero-title">业务线 ⟷ 核心零件 ⟷ 全球供应商实时联动</h1>
-      <p class="hero-sub">点击三栏中任意业务、零部件或供应商，跨栏实时高亮所有关联链路；支持按国家/地区或代码快速检索。</p>
+      <span class="kicker">GLOBAL SUPPLY CHAIN · BOM TREEMAP &amp; SUPPLIERS</span>
+      <h1 class="hero-title">业务线 ⟷ BOM 成本热力图 ⟷ 全球供应商</h1>
+      <p class="hero-sub">滑动切换 10 大业务线，通过 BOM 占比热力图一眼锁定核心成本环节，点击任意零件块即时查看全球核心供应商与跨业务供货关系。</p>
     </div>
 
     <div class="stack-lg">
-      <div class="glass-card" style="padding:16px 20px">
-        <div class="table-toolbar" style="margin:0">
+      <!-- 1. Full-Bleed Business Product Rail -->
+      <div class="prod-rail-shell">
+        <button type="button" class="prod-rail-nav prev" id="sup-prod-prev" aria-label="向左滑动业务线">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="prod-rail" id="sup-prod-rail"></div>
+        <button type="button" class="prod-rail-nav next" id="sup-prod-next" aria-label="向右滑动业务线">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+
+      <!-- 2. BOM Cost Treemap -->
+      <div class="section-heading" style="margin-top:4px;margin-bottom:-6px">
+        <div>
+          <span class="kicker" id="sup-tm-kicker">CHAPTER 01 · BOM COST TREEMAP</span>
+          <h2 id="sup-tm-heading">iPhone 18 Pro / Duo · 核心零件 BOM 占比热力图</h2>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span class="badge blue" id="sup-tm-badge">点击零件块筛选供应商</span>
+          <button type="button" class="pill-btn" id="sup-clear-part" style="display:none">查看全部零件</button>
+        </div>
+      </div>
+
+      <div class="glass-card" id="sup-treemap-card" style="padding:18px 20px">
+        <div class="table-toolbar" style="margin:0 0 14px">
           <div class="hero-controls" style="margin:0" id="region-chips">
             <button type="button" class="pill-btn active" data-region="all">全部地区</button>
             <button type="button" class="pill-btn" data-region="中国大陆">大陆</button>
@@ -3424,42 +3661,26 @@ html[data-theme="dark"] .radar-pill.focused {
             <button type="button" class="pill-btn" id="supply-reset">重置</button>
           </div>
         </div>
+        <div class="bom-treemap-stage" id="sup-treemap"></div>
       </div>
 
-      <div class="supply-stage" id="supply-stage">
-        <svg id="supply-wires-svg" class="supply-wires-svg" aria-hidden="true"></svg>
-        <div class="supply-cols">
-          <div class="glass-card">
-            <div class="card-head" style="margin-bottom:12px">
-              <h3 class="card-title" style="font-size:16px">01 · 业务线</h3>
-              <span class="badge blue" id="col1-count">10</span>
-            </div>
-            <div class="supply-list" id="col-products"></div>
-          </div>
-          <div class="glass-card">
-            <div class="card-head" style="margin-bottom:12px">
-              <h3 class="card-title" style="font-size:16px">02 · 拆解零部件</h3>
-              <span class="badge blue" id="col2-count">0</span>
-            </div>
-            <div class="supply-list" id="col-parts"></div>
-          </div>
-          <div class="glass-card">
-            <div class="card-head" style="margin-bottom:12px">
-              <h3 class="card-title" style="font-size:16px">03 · 全球供应商</h3>
-              <span class="badge blue" id="col3-count">0</span>
-            </div>
-            <div class="supply-list" id="col-suppliers"></div>
-          </div>
+      <!-- 3. Full-Bleed Supplier Card Flow -->
+      <div class="section-heading" style="margin-top:4px;margin-bottom:-6px">
+        <div>
+          <span class="kicker">CHAPTER 02 · GLOBAL SUPPLIER CARDS</span>
+          <h2 id="sup-cards-heading">全部核心零件 · 全球供应商档案</h2>
         </div>
+        <span class="badge blue" id="sup-cards-count">0 家供应商</span>
       </div>
 
-      <div class="glass-card" id="supply-inspector-card" style="padding:18px 22px">
-        <div class="supply-inspector" id="supply-inspector">
-          <div>
-            <div style="font-size:13.5px;font-weight:700">悬停或点击上方任意节点查看实时跨栏连线</div>
-            <div style="font-size:12.5px;color:var(--ink-2);margin-top:3px">支持双向追踪：业务线 ⟷ 拆解零件 ⟷ 全球供应商</div>
-          </div>
-        </div>
+      <div class="prod-rail-shell">
+        <button type="button" class="prod-rail-nav prev" id="sup-cards-prev" aria-label="向左滑动供应商卡片">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="prod-rail sup-cards-rail" id="sup-cards-rail"></div>
+        <button type="button" class="prod-rail-nav next" id="sup-cards-next" aria-label="向右滑动供应商卡片">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
       </div>
     </div>
   </section>
@@ -5267,13 +5488,28 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
     requestAnimationFrame(updateProdRailArrows);
   }
 
+  function updateBizSupRailArrows() {
+    const rail = document.getElementById('biz-sup-cards-rail');
+    const prev = document.getElementById('biz-sup-cards-prev');
+    const next = document.getElementById('biz-sup-cards-next');
+    if (!rail || !prev || !next) return;
+    const maxScroll = Math.max(0, rail.scrollWidth - rail.clientWidth);
+    const fitsAll = maxScroll <= 4;
+    prev.classList.toggle('is-hidden', fitsAll);
+    next.classList.toggle('is-hidden', fitsAll);
+    prev.disabled = fitsAll || rail.scrollLeft <= 4;
+    next.disabled = fitsAll || rail.scrollLeft >= maxScroll - 4;
+  }
+
   function updateProdRailArrows() {
     const rail = document.getElementById('prod-grid');
     const prev = document.getElementById('prod-rail-prev');
     const next = document.getElementById('prod-rail-next');
-    if (!rail || !prev || !next) return;
-    prev.disabled = rail.scrollLeft <= 4;
-    next.disabled = (rail.scrollLeft + rail.clientWidth) >= (rail.scrollWidth - 4);
+    if (rail && prev && next) {
+      prev.disabled = rail.scrollLeft <= 4;
+      next.disabled = (rail.scrollLeft + rail.clientWidth) >= (rail.scrollWidth - 4);
+    }
+    updateBizSupRailArrows();
   }
   const prodRailEl = document.getElementById('prod-grid');
   if (prodRailEl) {
@@ -5328,6 +5564,32 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
     const allSups = Array.from(allSupsMap.values());
     const curSups = part ? (part.suppliers || []) : [];
     const shownSups = state.supMode === 'all' ? allSups : curSups;
+
+    // Cross-product supplier map & deduplicated supplier cards for bottom linked rail
+    const bizCrossMap = new Map();
+    APP_DATA.APPLE_TEARDOWN_PRODUCTS.forEach(pr => {
+      (pr.parts || []).forEach(pt => {
+        (pt.suppliers || []).forEach(s => {
+          if (!bizCrossMap.has(s.name)) bizCrossMap.set(s.name, []);
+          const arr = bizCrossMap.get(s.name);
+          if (!arr.some(x => x.id === pr.id)) {
+            arr.push({ id: pr.id, short: pr.shortName || pr.name.split(' ')[0] });
+          }
+        });
+      });
+    });
+    const bizAllSupCards = [];
+    const bizSeenSup = new Set();
+    parts.forEach(pt => {
+      (pt.suppliers || []).forEach(s => {
+        const dk = `${s.name}::${pt.name}`;
+        if (bizSeenSup.has(dk)) return;
+        bizSeenSup.add(dk);
+        bizAllSupCards.push({ s, pt });
+      });
+    });
+    const bizPartSupCards = part ? (part.suppliers || []).map(s => ({ s, pt: part })) : [];
+    const bizFlowCards = state.supMode === 'all' ? bizAllSupCards : bizPartSupCards;
 
     const bizMap = APP_DATA.APPLE_BIZ_ANALYSIS || {};
     const bizObj = bizMap[p.id] ? (bizMap[p.id][state.lang] || bizMap[p.id].zh) : null;
@@ -5423,43 +5685,68 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
             </div>
           ` : ''}
 
-          <div class="glass-card td-supplier-card">
-            <div class="card-head" style="margin-bottom:12px">
-              <div>
-                <span class="kicker" style="margin-bottom:8px">COMPONENT ${part ? (part.code || String(safeIdx + 1).padStart(2, '0')) : '01'} · ${part ? (part.en || '').toUpperCase() : ''}</span>
-                <h3 class="card-title" style="font-size:17px">${part ? part.name : ''} — 供应商深度分析</h3>
-                <p class="card-sub">${part ? (part.summary || '') : ''}</p>
-              </div>
-            </div>
 
-            <div class="hero-controls" style="margin:0 0 14px">
-              <div class="seg" id="sup-mode-seg">
-                <button type="button" class="${state.supMode === 'part' ? 'active' : ''}" data-sup-mode="part">当前部件 (${curSups.length})</button>
-                <button type="button" class="${state.supMode === 'all' ? 'active' : ''}" data-sup-mode="all">全部供应商 (${allSups.length})</button>
-              </div>
-              ${part && part.bomShare ? `<span class="badge amber">${part.bomShare}</span>` : ''}
-            </div>
-
-            <div class="td-supplier-list">
-              ${shownSups.map(s => `
-                <div class="supply-row" style="cursor:default">
-                  <div class="supply-row-title">
-                    <span>${s.name}</span>
-                    <span style="display:inline-flex;gap:6px;align-items:center">
-                      ${s.ticker ? `<span class="badge" style="background:var(--seg-track);color:var(--ink-2)">${s.ticker}</span>` : ''}
-                      <span class="badge blue">${s.share || ''}</span>
-                    </span>
-                  </div>
-                  <div class="supply-row-sub">${s.region || ''} · ${s.moat || ''}${state.supMode === 'all' && s.partName ? ' · ' + s.partName : ''}</div>
-                  <div class="supply-row-sub">${s.desc || ''}</div>
-                </div>
-              `).join('')}
-            </div>
-          </div>
         </div>
       </div>
+
+      <!-- BOTTOM FULL-BLEED SUPPLIER CARD FLOW (LINKED TO TEARDOWN STUDIO) -->
+      <div class="section-heading" style="margin-top:8px;margin-bottom:-6px">
+        <div>
+          <span class="kicker">GLOBAL SUPPLIER CARDS · 拆解实时联动</span>
+          <h2>${state.supMode === 'all' ? `${p.name} 全部核心零件 · 全球供应商档案` : `${part ? part.name : ''} · 全球核心供应商档案`}</h2>
+          ${state.supMode === 'part' && part && part.summary ? `<p class="card-sub" style="margin:4px 0 0">${part.summary}</p>` : ''}
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          ${state.supMode === 'part' && part && part.bomShare ? `<span class="badge amber">${part.bomShare}</span>` : ''}
+          <div class="seg">
+            <button type="button" class="${state.supMode === 'part' ? 'active' : ''}" data-sup-mode="part">当前部件 (${curSups.length})</button>
+            <button type="button" class="${state.supMode === 'all' ? 'active' : ''}" data-sup-mode="all">全部零件 (${bizAllSupCards.length})</button>
+          </div>
+          <span class="badge blue">${bizFlowCards.length} 家供应商</span>
+        </div>
+      </div>
+
+      <div class="prod-rail-shell">
+        <button type="button" class="prod-rail-nav prev" id="biz-sup-cards-prev" aria-label="向左滑动供应商卡片">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="prod-rail sup-cards-rail" id="biz-sup-cards-rail">
+          ${bizFlowCards.map(({ s, pt }) => {
+            const crossProds = bizCrossMap.get(s.name) || [];
+            return `
+              <div class="glass-card sup-flow-card">
+                <div class="sup-flow-head">
+                  <div>
+                    <h3 class="sup-flow-name">${s.name}</h3>
+                    <div class="sup-flow-ticker">${s.ticker || '未上市 / 核心私企'}</div>
+                  </div>
+                  <span class="badge blue">${s.region || '全球'}</span>
+                </div>
+                <div class="tag-row" style="margin:0">
+                  ${s.moat ? `<span class="badge pos">${s.moat}</span>` : ''}
+                  <span class="sup-flow-part">${pt.name}</span>
+                </div>
+                <p class="sup-flow-desc">${s.desc || ''}</p>
+                <div class="sup-flow-cross">
+                  <span class="sup-flow-cross-lbl">覆盖苹果线 (${crossProds.length})</span>
+                  ${crossProds.map(cp => `<button type="button" class="sup-cross-chip ${cp.id === p.id ? 'is-current' : ''}" data-biz-cross-prod="${cp.id}">${cp.short}</button>`).join('')}
+                </div>
+              </div>`;
+          }).join('')}
+        </div>
+        <button type="button" class="prod-rail-nav next" id="biz-sup-cards-next" aria-label="向右滑动供应商卡片">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
     `;
-    requestAnimationFrame(drawTdMainChart);
+    const bizSupRail = document.getElementById('biz-sup-cards-rail');
+    if (bizSupRail) {
+      bizSupRail.addEventListener('scroll', updateBizSupRailArrows, { passive: true });
+    }
+    requestAnimationFrame(() => {
+      drawTdMainChart();
+      updateBizSupRailArrows();
+    });
   }
 
   const PROD_TO_METRIC = {
@@ -5792,326 +6079,276 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
   }
 
   // =========================================================================
-  // VIEW 2: 3-COLUMN INTERCONNECTED SUPPLY CHAIN
+  // VIEW 2: FULL-BLEED PRODUCT RAIL + BOM TREEMAP + SUPPLIER CARD FLOW
   // =========================================================================
-  let supplyIndex = { links: [], supsByName: new Map(), partsByKey: new Map(), prodsById: new Map() };
+  const TREEMAP_PALETTE = ['#0071E3', '#6366F1', '#8B5CF6', '#0EA5E9', '#10B981', '#F59E0B', '#EC4899', '#14B8A6'];
+
+  function parseBomWeight(pt) {
+    const raw = String(pt.bom || pt.cost || '');
+    const m = raw.match(/([0-9]+(?:\.[0-9]+)?)\s*%/);
+    if (m) return Math.max(2.5, parseFloat(m[1]));
+    const d = raw.match(/\$([0-9,]+)/);
+    if (d) return Math.max(4, parseFloat(d[1].replace(/,/g, '')) / 15);
+    return Math.max(5, ((pt.suppliers || []).length || 1) * 4);
+  }
+
+  function layoutSquarifiedTreemap(items, x, y, w, h) {
+    if (!items.length || w <= 0 || h <= 0) return [];
+    const total = items.reduce((s, it) => s + it.weight, 0) || 1;
+    const areaScale = (w * h) / total;
+    const sorted = items.map(it => ({ ...it, area: it.weight * areaScale })).sort((a, b) => b.area - a.area);
+    const out = [];
+
+    function worstRatio(row, side) {
+      if (!row.length || side <= 0) return Infinity;
+      const sum = row.reduce((s, r) => s + r.area, 0);
+      const maxA = Math.max(...row.map(r => r.area));
+      const minA = Math.min(...row.map(r => r.area));
+      const s2 = side * side;
+      return Math.max((s2 * maxA) / (sum * sum), (sum * sum) / (s2 * minA));
+    }
+
+    let rx = x, ry = y, rw = w, rh = h;
+    let rem = sorted.slice();
+    while (rem.length) {
+      const horiz = rw >= rh;
+      const side = horiz ? rh : rw;
+      let row = [rem.shift()];
+      while (rem.length) {
+        const cand = [...row, rem[0]];
+        if (worstRatio(cand, side) <= worstRatio(row, side)) {
+          row.push(rem.shift());
+        } else {
+          break;
+        }
+      }
+      const rowArea = row.reduce((s, r) => s + r.area, 0);
+      if (horiz) {
+        const stripW = side > 0 ? rowArea / side : 0;
+        let cy = ry;
+        row.forEach(r => {
+          const tileH = stripW > 0 ? r.area / stripW : 0;
+          out.push({ ...r, x: rx, y: cy, w: stripW, h: tileH });
+          cy += tileH;
+        });
+        rx += stripW;
+        rw = Math.max(0, rw - stripW);
+      } else {
+        const stripH = side > 0 ? rowArea / side : 0;
+        let cx = rx;
+        row.forEach(r => {
+          const tileW = stripH > 0 ? r.area / stripH : 0;
+          out.push({ ...r, x: cx, y: ry, w: tileW, h: stripH });
+          cx += tileW;
+        });
+        ry += stripH;
+        rh = Math.max(0, rh - stripH);
+      }
+    }
+    return out;
+  }
+
+  function updateSupplyRailArrows() {
+    [['sup-prod-rail', 'sup-prod-prev', 'sup-prod-next'], ['sup-cards-rail', 'sup-cards-prev', 'sup-cards-next']].forEach(([gid, pid, nid]) => {
+      const rail = document.getElementById(gid);
+      const prev = document.getElementById(pid);
+      const next = document.getElementById(nid);
+      if (!rail || !prev || !next) return;
+      const maxScroll = Math.max(0, rail.scrollWidth - rail.clientWidth);
+      const fitsAll = maxScroll <= 4;
+      prev.classList.toggle('is-hidden', fitsAll);
+      next.classList.toggle('is-hidden', fitsAll);
+      prev.disabled = fitsAll || rail.scrollLeft <= 4;
+      next.disabled = fitsAll || rail.scrollLeft >= maxScroll - 4;
+    });
+  }
+
+  function updateSupplyHighlightAndWires() {
+    updateSupplyRailArrows();
+  }
 
   function renderSupplyView() {
     const prods = APP_DATA.APPLE_TEARDOWN_PRODUCTS;
-    const q = state.supplyQuery.trim().toLowerCase();
-    const reg = state.supplyRegion;
+    if (!state.supplyProdId || !prods.some(p => p.id === state.supplyProdId)) {
+      state.supplyProdId = prods[0].id;
+    }
+    const activeProd = prods.find(p => p.id === state.supplyProdId) || prods[0];
+    const q = (state.supplyQuery || '').trim().toLowerCase();
+    const reg = state.supplyRegion || 'all';
 
-    const visParts = [];
-    const supMap = new Map();
-    const links = [];
-    const prodsById = new Map();
-    const partsByKey = new Map();
-
+    // Build global supplier -> products cross-reference map
+    const supCrossMap = new Map();
     prods.forEach(p => {
-      prodsById.set(p.id, p);
-      (p.parts || []).forEach((pt, idx) => {
-        const partKey = p.id + '::' + pt.name;
-        const matchedSups = (pt.suppliers || []).filter(s => {
-          if (reg !== 'all' && !(s.region || '').includes(reg)) return false;
-          if (q && !((s.name + ' ' + (s.ticker || '') + ' ' + pt.name + ' ' + p.name).toLowerCase().includes(q))) return false;
-          return true;
-        });
-        if (matchedSups.length || (!q && reg === 'all')) {
-          const item = { key: partKey, prodId: p.id, prodName: p.name, part: pt, sups: matchedSups };
-          visParts.push(item);
-          partsByKey.set(partKey, item);
-          matchedSups.forEach(s => {
-            links.push({ prodId: p.id, partKey, supName: s.name });
-            const prev = supMap.get(s.name) || { ...s, prods: new Set(), partKeys: new Set() };
-            prev.prods.add(p.id);
-            prev.partKeys.add(partKey);
-            supMap.set(s.name, prev);
-          });
-        }
-      });
-    });
-
-    const visSups = Array.from(supMap.values());
-    supplyIndex = { links, supsByName: supMap, partsByKey, prodsById };
-
-    document.getElementById('col1-count').textContent = prods.length;
-    document.getElementById('col2-count').textContent = visParts.length;
-    document.getElementById('col3-count').textContent = visSups.length;
-
-    document.getElementById('col-products').innerHTML = prods.map(p => `
-      <button type="button" class="supply-row ${state.supplyProdId === p.id ? 'active' : ''}" data-sp-prod="${p.id}">
-        <div class="supply-row-title"><span>${p.name}</span><span class="badge blue">${p.revBadge || ''}</span></div>
-        <div class="supply-row-sub">${(p.parts || []).length} 项核心组件 · ${p.hub || ''}</div>
-      </button>
-    `).join('');
-
-    document.getElementById('col-parts').innerHTML = visParts.map(x => `
-      <button type="button" class="supply-row ${state.supplyPartName === x.key ? 'active' : ''}" data-sp-part="${x.key}">
-        <div class="supply-row-title"><span>${x.part.name}</span><span class="badge amber">${x.prodName.split(' ')[0]}</span></div>
-        <div class="supply-row-sub">${x.part.bomShare || ''} · ${x.sups.length} 家核心供应商</div>
-      </button>
-    `).join('') || '<div class="kpi-sub">无匹配零部件</div>';
-
-    document.getElementById('col-suppliers').innerHTML = visSups.map(s => `
-      <button type="button" class="supply-row ${state.supplySupName === s.name ? 'active' : ''}" data-sp-sup="${s.name}">
-        <div class="supply-row-title"><span>${s.name}</span><span class="badge blue">${s.region || ''}</span></div>
-        <div class="supply-row-sub">${s.ticker || '未上市'} · 覆盖 ${s.prods.size} 条业务线 · ${s.share || ''}</div>
-      </button>
-    `).join('') || '<div class="kpi-sub">无匹配供应商</div>';
-
-    updateSupplyHighlightAndWires();
-  }
-
-  let lastSupplyActiveLinks = [];
-  let lastSupplyIsExplicit = false;
-
-  function updateSupplyHighlightAndWires(opts = {}) {
-    const stage = document.getElementById('supply-stage');
-    const svg = document.getElementById('supply-wires-svg');
-    if (!stage || !svg) return;
-
-    const isHovering = Boolean(state.supplyHover);
-    let focus = state.supplyHover;
-    if (!focus) {
-      if (state.supplySupName) focus = { type: 'sup', id: state.supplySupName };
-      else if (state.supplyPartName) focus = { type: 'part', id: state.supplyPartName };
-      else if (state.supplyProdId) focus = { type: 'prod', id: state.supplyProdId };
-    }
-    const isExplicit = Boolean(focus);
-    if (!focus) {
-      focus = { type: 'prod', id: APP_DATA.APPLE_TEARDOWN_PRODUCTS[0].id };
-    }
-
-    const activeLinks = supplyIndex.links.filter(l => {
-      if (focus.type === 'prod') return l.prodId === focus.id;
-      if (focus.type === 'part') return l.partKey === focus.id;
-      if (focus.type === 'sup') return l.supName === focus.id;
-      return false;
-    });
-
-    lastSupplyActiveLinks = activeLinks;
-    lastSupplyIsExplicit = isExplicit;
-
-    const linkedProds = new Set(activeLinks.map(l => l.prodId));
-    const linkedParts = new Set(activeLinks.map(l => l.partKey));
-    const linkedSups = new Set(activeLinks.map(l => l.supName));
-
-    // Compute locked filter sets separately so hovering never hides/jumps rows under the cursor
-    const lockedFocus = state.supplySupName
-      ? { type: 'sup', id: state.supplySupName }
-      : (state.supplyPartName
-          ? { type: 'part', id: state.supplyPartName }
-          : (state.supplyProdId ? { type: 'prod', id: state.supplyProdId } : null));
-
-    const hasLocked = Boolean(lockedFocus);
-    let hideProds = false, hideParts = false, hideSups = false;
-    let keepProds = null, keepParts = null, keepSups = null;
-
-    if (lockedFocus) {
-      const lockedLinks = supplyIndex.links.filter(l => {
-        if (lockedFocus.type === 'prod') return l.prodId === lockedFocus.id;
-        if (lockedFocus.type === 'part') return l.partKey === lockedFocus.id;
-        if (lockedFocus.type === 'sup') return l.supName === lockedFocus.id;
-        return false;
-      });
-      if (lockedFocus.type === 'prod') {
-        // Level 1 (业务线): Col 1 untouched; filter downstream Col 2 (零部件) & Col 3 (供应商)
-        hideParts = true;
-        hideSups = true;
-        keepParts = new Set(lockedLinks.map(l => l.partKey));
-        keepSups = new Set(lockedLinks.map(l => l.supName));
-      } else if (lockedFocus.type === 'part') {
-        // Level 2 (零部件): NEVER alter parent Col 1 (业务线); keep Col 2 scoped to parent prod if any; filter downstream Col 3 (供应商)
-        hideSups = true;
-        keepSups = new Set(lockedLinks.map(l => l.supName));
-        if (state.supplyProdId) {
-          hideParts = true;
-          keepParts = new Set(supplyIndex.links.filter(l => l.prodId === state.supplyProdId).map(l => l.partKey));
-        }
-      } else if (lockedFocus.type === 'sup') {
-        // Level 3 (供应商): NEVER alter parent Col 1 or Col 2; preserve existing downstream filters if any
-        if (state.supplyProdId) {
-          hideParts = true;
-          keepParts = new Set(supplyIndex.links.filter(l => l.prodId === state.supplyProdId).map(l => l.partKey));
-        }
-        if (state.supplyPartName) {
-          hideSups = true;
-          keepSups = new Set(supplyIndex.links.filter(l => l.partKey === state.supplyPartName).map(l => l.supName));
-        } else if (state.supplyProdId) {
-          hideSups = true;
-          keepSups = new Set(supplyIndex.links.filter(l => l.prodId === state.supplyProdId).map(l => l.supName));
-        }
-      }
-    }
-
-    const shouldUpdatePin = !isHovering;
-    const shouldPinAll = shouldUpdatePin && hasLocked;
-    let visProdCount = 0, visPartCount = 0, visSupCount = 0;
-
-    const lockLevel = !lockedFocus ? 0 : (lockedFocus.type === 'prod' ? 1 : (lockedFocus.type === 'part' ? 2 : 3));
-
-    stage.querySelectorAll('[data-sp-prod]').forEach(el => {
-      const id = el.getAttribute('data-sp-prod');
-      const hidden = hideProds && keepProds && !keepProds.has(id);
-      el.style.display = hidden ? 'none' : '';
-      if (!hidden) visProdCount++;
-      const linked = linkedProds.has(id);
-      el.classList.toggle('active', state.supplyProdId === id);
-      el.classList.toggle('is-linked', isExplicit && linked);
-      el.classList.toggle('is-dimmed', isExplicit && !linked);
-      // Never reorder/pin Col 1 when selecting a child level (2 or 3)
-      if (shouldUpdatePin && lockLevel <= 1) el.classList.toggle('is-pinned', false);
-    });
-    stage.querySelectorAll('[data-sp-part]').forEach(el => {
-      const id = el.getAttribute('data-sp-part');
-      const hidden = hideParts && keepParts && !keepParts.has(id);
-      el.style.display = hidden ? 'none' : '';
-      if (!hidden) visPartCount++;
-      const linked = linkedParts.has(id);
-      el.classList.toggle('active', state.supplyPartName === id);
-      el.classList.toggle('is-linked', isExplicit && linked);
-      el.classList.toggle('is-dimmed', isExplicit && !linked);
-      if (shouldUpdatePin && lockLevel <= 1) el.classList.toggle('is-pinned', shouldPinAll && linked);
-    });
-    stage.querySelectorAll('[data-sp-sup]').forEach(el => {
-      const id = el.getAttribute('data-sp-sup');
-      const hidden = hideSups && keepSups && !keepSups.has(id);
-      el.style.display = hidden ? 'none' : '';
-      if (!hidden) visSupCount++;
-      const linked = linkedSups.has(id);
-      el.classList.toggle('active', state.supplySupName === id);
-      el.classList.toggle('is-linked', isExplicit && linked);
-      el.classList.toggle('is-dimmed', isExplicit && !linked);
-      if (shouldUpdatePin && lockLevel <= 2) el.classList.toggle('is-pinned', shouldPinAll && linked);
-    });
-
-    const c1 = document.getElementById('col1-count');
-    const c2 = document.getElementById('col2-count');
-    const c3 = document.getElementById('col3-count');
-    if (c1) c1.textContent = visProdCount;
-    if (c2) c2.textContent = visPartCount;
-    if (c3) c3.textContent = visSupCount;
-
-    // Only scroll downstream columns to top on explicit click lock (never disturb parent columns)
-    if (opts.resetScroll === true && shouldPinAll) {
-      const col2 = document.getElementById('col-parts');
-      const col3 = document.getElementById('col-suppliers');
-      if (lockLevel === 1) {
-        if (col2) col2.scrollTop = 0;
-        if (col3) col3.scrollTop = 0;
-      } else if (lockLevel === 2) {
-        if (col3) col3.scrollTop = 0;
-      }
-    }
-
-    // Update bottom Liquid Glass Inspector
-    const insp = document.getElementById('supply-inspector');
-    if (insp) {
-      if (focus.type === 'prod') {
-        const p = supplyIndex.prodsById.get(focus.id);
-        if (p) {
-          insp.innerHTML = `
-            <div>
-              <div style="font-size:14.5px;font-weight:700">${p.name} <span class="badge blue" style="margin-left:6px">${p.revBadge || ''}</span></div>
-              <div style="font-size:12.5px;color:var(--ink-2);margin-top:4px">实时关联 ${linkedParts.size} 项核心零件 · ${linkedSups.size} 家全球供应商 · ${p.hub || ''}</div>
-            </div>
-            <button type="button" class="pill-btn active" data-jump-prod="${p.id}">查看 2D 拆解画框 →</button>
-          `;
-        }
-      } else if (focus.type === 'part') {
-        const pt = supplyIndex.partsByKey.get(focus.id);
-        if (pt) {
-          insp.innerHTML = `
-            <div>
-              <div style="font-size:14.5px;font-weight:700">${pt.part.name} <span class="badge amber" style="margin-left:6px">${pt.part.bomShare || ''}</span></div>
-              <div style="font-size:12.5px;color:var(--ink-2);margin-top:4px">所属产品：${pt.prodName} · 关联 ${linkedSups.size} 家核心供应商 · ${pt.part.summary || ''}</div>
-            </div>
-            <button type="button" class="pill-btn active" data-jump-prod="${pt.prodId}">定位到产品拆解 →</button>
-          `;
-        }
-      } else if (focus.type === 'sup') {
-        const s = supplyIndex.supsByName.get(focus.id);
-        if (s) {
-          insp.innerHTML = `
-            <div>
-              <div style="font-size:14.5px;font-weight:700">${s.name} <span class="badge blue" style="margin-left:6px">${s.ticker || '未上市'} · ${s.region || ''}</span></div>
-              <div style="font-size:12.5px;color:var(--ink-2);margin-top:4px">跨 ${linkedProds.size} 条业务线供货 · 覆盖 ${linkedParts.size} 项关键组件 · ${s.moat || ''}</div>
-            </div>
-          `;
-        }
-      }
-    }
-
-    drawSupplyWires();
-    requestAnimationFrame(drawSupplyWires);
-  }
-
-  function drawSupplyWires() {
-    const stage = document.getElementById('supply-stage');
-    const svg = document.getElementById('supply-wires-svg');
-    if (!stage || !svg) return;
-
-    if (window.innerWidth <= 1024) { svg.innerHTML = ''; return; }
-    const stageRect = stage.getBoundingClientRect();
-    if (!stageRect.width || !stageRect.height) return;
-
-    const col1Rect = document.getElementById('col-products').getBoundingClientRect();
-    const col2Rect = document.getElementById('col-parts').getBoundingClientRect();
-    const col3Rect = document.getElementById('col-suppliers').getBoundingClientRect();
-
-    const posMap = (sel, attr, colRect) => {
-      const m = new Map();
-      stage.querySelectorAll(sel).forEach(el => {
-        if (el.style.display === 'none') return;
-        const r = el.getBoundingClientRect();
-        if (r.bottom < colRect.top + 4 || r.top > colRect.bottom - 4) return;
-        const cy = Math.max(colRect.top + 8, Math.min(colRect.bottom - 8, r.top + r.height / 2)) - stageRect.top;
-        m.set(el.getAttribute(attr), {
-          left: r.left - stageRect.left,
-          right: r.right - stageRect.left,
-          cy
+      (p.parts || []).forEach(pt => {
+        (pt.suppliers || []).forEach(s => {
+          if (!supCrossMap.has(s.name)) supCrossMap.set(s.name, []);
+          const arr = supCrossMap.get(s.name);
+          if (!arr.some(x => x.id === p.id)) {
+            arr.push({ id: p.id, short: p.shortName || p.name.split(' ')[0] });
+          }
         });
       });
-      return m;
+    });
+
+    // 1. Render Top Full-Bleed Business Product Rail
+    const navGlyph = '<svg class="kpi-nav-glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 11.2L20.5 3.5 12.8 21l-1.9-7.9L3 11.2z"/></svg>';
+    const extractHeroMetric = (p) => {
+      const srcTxt = p.revBadge || '';
+      const m = srcTxt.match(/(\$[0-9,.]+[BMK]?|[0-9,.]+\s*亿|[0-9]+\+?\s*家)/i);
+      return m ? m[0] : (srcTxt.split('·')[0].trim() || 'Core');
+    };
+    const prodRail = document.getElementById('sup-prod-rail');
+    if (prodRail) {
+      prodRail.innerHTML = prods.map(p => {
+        const heroNum = extractHeroMetric(p);
+        const statusLine = p.revGrowth || (p.revBadge && p.revBadge.includes('·') ? p.revBadge.split('·').slice(1).join('·').trim() : (p.edition || '核心业务线'));
+        const subLine = p.bomEst || p.tagline || '';
+        return `
+          <button type="button" class="glass-card is-clickable prod-card ${state.supplyProdId === p.id ? 'is-active' : ''}" data-sp-prod="${p.id}" style="--prod-accent:${p.accent || 'var(--accent)'}">
+            <div class="prod-logo-stage">
+              <div class="prod-logo-wrap" aria-hidden="true">${p.svgIcon || ''}</div>
+              <span class="prod-stage-arrow" aria-hidden="true">${navGlyph}</span>
+            </div>
+            <div class="prod-body">
+              <div class="prod-title">${state.lang === 'en' ? (p.enName || p.name) : p.name}</div>
+              <div class="prod-hero-num">${heroNum}</div>
+            </div>
+            <div class="prod-foot">
+              <div class="prod-foot-status">${statusLine}</div>
+              <div class="prod-foot-sub">${subLine}</div>
+            </div>
+          </button>`;
+      }).join('');
+    }
+
+    // Filter helper for a supplier
+    const matchSup = (s, pt) => {
+      const regOk = reg === 'all' || (s.region && s.region.includes(reg));
+      if (!regOk) return false;
+      if (!q) return true;
+      const hay = `${s.name} ${s.ticker || ''} ${s.region || ''} ${s.moat || ''} ${s.desc || ''} ${pt.name} ${pt.en || ''}`.toLowerCase();
+      return hay.includes(q);
     };
 
-    const p1 = posMap('[data-sp-prod]', 'data-sp-prod', col1Rect);
-    const p2 = posMap('[data-sp-part]', 'data-sp-part', col2Rect);
-    const p3 = posMap('[data-sp-sup]', 'data-sp-sup', col3Rect);
-
-    const isExplicit = lastSupplyIsExplicit;
-    const activeLinks = lastSupplyActiveLinks;
-    const drawn12 = new Set();
-    const drawn23 = new Set();
-    const paths = [];
-    const strokeBlue = isExplicit ? '#0071E3' : 'rgba(0, 113, 227, 0.35)';
-    const strokeViolet = isExplicit ? '#7C3AED' : 'rgba(124, 58, 237, 0.32)';
-    const sw = isExplicit ? 2.1 : 1.3;
-    const cls = isExplicit ? 'supply-wire is-active' : 'supply-wire';
-
-    activeLinks.forEach(l => {
-      const k12 = l.prodId + '|' + l.partKey;
-      if (!drawn12.has(k12)) {
-        drawn12.add(k12);
-        const a = p1.get(l.prodId), b = p2.get(l.partKey);
-        if (a && b) {
-          const dx = (b.left - a.right) * 0.52;
-          paths.push(`<path class="${cls}" d="M${a.right.toFixed(1)},${a.cy.toFixed(1)} C${(a.right + dx).toFixed(1)},${a.cy.toFixed(1)} ${(b.left - dx).toFixed(1)},${b.cy.toFixed(1)} ${b.left.toFixed(1)},${b.cy.toFixed(1)}" stroke="${strokeBlue}" stroke-width="${sw}" opacity="${isExplicit ? 0.85 : 0.45}"/>`);
-        }
-      }
-      const k23 = l.partKey + '|' + l.supName;
-      if (!drawn23.has(k23)) {
-        drawn23.add(k23);
-        const a = p2.get(l.partKey), b = p3.get(l.supName);
-        if (a && b) {
-          const dx = (b.left - a.right) * 0.52;
-          paths.push(`<path class="${cls}" d="M${a.right.toFixed(1)},${a.cy.toFixed(1)} C${(a.right + dx).toFixed(1)},${a.cy.toFixed(1)} ${(b.left - dx).toFixed(1)},${b.cy.toFixed(1)} ${b.left.toFixed(1)},${b.cy.toFixed(1)}" stroke="${strokeViolet}" stroke-width="${sw}" opacity="${isExplicit ? 0.85 : 0.40}"/>`);
-        }
-      }
+    // 2. Render Proportional BOM Treemap for activeProd
+    const parts = activeProd.parts || [];
+    const partNodes = parts.map((pt, idx) => {
+      const matchedSups = (pt.suppliers || []).filter(s => matchSup(s, pt));
+      const bomStr = String(pt.bom || '');
+      const pctM = bomStr.match(/~?[0-9]+(?:\.[0-9]+)?%/);
+      const pctLabel = pctM ? pctM[0] : `${(pt.suppliers || []).length} 家`;
+      return {
+        idx,
+        pt,
+        key: `${activeProd.id}::${pt.name}`,
+        weight: parseBomWeight(pt),
+        pctLabel,
+        matchedCount: matchedSups.length,
+        totalCount: (pt.suppliers || []).length,
+        matchedSups
+      };
     });
 
-    svg.innerHTML = paths.join('');
+    if (state.supplyPartName && !partNodes.some(n => n.key === state.supplyPartName)) {
+      state.supplyPartName = null;
+    }
+
+    const tmHeading = document.getElementById('sup-tm-heading');
+    if (tmHeading) tmHeading.textContent = `${activeProd.name} · 核心零件 BOM 占比热力图`;
+    const tmKicker = document.getElementById('sup-tm-kicker');
+    if (tmKicker) tmKicker.textContent = `CHAPTER 01 · BOM COST TREEMAP · ${parts.length} COMPONENTS`;
+    const tmBadge = document.getElementById('sup-tm-badge');
+    const clearPartBtn = document.getElementById('sup-clear-part');
+    const activeNode = partNodes.find(n => n.key === state.supplyPartName) || null;
+    if (tmBadge) {
+      tmBadge.textContent = activeNode
+        ? `已锁定：${activeNode.pt.name} (${activeNode.pctLabel})`
+        : (activeProd.bomEst || `${parts.length} 项核心组件 · 点击块筛选`);
+    }
+    if (clearPartBtn) {
+      clearPartBtn.style.display = activeNode ? 'inline-flex' : 'none';
+    }
+
+    const rects = layoutSquarifiedTreemap(partNodes, 0, 0, 100, 100);
+    const tmHost = document.getElementById('sup-treemap');
+    if (tmHost) {
+      tmHost.innerHTML = rects.map((r, i) => {
+        const color = TREEMAP_PALETTE[i % TREEMAP_PALETTE.length];
+        const isAct = state.supplyPartName === r.key;
+        const isDim = (Boolean(q) || reg !== 'all') && r.matchedCount === 0;
+        const isHeroMob = i === 0;
+        return `
+          <button type="button" class="bom-tile ${isAct ? 'is-active' : ''} ${isDim ? 'is-dim' : ''} ${isHeroMob ? 'is-hero-mob' : ''}" data-sp-part="${r.key}" style="left:${r.x.toFixed(3)}%;top:${r.y.toFixed(3)}%;width:${r.w.toFixed(3)}%;height:${r.h.toFixed(3)}%;--tm-color:${color}">
+            <div class="bom-tile-inner">
+              <div class="bom-tile-name">${r.pt.name}</div>
+              <div class="bom-tile-meta">
+                <span class="bom-tile-pct">${r.pctLabel}</span>
+                <span class="bom-tile-sub">${r.matchedCount} 家核心厂商</span>
+              </div>
+            </div>
+          </button>`;
+      }).join('');
+    }
+
+    // 3. Render Bottom Full-Bleed Supplier Card Flow
+    const cardsList = [];
+    const seenSup = new Set();
+    const targetNodes = activeNode ? [activeNode] : partNodes;
+    targetNodes.forEach(node => {
+      node.matchedSups.forEach(s => {
+        const dedupKey = `${s.name}::${node.pt.name}`;
+        if (seenSup.has(dedupKey)) return;
+        seenSup.add(dedupKey);
+        cardsList.push({ s, pt: node.pt });
+      });
+    });
+
+    const cardsHeading = document.getElementById('sup-cards-heading');
+    if (cardsHeading) {
+      cardsHeading.textContent = activeNode
+        ? `${activeNode.pt.name} · 全球核心供应商档案`
+        : `${activeProd.name} 全部核心零件 · 全球供应商档案`;
+    }
+    const cardsCount = document.getElementById('sup-cards-count');
+    if (cardsCount) cardsCount.textContent = `${cardsList.length} 家供应商`;
+
+    const cardsRail = document.getElementById('sup-cards-rail');
+    if (cardsRail) {
+      if (!cardsList.length) {
+        cardsRail.innerHTML = '<div class="glass-card sup-flow-card" style="justify-content:center;align-items:center;text-align:center;min-height:170px"><p class="sup-flow-desc">当前地区或搜索条件下暂无匹配供应商，请点击「重置」查看全部。</p></div>';
+      } else {
+        cardsRail.innerHTML = cardsList.map(({ s, pt }) => {
+          const crossProds = supCrossMap.get(s.name) || [];
+          return `
+            <div class="glass-card sup-flow-card">
+              <div class="sup-flow-head">
+                <div>
+                  <h3 class="sup-flow-name">${s.name}</h3>
+                  <div class="sup-flow-ticker">${s.ticker || '未上市 / 核心私企'}</div>
+                </div>
+                <span class="badge blue">${s.region || '全球'}</span>
+              </div>
+              <div class="tag-row" style="margin:0">
+                ${s.moat ? `<span class="badge pos">${s.moat}</span>` : ''}
+                <span class="sup-flow-part">${pt.name}</span>
+              </div>
+              <p class="sup-flow-desc">${s.desc || ''}</p>
+              <div class="sup-flow-cross">
+                <span class="sup-flow-cross-lbl">覆盖苹果线 (${crossProds.length})</span>
+                ${crossProds.map(cp => `<button type="button" class="sup-cross-chip ${cp.id === activeProd.id ? 'is-current' : ''}" data-sp-prod="${cp.id}">${cp.short}</button>`).join('')}
+              </div>
+            </div>`;
+        }).join('');
+      }
+    }
+
+    requestAnimationFrame(updateSupplyRailArrows);
   }
+
+  ['sup-prod-rail', 'sup-cards-rail'].forEach(gid => {
+    const el = document.getElementById(gid);
+    if (el) el.addEventListener('scroll', updateSupplyRailArrows, { passive: true });
+  });
 
   // =========================================================================
   // VIEW 3: EXECUTIVES & BOARD
@@ -7790,7 +8027,33 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
     const partBtn = t.closest('[data-part-idx]');
     if (partBtn) {
       state.activePartIdx = parseInt(partBtn.getAttribute('data-part-idx'), 10) || 0;
+      state.supMode = 'part';
       renderTeardownDetail();
+      return;
+    }
+    if (t.closest('#biz-sup-cards-prev') || t.closest('#biz-sup-cards-next')) {
+      const rail = document.getElementById('biz-sup-cards-rail');
+      if (rail) {
+        const dir = t.closest('#biz-sup-cards-prev') ? -1 : 1;
+        rail.scrollBy({ left: dir * Math.max(280, Math.round(rail.clientWidth * 0.72)), behavior: 'smooth' });
+      }
+      return;
+    }
+    const bizCrossProd = t.closest('[data-biz-cross-prod]');
+    if (bizCrossProd) {
+      const pid = bizCrossProd.getAttribute('data-biz-cross-prod');
+      if (pid) {
+        state.activeProdId = pid;
+        state.activePartIdx = 0;
+        state.supMode = 'part';
+        if (state.bizFilter !== 'all') {
+          state.bizFilter = 'all';
+          document.querySelectorAll('#biz-filter-seg button').forEach(b => b.classList.toggle('active', b.getAttribute('data-bf') === 'all'));
+        }
+        renderBusinessView();
+        const activeCard = document.querySelector(`#prod-grid [data-prod-id="${pid}"]`);
+        if (activeCard) activeCard.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
       return;
     }
 
@@ -7804,39 +8067,50 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
     }
     if (t.closest('#supply-reset')) {
       state.supplyRegion = 'all'; state.supplyQuery = '';
-      state.supplyProdId = null; state.supplyPartName = null; state.supplySupName = null;
+      state.supplyPartName = null; state.supplySupName = null;
       document.getElementById('supply-search').value = '';
       document.querySelectorAll('#region-chips button').forEach(b => b.classList.toggle('active', b.getAttribute('data-region') === 'all'));
       renderSupplyView();
       return;
     }
+    if (t.closest('#sup-clear-part')) {
+      state.supplyPartName = null;
+      renderSupplyView();
+      return;
+    }
+    if (t.closest('#sup-prod-prev') || t.closest('#sup-prod-next')) {
+      const rail = document.getElementById('sup-prod-rail');
+      if (rail) {
+        const dir = t.closest('#sup-prod-prev') ? -1 : 1;
+        rail.scrollBy({ left: dir * Math.max(260, Math.round(rail.clientWidth * 0.72)), behavior: 'smooth' });
+      }
+      return;
+    }
+    if (t.closest('#sup-cards-prev') || t.closest('#sup-cards-next')) {
+      const rail = document.getElementById('sup-cards-rail');
+      if (rail) {
+        const dir = t.closest('#sup-cards-prev') ? -1 : 1;
+        rail.scrollBy({ left: dir * Math.max(280, Math.round(rail.clientWidth * 0.72)), behavior: 'smooth' });
+      }
+      return;
+    }
     const spProd = t.closest('[data-sp-prod]');
     if (spProd) {
       const id = spProd.getAttribute('data-sp-prod');
-      state.supplyProdId = state.supplyProdId === id ? null : id;
+      state.supplyProdId = id;
       state.supplyPartName = null; state.supplySupName = null;
-      state.supplyHover = null;
-      updateSupplyHighlightAndWires({ pinSourceCol: true, resetScroll: true });
+      renderSupplyView();
+      const cardsRail = document.getElementById('sup-cards-rail');
+      if (cardsRail) cardsRail.scrollTo({ left: 0, behavior: 'smooth' });
       return;
     }
     const spPart = t.closest('[data-sp-part]');
     if (spPart) {
       const nm = spPart.getAttribute('data-sp-part');
-      const pt = supplyIndex.partsByKey.get(nm);
-      const keepProd = (state.supplyProdId && pt && pt.prodId === state.supplyProdId) ? state.supplyProdId : null;
       state.supplyPartName = state.supplyPartName === nm ? null : nm;
-      state.supplyProdId = keepProd;
-      state.supplySupName = null;
-      state.supplyHover = null;
-      updateSupplyHighlightAndWires({ pinSourceCol: true, resetScroll: true });
-      return;
-    }
-    const spSup = t.closest('[data-sp-sup]');
-    if (spSup) {
-      const nm = spSup.getAttribute('data-sp-sup');
-      state.supplySupName = state.supplySupName === nm ? null : nm;
-      state.supplyHover = null;
-      updateSupplyHighlightAndWires({ pinSourceCol: false, resetScroll: false });
+      renderSupplyView();
+      const cardsRail = document.getElementById('sup-cards-rail');
+      if (cardsRail) cardsRail.scrollTo({ left: 0, behavior: 'smooth' });
       return;
     }
     const jumpBtn = t.closest('[data-jump-prod]');
