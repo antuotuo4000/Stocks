@@ -1,0 +1,2314 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-surface="clear">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Uber · Liquid Glass 深度投研图谱</title>
+<style>
+/* ============================================================================
+   APPLE LIQUID GLASS v4.0 DESIGN SYSTEM
+   6-Orb Luminous Ambient Mesh + Clear/Hybrid/Frosted Refractive Glass
+   + Chromatic Fresnel Rim + Horizontal Card Rail + Floating Sliding-Lens TabBar
+   ============================================================================ */
+:root,
+html[data-theme="light"] {
+  --rail-gutter: max(24px, calc((100vw - 1180px) / 2 + 24px));
+  --bg-base: #F5F5F7;
+  --ink: #1D1D1F;
+  --ink-2: #515154;
+  --ink-3: #86868B;
+  --accent: #0071E3;
+  --accent-soft: rgba(0, 113, 227, 0.10);
+  --accent-glow: rgba(0, 113, 227, 0.24);
+  --green: #16A34A;
+  --green-soft: rgba(22, 163, 74, 0.11);
+  --amber: #D97706;
+  --amber-soft: rgba(217, 119, 6, 0.11);
+  --red: #E11D48;
+  --red-soft: rgba(225, 29, 72, 0.11);
+  --purple: #7C3AED;
+  --purple-soft: rgba(124, 58, 237, 0.11);
+  --cyan: #0891B2;
+  --cyan-soft: rgba(8, 145, 178, 0.11);
+  --sep: rgba(15, 23, 42, 0.10);
+  --row-sep: rgba(15, 23, 42, 0.06);
+
+  /* GlassCard v4.0 (Frosted Base) */
+  --card-bg: rgba(255, 255, 255, 0.46);
+  --card-bg-active: rgba(240, 247, 255, 0.72);
+  --card-blur: 26px;
+  --card-sat: 235%;
+  --card-shadow:
+    0 12px 34px -10px rgba(15, 23, 42, 0.10),
+    0 2px 8px -2px rgba(15, 23, 42, 0.04),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.68);
+  --card-shadow-hover:
+    0 20px 46px -12px rgba(15, 35, 75, 0.15),
+    0 4px 12px -2px rgba(15, 23, 42, 0.06),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.86);
+
+  --group-bg: rgba(255, 255, 255, 0.56);
+  --group-bg-hover: rgba(255, 255, 255, 0.72);
+  --group-shadow:
+    0 12px 32px -10px rgba(15, 23, 42, 0.14),
+    0 2px 8px -2px rgba(15, 23, 42, 0.06),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.78);
+
+  --sheen: rgba(255, 255, 255, 0.52);
+  --sub-bg: rgba(255, 255, 255, 0.34);
+  --sub-border: rgba(255, 255, 255, 0.62);
+}
+
+html[data-theme="dark"] {
+  --bg-base: #000000;
+  --ink: #F5F5F7;
+  --ink-2: #A1A1A6;
+  --ink-3: #86868B;
+  --accent: #2997FF;
+  --accent-soft: rgba(41, 151, 255, 0.16);
+  --accent-glow: rgba(41, 151, 255, 0.34);
+  --green: #34D399;
+  --green-soft: rgba(52, 211, 153, 0.15);
+  --amber: #FBBF24;
+  --amber-soft: rgba(251, 191, 36, 0.15);
+  --red: #FB7185;
+  --red-soft: rgba(251, 113, 133, 0.16);
+  --purple: #C084FC;
+  --purple-soft: rgba(192, 132, 252, 0.16);
+  --cyan: #22D3EE;
+  --cyan-soft: rgba(34, 211, 238, 0.16);
+  --sep: rgba(255, 255, 255, 0.16);
+  --row-sep: rgba(255, 255, 255, 0.08);
+
+  --card-bg: rgba(20, 22, 30, 0.38);
+  --card-bg-active: rgba(41, 151, 255, 0.20);
+  --card-blur: 26px;
+  --card-sat: 245%;
+  --card-shadow:
+    0 18px 44px -12px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(0, 0, 0, 0.52),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.34),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.44);
+  --card-shadow-hover:
+    0 24px 54px -12px rgba(0, 0, 0, 0.82),
+    0 0 0 1px rgba(0, 0, 0, 0.58),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.46),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.56);
+
+  --group-bg: rgba(34, 36, 44, 0.58);
+  --group-bg-hover: rgba(46, 48, 58, 0.68);
+  --group-shadow:
+    0 16px 40px -10px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(0, 0, 0, 0.50),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.30),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+
+  --sheen: rgba(255, 255, 255, 0.16);
+  --sub-bg: rgba(255, 255, 255, 0.06);
+  --sub-border: rgba(255, 255, 255, 0.14);
+}
+
+/* Clear (Ultra-Refractive) & Hybrid Surface Overrides */
+html[data-surface="clear"][data-theme="light"] {
+  --card-bg: rgba(255, 255, 255, 0.14);
+  --card-blur: 5px;
+  --card-sat: 205%;
+  --group-bg: rgba(255, 255, 255, 0.14);
+  --group-bg-hover: rgba(255, 255, 255, 0.24);
+}
+html[data-surface="clear"][data-theme="dark"] {
+  --card-bg: rgba(16, 20, 30, 0.16);
+  --card-blur: 5px;
+  --card-sat: 215%;
+  --group-bg: rgba(18, 22, 34, 0.18);
+  --group-bg-hover: rgba(30, 36, 50, 0.28);
+}
+html[data-surface="hybrid"][data-theme="light"] {
+  --card-bg: rgba(255, 255, 255, 0.66);
+  --card-blur: 32px;
+  --card-sat: 210%;
+}
+html[data-surface="hybrid"][data-theme="dark"] {
+  --card-bg: rgba(28, 30, 38, 0.56);
+  --card-blur: 32px;
+  --card-sat: 215%;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg-base);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.011em;
+  overflow-x: hidden;
+}
+button, input { font-family: inherit; color: inherit; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* ============================================================================
+   6-ORB LUMINOUS APPLE AMBIENT MESH BACKDROP
+   ============================================================================ */
+@keyframes orbDriftA {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(4%, 3%, 0) scale(1.06); }
+}
+@keyframes orbDriftB {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-4%, -3%, 0) scale(1.07); }
+}
+
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: linear-gradient(155deg, #EAEFF8 0%, #F4F6FB 45%, #EEF4F8 100%);
+}
+html[data-theme="dark"] .ambient-bg {
+  background: radial-gradient(circle at 50% 0%, #11131C 0%, #07080D 58%, #040508 100%);
+}
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(56px);
+  opacity: 0.44;
+  will-change: transform;
+}
+html[data-theme="dark"] .orb {
+  filter: blur(50px);
+  opacity: 0.62;
+}
+.orb-1 {
+  width: 42vw; height: 26vw; max-width: 540px; max-height: 320px; min-width: 220px; min-height: 150px;
+  top: 4%; left: -6%;
+  background: linear-gradient(135deg, #22C55E 0%, #10B981 65%, #34D399 100%);
+  animation: orbDriftA 18s ease-in-out infinite;
+}
+.orb-2 {
+  width: 38vw; height: 24vw; max-width: 500px; max-height: 300px; min-width: 200px; min-height: 140px;
+  top: 6%; right: -4%;
+  background: linear-gradient(135deg, #FACC15 0%, #F59E0B 70%, #FB923C 100%);
+  animation: orbDriftB 21s ease-in-out infinite;
+}
+.orb-3 {
+  width: 34vw; height: 24vw; max-width: 460px; max-height: 300px; min-width: 190px; min-height: 140px;
+  top: 38%; left: 12%;
+  background: linear-gradient(135deg, #FF3B6B 0%, #F43F5E 65%, #FB7185 100%);
+  animation: orbDriftB 24s ease-in-out infinite reverse;
+}
+.orb-4 {
+  width: 38vw; height: 25vw; max-width: 500px; max-height: 310px; min-width: 210px; min-height: 145px;
+  top: 42%; right: -6%;
+  background: linear-gradient(135deg, #A855F7 0%, #8B5CF6 65%, #C084FC 100%);
+  animation: orbDriftA 22s ease-in-out infinite reverse;
+}
+.orb-5 {
+  width: 36vw; height: 24vw; max-width: 480px; max-height: 300px; min-width: 200px; min-height: 140px;
+  bottom: 4%; left: -4%;
+  background: linear-gradient(135deg, #FB923C 0%, #F97316 65%, #FBBF24 100%);
+  animation: orbDriftA 26s ease-in-out infinite;
+}
+.orb-6 {
+  width: 40vw; height: 26vw; max-width: 520px; max-height: 320px; min-width: 210px; min-height: 150px;
+  bottom: 2%; right: 8%;
+  background: linear-gradient(135deg, #0A84FF 0%, #38BDF8 65%, #2DD4BF 100%);
+  animation: orbDriftB 25s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb { animation: none !important; }
+}
+
+/* ============================================================================
+   MINIMALIST FLOATING TOPBAR
+   ============================================================================ */
+.topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 120;
+  padding: 14px 22px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.glass-group {
+  pointer-events: auto;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  border: none;
+  background: var(--group-bg);
+  backdrop-filter: blur(22px) saturate(210%);
+  -webkit-backdrop-filter: blur(22px) saturate(210%);
+  box-shadow: var(--group-shadow);
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.24s ease;
+}
+.glass-group:hover {
+  transform: scale(1.028);
+  background: var(--group-bg-hover);
+}
+.brand-pill {
+  padding: 0 16px 0 14px;
+  gap: 8px;
+  cursor: pointer;
+}
+.brand-name { font-size: 14px; font-weight: 700; letter-spacing: -0.02em; }
+.brand-sep { width: 1px; height: 15px; background: var(--sep); }
+.brand-ticker { font-size: 12px; font-weight: 600; color: var(--ink-3); letter-spacing: 0.04em; }
+
+.util-menu-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  pointer-events: auto;
+  z-index: 160;
+}
+.util-menu-trigger {
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  border: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--ink);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.07) 55%, rgba(255, 255, 255, 0.17) 100%);
+  -webkit-backdrop-filter: blur(4px) saturate(205%) brightness(1.04);
+  backdrop-filter: blur(4px) saturate(205%) brightness(1.04);
+  box-shadow:
+    0 10px 24px -10px rgba(15, 23, 42, 0.18),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.94),
+    inset 0 -1.5px 1.5px rgba(255, 255, 255, 0.52),
+    0 0 0 0.75px rgba(255, 255, 255, 0.64);
+  transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.24s ease;
+}
+html[data-theme="dark"] .util-menu-trigger {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(16, 20, 30, 0.24) 100%);
+  box-shadow:
+    0 12px 28px -10px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    0 0 0 0.75px rgba(255, 255, 255, 0.18);
+}
+.util-menu-trigger:hover { transform: scale(1.05); }
+.util-menu-trigger:active { transform: scale(0.95); }
+.util-menu-wrap.is-open .util-menu-trigger { color: var(--accent); }
+.util-menu-trigger svg {
+  width: 19px; height: 19px;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.util-menu-wrap.is-open .util-menu-trigger svg { transform: rotate(90deg); }
+
+.util-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 242px;
+  padding: 8px;
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: rgba(255, 255, 255, 0.80);
+  -webkit-backdrop-filter: blur(42px) saturate(220%);
+  backdrop-filter: blur(42px) saturate(220%);
+  box-shadow:
+    0 24px 52px -16px rgba(15, 23, 42, 0.28),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.94),
+    0 0 0 1px rgba(255, 255, 255, 0.58);
+  transform-origin: top right;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-10px) scale(0.92);
+  transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.30s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.22s ease;
+}
+html[data-theme="dark"] .util-dropdown-menu {
+  background: rgba(20, 20, 24, 0.86);
+  box-shadow:
+    0 26px 56px -14px rgba(0, 0, 0, 0.78),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.22),
+    0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+.util-menu-wrap.is-open .util-dropdown-menu {
+  opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0) scale(1);
+}
+.util-menu-item {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  padding: 10px 12px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.18s ease;
+}
+.util-menu-item:hover { background: rgba(15, 23, 42, 0.065); }
+html[data-theme="dark"] .util-menu-item:hover { background: rgba(255, 255, 255, 0.10); }
+.util-menu-item-left { display: inline-flex; align-items: center; gap: 10px; pointer-events: none; }
+.util-menu-item svg { width: 17px; height: 17px; opacity: 0.85; flex-shrink: 0; }
+.util-menu-badge {
+  font-size: 11.5px; font-weight: 600; color: var(--ink-2);
+  padding: 2px 8px; border-radius: 999px;
+  background: rgba(15, 23, 42, 0.06);
+  pointer-events: none;
+}
+html[data-theme="dark"] .util-menu-badge { background: rgba(255, 255, 255, 0.11); }
+.util-menu-sep { height: 1px; margin: 5px 10px; background: rgba(15, 23, 42, 0.09); }
+html[data-theme="dark"] .util-menu-sep { background: rgba(255, 255, 255, 0.12); }
+
+/* ============================================================================
+   CORE GLASSCARD v4.0 WITH CHROMATIC FRESNEL RIM
+   ============================================================================ */
+.glass-card {
+  position: relative;
+  border-radius: 26px;
+  border: none;
+  background: var(--card-bg);
+  background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.02) 52%, rgba(255, 255, 255, 0.12) 100%);
+  backdrop-filter: blur(var(--card-blur)) saturate(var(--card-sat)) brightness(1.04);
+  -webkit-backdrop-filter: blur(var(--card-blur)) saturate(var(--card-sat)) brightness(1.04);
+  box-shadow: var(--card-shadow);
+  padding: 22px 24px;
+  isolation: isolate;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease, background 0.25s ease;
+  --mx: 50%; --my: 50%;
+}
+html[data-theme="dark"] .glass-card {
+  background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.02) 48%, rgba(255, 255, 255, 0.06) 100%);
+  backdrop-filter: blur(var(--card-blur)) saturate(var(--card-sat)) brightness(1.08);
+  -webkit-backdrop-filter: blur(var(--card-blur)) saturate(var(--card-sat)) brightness(1.08);
+}
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(340px circle at var(--mx) var(--my), var(--sheen) 0%, transparent 68%);
+  transition: opacity 0.28s ease;
+  z-index: 0;
+}
+.glass-card:hover::before { opacity: 1; }
+/* Chromatic Fresnel optical dispersion rim */
+.glass-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  z-index: 2;
+  background: conic-gradient(
+    from 210deg at 50% 50%,
+    rgba(255, 255, 255, 0.92) 0deg,
+    rgba(250, 204, 21, 0.44) 55deg,
+    rgba(255, 59, 107, 0.42) 125deg,
+    rgba(168, 85, 247, 0.38) 195deg,
+    rgba(34, 197, 94, 0.42) 265deg,
+    rgba(56, 189, 248, 0.48) 315deg,
+    rgba(255, 255, 255, 0.92) 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0.72;
+  transition: opacity 0.25s ease;
+}
+html[data-theme="dark"] .glass-card::after { opacity: 0.88; }
+.glass-card:hover::after { opacity: 1; }
+.glass-card > * { position: relative; z-index: 1; }
+
+/* Clear Surface unified low-blur refraction */
+html[data-surface="clear"] .glass-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 55%, rgba(255, 255, 255, 0.16) 100%) !important;
+  backdrop-filter: blur(var(--card-blur)) saturate(var(--card-sat)) brightness(1.03) !important;
+  -webkit-backdrop-filter: blur(var(--card-blur)) saturate(var(--card-sat)) brightness(1.03) !important;
+  box-shadow:
+    0 18px 42px -18px rgba(15, 23, 42, 0.14),
+    0 2px 10px -2px rgba(15, 23, 42, 0.05),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.94),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.52),
+    inset 1px 0 1.5px rgba(255, 255, 255, 0.50),
+    inset -1px 0 1.5px rgba(255, 255, 255, 0.44),
+    0 0 0 0.75px rgba(255, 255, 255, 0.62) !important;
+}
+html[data-surface="clear"][data-theme="dark"] .glass-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(16, 20, 30, 0.14) 55%, rgba(255, 255, 255, 0.06) 100%) !important;
+  box-shadow:
+    0 20px 46px -14px rgba(0, 0, 0, 0.62),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.36),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.14),
+    inset 1px 0 1px rgba(255, 255, 255, 0.18),
+    inset -1px 0 1px rgba(255, 255, 255, 0.14),
+    0 0 0 0.75px rgba(255, 255, 255, 0.18) !important;
+}
+
+.glass-card.is-clickable { cursor: pointer; text-align: left; }
+.glass-card.is-clickable:hover {
+  transform: translateY(-2.5px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+/* ============================================================================
+   MAIN WORKSPACE & HERO
+   ============================================================================ */
+.app-main {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 84px 24px 124px;
+}
+
+.hero-header {
+  padding: 6px 4px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.kicker {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.hero-title {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.16;
+}
+.hero-sub {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  max-width: 820px;
+}
+.hero-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* Segmented Control (.seg) */
+.seg {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  min-height: 36px;
+  padding: 3px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.06) 55%, rgba(255, 255, 255, 0.16) 100%);
+  backdrop-filter: blur(4px) saturate(205%) brightness(1.04);
+  -webkit-backdrop-filter: blur(4px) saturate(205%) brightness(1.04);
+  box-shadow:
+    0 10px 26px -10px rgba(15, 23, 42, 0.16),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+    inset 0 -1.5px 1.5px rgba(255, 255, 255, 0.54),
+    0 0 0 0.75px rgba(255, 255, 255, 0.64);
+  overflow-x: auto;
+  scrollbar-width: none;
+  max-width: 100%;
+}
+.seg::-webkit-scrollbar { display: none; }
+html[data-theme="dark"] .seg {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(16, 20, 30, 0.16) 55%, rgba(255, 255, 255, 0.07) 100%);
+  box-shadow:
+    0 12px 28px -10px rgba(0, 0, 0, 0.62),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.38),
+    0 0 0 0.75px rgba(255, 255, 255, 0.20);
+}
+.seg button {
+  position: relative;
+  z-index: 1;
+  height: 30px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.18s ease, background 0.22s ease;
+}
+.seg button:hover { color: var(--ink); }
+.seg button:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: 0; top: 25%; height: 50%; width: 1px;
+  background: rgba(15, 23, 42, 0.12);
+  pointer-events: none;
+}
+html[data-theme="dark"] .seg button:not(:last-child)::after { background: rgba(255, 255, 255, 0.16); }
+.seg button.active::after,
+.seg button:has(+ button.active)::after { opacity: 0; }
+.seg button.active {
+  color: var(--ink);
+  font-weight: 600;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.28) 100%);
+  box-shadow:
+    0 4px 12px -4px rgba(15, 23, 42, 0.14),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+    0 0 0 0.75px rgba(255, 255, 255, 0.72);
+}
+html[data-theme="dark"] .seg button.active {
+  color: #FFFFFF;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.10) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 0 0 0.75px rgba(255, 255, 255, 0.22);
+}
+
+/* Search Pill */
+.search-pill-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 10px 0 13px;
+  border-radius: 9999px;
+  gap: 7px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.07) 100%);
+  backdrop-filter: blur(4px) saturate(200%);
+  -webkit-backdrop-filter: blur(4px) saturate(200%);
+  box-shadow:
+    0 8px 20px -8px rgba(15, 23, 42, 0.12),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
+    0 0 0 0.75px rgba(255, 255, 255, 0.62);
+}
+html[data-theme="dark"] .search-pill-wrap {
+  background: rgba(20, 24, 34, 0.26);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 0 0 0.75px rgba(255, 255, 255, 0.16);
+}
+.search-pill-wrap:focus-within {
+  box-shadow: 0 0 0 2.5px var(--accent-soft), inset 0 1.5px 1px rgba(255, 255, 255, 0.96);
+}
+.search-pill-input {
+  border: 0; outline: 0; background: transparent;
+  font-size: 12.5px; color: var(--ink);
+  width: 205px;
+}
+.search-pill-input::placeholder { color: var(--ink-3); }
+.kbd-chip {
+  border: 0;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: rgba(15, 23, 42, 0.06);
+  cursor: pointer;
+}
+html[data-theme="dark"] .kbd-chip { background: rgba(255, 255, 255, 0.12); }
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.badge.blue { background: var(--accent-soft); color: var(--accent); }
+.badge.pos { background: var(--green-soft); color: var(--green); }
+.badge.amber { background: var(--amber-soft); color: var(--amber); }
+.badge.neg { background: var(--red-soft); color: var(--red); }
+.badge.purple { background: var(--purple-soft); color: var(--purple); }
+.badge.cyan { background: var(--cyan-soft); color: var(--cyan); }
+
+/* ============================================================================
+   HORIZONTAL DRAGGABLE LIQUID GLASS KPI RAIL
+   ============================================================================ */
+.prod-rail-shell {
+  position: relative;
+  width: 100vw;
+  left: 50%;
+  margin-left: -50vw;
+  margin-bottom: 24px;
+}
+.prod-rail-nav {
+  position: absolute;
+  top: calc(50% - 10px);
+  transform: translateY(-50%);
+  z-index: 12;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--ink);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.10) 100%);
+  -webkit-backdrop-filter: blur(8px) saturate(210%);
+  backdrop-filter: blur(8px) saturate(210%);
+  box-shadow:
+    0 10px 24px -8px rgba(15, 23, 42, 0.20),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+    0 0 0 0.75px rgba(255, 255, 255, 0.66);
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+}
+html[data-theme="dark"] .prod-rail-nav {
+  background: rgba(26, 26, 32, 0.72);
+  box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 0 0 0.75px rgba(255, 255, 255, 0.16);
+}
+.prod-rail-nav.prev { left: 18px; }
+.prod-rail-nav.next { right: 18px; }
+.prod-rail-nav:hover:not(:disabled) { transform: translateY(-50%) scale(1.08); color: var(--accent); }
+.prod-rail-nav:disabled { opacity: 0.22; pointer-events: none; }
+.prod-rail-nav svg { width: 18px; height: 18px; pointer-events: none; }
+
+.prod-rail {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 14px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 20px var(--rail-gutter) 48px;
+  margin: -12px 0 -32px;
+  scroll-padding-left: var(--rail-gutter);
+  cursor: grab;
+}
+.prod-rail.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+.prod-rail::-webkit-scrollbar { display: none; }
+
+.prod-card {
+  position: relative;
+  overflow: hidden;
+  flex: 0 0 236px;
+  width: 236px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 224px;
+  padding: 14px 16px 16px !important;
+  text-align: left;
+  --prod-accent: var(--accent);
+}
+.prod-logo-stage {
+  position: relative;
+  width: 100%;
+  height: 92px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 100%);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.86),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.38),
+    inset 0 0 0 0.75px rgba(255, 255, 255, 0.48);
+}
+html[data-theme="dark"] .prod-logo-stage {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), inset 0 0 0 0.75px rgba(255, 255, 255, 0.14);
+}
+.prod-logo-wrap {
+  width: 68px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--prod-accent);
+  filter: drop-shadow(0 6px 12px color-mix(in srgb, var(--prod-accent) 26%, transparent));
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.prod-card:hover .prod-logo-wrap { transform: translateY(-2px) scale(1.08); }
+.prod-logo-wrap svg { width: 62px; height: 62px; display: block; }
+
+.prod-yoy-pill {
+  position: absolute;
+  top: 9px; right: 10px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--prod-accent);
+  background: color-mix(in srgb, var(--prod-accent) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--prod-accent) 26%, transparent);
+}
+.prod-body { display: flex; flex-direction: column; gap: 3px; padding: 0 2px; }
+.prod-title { font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+.prod-hero-num {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.prod-foot { padding: 0 2px; display: flex; flex-direction: column; gap: 2px; }
+.prod-foot-status { font-size: 12px; font-weight: 600; color: var(--prod-accent); line-height: 1.35; }
+.prod-foot-sub { font-size: 11.5px; color: var(--ink-3); line-height: 1.35; }
+
+/* ============================================================================
+   CONTENT SECTIONS & GRIDS
+   ============================================================================ */
+.sections-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+}
+.research-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.research-section.is-hidden { display: none; }
+.section-heading {
+  margin: 4px 4px 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.section-heading h2 {
+  margin: 6px 0 0;
+  font-size: clamp(20px, 2.2vw, 24px);
+  font-weight: 700;
+  letter-spacing: -0.024em;
+}
+.section-note { font-size: 12.5px; color: var(--ink-3); }
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* Sub-item Pill / Box inside GlassCard */
+.sub-box {
+  padding: 13px 15px;
+  border-radius: 18px;
+  background: var(--sub-bg);
+  border: 1px solid var(--sub-border);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.sub-box:hover { transform: translateY(-1px); }
+
+/* Accordion Cards for Q3 4 Reasons */
+.acc-card { padding: 0 !important; }
+.acc-trigger {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 18px 22px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+.acc-num {
+  width: 30px; height: 30px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.acc-title { font-size: 15.5px; font-weight: 700; color: var(--ink); line-height: 1.35; }
+.acc-sub { font-size: 12.5px; color: var(--ink-3); margin-top: 3px; }
+.acc-chev {
+  width: 18px; height: 18px;
+  color: var(--ink-3);
+  flex-shrink: 0;
+  margin-top: 4px;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.acc-card[data-open="true"] .acc-chev { transform: rotate(180deg); color: var(--accent); }
+.acc-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.acc-card[data-open="true"] .acc-body { grid-template-rows: 1fr; }
+.acc-inner { overflow: hidden; }
+.acc-text {
+  padding: 0 22px 20px;
+  font-size: 13.5px;
+  line-height: 1.68;
+  color: var(--ink-2);
+}
+.acc-text-divider {
+  padding-top: 12px;
+  border-top: 1px solid var(--row-sep);
+}
+.acc-text strong { color: var(--ink); }
+.acc-text ul { margin: 8px 0 6px; padding-left: 18px; }
+.acc-text li { margin-bottom: 4px; }
+
+/* Data Table */
+.table-wrap { overflow-x: auto; margin-top: 12px; }
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+.data-table th {
+  text-align: left;
+  padding: 10px 14px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--sep);
+}
+.data-table td {
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--row-sep);
+  color: var(--ink-2);
+}
+.data-table tr:last-child td { border-bottom: 0; }
+.data-table tr:hover td { background: var(--sub-bg); }
+.data-table .td-strong { font-weight: 700; color: var(--ink); }
+.data-table tr.row-alert td { background: var(--red-soft); }
+
+/* Holder List Row */
+.holder-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--sub-bg);
+  border: 1px solid var(--sub-border);
+}
+.holder-name { font-size: 14px; font-weight: 700; color: var(--ink); }
+.holder-en { font-size: 12px; font-weight: 500; color: var(--ink-3); margin-left: 5px; }
+.holder-desc { font-size: 12.5px; color: var(--ink-2); margin-top: 3px; line-height: 1.5; }
+
+/* Alert Callout */
+.callout {
+  padding: 13px 15px;
+  border-radius: 16px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.callout.amber {
+  background: var(--amber-soft);
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--amber) 28%, transparent);
+}
+.callout.red {
+  background: var(--red-soft);
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--red) 28%, transparent);
+}
+
+/* CEO Avatar & Timeline */
+.ceo-avatar {
+  width: 64px; height: 64px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #0071E3 0%, #6366F1 55%, #10B981 100%);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+  box-shadow: 0 12px 24px -8px rgba(0, 113, 227, 0.45);
+}
+
+/* Search Highlight Empty */
+.empty-state {
+  text-align: center;
+  padding: 36px 20px;
+  display: none;
+}
+.empty-state.show { display: block; }
+
+.pill-btn {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 9999px;
+  border: 0;
+  background: linear-gradient(180deg, rgba(0, 128, 255, 0.86) 0%, rgba(0, 108, 224, 0.92) 100%);
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 10px 24px -8px rgba(0, 113, 227, 0.44);
+}
+
+/* ============================================================================
+   FLOATING BOTTOM LIQUID GLASS v4.0.2 TAB BAR
+   ============================================================================ */
+.lg-tab-bar {
+  --tab-bar-accent: var(--accent);
+  --bar-tx: 0px;
+  --bar-scale: 1;
+  --press-x: 50%;
+  --press-y: 50%;
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 160;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(62px, 86px));
+  align-items: center;
+  height: 64px;
+  padding: 5px;
+  border-radius: 9999px;
+  max-width: calc(100vw - 24px);
+  background: rgba(255, 255, 255, 0.66);
+  -webkit-backdrop-filter: blur(32px) saturate(215%);
+  backdrop-filter: blur(32px) saturate(215%);
+  box-shadow:
+    0 20px 44px -14px rgba(15, 23, 42, 0.24),
+    0 4px 12px -4px rgba(15, 23, 42, 0.10),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.94),
+    0 0 0 1px rgba(255, 255, 255, 0.60);
+  transform: translate3d(calc(-50% + var(--bar-tx)), 0, 0) scale(var(--bar-scale));
+  transition: transform 0.42s cubic-bezier(0.22, 1.25, 0.36, 1), background 0.24s ease;
+  touch-action: none;
+  user-select: none;
+  overflow: hidden;
+}
+html[data-theme="dark"] .lg-tab-bar {
+  background: rgba(24, 24, 30, 0.66);
+  box-shadow: 0 22px 48px -12px rgba(0, 0, 0, 0.78), inset 0 1.5px 0 rgba(255, 255, 255, 0.24), 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+html[data-surface="clear"] .lg-tab-bar {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 52%, rgba(255, 255, 255, 0.16) 100%);
+  -webkit-backdrop-filter: blur(3px) saturate(195%) brightness(1.05);
+  backdrop-filter: url(#lg-pill-refract) blur(2.2px) saturate(195%) brightness(1.05);
+  box-shadow:
+    0 20px 44px -14px rgba(15, 23, 42, 0.22),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.62),
+    0 0 0 0.75px rgba(255, 255, 255, 0.68);
+}
+html[data-theme="dark"][data-surface="clear"] .lg-tab-bar {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(16, 20, 30, 0.14) 52%, rgba(255, 255, 255, 0.08) 100%);
+  -webkit-backdrop-filter: blur(3px) saturate(210%) brightness(1.08);
+  backdrop-filter: url(#lg-pill-refract) blur(2.2px) saturate(210%) brightness(1.08);
+  box-shadow: 0 22px 48px -12px rgba(0, 0, 0, 0.72), inset 0 1.5px 1px rgba(255, 255, 255, 0.44), 0 0 0 0.75px rgba(255, 255, 255, 0.22);
+}
+.lg-tab-bar.is-pressed { --bar-scale: 1.018; }
+.lg-tab-bar.is-dragging { transition: background 0.24s ease; }
+
+.lg-tab-glow {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0; opacity: 0;
+  background: radial-gradient(140px circle at var(--press-x) var(--press-y), rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.14) 48%, transparent 76%);
+  transition: opacity 0.28s ease;
+}
+.lg-tab-bar.is-pressed .lg-tab-glow { opacity: 1; }
+
+.lg-tab-lens {
+  position: absolute; top: 5px; left: 0; height: 54px; border-radius: 9999px;
+  pointer-events: none; z-index: 1;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(245, 248, 255, 0.72) 100%);
+  box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.18), inset 0 1.5px 0 rgba(255, 255, 255, 0.98), 0 0 0 1px rgba(255, 255, 255, 0.80);
+  transition: transform 0.42s cubic-bezier(0.22, 1.18, 0.36, 1), width 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-theme="dark"] .lg-tab-lens {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.09) 100%);
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.62), inset 0 1.5px 0 rgba(255, 255, 255, 0.30);
+}
+html[data-surface="clear"] .lg-tab-lens {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.08) 52%, rgba(255, 255, 255, 0.24) 100%);
+  -webkit-backdrop-filter: blur(2px) saturate(210%) brightness(1.06);
+  backdrop-filter: blur(2px) saturate(210%) brightness(1.06);
+  box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.14), inset 0 1.5px 1px rgba(255, 255, 255, 0.98), 0 0 0 0.75px rgba(255, 255, 255, 0.72);
+}
+.lg-tab-bar.is-dragging .lg-tab-lens { transition: none; }
+
+.lg-tab-item {
+  position: relative; z-index: 2; height: 54px; border: 0; border-radius: 9999px;
+  background: transparent; color: var(--ink-2);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 3px; padding: 0 6px; cursor: pointer;
+  transition: color 0.22s ease;
+}
+.lg-tab-item svg { width: 21px; height: 21px; stroke-width: 1.9; pointer-events: none; transition: transform 0.24s ease; }
+.lg-tab-item span { font-size: 11px; font-weight: 600; pointer-events: none; }
+.lg-tab-item:hover { color: var(--ink); }
+.lg-tab-item[aria-selected="true"] { color: var(--tab-bar-accent); }
+.lg-tab-item[aria-selected="true"] svg { transform: scale(1.10); stroke-width: 2.15; }
+
+/* Command Palette Modal (⌘K) & Toast */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 200;
+  display: none; align-items: flex-start; justify-content: center;
+  padding: 11vh 16px 24px;
+  background: rgba(15, 23, 42, 0.24);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.modal-backdrop.open { display: flex; }
+.cmd-dialog { width: 100%; max-width: 560px; padding: 16px 18px !important; max-height: 74vh; display: flex; flex-direction: column; gap: 12px; }
+.cmd-list { display: flex; flex-direction: column; gap: 4px; overflow-y: auto; max-height: 360px; }
+.cmd-item {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 12px; border-radius: 14px; color: var(--ink);
+  cursor: pointer; text-align: left;
+  transition: background 0.14s ease;
+}
+.cmd-item:hover, .cmd-item.selected { background: var(--accent-soft); }
+.cmd-dot { width: 9px; height: 9px; border-radius: 999px; flex-shrink: 0; }
+
+.glass-toast {
+  position: fixed; top: 72px; left: 50%;
+  transform: translateX(-50%) scale(0.92);
+  z-index: 220;
+  padding: 8px 16px; border-radius: 9999px;
+  background: var(--group-bg-hover);
+  backdrop-filter: blur(20px) saturate(210%);
+  -webkit-backdrop-filter: blur(20px) saturate(210%);
+  box-shadow: var(--group-shadow);
+  font-size: 12.5px; font-weight: 600;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.glass-toast.show { opacity: 1; transform: translateX(-50%) scale(1); }
+
+/* Footer */
+.page-footer {
+  margin-top: 42px;
+  padding-top: 18px;
+  border-top: 1px solid var(--sep);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+@media (max-width: 900px) {
+  .grid-2, .grid-4 { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: 1fr; }
+  .prod-rail-nav.prev { left: 8px; }
+  .prod-rail-nav.next { right: 8px; }
+}
+@media (max-width: 640px) {
+  :root, html[data-theme="light"], html[data-theme="dark"] { --rail-gutter: 14px; }
+  .app-main { padding: 72px 14px 108px; }
+  .prod-card { flex: 0 0 194px; width: 194px; min-height: 198px; padding: 12px 13px 14px !important; }
+  .prod-logo-stage { height: 74px; }
+  .prod-logo-wrap svg { width: 50px; height: 50px; }
+  .prod-hero-num { font-size: 20px; }
+  .lg-tab-bar { width: calc(100vw - 24px); max-width: 396px; grid-template-columns: repeat(5, minmax(0, 1fr)); height: 60px; }
+  .lg-tab-lens, .lg-tab-item { height: 50px; }
+}
+</style>
+</head>
+<body>
+<!-- Procedural Optical Liquid Glass Convex-Pill Displacement Filter -->
+<svg id="lg-optical-svg" aria-hidden="true" style="position:fixed;width:0;height:0;pointer-events:none;overflow:hidden">
+  <defs>
+    <filter id="lg-pill-refract" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+      <feImage id="lg-pill-disp-img" result="dispMap" preserveAspectRatio="none" x="0" y="0" width="100%" height="100%"/>
+      <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="18" xChannelSelector="R" yChannelSelector="G" result="refracted"/>
+    </filter>
+  </defs>
+</svg>
+
+<!-- 6-Orb Luminous Apple Ambient Mesh Backdrop -->
+<div class="ambient-bg" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="orb orb-4"></div>
+  <div class="orb orb-5"></div>
+  <div class="orb orb-6"></div>
+</div>
+
+<!-- Minimalist Floating Topbar -->
+<header class="topbar" role="banner">
+  <button id="home-btn" class="glass-group brand-pill" type="button" aria-label="Uber 投研图谱首页">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="3" y="10" width="18" height="8" rx="3"/>
+      <path d="M6 10l2-4h8l2 4"/>
+      <circle cx="7.5" cy="18" r="1.8"/>
+      <circle cx="16.5" cy="18" r="1.8"/>
+    </svg>
+    <span class="brand-name">Uber</span>
+    <span class="brand-sep" aria-hidden="true"></span>
+    <span class="brand-ticker">NYSE: UBER</span>
+  </button>
+
+  <div id="util-menu-wrap" class="util-menu-wrap">
+    <button id="util-menu-btn" class="util-menu-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="更多设置">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="5" r="1.4" fill="currentColor" stroke="none"/>
+        <circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/>
+        <circle cx="12" cy="19" r="1.4" fill="currentColor" stroke="none"/>
+      </svg>
+    </button>
+    <div id="util-dropdown-menu" class="util-dropdown-menu" role="menu" aria-label="界面与快捷操作">
+      <button id="menu-cmd-btn" class="util-menu-item" type="button" role="menuitem">
+        <span class="util-menu-item-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span>快速跳转</span>
+        </span>
+        <span class="util-menu-badge">⌘K</span>
+      </button>
+      <button id="surface-btn" class="util-menu-item" type="button" role="menuitem">
+        <span class="util-menu-item-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          <span>玻璃材质</span>
+        </span>
+        <span id="surface-val" class="util-menu-badge">通透</span>
+      </button>
+      <div class="util-menu-sep" role="separator"></div>
+      <button id="theme-btn" class="util-menu-item" type="button" role="menuitem">
+        <span class="util-menu-item-left">
+          <svg id="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="ico-sun" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+          <span id="theme-label">深色模式</span>
+        </span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="app-main">
+  <!-- Hero Header -->
+  <div class="hero-header">
+    <span class="kicker">NYSE: UBER · 2026 Q3 深度投研与全景拆解</span>
+    <h1 class="hero-title">Uber 优步 · 财报拆解、大佬持仓与护城河图谱</h1>
+    <p class="hero-sub">系统梳理本次投研对话的 4 大核心维度：Q3 账面净利润暴跌 92% 的会计失真真相、华尔街顶级大佬与文体名人持仓、CEO 达拉·科斯罗萨西的战略画像，以及 Uber 财报核心指标与 Uber One 会员商业闭环。</p>
+
+    <div class="hero-controls">
+      <div class="seg" id="section-seg" role="group" aria-label="板块切换">
+        <button type="button" class="active" data-section="all">全部概览</button>
+        <button type="button" data-section="q3">Q3 财报拆解</button>
+        <button type="button" data-section="holders">名人持仓</button>
+        <button type="button" data-section="ceo">CEO 分析</button>
+        <button type="button" data-section="basics">财报与 Uber One</button>
+      </div>
+
+      <div class="search-pill-wrap">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--ink-3);flex-shrink:0"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search-input" class="search-pill-input" type="search" placeholder="筛选：阿克曼、Waymo、Uber One..." aria-label="筛选内容" autocomplete="off">
+        <button id="open-cmd-btn" class="kbd-chip" type="button" title="打开命令面板">⌘K</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Horizontal Draggable Liquid Glass KPI Card Rail -->
+  <div class="prod-rail-shell">
+    <button type="button" class="prod-rail-nav prev" id="rail-prev" aria-label="向左滑动指标卡">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <div class="prod-rail" id="kpi-rail"></div>
+    <button type="button" class="prod-rail-nav next" id="rail-next" aria-label="向右滑动指标卡">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+
+  <!-- Empty State for Search -->
+  <div id="empty-state" class="glass-card empty-state">
+    <div style="font-size:16px;font-weight:700;margin-bottom:6px">未找到匹配的投研卡片</div>
+    <div style="font-size:13px;color:var(--ink-2);margin-bottom:14px">试试清空搜索关键词或切换回「全部概览」。</div>
+    <button id="reset-search-btn" class="pill-btn" type="button">重置筛选</button>
+  </div>
+
+  <!-- Four Core Research Sections -->
+  <div class="sections-wrap" id="sections-wrap">
+
+    <!-- ==================== 01. Q3 财报拆解 ==================== -->
+    <section class="research-section" id="sec-q3" data-section="q3">
+      <div class="section-heading">
+        <div>
+          <span class="kicker">01 · EARNINGS BREAKDOWN · 2026 Q3</span>
+          <h2>为什么 Uber 最新一季度收益这么差？</h2>
+        </div>
+        <span class="section-note">点击下方原因卡片可展开 / 收起详情</span>
+      </div>
+
+      <!-- Core Verdict Banner -->
+      <div class="glass-card filterable-card" data-keywords="q3 财报 净利润 暴跌 92% 会计失真 营业利润 5.12 3.11 0.25 eps">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
+          <div style="flex:1;min-width:260px">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+              <span class="badge neg">GAAP 净利润 -92%</span>
+              <span class="badge pos">核心基本面强劲</span>
+            </div>
+            <div style="font-size:14.5px;line-height:1.65;color:var(--ink-2)">
+              2026 年 Q3（11 月 4 日发布）<strong style="color:var(--ink)">GAAP 净利润同比暴跌 92% 至 5.12 亿美元</strong>，摊薄 EPS 从去年同期的 <strong class="tabular" style="color:var(--ink)">3.11 美元</strong>骤降至 <strong class="tabular" style="color:var(--red)">0.25 美元</strong>。但这<strong style="color:var(--green)">并非主营业务崩盘</strong>，而是由非经营性会计重估、去年同期一次性高基数以及商业模式口径调整共同导致的账面失真。
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <div class="sub-box" style="min-width:138px">
+              <div style="font-size:11.5px;color:var(--ink-3)">账面 GAAP 净利润</div>
+              <div class="tabular" style="font-size:18px;font-weight:700;color:var(--red);margin-top:2px">$5.12 亿 (-92%)</div>
+            </div>
+            <div class="sub-box" style="min-width:138px">
+              <div style="font-size:11.5px;color:var(--ink-3)">Non-GAAP 营业利润</div>
+              <div class="tabular" style="font-size:18px;font-weight:700;color:var(--green);margin-top:2px">$23.0 亿 (+38%)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Interactive Accordion Cards -->
+      <div class="grid-2">
+        <div class="glass-card acc-card filterable-card" data-open="true" data-keywords="高基数 66.26 49亿 递延所得税 15亿 股权投资 2025">
+          <button type="button" class="acc-trigger" onclick="toggleAcc(this)">
+            <div style="display:flex;gap:12px;align-items:flex-start">
+              <span class="acc-num" style="background:var(--accent-soft);color:var(--accent)">01</span>
+              <div>
+                <div class="acc-title">去年同期存在巨额一次性“高基数”</div>
+                <div class="acc-sub">2025 Q3 净利润 66.26 亿美元水分极大</div>
+              </div>
+            </div>
+            <svg class="acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="acc-body"><div class="acc-inner"><div class="acc-text"><div class="acc-text-divider">
+            2025 年 Q3 账面 66.26 亿美元净利润包含两项巨大的非经营性收益：
+            <ul>
+              <li><strong class="tabular">49 亿美元</strong> 递延所得税资产估值备抵释放（Tax Valuation Release）。</li>
+              <li><strong class="tabular">15 亿美元</strong>（税前）对外股权投资公允价值重估收益。</li>
+            </ul>
+            扣除后去年同期真实经营利润远低于账面数字，导致今年同比增速在视觉上断崖式下跌。
+          </div></div></div></div>
+        </div>
+
+        <div class="glass-card acc-card filterable-card" data-open="true" data-keywords="股权投资 重估 亏损 4.76 公允价值">
+          <button type="button" class="acc-trigger" onclick="toggleAcc(this)">
+            <div style="display:flex;gap:12px;align-items:flex-start">
+              <span class="acc-num" style="background:var(--red-soft);color:var(--red)">02</span>
+              <div>
+                <div class="acc-title">本季度股权投资重估转为亏损</div>
+                <div class="acc-sub">2026 Q3 录得 4.76 亿美元税前重估净亏损</div>
+              </div>
+            </div>
+            <svg class="acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="acc-body"><div class="acc-inner"><div class="acc-text"><div class="acc-text-divider">
+            2026 年 Q3，Uber 持有的对外股权投资录得了 <strong class="tabular" style="color:var(--red)">4.76 亿美元（税前）</strong> 的公允价值重估净亏损。对比去年同期 +15 亿美元的重估收益，一正一负直接吞噬了本季度 GAAP 净利润。
+          </div></div></div></div>
+        </div>
+
+        <div class="glass-card acc-card filterable-card" data-open="true" data-keywords="eps 0.88 0.91 华尔街 预期 non-gaap 3.3%">
+          <button type="button" class="acc-trigger" onclick="toggleAcc(this)">
+            <div style="display:flex;gap:12px;align-items:flex-start">
+              <span class="acc-num" style="background:var(--amber-soft);color:var(--amber)">03</span>
+              <div>
+                <div class="acc-title">调整后 EPS 略微不及华尔街预期</div>
+                <div class="acc-sub">Non-GAAP EPS 0.88 美元 vs 一致预期 0.91 美元</div>
+              </div>
+            </div>
+            <svg class="acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="acc-body"><div class="acc-inner"><div class="acc-text"><div class="acc-text-divider">
+            即使剔除上述会计噪音，Uber 本季度 Non-GAAP EPS 为 <strong class="tabular">0.88 美元</strong>（同比 <strong style="color:var(--green)">+35%</strong>），但仍略低于华尔街一致预期的 <strong class="tabular" style="color:var(--amber)">0.91 美元</strong>（差幅约 3.3%），触发了部分市场情绪的负面反应。
+          </div></div></div></div>
+        </div>
+
+        <div class="glass-card acc-card filterable-card" data-open="true" data-keywords="商业模式 营收 147.7 75.2 11亿 会计口径 网约车 mobility 18%">
+          <button type="button" class="acc-trigger" onclick="toggleAcc(this)">
+            <div style="display:flex;gap:12px;align-items:flex-start">
+              <span class="acc-num" style="background:var(--purple-soft);color:var(--purple)">04</span>
+              <div>
+                <div class="acc-title">商业模式调整拉低账面营收</div>
+                <div class="acc-sub">会计确认口径变化直接减少 11 亿美元账面营收</div>
+              </div>
+            </div>
+            <svg class="acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="acc-body"><div class="acc-inner"><div class="acc-text"><div class="acc-text-divider">
+            本季度总营收 <strong class="tabular">147.7 亿美元</strong>（同比 +10%），核心网约车（Mobility）营收同比微降 2% 至 <strong class="tabular">75.2 亿美元</strong>，系会计口径变化直接减少 <strong class="tabular" style="color:var(--purple)">11 亿美元</strong> 账面营收、拖累总营收增速约 8 个百分点；实际上网约车总预订额同比强劲增长 <strong style="color:var(--green)">+18%</strong>。
+          </div></div></div></div>
+        </div>
+      </div>
+
+      <!-- Core Metrics Table -->
+      <div class="glass-card filterable-card" data-keywords="核心指标 对比表 总预订额 598.2 营业利润 14.5 23.0 ebitda 29.6 自由现金流 25.0 净利润 5.12">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
+          <div>
+            <div style="font-size:16px;font-weight:700">拨开会计噪音：2026 Q3 核心经营数据对比表</div>
+            <div style="font-size:12.5px;color:var(--ink-3);margin-top:2px">剔除非经营性干扰后，盈利能力与自由现金流均保持高速扩张</div>
+          </div>
+          <span class="badge pos">EBITDA 利润率升至 5.0%</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>核心指标 (2026 Q3)</th>
+                <th>实际表现</th>
+                <th>同比变化</th>
+                <th>投研备注</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-strong">总预订额 (Gross Bookings)</td>
+                <td class="td-strong">598.2 亿美元</td>
+                <td><span class="badge pos">+20%</span></td>
+                <td>按固定汇率计算，需求端扩张强劲</td>
+              </tr>
+              <tr>
+                <td class="td-strong">GAAP 营业利润</td>
+                <td class="td-strong">14.5 亿美元</td>
+                <td><span class="badge pos">+30%</span></td>
+                <td>经营杠杆持续释放</td>
+              </tr>
+              <tr>
+                <td class="td-strong">Non-GAAP 营业利润</td>
+                <td class="td-strong">23.0 亿美元</td>
+                <td><span class="badge pos">+38%</span></td>
+                <td>剔除非经营干扰后增速亮眼</td>
+              </tr>
+              <tr>
+                <td class="td-strong">调整后 EBITDA</td>
+                <td class="td-strong">29.6 亿美元</td>
+                <td><span class="badge pos">+31%</span></td>
+                <td>占预订额利润率升至 5.0%</td>
+              </tr>
+              <tr>
+                <td class="td-strong">自由现金流 (FCF)</td>
+                <td class="td-strong">25.0 亿美元</td>
+                <td><span class="badge pos">+14%</span></td>
+                <td>真金白银造血能力稳健</td>
+              </tr>
+              <tr class="row-alert">
+                <td class="td-strong" style="color:var(--red)">GAAP 净利润</td>
+                <td class="td-strong" style="color:var(--red)">5.12 亿美元</td>
+                <td><span class="badge neg">-92%</span></td>
+                <td style="color:var(--red)">受股权投资重估与去年同期高基数拖累</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 02. 名人与大佬持仓 ==================== -->
+    <section class="research-section" id="sec-holders" data-section="holders">
+      <div class="section-heading">
+        <div>
+          <span class="kicker">02 · NOTABLE INVESTORS · 2026 Q3 13F</span>
+          <h2>有哪些名人买了 Uber？</h2>
+        </div>
+        <span class="section-note">二级市场顶级机构持仓 + 早期文体明星与硅谷创投</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- Wall Street -->
+        <div class="glass-card filterable-card" style="display:flex;flex-direction:column;gap:12px" data-keywords="华尔街 13f 比尔 阿克曼 ackman 大卫 泰珀 tepper 布拉德 格斯特纳 gerstner 肯 费雪 fisher 沙特 pif 索罗斯 soros 清仓">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+            <div>
+              <div style="font-size:16.5px;font-weight:700">华尔街顶级投资大佬</div>
+              <div style="font-size:12px;color:var(--ink-3);margin-top:2px">截至 2026 年 Q3 最新机构 13F 持仓</div>
+            </div>
+            <span class="badge blue">二级市场主力</span>
+          </div>
+
+          <div class="holder-row">
+            <div>
+              <div class="holder-name">比尔·阿克曼<span class="holder-en">Bill Ackman</span></div>
+              <div class="holder-desc">潘兴广场（Pershing Square）掌门人，Uber 知名多头。</div>
+            </div>
+            <span class="badge pos">持有</span>
+          </div>
+          <div class="holder-row">
+            <div>
+              <div class="holder-name">大卫·泰珀<span class="holder-en">David Tepper</span></div>
+              <div class="holder-desc">阿帕卢萨（Appaloosa）创始人，以逆向投资与抄底科技股闻名。</div>
+            </div>
+            <span class="badge pos">持有</span>
+          </div>
+          <div class="holder-row">
+            <div>
+              <div class="holder-name">布拉德·格斯特纳<span class="holder-en">Brad Gerstner</span></div>
+              <div class="holder-desc">Altimeter Capital 创始人，知名科技领域机构投资人。</div>
+            </div>
+            <span class="badge pos">持有</span>
+          </div>
+          <div class="holder-row">
+            <div>
+              <div class="holder-name">肯·费雪<span class="holder-en">Ken Fisher</span></div>
+              <div class="holder-desc">费雪投资（Fisher Investments）创始人。</div>
+            </div>
+            <span class="badge pos">持有</span>
+          </div>
+          <div class="holder-row">
+            <div>
+              <div class="holder-name">沙特主权财富基金<span class="holder-en">PIF</span></div>
+              <div class="holder-desc">Uber 极具代表性的长期战略大股东。</div>
+            </div>
+            <span class="badge blue">长期大股东</span>
+          </div>
+
+          <div class="callout amber">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2.2" style="flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <div><strong>近期动向提示：</strong>知名投资人<strong>乔治·索罗斯（George Soros）</strong>旗下基金在近期已经清仓卖出了 Uber。</div>
+          </div>
+        </div>
+
+        <!-- Celebrities & VCs -->
+        <div class="glass-card filterable-card" style="display:flex;flex-direction:column;gap:12px" data-keywords="明星 创投 阿什顿 库彻 kutcher a-grade 碧昂丝 beyonce jay-z 兰斯 阿姆斯特朗 劳伦斯 本德 特洛伊 卡特 比尔 格利 benchmark 杰森 卡拉卡尼斯">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+            <div>
+              <div style="font-size:16.5px;font-weight:700">文体界明星与硅谷早期创投</div>
+              <div style="font-size:12px;color:var(--ink-3);margin-top:2px">上市前早期天使 / 私募股权投资</div>
+            </div>
+            <span class="badge purple">早期造富神话</span>
+          </div>
+
+          <div class="holder-row">
+            <div>
+              <div class="holder-name">阿什顿·库彻<span class="holder-en">Ashton Kutcher / A-Grade</span></div>
+              <div class="holder-desc">好莱坞演员兼明星风投，与 Guy Oseary 创立 A-Grade 基金，极早期押注 Uber、Airbnb 和 Spotify。</div>
+            </div>
+          </div>
+          <div class="holder-row">
+            <div>
+              <div class="holder-name">碧昂丝 &amp; Jay-Z<span class="holder-en">Beyoncé &amp; Jay-Z</span></div>
+              <div class="holder-desc">欧美乐坛顶流夫妇，均参与了 Uber 的早期股权投资。</div>
+            </div>
+          </div>
+          <div class="holder-row">
+            <div>
+              <div class="holder-name">兰斯·阿姆斯特朗<span class="holder-en">Lance Armstrong</span></div>
+              <div class="holder-desc">前传奇自行车运动员，Uber 非常著名的早期个人投资者。</div>
+            </div>
+          </div>
+          <div class="holder-row">
+            <div>
+              <div class="holder-name">劳伦斯·本德 &amp; 特洛伊·卡特</div>
+              <div class="holder-desc">《低俗小说》知名制片人（Lawrence Bender）与 Lady Gaga 前经纪人（Troy Carter）均为早期股东。</div>
+            </div>
+          </div>
+          <div class="holder-row" style="background:var(--purple-soft);border-color:color-mix(in srgb,var(--purple) 26%,transparent)">
+            <div>
+              <div class="holder-name" style="color:var(--purple)">硅谷创投传奇 · Benchmark &amp; 天使轮</div>
+              <div class="holder-desc">Benchmark 的 <strong>比尔·格利（Bill Gurley）</strong> 与知名天使投资人 <strong>杰森·卡拉卡尼斯（Jason Calacanis）</strong> 因极早期押注 Uber 一战封神。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03. CEO 深度分析 ==================== -->
+    <section class="research-section" id="sec-ceo" data-section="ceo">
+      <div class="section-heading">
+        <div>
+          <span class="kicker">03 · LEADERSHIP DEEP DIVE</span>
+          <h2>CEO 达拉·科斯罗萨西（Dara Khosrowshahi）深度分析</h2>
+        </div>
+        <span class="section-note">从亏损泥潭到高自由现金流印钞机的改造者</span>
+      </div>
+
+      <!-- CEO Profile + Career Timeline -->
+      <div class="glass-card filterable-card" data-keywords="ceo 达拉 科斯罗萨西 dara khosrowshahi 伊朗 德黑兰 布朗大学 allen iac 巴里 迪勒 expedia 2017">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+          <div style="display:flex;align-items:center;gap:16px;min-width:260px;flex:1">
+            <div class="ceo-avatar">DK</div>
+            <div>
+              <div style="font-size:20px;font-weight:700">达拉·科斯罗萨西 <span style="font-size:13.5px;font-weight:500;color:var(--ink-3)">Dara Khosrowshahi</span></div>
+              <div style="font-size:13.5px;color:var(--accent);font-weight:600;margin-top:4px">
+                把 Uber 从丑闻与巨额亏损泥潭改造成高效盈利机器的顶级职业经理人兼资本配置高手
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            <span class="badge blue">1969 生于德黑兰</span>
+            <span class="badge cyan">布朗大学电气工程</span>
+            <span class="badge pos">2017 年至今 CEO</span>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-top:18px;padding-top:16px;border-top:1px solid var(--row-sep)">
+          <div class="sub-box">
+            <div style="font-size:12px;font-weight:700;color:var(--accent)">1969 – 1991 · 成长求学</div>
+            <div style="font-size:12.5px;color:var(--ink-2);margin-top:5px;line-height:1.5">1969 年生于伊朗德黑兰，1979 年移居美国；1991 年毕业于布朗大学电气工程专业。</div>
+          </div>
+          <div class="sub-box">
+            <div style="font-size:12px;font-weight:700;color:var(--cyan)">投行 &amp; IAC 集团 CFO</div>
+            <div style="font-size:12.5px;color:var(--ink-2);margin-top:5px;line-height:1.5">Allen &amp; Company 投行起步，追随传媒大亨巴里·迪勒任 IAC CFO，精通资本配置。</div>
+          </div>
+          <div class="sub-box">
+            <div style="font-size:12px;font-weight:700;color:var(--purple)">2005 – 2017 · Expedia</div>
+            <div style="font-size:12.5px;color:var(--ink-2);margin-top:5px;line-height:1.5">执掌在线旅游巨头 Expedia 长达 12 年，证明顶级双边市场供需匹配管理能力。</div>
+          </div>
+          <div class="sub-box" style="background:var(--green-soft);border-color:color-mix(in srgb,var(--green) 26%,transparent)">
+            <div style="font-size:12px;font-weight:700;color:var(--green)">2017 – 至今 · 空降 Uber</div>
+            <div style="font-size:12.5px;color:var(--ink-2);margin-top:5px;line-height:1.5">在文化丑闻与巨亏之际临危受命，成功带领公司跨越盈利拐点并实现强劲现金流。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Core Management Capabilities -->
+      <div class="grid-2">
+        <div class="glass-card filterable-card" data-keywords="做减法 财务纪律 东南亚 俄罗斯 grab yandex atg aurora elevate 轻资产">
+          <span class="badge pos">核心能力 01 · 财务纪律</span>
+          <h3 style="margin:10px 0 6px;font-size:16px">极强的“做减法”定力</h3>
+          <p style="margin:0;font-size:13.5px;line-height:1.65;color:var(--ink-2)">
+            果断退出东南亚、俄罗斯等恶性补贴战并置换 Grab、Yandex 股权；2020 年底果断将极度烧钱的自动驾驶研发部门（ATG）出售给 Aurora，并剥离空中出租车（Elevate），将 Uber 拉回轻资产平台正轨。
+          </p>
+        </div>
+
+        <div class="glass-card filterable-card" data-keywords="企业文化 监管 做正确的事 do the right thing 伦敦 牌照">
+          <span class="badge blue">核心能力 02 · 合规重塑</span>
+          <h3 style="margin:10px 0 6px;font-size:16px">扭转企业文化，修复监管关系</h3>
+          <p style="margin:0;font-size:13.5px;line-height:1.65;color:var(--ink-2)">
+            将早期野蛮生长的文化转向“做正确的事（Do the right thing）”，以温和、务实、高情商的姿态与全球监管机构对话，成功拿回伦敦等核心城市运营牌照，大幅降低政策尾部风险。
+          </p>
+        </div>
+
+        <div class="glass-card filterable-card" data-keywords="双引擎 现金流 疫情 外卖 uber eats uber one 交叉导流">
+          <span class="badge purple">核心能力 03 · 商业闭环</span>
+          <h3 style="margin:10px 0 6px;font-size:16px">打造“双引擎”与现金流机器</h3>
+          <p style="margin:0;font-size:13.5px;line-height:1.65;color:var(--ink-2)">
+            2020 年疫情期果断将重心押注外卖业务（Uber Eats）稳住基本盘，疫后跑通“网约车 + 外卖 + Uber One 会员”的交叉导流闭环，推动公司实现强劲自由现金流。
+          </p>
+        </div>
+
+        <div class="glass-card filterable-card" data-keywords="一线感知 亲自 开车 送外卖 司机 骑手 app 体验优化">
+          <span class="badge cyan">核心能力 04 · 务实作风</span>
+          <h3 style="margin:10px 0 6px;font-size:16px">务实的“一线感知”</h3>
+          <p style="margin:0;font-size:13.5px;line-height:1.65;color:var(--ink-2)">
+            虽然出身华尔街却不脱离业务一线，曾亲自注册账号去开 Uber 和送外卖，切身理解司机与骑手的真实痛点，直接推动了司机端 App 的多次体验优化。
+          </p>
+        </div>
+      </div>
+
+      <!-- Controversies & Robotaxi Endgame -->
+      <div class="glass-card filterable-card" data-keywords="争议 自动驾驶 robotaxi 聚合平台 waymo baidu 特斯拉 cybercab 护城河 职业经理人 边界 马斯克 贝索斯">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+          <span class="badge neg">争议与终局博弈</span>
+          <span style="font-size:13px;font-weight:700;color:var(--ink)">决定 Uber 下一个十年护城河的最大考验</span>
+        </div>
+        <div class="grid-2">
+          <div class="callout red">
+            <div>
+              <div style="font-weight:700;margin-bottom:4px">1. 自动驾驶（Robotaxi）聚合平台 vs 直营博弈</div>
+              放弃自研、选择做聚合平台（与 Waymo、Baidu 等合作）短期内避开了百亿美元研发黑洞，但如果未来<strong>特斯拉（Cybercab）</strong>或 <strong>Waymo</strong> 决定绕开 Uber 独立建立打车流量闭环，Uber 核心网约车护城河将面临严峻挑战。
+            </div>
+          </div>
+          <div class="callout amber">
+            <div>
+              <div style="font-weight:700;margin-bottom:4px">2. 职业经理人的创新边界</div>
+              达拉是极其稳健的“守成与优化大师”，擅长提升 ROI、控本增效和资本配置，但在颠覆性技术创新与激进押注未来方面，天生不如埃隆·马斯克或杰夫·贝索斯这类创始人型 CEO。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 04. 财报与 Uber One 科普 ==================== -->
+    <section class="research-section" id="sec-basics" data-section="basics">
+      <div class="section-heading">
+        <div>
+          <span class="kicker">04 · FUNDAMENTALS &amp; MOAT</span>
+          <h2>Uber 财报是什么 &amp; Uber One 是什么？</h2>
+        </div>
+        <span class="section-note">读懂 Uber 经营体检报告与核心锁客引擎</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- Financial Report Guide -->
+        <div class="glass-card filterable-card" style="display:flex;flex-direction:column;gap:14px" data-keywords="财报 10-q 10-k sec 三大业务 mobility 网约车 delivery 外卖 freight 货运 gross bookings 总预订额 take rate 抽佣率 fcf 自由现金流">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+            <div>
+              <div style="font-size:16.5px;font-weight:700">Uber 财报怎么看？</div>
+              <div style="font-size:12px;color:var(--ink-3);margin-top:2px">SEC 季度 (10-Q) / 年度 (10-K) 上市公司经营体检报告</div>
+            </div>
+            <span class="badge cyan">财报科普</span>
+          </div>
+
+          <div class="grid-3">
+            <div class="sub-box">
+              <div style="font-size:13.5px;font-weight:700">Mobility</div>
+              <div style="font-size:11.5px;font-weight:600;color:var(--green);margin-top:2px">网约车 · 现金牛</div>
+              <div style="font-size:12px;color:var(--ink-2);margin-top:4px">核心基本盘，利润率最高</div>
+            </div>
+            <div class="sub-box">
+              <div style="font-size:13.5px;font-weight:700">Delivery</div>
+              <div style="font-size:11.5px;font-weight:600;color:var(--accent);margin-top:2px">外卖 · 高频入口</div>
+              <div style="font-size:12px;color:var(--ink-2);margin-top:4px">Uber Eats 拉动日常活跃</div>
+            </div>
+            <div class="sub-box">
+              <div style="font-size:13.5px;font-weight:700">Freight</div>
+              <div style="font-size:11.5px;font-weight:600;color:var(--ink-3);margin-top:2px">货运物流</div>
+              <div style="font-size:12px;color:var(--ink-2);margin-top:4px">体量较小，利润贡献有限</div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div class="sub-box" style="font-size:12.5px;line-height:1.55;color:var(--ink-2)">
+              <strong style="color:var(--ink)">Gross Bookings（总预订额）：</strong>乘客打车费 + 外卖总金额（类似电商 GMV），反映平台真实交易规模。
+            </div>
+            <div class="sub-box" style="font-size:12.5px;line-height:1.55;color:var(--ink-2)">
+              <strong style="color:var(--ink)">Take Rate（抽佣率 / 变现率）：</strong>营收 ÷ 总预订额，衡量平台从每笔交易中抽走的比例。
+            </div>
+            <div class="sub-box" style="font-size:12.5px;line-height:1.55;color:var(--ink-2)">
+              <strong style="color:var(--ink)">自由现金流（FCF）与营业利润：</strong>避开对外股权投资重估波动，直击主营业务真实赚钱能力。
+            </div>
+          </div>
+        </div>
+
+        <!-- Uber One Guide -->
+        <div class="glass-card filterable-card" style="display:flex;flex-direction:column;gap:14px" data-keywords="uber one 会员 amazon prime 打车返现 免配送费 9.99 香港 88 888 台湾 199 1990 锁客 交叉导流 转换成本 lyft doordash">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+            <div>
+              <div style="font-size:16.5px;font-weight:700">Uber One 会员深度解析</div>
+              <div style="font-size:12px;color:var(--ink-3);margin-top:2px">出行与外卖领域的“Amazon Prime”</div>
+            </div>
+            <span class="badge amber">核心锁客武器</span>
+          </div>
+
+          <div style="font-size:13.5px;line-height:1.6;color:var(--ink-2)">
+            跨平台付费订阅会员服务（相当于“滴滴省钱卡 + 美团神会员”合体）。核心权益包括<strong style="color:var(--ink)">打车返现/优先匹配高评分司机</strong>，以及 <strong style="color:var(--ink)">Uber Eats 达门槛享 0 配送费及服务费折抵</strong>。
+          </div>
+
+          <!-- Regional Pricing Pills -->
+          <div class="grid-3 tabular">
+            <div class="sub-box">
+              <div style="font-size:11.5px;color:var(--ink-3);font-weight:600">🇺🇸 美国定价</div>
+              <div style="font-size:16px;font-weight:700;margin-top:4px">$9.99 <span style="font-size:11.5px;font-weight:500;color:var(--ink-3)">/月</span></div>
+            </div>
+            <div class="sub-box">
+              <div style="font-size:11.5px;color:var(--ink-3);font-weight:600">🇭🇰 香港定价</div>
+              <div style="font-size:16px;font-weight:700;margin-top:4px">HK$88 <span style="font-size:11.5px;font-weight:500;color:var(--ink-3)">/月</span></div>
+              <div style="font-size:11px;color:var(--ink-3);margin-top:2px">或 HK$888 /年</div>
+            </div>
+            <div class="sub-box">
+              <div style="font-size:11.5px;color:var(--ink-3);font-weight:600">🇹🇼 台湾定价</div>
+              <div style="font-size:16px;font-weight:700;margin-top:4px">NT$199 <span style="font-size:11.5px;font-weight:500;color:var(--ink-3)">/月</span></div>
+              <div style="font-size:11px;color:var(--ink-3);margin-top:2px">或 NT$1,990 /年</div>
+            </div>
+          </div>
+
+          <!-- 3 Business Moat Pillars -->
+          <div class="sub-box" style="background:var(--green-soft);border-color:color-mix(in srgb,var(--green) 24%,transparent)">
+            <div style="font-size:12.5px;font-weight:700;color:var(--green);margin-bottom:6px">对商业模式的三大护城河意义</div>
+            <ul style="margin:0;padding-left:18px;font-size:12.5px;line-height:1.65;color:var(--ink-2)">
+              <li><strong style="color:var(--ink)">打破单一业务天花板：</strong>实现“打车 ⇄ 外卖”跨业务交叉导流。</li>
+              <li><strong style="color:var(--ink)">提高转换成本：</strong>付费后用户优先打开 Uber，有效抵御 Lyft / DoorDash 竞争。</li>
+              <li><strong style="color:var(--ink)">提升客单价与频次：</strong>会员消费额与下单频率显著高于非会员，支撑长期盈利。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="page-footer">
+    <div>Uber (NYSE: UBER) · Liquid Glass 深度投研图谱 · 基于对话纪要整理，仅供参考，不构成投资建议</div>
+    <div>Apple Liquid Glass v4.0 Design System</div>
+  </footer>
+</main>
+
+<!-- Floating Bottom Liquid Glass v4.0.2 Tab Bar -->
+<nav id="lg-tab-bar" class="lg-tab-bar" role="tablist" aria-label="主分区切换">
+  <span class="lg-tab-glow" aria-hidden="true"></span>
+  <span class="lg-tab-lens" id="lg-tab-lens" aria-hidden="true"></span>
+
+  <button type="button" class="lg-tab-item" role="tab" data-section="all" aria-selected="true" tabindex="0">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>
+    <span>全部</span>
+  </button>
+  <button type="button" class="lg-tab-item" role="tab" data-section="q3" aria-selected="false" tabindex="-1">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-6"/></svg>
+    <span>财报</span>
+  </button>
+  <button type="button" class="lg-tab-item" role="tab" data-section="holders" aria-selected="false" tabindex="-1">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    <span>持仓</span>
+  </button>
+  <button type="button" class="lg-tab-item" role="tab" data-section="ceo" aria-selected="false" tabindex="-1">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+    <span>CEO</span>
+  </button>
+  <button type="button" class="lg-tab-item" role="tab" data-section="basics" aria-selected="false" tabindex="-1">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    <span>会员</span>
+  </button>
+</nav>
+
+<!-- ⌘K Command Palette Modal -->
+<div id="cmd-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="快速跳转命令面板">
+  <div class="glass-card cmd-dialog">
+    <div style="display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--row-sep);padding-bottom:10px">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="cmd-input" type="text" style="flex:1;border:0;outline:0;background:transparent;font-size:14px;color:var(--ink)" placeholder="搜索板块或知识点（如：净利润、阿克曼、Robotaxi、Uber One）..." autocomplete="off">
+      <button id="cmd-close-btn" class="kbd-chip" type="button">ESC</button>
+    </div>
+    <div id="cmd-list" class="cmd-list"></div>
+  </div>
+</div>
+
+<div id="glass-toast" class="glass-toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* 6 Core 2026 Q3 KPI Cards for Horizontal Draggable Rail */
+  const KPIS = [
+    {
+      title: '总预订额 (Gross Bookings)',
+      num: '$598.2 亿',
+      yoy: '+20%',
+      status: '按固定汇率强劲增长',
+      sub: '核心需求端持续扩张',
+      accent: '#16A34A',
+      target: 'q3',
+      icon: `<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="22" fill="currentColor" fill-opacity="0.10" stroke="currentColor" stroke-width="2.2"/><path d="M18 38l9-9 7 6 12-13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 22h6v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+    },
+    {
+      title: 'GAAP 营业利润',
+      num: '$14.5 亿',
+      yoy: '+30%',
+      status: '经营杠杆持续释放',
+      sub: '主营盈利能力稳步上行',
+      accent: '#0071E3',
+      target: 'q3',
+      icon: `<svg viewBox="0 0 64 64" fill="none"><rect x="12" y="34" width="10" height="18" rx="3" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2"/><rect x="27" y="24" width="10" height="28" rx="3" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2"/><rect x="42" y="14" width="10" height="38" rx="3" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="2"/></svg>`
+    },
+    {
+      title: 'Non-GAAP 营业利润',
+      num: '$23.0 亿',
+      yoy: '+38%',
+      status: '剔除非经营噪音后领跑',
+      sub: '核心业务真实盈利增速',
+      accent: '#0891B2',
+      target: 'q3',
+      icon: `<svg viewBox="0 0 64 64" fill="none"><path d="M32 10l18 9v14c0 11-7.5 19-18 22-10.5-3-18-11-18-22V19l18-9z" fill="currentColor" fill-opacity="0.10" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M24 33l5.5 5.5L41 27" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+    },
+    {
+      title: '调整后 EBITDA',
+      num: '$29.6 亿',
+      yoy: '+31%',
+      status: '占预订额利润率升至 5.0%',
+      sub: '规模效应与控本见效',
+      accent: '#7C3AED',
+      target: 'q3',
+      icon: `<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="20" fill="currentColor" fill-opacity="0.09" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M32 12a20 20 0 0 1 20 20H32V12z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`
+    },
+    {
+      title: '自由现金流 (FCF)',
+      num: '$25.0 亿',
+      yoy: '+14%',
+      status: '真金白银造血机器',
+      sub: '支撑长期回购与资本配置',
+      accent: '#10B981',
+      target: 'q3',
+      icon: `<svg viewBox="0 0 64 64" fill="none"><rect x="10" y="18" width="44" height="28" rx="7" fill="currentColor" fill-opacity="0.10" stroke="currentColor" stroke-width="2.2"/><circle cx="32" cy="32" r="7" stroke="currentColor" stroke-width="2"/><path d="M18 26v12M46 26v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`
+    },
+    {
+      title: 'GAAP 净利润',
+      num: '$5.12 亿',
+      yoy: '-92%',
+      status: '受股权重估与高基数拖累',
+      sub: 'EPS 从 $3.11 降至 $0.25',
+      accent: '#E11D48',
+      target: 'q3',
+      icon: `<svg viewBox="0 0 64 64" fill="none"><path d="M32 12L54 50H10L32 12z" fill="currentColor" fill-opacity="0.10" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M32 26v11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="32" cy="43" r="1.8" fill="currentColor"/></svg>`
+    }
+  ];
+
+  const CMD_ITEMS = [
+    { title: '全部概览 · 返回完整投研视图', sub: '显示全部 4 大板块', section: 'all', color: '#0071E3' },
+    { title: 'Q3 财报拆解：为什么账面净利润暴跌 92%？', sub: '高基数、4.76 亿重估亏损、EPS 预期差与营收口径', section: 'q3', color: '#E11D48' },
+    { title: '2026 Q3 核心经营指标对比表', sub: '总预订额 598.2 亿 / 营业利润 14.5 亿 / FCF 25.0 亿', section: 'q3', color: '#16A34A' },
+    { title: '华尔街大佬 13F 持仓（阿克曼、泰珀、索罗斯清仓）', sub: 'Pershing Square / Appaloosa / PIF', section: 'holders', color: '#0071E3' },
+    { title: '文体界明星与硅谷早期创投股东', sub: '阿什顿·库彻、碧昂丝 & Jay-Z、比尔·格利', section: 'holders', color: '#7C3AED' },
+    { title: 'CEO 达拉·科斯罗萨西深度画像与履历', sub: '德黑兰 → 布朗大学 → IAC → Expedia → Uber', section: 'ceo', color: '#0891B2' },
+    { title: '自动驾驶（Robotaxi）终局博弈与争议', sub: '聚合平台 vs 特斯拉 Cybercab / Waymo 直营', section: 'ceo', color: '#D97706' },
+    { title: 'Uber 财报怎么看？（三大业务与核心指标）', sub: 'Mobility / Delivery / Freight / Gross Bookings / Take Rate', section: 'basics', color: '#0891B2' },
+    { title: 'Uber One 会员权益、美港台定价与护城河', sub: '$9.99 / HK$88 / NT$199 · 出行外卖 Amazon Prime', section: 'basics', color: '#D97706' }
+  ];
+
+  const state = {
+    section: 'all',
+    query: '',
+    surface: 'clear',
+    theme: 'light',
+    cmdIdx: 0
+  };
+
+  function loadSaved() {
+    try {
+      const th = localStorage.getItem('uber_lg4_theme');
+      if (th === 'light' || th === 'dark') state.theme = th;
+      const sf = localStorage.getItem('uber_lg4_surface');
+      if (['clear', 'hybrid', 'frosted'].includes(sf)) state.surface = sf;
+    } catch (_) {}
+  }
+  function saveState() {
+    try {
+      localStorage.setItem('uber_lg4_theme', state.theme);
+      localStorage.setItem('uber_lg4_surface', state.surface);
+    } catch (_) {}
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('glass-toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+  }
+
+  function syncPrefsUI() {
+    document.documentElement.setAttribute('data-theme', state.theme);
+    document.documentElement.setAttribute('data-surface', state.surface);
+    const surfLabels = { clear: '通透', hybrid: '混合', frosted: '磨砂' };
+    document.getElementById('surface-val').textContent = surfLabels[state.surface];
+    document.getElementById('ico-moon').style.display = state.theme === 'light' ? 'block' : 'none';
+    document.getElementById('ico-sun').style.display = state.theme === 'dark' ? 'block' : 'none';
+    document.getElementById('theme-label').textContent = state.theme === 'light' ? '深色模式' : '浅色模式';
+  }
+
+  /* Render Horizontal KPI Rail */
+  function renderKpiRail() {
+    const rail = document.getElementById('kpi-rail');
+    rail.innerHTML = KPIS.map(k => `
+      <button type="button" class="glass-card is-clickable prod-card" data-jump-sec="${k.target}" style="--prod-accent:${k.accent}">
+        <div class="prod-logo-stage">
+          <div class="prod-logo-wrap" aria-hidden="true">${k.icon}</div>
+          <span class="prod-yoy-pill tabular">${k.yoy}</span>
+        </div>
+        <div class="prod-body">
+          <div class="prod-title">${k.title}</div>
+          <div class="prod-hero-num">${k.num}</div>
+        </div>
+        <div class="prod-foot">
+          <div class="prod-foot-status">${k.status}</div>
+          <div class="prod-foot-sub">${k.sub}</div>
+        </div>
+      </button>
+    `).join('');
+    requestAnimationFrame(updateRailArrows);
+  }
+
+  function updateRailArrows() {
+    const rail = document.getElementById('kpi-rail');
+    const prev = document.getElementById('rail-prev');
+    const next = document.getElementById('rail-next');
+    if (!rail || !prev || !next) return;
+    const canScroll = rail.scrollWidth > rail.clientWidth + 6;
+    prev.style.display = canScroll ? 'grid' : 'none';
+    next.style.display = canScroll ? 'grid' : 'none';
+    prev.disabled = rail.scrollLeft <= 4;
+    next.disabled = (rail.scrollLeft + rail.clientWidth) >= (rail.scrollWidth - 4);
+  }
+
+  /* Apply Section & Search Filtering */
+  function applyFilters() {
+    const q = state.query.trim().toLowerCase();
+    let visibleCardCount = 0;
+
+    document.querySelectorAll('#section-seg button').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.section === state.section);
+    });
+    document.querySelectorAll('#lg-tab-bar .lg-tab-item').forEach(btn => {
+      const act = btn.dataset.section === state.section;
+      btn.setAttribute('aria-selected', String(act));
+      btn.tabIndex = act ? 0 : -1;
+    });
+    positionTabBarLens();
+
+    document.querySelectorAll('.research-section').forEach(sec => {
+      const secKey = sec.dataset.section;
+      const inSec = state.section === 'all' || state.section === secKey;
+      if (!inSec) {
+        sec.classList.add('is-hidden');
+        return;
+      }
+
+      const cards = sec.querySelectorAll('.filterable-card');
+      let secHasMatch = false;
+      cards.forEach(card => {
+        if (!q) {
+          card.style.display = '';
+          secHasMatch = true;
+          visibleCardCount++;
+        } else {
+          const hay = (card.dataset.keywords + ' ' + card.textContent).toLowerCase();
+          const matched = hay.includes(q);
+          card.style.display = matched ? '' : 'none';
+          if (matched) {
+            secHasMatch = true;
+            visibleCardCount++;
+          }
+        }
+      });
+      sec.classList.toggle('is-hidden', !secHasMatch);
+    });
+
+    document.getElementById('empty-state').classList.toggle('show', visibleCardCount === 0);
+  }
+
+  /* Accordion Toggle */
+  window.toggleAcc = function (btn) {
+    const card = btn.closest('.acc-card');
+    if (!card) return;
+    const open = card.getAttribute('data-open') === 'true';
+    card.setAttribute('data-open', String(!open));
+  };
+
+  /* Command Palette */
+  function renderCmd() {
+    const q = document.getElementById('cmd-input').value.trim().toLowerCase();
+    const list = CMD_ITEMS.filter(x => !q || (x.title + ' ' + x.sub).toLowerCase().includes(q));
+    if (state.cmdIdx >= list.length) state.cmdIdx = 0;
+    document.getElementById('cmd-list').innerHTML = list.map((x, idx) => `
+      <button type="button" class="cmd-item ${idx === state.cmdIdx ? 'selected' : ''}" data-cmd-sec="${x.section}">
+        <div style="display:flex;align-items:center;gap:10px;min-width:0">
+          <span class="cmd-dot" style="background:${x.color}"></span>
+          <div style="min-width:0">
+            <div style="font-size:13.5px;font-weight:600">${x.title}</div>
+            <div style="font-size:11.5px;color:var(--ink-3)">${x.sub}</div>
+          </div>
+        </div>
+        <span style="font-size:11px;color:var(--ink-3);flex-shrink:0">跳转 ↵</span>
+      </button>
+    `).join('') || '<div style="padding:18px;text-align:center;color:var(--ink-3);font-size:13px">无匹配结果</div>';
+  }
+  function openCmd() {
+    document.getElementById('util-menu-wrap').classList.remove('is-open');
+    document.getElementById('cmd-backdrop').classList.add('open');
+    document.getElementById('cmd-input').value = '';
+    state.cmdIdx = 0;
+    renderCmd();
+    setTimeout(() => document.getElementById('cmd-input').focus(), 20);
+  }
+  function closeCmd() { document.getElementById('cmd-backdrop').classList.remove('open'); }
+
+  function jumpToSection(secKey) {
+    state.section = secKey;
+    state.query = '';
+    document.getElementById('search-input').value = '';
+    applyFilters();
+    closeCmd();
+    if (secKey === 'all') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      const target = document.getElementById('sec-' + secKey);
+      if (target) {
+        const y = target.getBoundingClientRect().top + window.scrollY - 76;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      }
+    }
+  }
+
+  /* Floating Bottom Liquid Glass Tab Bar Physics */
+  const tabBarEl = document.getElementById('lg-tab-bar');
+  const tabLensEl = document.getElementById('lg-tab-lens');
+  function positionTabBarLens() {
+    const act = tabBarEl.querySelector(`.lg-tab-item[data-section="${state.section}"]`);
+    if (!act) return;
+    tabLensEl.style.width = act.offsetWidth + 'px';
+    tabLensEl.style.transform = `translate3d(${act.offsetLeft}px, 0, 0)`;
+  }
+
+  let dragSt = null;
+  const tabBtns = () => Array.from(tabBarEl.querySelectorAll('.lg-tab-item'));
+  const pickTab = (clientX) => {
+    let best = tabBtns()[0], bestD = Infinity;
+    tabBtns().forEach(b => {
+      const r = b.getBoundingClientRect();
+      const d = Math.abs(clientX - (r.left + r.width / 2));
+      if (d < bestD) { bestD = d; best = b; }
+    });
+    return best;
+  };
+  tabBarEl.addEventListener('pointerdown', e => {
+    if (e.button !== undefined && e.button !== 0) return;
+    const r = tabBarEl.getBoundingClientRect();
+    tabBarEl.classList.add('is-pressed');
+    tabBarEl.style.setProperty('--press-x', (e.clientX - r.left) + 'px');
+    tabBarEl.style.setProperty('--press-y', (e.clientY - r.top) + 'px');
+    dragSt = { id: e.pointerId, sx: e.clientX, dragging: false, hover: pickTab(e.clientX) };
+  });
+  tabBarEl.addEventListener('pointermove', e => {
+    if (!dragSt || dragSt.id !== e.pointerId) return;
+    const r = tabBarEl.getBoundingClientRect();
+    tabBarEl.style.setProperty('--press-x', (e.clientX - r.left) + 'px');
+    tabBarEl.style.setProperty('--press-y', (e.clientY - r.top) + 'px');
+    if (!dragSt.dragging && Math.abs(e.clientX - dragSt.sx) > 6) {
+      dragSt.dragging = true;
+      tabBarEl.classList.add('is-dragging');
+      try { tabBarEl.setPointerCapture(e.pointerId); } catch (_) {}
+    }
+    if (!dragSt.dragging) return;
+    const btns = tabBtns();
+    const lensW = btns[0].offsetWidth;
+    const minX = btns[0].offsetLeft, maxX = btns[btns.length - 1].offsetLeft;
+    const rawX = (e.clientX - r.left) - lensW / 2;
+    let stretch = 0, cx = rawX;
+    if (rawX < minX) { stretch = -Math.min(20, Math.pow(minX - rawX, 0.72)); cx = minX; }
+    else if (rawX > maxX) { stretch = Math.min(20, Math.pow(rawX - maxX, 0.72)); cx = maxX; }
+    tabBarEl.style.setProperty('--bar-tx', stretch.toFixed(1) + 'px');
+    tabLensEl.style.width = lensW + 'px';
+    tabLensEl.style.transform = `translate3d(${cx.toFixed(1)}px, 0, 0) scale(1.05, 0.96)`;
+    dragSt.hover = pickTab(e.clientX);
+  });
+  function endTabDrag(e, cancelled) {
+    if (!dragSt || (e && dragSt.id !== e.pointerId)) return;
+    const st = dragSt; dragSt = null;
+    tabBarEl.classList.remove('is-pressed', 'is-dragging');
+    tabBarEl.style.setProperty('--bar-tx', '0px');
+    if (!cancelled) {
+      const direct = (!st.dragging && e && e.target.closest) ? e.target.closest('.lg-tab-item') : null;
+      const chosen = direct || st.hover;
+      if (chosen && chosen.dataset.section) {
+        jumpToSection(chosen.dataset.section);
+        return;
+      }
+    }
+    positionTabBarLens();
+  }
+  tabBarEl.addEventListener('pointerup', e => endTabDrag(e, false));
+  tabBarEl.addEventListener('pointercancel', e => endTabDrag(e, true));
+
+  /* Pointer Sheen on GlassCards */
+  document.addEventListener('pointermove', e => {
+    const card = e.target && e.target.closest ? e.target.closest('.glass-card') : null;
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    card.style.setProperty('--mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
+    card.style.setProperty('--my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
+  }, { passive: true });
+
+  /* Horizontal Mouse Drag Scroll for KPI Rail */
+  function enableDragScroll(el) {
+    if (!el) return;
+    let isDown = false, startX = 0, startScroll = 0, dragged = false;
+    el.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      isDown = true; dragged = false; startX = e.clientX; startScroll = el.scrollLeft;
+      el.classList.add('is-dragging');
+    });
+    window.addEventListener('pointermove', e => {
+      if (!isDown) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 5) dragged = true;
+      if (dragged) el.scrollLeft = startScroll - dx;
+    });
+    window.addEventListener('pointerup', () => {
+      if (!isDown) return;
+      isDown = false; el.classList.remove('is-dragging');
+    });
+    el.addEventListener('click', e => {
+      if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; }
+    }, true);
+  }
+
+  /* Global Click Delegation */
+  document.addEventListener('click', e => {
+    const t = e.target;
+    const uw = document.getElementById('util-menu-wrap');
+    const ub = document.getElementById('util-menu-btn');
+
+    if (t.closest('#util-menu-btn')) {
+      const open = !uw.classList.contains('is-open');
+      uw.classList.toggle('is-open', open);
+      ub.setAttribute('aria-expanded', String(open));
+      return;
+    }
+    if (uw.classList.contains('is-open') && !t.closest('#util-menu-wrap')) {
+      uw.classList.remove('is-open');
+      ub.setAttribute('aria-expanded', 'false');
+    }
+
+    if (t.closest('#home-btn') || t.closest('#reset-search-btn')) {
+      jumpToSection('all');
+      return;
+    }
+
+    const segBtn = t.closest('#section-seg button');
+    if (segBtn) {
+      state.section = segBtn.dataset.section;
+      applyFilters();
+      return;
+    }
+
+    const jumpCard = t.closest('[data-jump-sec]');
+    if (jumpCard) {
+      jumpToSection(jumpCard.dataset.jumpSec);
+      return;
+    }
+
+    const cmdBtn = t.closest('[data-cmd-sec]');
+    if (cmdBtn) {
+      jumpToSection(cmdBtn.dataset.cmdSec);
+      return;
+    }
+
+    if (t.closest('#rail-prev') || t.closest('#rail-next')) {
+      const rail = document.getElementById('kpi-rail');
+      const dir = t.closest('#rail-prev') ? -1 : 1;
+      rail.scrollBy({ left: dir * Math.max(240, Math.round(rail.clientWidth * 0.72)), behavior: 'smooth' });
+      return;
+    }
+
+    if (t.closest('#open-cmd-btn') || t.closest('#menu-cmd-btn')) { openCmd(); return; }
+    if (t.closest('#cmd-close-btn') || t.id === 'cmd-backdrop') { closeCmd(); return; }
+
+    if (t.closest('#surface-btn')) {
+      const order = ['clear', 'hybrid', 'frosted'];
+      state.surface = order[(order.indexOf(state.surface) + 1) % order.length];
+      saveState(); syncPrefsUI();
+      showToast('玻璃材质 · ' + document.getElementById('surface-val').textContent);
+      return;
+    }
+
+    if (t.closest('#theme-btn')) {
+      state.theme = state.theme === 'light' ? 'dark' : 'light';
+      saveState(); syncPrefsUI();
+      showToast(state.theme === 'dark' ? '已切换至深色模式' : '已切换至浅色模式');
+      return;
+    }
+  });
+
+  const kpiRail = document.getElementById('kpi-rail');
+  kpiRail.addEventListener('scroll', updateRailArrows, { passive: true });
+  enableDragScroll(kpiRail);
+
+  document.getElementById('search-input').addEventListener('input', e => {
+    state.query = e.target.value;
+    applyFilters();
+  });
+
+  document.getElementById('cmd-input').addEventListener('input', () => { state.cmdIdx = 0; renderCmd(); });
+  document.getElementById('cmd-input').addEventListener('keydown', e => {
+    const items = document.querySelectorAll('#cmd-list .cmd-item');
+    if (!items.length) return;
+    if (e.key === 'ArrowDown') { e.preventDefault(); state.cmdIdx = (state.cmdIdx + 1) % items.length; renderCmd(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); state.cmdIdx = (state.cmdIdx - 1 + items.length) % items.length; renderCmd(); }
+    else if (e.key === 'Enter') {
+      e.preventDefault();
+      const sel = document.querySelector('#cmd-list .cmd-item.selected');
+      if (sel) jumpToSection(sel.dataset.cmdSec);
+    }
+  });
+
+  document.addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (document.getElementById('cmd-backdrop').classList.contains('open')) closeCmd();
+      else openCmd();
+    } else if (e.key === 'Escape') {
+      closeCmd();
+      document.getElementById('util-menu-wrap').classList.remove('is-open');
+    }
+  });
+
+  window.addEventListener('resize', () => { positionTabBarLens(); updateRailArrows(); });
+
+  /* Procedural Convex-Pill Optical Displacement Map */
+  (function initRefractionMap() {
+    const imgEl = document.getElementById('lg-pill-disp-img');
+    if (!imgEl) return;
+    const W = 440, H = 64, R = H / 2, bevel = 14;
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const g = c.getContext('2d');
+    const img = g.createImageData(W, H), d = img.data;
+    const halfW = W / 2, halfH = H / 2, innerHalfW = halfW - R;
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        const px = x - halfW, py = y - halfH;
+        const qx = Math.max(Math.abs(px) - innerHalfW, 0);
+        const distFromSpine = Math.hypot(qx, py);
+        const distToEdge = R - distFromSpine;
+        let dx = 0, dy = 0;
+        if (distToEdge > 0 && distToEdge < bevel) {
+          const mag = Math.pow(1 - (distToEdge / bevel), 2.2);
+          const nx = distFromSpine > 0.001 ? ((px >= 0 ? qx : -qx) / distFromSpine) : 0;
+          const ny = distFromSpine > 0.001 ? (py / distFromSpine) : 0;
+          dx = -nx * mag; dy = -ny * mag;
+        }
+        const idx = (y * W + x) * 4;
+        d[idx] = Math.max(0, Math.min(255, Math.round(128 + dx * 127)));
+        d[idx + 1] = Math.max(0, Math.min(255, Math.round(128 + dy * 127)));
+        d[idx + 2] = 128; d[idx + 3] = 255;
+      }
+    }
+    g.putImageData(img, 0, 0);
+    const url = c.toDataURL('image/png');
+    imgEl.setAttribute('href', url);
+    imgEl.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', url);
+  })();
+
+  loadSaved();
+  syncPrefsUI();
+  renderKpiRail();
+  applyFilters();
+  requestAnimationFrame(positionTabBarLens);
+})();
+</script>
+</body>
+</html>
