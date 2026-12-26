@@ -704,7 +704,7 @@ html[data-theme="dark"] .pill-btn {
 }
 .prod-rail-nav {
   position: absolute;
-  top: 50%;
+  top: calc(50% - 10px);
   transform: translateY(-50%);
   z-index: 12;
   width: 40px;
@@ -744,8 +744,8 @@ html[data-theme="dark"] .prod-rail-nav {
   scroll-snap-type: x proximity;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
-  padding: 8px var(--rail-gutter) 16px;
-  margin: 0;
+  padding: 20px var(--rail-gutter) 48px;
+  margin: -12px 0 -32px;
   scroll-padding-left: var(--rail-gutter);
 }
 .prod-rail::-webkit-scrollbar { display: none; }
@@ -1000,8 +1000,8 @@ html[data-theme="dark"] .prod-fav-btn {
   scroll-snap-type: x proximity;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
-  padding: 8px var(--rail-gutter) 16px;
-  margin: 0;
+  padding: 20px var(--rail-gutter) 48px;
+  margin: -12px 0 -32px;
   scroll-padding-left: var(--rail-gutter);
 }
 .matrix-rail::-webkit-scrollbar { display: none; }
@@ -1258,13 +1258,13 @@ html[data-surface="clear"] .lg-tab-lens {
 <main class="app-main">
   <!-- Open-Canvas Editorial Hero Header -->
   <div class="hero-header">
-    <span class="kicker" id="hero-kicker">ANTUOTUO4000 / STOCKS · 20 RESEARCH PORTALS · 23 PAGES</span>
+    <span class="kicker" id="hero-kicker">ANTUOTUO4000 / STOCKS · 22 RESEARCH PORTALS · 25 PAGES</span>
     <h1 class="hero-title" id="hero-title">股票研究全矩阵与行业图谱导航</h1>
-    <p class="hero-sub" id="hero-sub">完整收录仓库内 15 家公司研究、3 大产业链图谱与 2 篇年度专题（共 23 个研究页面）。点击任意卡片即可直达，或按 ⌘K 快速跳转。</p>
+    <p class="hero-sub" id="hero-sub">完整收录仓库内 17 家公司研究、3 大产业链图谱与 2 篇年度专题（共 25 个研究页面）。点击任意卡片即可直达，或按 ⌘K 快速跳转。</p>
 
     <div class="hero-controls">
       <div class="seg" id="sector-seg" role="group" aria-label="板块筛选">
-        <button type="button" class="active" data-sector="全部" id="seg-all-btn">全部 20 项</button>
+        <button type="button" class="active" data-sector="全部" id="seg-all-btn">全部 22 项</button>
         <button type="button" data-sector="科技巨头">科技巨头</button>
         <button type="button" data-sector="硬件与半导体">硬件半导体</button>
         <button type="button" data-sector="中国互联网">中国互联网</button>
@@ -1364,6 +1364,8 @@ html[data-surface="clear"] .lg-tab-lens {
     GM: `<svg viewBox="0 0 80 80" fill="none"><rect x="14" y="24" width="52" height="32" rx="14" fill="currentColor" fill-opacity="0.09" stroke="currentColor" stroke-width="2.1"/><path d="M28 34v12M22 40h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="50" cy="37" r="2.4" fill="currentColor"/><circle cx="56" cy="43" r="2.4" fill="currentColor"/></svg>`,
     GPT: `<svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="22" fill="currentColor" fill-opacity="0.09" stroke="currentColor" stroke-width="2.1"/><path d="M40 18v44M18 40h44M24.5 24.5l31 31M55.5 24.5l-31 31" stroke="currentColor" stroke-width="1.5" opacity="0.65"/><circle cx="40" cy="40" r="8" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8"/></svg>`,
     CBRS: `<svg viewBox="0 0 80 80" fill="none"><rect x="18" y="18" width="44" height="44" rx="7" fill="currentColor" fill-opacity="0.09" stroke="currentColor" stroke-width="2.1"/><rect x="27" y="27" width="26" height="26" rx="4" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.6"/><path d="M27 36h26M27 44h26M36 27v26M44 27v26" stroke="currentColor" stroke-width="1.2" opacity="0.65"/><path d="M28 18v-6M40 18v-6M52 18v-6M28 68v-6M40 68v-6M52 68v-6M18 28h-6M18 40h-6M18 52h-6M68 28h-6M68 40h-6M68 52h-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>`,
+    PLTR: `<svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="31" r="16" fill="currentColor" fill-opacity="0.09" stroke="currentColor" stroke-width="2.2"/><circle cx="40" cy="31" r="7" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 2"/><path d="M22 57l18 9 18-9" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 52l14 7 14-7" stroke="currentColor" stroke-width="1.5" opacity="0.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    UBER: `<svg viewBox="0 0 80 80" fill="none"><rect x="16" y="34" width="48" height="20" rx="8" fill="currentColor" fill-opacity="0.09" stroke="currentColor" stroke-width="2.1"/><path d="M24 34l5-11h22l5 11" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><circle cx="27" cy="54" r="5" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2"/><circle cx="53" cy="54" r="5" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2"/><path d="M32 16c5-3 11-3 16 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/></svg>`,
     WDC: `<svg viewBox="0 0 80 80" fill="none"><rect x="18" y="12" width="44" height="56" rx="8" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="2.1"/><circle cx="40" cy="36" r="15" fill="currentColor" fill-opacity="0.10" stroke="currentColor" stroke-width="1.9"/><circle cx="40" cy="36" r="4.5" stroke="currentColor" stroke-width="1.8"/><path d="M28 58l14-15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="27" cy="59" r="3" fill="currentColor"/></svg>`,
     GEM: `<svg viewBox="0 0 80 80" fill="none"><path d="M40 12c2 14 14 26 28 28-14 2-26 14-28 28-2-14-14-26-28-28 14-2 26-14 28-28z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg>`,
     DEFAULT: `<svg viewBox="0 0 80 80" fill="none"><rect x="18" y="16" width="44" height="48" rx="9" fill="currentColor" fill-opacity="0.09" stroke="currentColor" stroke-width="2.1"/><path d="M27 48l9-10 7 6 10-12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="53" cy="32" r="2.5" fill="currentColor"/></svg>`
@@ -1453,10 +1455,22 @@ html[data-surface="clear"] .lg-tab-lens {
       desc: '拼多多主站电商与 Temu 跨境业务财务拆解研究。'
     },
     {
+      id: 'PLTR', category: 'company', code: 'PLTR', title: 'Palantir · 帕兰提尔',
+      sector: '科技巨头', status: '科技巨头 · AI 数据平台', accent: '#4F46E5',
+      relPath: 'company/PLTR/index.html',
+      desc: 'Palantir Technologies (PLTR) Foundry、Gotham、AIP 人工智能平台与政企客户全景图谱。'
+    },
+    {
       id: 'PMRTY', category: 'company', code: 'PMRTY', title: 'Pop Mart · 泡泡玛特',
       sector: '消费与零售', status: '消费与零售 · 9992.HK', accent: '#DB2777',
       relPath: 'company/PMRTY/index.html',
       desc: '泡泡玛特潮玩 IP 矩阵、海外门店扩张与毛利结构研究。'
+    },
+    {
+      id: 'UBER', category: 'company', code: 'UBER', title: 'Uber · 优步',
+      sector: '科技巨头', status: '科技巨头 · 出行与自动驾驶', accent: '#0F766E',
+      relPath: 'company/UBER/index.html',
+      desc: 'Uber Technologies 全景财报、网约车与外卖履约拆解及自动驾驶生态图谱。'
     },
     {
       id: 'WDC', category: 'company', code: 'WDC', title: 'Western Digital · 西部数据',
