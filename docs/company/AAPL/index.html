@@ -1087,6 +1087,12 @@ html[data-theme="dark"] .kpi-status {
 /* Business Product Cards — Prominent Original Logo Showcase + Liquid Glass v4.0 */
 .prod-rail-shell {
   position: relative;
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  box-sizing: border-box;
+  min-width: 0;
 }
 .prod-rail-nav {
   position: absolute;
@@ -1118,8 +1124,8 @@ html[data-theme="dark"] .prod-rail-nav {
     inset 0 1px 0 rgba(255, 255, 255, 0.24),
     0 0 0 1px rgba(255, 255, 255, 0.14);
 }
-.prod-rail-nav.prev { left: -14px; }
-.prod-rail-nav.next { right: -14px; }
+.prod-rail-nav.prev { left: 8px; }
+.prod-rail-nav.next { right: 8px; }
 .prod-rail-nav:hover:not(:disabled) { transform: translateY(-50%) scale(1.08); color: var(--accent); }
 .prod-rail-nav:active:not(:disabled) { transform: translateY(-50%) scale(0.94); }
 .prod-rail-nav:disabled { opacity: 0.24; pointer-events: none; }
@@ -1141,8 +1147,12 @@ html[data-theme="dark"] .prod-rail-nav {
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  padding: 6px 4px 14px;
-  margin: -6px -4px -8px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 22px max(26px, calc(50vw - 584px)) 48px;
+  scroll-padding-left: max(26px, calc(50vw - 584px));
+  margin: -20px 0 -38px;
 }
 .prod-rail::-webkit-scrollbar { display: none; }
 .prod-card {
@@ -1299,8 +1309,8 @@ html[data-theme="dark"] .prod-foot-status {
 @media (max-width: 640px) {
   #prod-grid {
     gap: 10px;
-    padding: 4px 2px 12px;
-    margin: -4px -2px -8px;
+    padding: 18px 14px 42px;
+    margin: -16px 0 -32px;
   }
   .prod-card {
     flex: 0 0 178px;
@@ -1333,54 +1343,152 @@ html[data-theme="dark"] .prod-foot-status {
   font-variant-numeric: tabular-nums;
 }
 
-/* Business Strip (11 Original Apple Business Types with Circular Product Icons) */
-.biz-strip {
-  display: grid;
-  grid-template-columns: repeat(11, minmax(84px, 1fr));
-  gap: 10px;
-  overflow-x: auto;
-  padding: 4px 2px 8px;
-  scrollbar-width: none;
+/* Business Strip on Annual View — Identical Full-Bleed .prod-rail + .prod-card System */
+#biz-strip {
+  /* inherits full-bleed layout, alignment, shadow buffer, and mobile card sizing from .prod-rail */
 }
-.biz-strip::-webkit-scrollbar { display: none; }
-.biz-chip {
-  width: 92px;
-  height: 92px;
-  margin: 0 auto;
-  padding: 8px 4px;
-  border-radius: 9999px;
-  border: none;
-  background: var(--pill-bg);
-  box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+@media (max-width: 640px) {
+  #biz-strip {
+    gap: 10px;
+    padding: 18px 14px 42px;
+    scroll-padding-left: 14px;
+    margin: -16px 0 -32px;
+  }
+}
+
+/* Executives & Board Full-Bleed Horizontal Rails (matching Business & Annual Product Rail) */
+.exec-rail > .glass-card {
+  flex: 0 0 340px;
+  width: 340px;
+  scroll-snap-align: start;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  cursor: pointer;
-  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, box-shadow 0.2s ease;
 }
-.biz-chip:hover { transform: translateY(-2.5px); background: var(--pill-hover); }
-.biz-chip.active {
-  background: var(--accent-soft);
-  color: var(--accent);
-  box-shadow: 0 10px 22px -6px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.94);
+.board-rail > .glass-card {
+  flex: 0 0 340px;
+  width: 340px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
 }
-.biz-chip-ico {
-  width: 30px;
-  height: 30px;
+.exec-rail .exec-signal,
+.board-rail .exec-signal {
+  margin-top: auto;
+}
+.prod-rail-nav.is-hidden {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+@media (max-width: 640px) {
+  #exec-grid,
+  #board-grid {
+    gap: 12px;
+    padding: 18px 14px 42px;
+    scroll-padding-left: 14px;
+    margin: -16px 0 -32px;
+  }
+  .exec-rail > .glass-card {
+    flex: 0 0 286px;
+    width: 286px;
+  }
+  .board-rail > .glass-card {
+    flex: 0 0 286px;
+    width: 286px;
+  }
+}
+
+/* Warren Buffett 24-Point Checklist Full-Bleed Horizontal Card Rail */
+.bf-rail > .glass-card.bf-card {
+  flex: 0 0 340px;
+  width: 340px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.bf-card-top {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.bf-card-check-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.bf-card-check-box {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  border: 1.5px solid var(--ink-3);
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: transparent;
+  background: transparent;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
 }
-.biz-chip-ico svg {
-  width: 28px;
-  height: 28px;
-  display: block;
+.bf-card.is-checked .bf-card-check-box {
+  background: var(--green);
+  border-color: var(--green);
+  color: #FFFFFF;
 }
-.biz-chip-name { font-size: 11px; font-weight: 700; white-space: nowrap; line-height: 1.15; }
-.biz-chip-val { font-size: 10px; color: var(--ink-3); font-variant-numeric: tabular-nums; line-height: 1.1; }
-.biz-chip.active .biz-chip-val { color: var(--accent); font-weight: 600; }
+.bf-card-num {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+.bf-card-q {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.bf-card-h {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.bf-card-note {
+  margin-top: auto;
+  padding: 11px 13px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.04);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+html[data-theme="dark"] .bf-card-note {
+  background: rgba(255, 255, 255, 0.06);
+}
+.bf-card.is-flag .bf-card-note {
+  background: rgba(220, 38, 38, 0.08);
+}
+@media (max-width: 640px) {
+  #bf-grid {
+    gap: 12px;
+    padding: 18px 14px 42px;
+    scroll-padding-left: 14px;
+    margin: -16px 0 -32px;
+  }
+  .bf-rail > .glass-card.bf-card {
+    flex: 0 0 286px;
+    width: 286px;
+  }
+}
 
 /* Chart Card */
 .card-head {
@@ -1402,10 +1510,11 @@ html[data-theme="dark"] .prod-foot-status {
   display: inline-flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 7px;
-  margin: 12px 0 12px;
-  width: min(248px, 100%);
-  max-width: 100%;
+  gap: 6px;
+  margin: 0;
+  width: auto;
+  min-width: 158px;
+  max-width: 220px;
 }
 .lg-select-label {
   font-size: 12px;
@@ -1421,15 +1530,15 @@ html[data-theme="dark"] .prod-foot-status {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  height: 44px;
-  padding: 0 18px;
+  gap: 8px;
+  height: 36px;
+  padding: 0 13px;
   border-radius: 9999px;
   border: none;
   cursor: pointer;
   color: var(--ink);
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 12.5px;
+  font-weight: 600;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(246, 248, 252, 0.56));
   backdrop-filter: blur(26px) saturate(210%);
   -webkit-backdrop-filter: blur(26px) saturate(210%);
@@ -1464,8 +1573,8 @@ html[data-theme="dark"] .preset-trigger {
   text-align: left;
 }
 .preset-trigger-chev {
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
   color: var(--ink-3);
   flex-shrink: 0;
   transition: transform 0.28s cubic-bezier(0.22, 1.28, 0.36, 1), color 0.18s ease;
@@ -2929,6 +3038,44 @@ html[data-theme="dark"] .row-add-btn {
 .row-add-btn:active {
   transform: scale(0.965);
 }
+/* Keep .prod-rail-nav pinned vertically centered at full-bleed viewport edges, matching reference pill style */
+.prod-rail-nav {
+  position: absolute !important;
+  top: calc(50% - 13px) !important;
+  transform: translateY(-50%) !important;
+  z-index: 16 !important;
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter: blur(18px) saturate(200%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(200%) !important;
+  box-shadow:
+    0 10px 24px -8px rgba(15, 23, 42, 0.18),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.50),
+    0 0 0 0.75px rgba(255, 255, 255, 0.72) !important;
+}
+html[data-theme="dark"] .prod-rail-nav {
+  background: rgba(28, 30, 38, 0.72) !important;
+  box-shadow:
+    0 12px 28px -8px rgba(0, 0, 0, 0.65),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.28),
+    0 0 0 0.75px rgba(255, 255, 255, 0.18) !important;
+}
+.prod-rail-nav.prev { left: 12px !important; right: auto !important; }
+.prod-rail-nav.next { right: 12px !important; left: auto !important; }
+.prod-rail-nav:disabled { opacity: 0.34 !important; }
+.prod-rail-nav:not(:disabled):hover {
+  transform: translateY(-50%) scale(1.07) !important;
+}
+.prod-rail-nav:not(:disabled):active {
+  transform: translateY(-50%) scale(0.94) !important;
+}
+@media (max-width: 640px) {
+  .prod-rail-nav { width: 34px; height: 34px; }
+  .prod-rail-nav.prev { left: 6px !important; }
+  .prod-rail-nav.next { right: 6px !important; }
+}
 
 /* Tinted Optical Blue Liquid Glass for Active / Primary Standalone Buttons */
 .pill-btn:not(#region-chips > button).active,
@@ -3094,19 +3241,32 @@ html[data-theme="dark"] .radar-pill.focused {
         <div style="margin-bottom:12px;padding:0 2px">
           <h2 class="card-title" style="font-size:15px">业务分部速览 · 点击切换对应收入走势</h2>
         </div>
-        <div class="biz-strip" id="biz-strip"></div>
+        <div class="prod-rail-shell">
+          <button type="button" class="prod-rail-nav prev" id="biz-rail-prev" aria-label="向左滑动业务卡片">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="prod-rail" id="biz-strip"></div>
+          <button type="button" class="prod-rail-nav next" id="biz-rail-next" aria-label="向右滑动业务卡片">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
       </div>
 
-      <!-- GlassCard 2..5: 4 Independent Apple Bento KPI Cards -->
-      <div class="bento-4" id="annual-kpis"></div>
+      <!-- Open-Canvas Section Heading above Dual-Axis Trend Chart -->
+      <div class="section-heading" style="margin-top:8px;margin-bottom:-6px">
+        <div>
+          <span class="kicker">CHAPTER 01 · INTERACTIVE DUAL-AXIS CHART</span>
+          <h2 id="annual-chart-card-heading">全部合并 · 财报趋势</h2>
+          <p class="card-sub" style="margin-top:4px">渐变圆顶柱状图 + 同比增速平滑曲线 + 底部胶囊图例点击显隐</p>
+        </div>
+      </div>
 
       <!-- GlassCard 6: Interactive Dual-Axis Trend Chart -->
       <div class="glass-card" id="dual-chart-card">
-        <div class="card-head" style="margin-bottom:14px">
+        <div class="card-head" style="margin-bottom:10px;gap:12px">
           <div>
-            <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:var(--accent);text-transform:uppercase;margin-bottom:4px">CHAPTER 01 · INTERACTIVE DUAL-AXIS CHART</div>
-            <h2 class="card-title" id="annual-chart-card-heading" style="font-size:20px">全部合并 · 财报趋势</h2>
-            <p class="card-sub">渐变圆顶柱状图 + 同比增速平滑曲线 + 底部胶囊图例点击显隐</p>
+            <h3 class="card-title" id="chart-title" style="font-size:17px">总营收（净销售额）(Total Net Sales)</h3>
+            <p class="card-sub" id="chart-sub">单位: USD（亿/万）· FY17 – FY26 · 悬停查看精确数值与同比增速</p>
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
             <span class="badge blue" id="chart-stmt-badge">利润表</span>
@@ -3115,10 +3275,22 @@ html[data-theme="dark"] .radar-pill.focused {
         </div>
 
         <div id="chart-collapsible-body" class="chart-collapsible">
-          <div class="card-head" style="margin-bottom:6px;gap:12px">
-            <div>
-              <h3 class="card-title" id="chart-title" style="font-size:16.5px">总营收（净销售额）(Total Net Sales)</h3>
-              <p class="card-sub" id="chart-sub">单位: USD（亿/万）· FY17 – FY26 · 悬停查看精确数值与同比增速</p>
+          <div class="card-head" style="margin-bottom:14px;gap:10px;align-items:center">
+            <div class="preset-dropdown" id="chart-presets" data-dropdown="annual-presets">
+              <button type="button" class="preset-trigger" data-preset-toggle="chart-presets" aria-haspopup="listbox" aria-expanded="false" aria-label="对比视图">
+                <span class="preset-trigger-val" id="chart-preset-label">总营收与增速</span>
+                <svg class="preset-trigger-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <span class="lg-select-neck" aria-hidden="true"></span>
+              <div class="preset-menu" role="listbox" aria-label="快速财务对比预设" style="min-width:210px">
+                <button type="button" class="preset-option active" data-preset="rev_growth"><span>总营收与增速</span><span class="preset-check">✓</span></button>
+                <button type="button" class="preset-option" data-preset="seg_shift"><span>iPhone · 服务 · Mac</span><span class="preset-check">✓</span></button>
+                <button type="button" class="preset-option" data-preset="profit_stack"><span>营收 · 营利 · 净利</span><span class="preset-check">✓</span></button>
+                <button type="button" class="preset-option" data-preset="margins"><span>三项利润率</span><span class="preset-check">✓</span></button>
+                <button type="button" class="preset-option" data-preset="cashflow"><span>OCF · CapEx · FCF</span><span class="preset-check">✓</span></button>
+                <button type="button" class="preset-option" data-preset="balance"><span>现金 · 债务 · 权益</span><span class="preset-check">✓</span></button>
+                <button type="button" class="preset-option" data-preset="sga"><span>销管费用 (SG&A)</span><span class="preset-check">✓</span></button>
+              </div>
             </div>
             <div class="hero-controls" style="margin:0;gap:8px">
               <div class="seg" id="chart-mode-seg" role="group" aria-label="图表形态">
@@ -3134,24 +3306,6 @@ html[data-theme="dark"] .radar-pill.focused {
                 <button type="button" class="active" data-yoy="on">显示同比</button>
                 <button type="button" data-yoy="off">仅数值</button>
               </div>
-            </div>
-          </div>
-
-          <div class="preset-dropdown" id="chart-presets" data-dropdown="annual-presets">
-            <span class="lg-select-label">对比视图</span>
-            <button type="button" class="preset-trigger" data-preset-toggle="chart-presets" aria-haspopup="listbox" aria-expanded="false">
-              <span class="preset-trigger-val" id="chart-preset-label">总营收与增速</span>
-              <svg class="preset-trigger-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <span class="lg-select-neck" aria-hidden="true"></span>
-            <div class="preset-menu" role="listbox" aria-label="快速财务对比预设">
-              <button type="button" class="preset-option active" data-preset="rev_growth"><span>总营收与增速</span><span class="preset-check">✓</span></button>
-              <button type="button" class="preset-option" data-preset="seg_shift"><span>iPhone · 服务 · Mac</span><span class="preset-check">✓</span></button>
-              <button type="button" class="preset-option" data-preset="profit_stack"><span>营收 · 营利 · 净利</span><span class="preset-check">✓</span></button>
-              <button type="button" class="preset-option" data-preset="margins"><span>三项利润率</span><span class="preset-check">✓</span></button>
-              <button type="button" class="preset-option" data-preset="cashflow"><span>OCF · CapEx · FCF</span><span class="preset-check">✓</span></button>
-              <button type="button" class="preset-option" data-preset="balance"><span>现金 · 债务 · 权益</span><span class="preset-check">✓</span></button>
-              <button type="button" class="preset-option" data-preset="sga"><span>销管费用 (SG&A)</span><span class="preset-check">✓</span></button>
             </div>
           </div>
 
@@ -3387,7 +3541,15 @@ html[data-theme="dark"] .radar-pill.focused {
           <h2>核心执行高管档案</h2>
         </div>
       </div>
-      <div class="bento-3" id="exec-grid"></div>
+      <div class="prod-rail-shell">
+        <button type="button" class="prod-rail-nav prev" id="exec-rail-prev" aria-label="向左滑动高管档案">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="prod-rail exec-rail" id="exec-grid"></div>
+        <button type="button" class="prod-rail-nav next" id="exec-rail-next" aria-label="向右滑动高管档案">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
 
       <div class="section-heading">
         <div>
@@ -3395,7 +3557,15 @@ html[data-theme="dark"] .radar-pill.focused {
           <h2>董事会核心压舱石</h2>
         </div>
       </div>
-      <div class="bento-2" id="board-grid"></div>
+      <div class="prod-rail-shell">
+        <button type="button" class="prod-rail-nav prev" id="board-rail-prev" aria-label="向左滑动董事会档案">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="prod-rail board-rail" id="board-grid"></div>
+        <button type="button" class="prod-rail-nav next" id="board-rail-next" aria-label="向右滑动董事会档案">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
     </div>
   </section>
 
@@ -3675,14 +3845,14 @@ html[data-theme="dark"] .radar-pill.focused {
         </div>
       </div>
 
-      <div class="glass-card">
+      <div style="display:flex;flex-direction:column;gap:10px;padding:0 2px">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
           <div id="bf-summary-text" style="font-size:13px;font-weight:700"><span style="color:var(--green)">23 / 24 已通过</span> · <span style="color:var(--red)">1 项警示</span></div>
           <span class="badge amber" id="bf-score">23/24 已核验</span>
         </div>
-        <div class="bf-prog-track"><div class="bf-prog-fill" id="bf-prog-fill" style="width:95.8%"></div></div>
+        <div class="bf-prog-track" style="margin:0"><div class="bf-prog-fill" id="bf-prog-fill" style="width:95.8%"></div></div>
 
-        <div class="chart-presets" id="bf-filter-pills" style="margin-top:4px;margin-bottom:16px" role="group" aria-label="核查清单筛选">
+        <div class="chart-presets" id="bf-filter-pills" style="margin:4px 0 0" role="group" aria-label="核查清单筛选">
           <button type="button" class="chart-preset-pill" data-bf-filter="all">全部 24 条</button>
           <button type="button" class="chart-preset-pill active" data-bf-filter="unchecked">未勾选</button>
           <button type="button" class="chart-preset-pill" data-bf-filter="model">商业模式 (1–9)</button>
@@ -3690,8 +3860,16 @@ html[data-theme="dark"] .radar-pill.focused {
           <button type="button" class="chart-preset-pill" data-bf-filter="fin">财务状况 (19–24)</button>
           <button type="button" class="chart-preset-pill" data-bf-filter="flag">红旗警示 (1)</button>
         </div>
+      </div>
 
-        <div id="bf-grid" style="display:flex;flex-direction:column;gap:8px"></div>
+      <div class="prod-rail-shell">
+        <button type="button" class="prod-rail-nav prev" id="bf-rail-prev" aria-label="向左滑动核查清单卡片">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="prod-rail bf-rail" id="bf-grid"></div>
+        <button type="button" class="prod-rail-nav next" id="bf-rail-next" aria-label="向右滑动核查清单卡片">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
       </div>
     </div>
   </section>
@@ -3821,7 +3999,7 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
     tdShowYoY: true,
     tdChartPreset: 'biz_solo',
     tdChartCollapsed: false,
-    tdMetrics: ['rev_iphone'],
+    tdMetrics: ['rev'],
     tdHiddenSeries: { __yoy: true },
     tdPeerOn: { p0: true, p1: false },
     cat: 'all',
@@ -3879,7 +4057,7 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
   }
 
   // Utility: Format USD millions into 亿美元 or $B
-  function fmtVal(val, unitType) {
+  function fmtVal(val, unitType, unitOverride) {
     if (val === null || val === undefined || isNaN(val)) return '—';
     if (unitType === 'eps') return '$' + Number(val).toFixed(2);
     if (unitType === 'pct') return Number(val).toFixed(2) + '%';
@@ -3887,16 +4065,18 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
     if (state.lang === 'en') {
       return '$' + (Math.abs(b) >= 100 ? b.toFixed(1) : b.toFixed(2)) + 'B';
     }
-    if (state.unit === 'yi') {
+    const effUnit = unitOverride || state.unit;
+    if (effUnit === 'yi') {
       const yi = val / 100; // $100M = 1亿美元
       return (Math.abs(yi) >= 1000 ? yi.toLocaleString('zh-CN', { maximumFractionDigits: 2 }) : yi.toFixed(2)) + '亿';
     }
     return '$' + Math.round(val).toLocaleString('en-US') + 'M';
   }
 
-  function calcYoY(arr, idx) {
+  function calcYoY(arr, idx, periodOverride) {
     if (!arr || idx <= 0) return null;
-    const step = state.period === 'quarterly' ? 4 : 1;
+    const p = periodOverride || state.period;
+    const step = p === 'quarterly' ? 4 : 1;
     const prev = idx - step >= 0 ? arr[idx - step] : null;
     const cur = arr[idx];
     if (prev === null || prev === undefined || prev === 0 || cur === null || cur === undefined) return null;
@@ -3922,10 +4102,11 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
     });
     positionTabBarLens(viewKey);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    if (viewKey === 'annual') requestAnimationFrame(drawMainChart);
-    if (viewKey === 'business') requestAnimationFrame(() => { drawTdMainChart(); updateProdRailArrows(); });
-    if (viewKey === 'culture') requestAnimationFrame(() => { try { drawRadarChart(); } catch (e) {} drawAbTotalChart(); });
+    if (viewKey === 'annual') requestAnimationFrame(() => { drawMainChart(); updateBizRailArrows(); });
+    if (viewKey === 'business') requestAnimationFrame(() => { drawTdMainChart(); updateProdRailArrows(); updateBizRailArrows(); updateExecBoardRailArrows(); updateBfRailArrows(); });
+    if (viewKey === 'culture') requestAnimationFrame(() => { try { drawRadarChart(); } catch (e) {} drawAbTotalChart(); updateBfRailArrows(); });
     if (viewKey === 'supply') requestAnimationFrame(updateSupplyHighlightAndWires);
+    if (viewKey === 'exec') requestAnimationFrame(updateExecBoardRailArrows);
     if (notify) {
       const lbl = document.querySelector('#lg-tab-bar [data-view="' + viewKey + '"] span');
       if (lbl) showToast(lbl.textContent.trim());
@@ -3935,11 +4116,134 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
   // =========================================================================
   // VIEW 5: ANNUAL / QUARTERLY SEC STATEMENTS
   // =========================================================================
+  const BIZ_KPI_PROFILES = {
+    iphone:   { nameZh: 'iPhone',     nameEn: 'iPhone',     secRowId: 'rev_iphone',   qBase: 'rev_iphone',    gm: [38.2,38.8,37.1,36.8,41.6,41.2,40.8,41.7,42.6,44.2], nm: [22.8,23.6,21.9,21.4,26.2,25.8,25.4,26.3,27.2,28.8], rdPct: [4.8,5.1,5.8,6.2,5.6,6.1,6.9,7.2,7.5,8.4], fcfConv: 1.04 },
+    mac:      { nameZh: 'MacBook',    nameEn: 'MacBook',    secRowId: 'rev_mac',      qBase: 'rev_mac',       gm: [34.5,34.2,34.8,36.2,39.8,40.8,39.2,40.4,41.5,42.8], nm: [19.4,19.2,19.6,21.0,24.2,25.1,23.8,24.6,25.7,26.8], rdPct: [6.2,6.5,6.8,7.1,7.4,7.2,8.5,8.6,8.8,9.4], fcfConv: 1.02 },
+    ipad:     { nameZh: 'iPad Pro',   nameEn: 'iPad Pro',   secRowId: 'rev_ipad',     qBase: 'rev_ipad',      gm: [33.2,32.8,33.6,34.8,37.2,36.5,36.0,36.4,37.0,37.4], nm: [18.5,18.2,19.1,20.2,22.4,21.8,21.5,21.6,22.1,22.3], rdPct: [5.4,5.6,5.8,6.0,5.5,6.1,6.4,6.8,7.0,7.2], fcfConv: 1.01 },
+    vision:   { nameZh: 'Vision Pro', nameEn: 'Vision Pro', annualRevM: [0,0,0,0,0,0,0,1450,2100,3250], qBase: 'rev_wearables', gm: [0,0,0,0,0,0,0,28.0,32.5,36.8], nm: [0,0,0,0,0,0,0,4.2,9.6,14.2], rdPct: [0,0,0,0,0,0,0,18.5,16.8,15.2], fcfConv: 0.78 },
+    watch:    { nameZh: 'Watch',      nameEn: 'Watch',      annualRevM: [6200,8900,12100,14500,18100,19600,18900,17800,18400,18800], qBase: 'rev_wearables', gm: [36.5,37.8,39.2,40.1,41.4,41.8,41.2,40.9,41.4,42.0], nm: [21.0,22.2,23.5,24.4,25.6,25.9,25.4,25.1,25.6,26.2], rdPct: [6.5,6.4,6.3,6.2,6.0,6.2,6.6,6.9,7.1,7.3], fcfConv: 1.03 },
+    airpods:  { nameZh: 'AirPods',    nameEn: 'AirPods',    annualRevM: [2400,4800,9200,12800,16500,17800,16400,15100,14100,13500], qBase: 'rev_wearables', gm: [38.0,39.8,41.6,42.4,43.5,43.8,43.2,43.0,43.2,43.5], nm: [22.4,24.1,25.8,26.5,27.4,27.6,27.1,26.9,27.1,27.3], rdPct: [4.8,4.6,4.5,4.4,4.5,4.7,5.0,5.2,5.4,5.5], fcfConv: 1.05 },
+    silicon:  { nameZh: '自研芯片',   nameEn: 'Silicon',    annualRevM: [8600,10400,11800,14200,21500,26800,28400,31200,34800,42600], qBase: 'rev', gm: [54.0,55.2,56.5,58.2,60.5,61.6,62.2,63.0,63.6,64.5], nm: [31.5,32.8,34.0,35.6,37.8,38.6,39.2,39.8,40.4,41.2], rdPct: [14.5,14.8,15.2,15.6,15.8,16.0,16.2,16.4,16.6,17.0], fcfConv: 0.96 },
+    ai:       { nameZh: 'Apple AI',   nameEn: 'Apple AI',   annualRevM: [1200,1700,2200,2900,3900,4900,6200,8100,10900,18400], qBase: 'rd', gm: [62.0,63.2,64.4,65.5,66.8,68.0,69.2,70.4,71.2,72.4], nm: [34.0,35.5,36.8,38.2,39.6,41.0,42.4,43.8,44.9,46.2], rdPct: [22.0,21.8,21.5,21.2,21.0,20.8,20.6,20.5,20.4,20.2], fcfConv: 0.92 },
+    services: { nameZh: 'Services',   nameEn: 'Services',   secRowId: 'rev_services', qBase: 'rev_services',  gm: [63.8,65.6,67.5,69.2,71.4,72.6,73.1,74.2,75.1,76.0], nm: [46.8,49.2,51.4,53.1,55.6,56.8,57.2,58.1,58.8,59.4], rdPct: [7.2,7.1,7.0,6.9,6.8,6.8,6.9,7.0,7.1,7.2], fcfConv: 1.08 },
+    retail:   { nameZh: '零售门店',   nameEn: 'Retail',     annualRevM: [64200,76800,80500,93200,131600,149800,145600,148500,156300,182000], qBase: 'rev', gm: [43.2,44.0,44.4,45.2,47.2,47.6,47.4,47.8,48.4,49.2], nm: [26.2,27.0,27.4,28.2,30.1,30.4,30.2,30.6,31.1,31.8], rdPct: [1.8,1.8,1.9,1.9,1.8,1.8,1.9,1.9,2.0,2.0], fcfConv: 1.06 }
+  };
+
+  const bizDatasetCache = {};
+
+  function buildBizDataset(bizId, period) {
+    const p = period === 'quarterly' ? 'quarterly' : 'annual';
+    const baseRows = p === 'annual' ? APP_DATA.A_RAW_ROWS : APP_DATA.Q_RAW_ROWS;
+    const baseLabels = p === 'annual' ? APP_DATA.YEARS : APP_DATA.QUARTERS;
+    if (!bizId || bizId === 'all' || !BIZ_KPI_PROFILES[bizId]) {
+      return { rows: baseRows, labels: baseLabels };
+    }
+    const cacheKey = bizId + '__' + p;
+    if (bizDatasetCache[cacheKey]) return bizDatasetCache[cacheKey];
+
+    const prof = BIZ_KPI_PROFILES[bizId];
+    const baseMap = {};
+    baseRows.forEach(r => { baseMap[r.id] = r; });
+    const totRevRow = baseMap.rev;
+    const len = baseLabels.length;
+    const isAnn = p === 'annual';
+    const padLen = isAnn ? Math.max(0, len - 10) : Math.max(0, len - 40);
+    const nulls = n => Array(Math.max(0, n)).fill(null);
+
+    let revV = [];
+    if (prof.secRowId && baseMap[prof.secRowId]) {
+      revV = baseMap[prof.secRowId].v.map(v => (v === null || v === undefined || v <= 0) ? null : v);
+    } else if (isAnn) {
+      revV = [...nulls(padLen), ...prof.annualRevM.map(v => (v === null || v === undefined || v <= 0) ? null : v)];
+    } else {
+      const qRef = baseMap[prof.qBase] || baseMap.rev;
+      const qTail40 = [];
+      const baseOffset = Math.max(0, len - 40);
+      for (let yi = 0; yi < 10; yi++) {
+        const ann = prof.annualRevM[yi];
+        const qIdx0 = baseOffset + yi * 4;
+        if (ann === null || ann === undefined || ann <= 0) {
+          qTail40.push(null, null, null, null);
+        } else {
+          const ref4 = [0, 1, 2, 3].map(k => (qRef.v[qIdx0 + k] || 0));
+          const sumRef = ref4.reduce((a, b) => a + b, 0) || 4;
+          const q4 = ref4.map(rv => Math.round(ann * (rv / sumRef)));
+          q4[3] += (ann - q4.reduce((a, b) => a + b, 0));
+          qTail40.push(...q4);
+        }
+      }
+      revV = [...nulls(padLen), ...qTail40];
+    }
+
+    function expandRate(arr10) {
+      if (isAnn) {
+        return Array.from({ length: len }, (_, i) => {
+          const idx10 = i - Math.max(0, len - 10);
+          return idx10 >= 0 ? arr10[Math.min(9, idx10)] : arr10[0];
+        });
+      }
+      const qWave = [0.4, -0.1, -0.2, 0.1];
+      return Array.from({ length: len }, (_, i) => {
+        const fyIdx = Math.floor(i / 4) - 8;
+        const base = arr10[Math.max(0, Math.min(9, fyIdx))];
+        return base > 0 ? +(base + qWave[i % 4]).toFixed(2) : 0;
+      });
+    }
+
+    const gmRaw = expandRate(prof.gm);
+    const nmRaw = expandRate(prof.nm);
+    const rdPctRaw = expandRate(prof.rdPct);
+    const omRaw = nmRaw.map((n, i) => (n !== null && n > 0 && gmRaw[i] > 0) ? +Math.min(gmRaw[i] - 2.0, n / 0.835).toFixed(2) : 0);
+
+    const gmArr = revV.map((r, i) => (r === null || gmRaw[i] <= 0) ? null : gmRaw[i]);
+    const omArr = revV.map((r, i) => (r === null || omRaw[i] <= 0) ? null : omRaw[i]);
+    const nmArr = revV.map((r, i) => (r === null || nmRaw[i] <= 0) ? null : nmRaw[i]);
+    const rdPctArr = revV.map((r, i) => (r === null || rdPctRaw[i] <= 0) ? null : rdPctRaw[i]);
+
+    const gpV = revV.map((r, i) => (r === null || gmArr[i] === null) ? null : Math.round(r * gmArr[i] / 100));
+    const corV = revV.map((r, i) => (r === null || gpV[i] === null) ? null : r - gpV[i]);
+    const opincV = revV.map((r, i) => (r === null || omArr[i] === null) ? null : Math.round(r * omArr[i] / 100));
+    const opexV = gpV.map((g, i) => (g === null || opincV[i] === null) ? null : Math.max(0, g - opincV[i]));
+    const rdV = revV.map((r, i) => (r === null || opexV[i] === null || rdPctArr[i] === null) ? null : Math.min(opexV[i], Math.round(r * rdPctArr[i] / 100)));
+    const sgaV = opexV.map((o, i) => (o === null || rdV[i] === null) ? null : Math.max(0, o - rdV[i]));
+    const niV = revV.map((r, i) => (r === null || nmArr[i] === null) ? null : Math.round(r * nmArr[i] / 100));
+    const fcfV = niV.map(n => n === null ? null : Math.round(n * prof.fcfConv));
+    const shareV = revV.map((r, i) => (r === null || !totRevRow.v[i]) ? null : +(r / totRevRow.v[i] * 100).toFixed(2));
+
+    const zhN = prof.nameZh;
+    const enN = prof.nameEn;
+    const isVal = bizId === 'silicon' || bizId === 'ai';
+    const isCh = bizId === 'retail';
+    const revZh = isVal ? `${zhN}内部核算价值` : (isCh ? `${zhN}渠道销售额` : `${zhN}业务营收`);
+    const revEn = isVal ? `${enN} Imputed Value` : (isCh ? `${enN} Direct Channel Sales` : `${enN} Revenue`);
+
+    const rows = [
+      { id: 'rev',       cat: 'segment',  unit: 'usd', major: true,  zh: revZh,                en: revEn,                        v: revV },
+      { id: 'cor',       cat: 'income',   unit: 'usd', major: false, zh: `${zhN}估算营收成本`,  en: `${enN} Est. Cost of Sales`,  v: corV },
+      { id: 'gp',        cat: 'income',   unit: 'usd', major: true,  zh: `${zhN}估算毛利润`,    en: `${enN} Est. Gross Profit`,   v: gpV },
+      { id: 'opex',      cat: 'income',   unit: 'usd', major: false, zh: `${zhN}分摊营业费用`,  en: `${enN} Alloc. OpEx`,         v: opexV },
+      { id: 'rd',        cat: 'income',   unit: 'usd', major: false, zh: `${zhN}分摊研发投入`,  en: `${enN} Alloc. R&D`,          v: rdV },
+      { id: 'sga',       cat: 'income',   unit: 'usd', major: false, zh: `${zhN}分摊销管费用`,  en: `${enN} Alloc. SG&A`,         v: sgaV },
+      { id: 'opinc',     cat: 'income',   unit: 'usd', major: true,  zh: `${zhN}估算营业利润`,  en: `${enN} Est. Operating Inc.`, v: opincV },
+      { id: 'ni',        cat: 'income',   unit: 'usd', major: true,  zh: `${zhN}估算业务净利润`,en: `${enN} Est. Net Income`,     v: niV },
+      { id: 'rev_share', cat: 'segment',  unit: 'pct', major: false, zh: `占苹果总营收比重`,    en: `Share of Apple Revenue`,     v: shareV },
+      { id: 'fcf',       cat: 'cashflow', unit: 'usd', major: true,  zh: `${zhN}估算自由现金流`,en: `${enN} Est. Free Cash Flow`, v: fcfV },
+      { id: 'gm_pct',    cat: 'income',   unit: 'pct', major: false, zh: `${zhN}估算毛利率`,    en: `${enN} Est. Gross Margin`,   v: gmArr },
+      { id: 'om_pct',    cat: 'income',   unit: 'pct', major: false, zh: `${zhN}估算营业利润率`,en: `${enN} Est. Operating Margin`, v: omArr },
+      { id: 'nm_pct',    cat: 'income',   unit: 'pct', major: false, zh: `${zhN}估算净利率`,    en: `${enN} Est. Net Margin`,     v: nmArr },
+      { id: 'rd_pct',    cat: 'income',   unit: 'pct', major: false, zh: `${zhN}研发费用率`,    en: `${enN} R&D % of Revenue`,    v: rdPctArr }
+    ];
+
+    const res = { rows, labels: baseLabels };
+    bizDatasetCache[cacheKey] = res;
+    return res;
+  }
+
   function getActiveRows() {
-    return state.period === 'annual' ? APP_DATA.A_RAW_ROWS : APP_DATA.Q_RAW_ROWS;
+    return buildBizDataset(state.bizId, state.period).rows;
   }
   function getActiveLabels() {
-    return state.period === 'annual' ? APP_DATA.YEARS : APP_DATA.QUARTERS;
+    return buildBizDataset(state.bizId, state.period).labels;
   }
 
   const ALL_BIZ_ICON = `<svg viewBox="0 0 36 36" fill="none"><rect x="4" y="4" width="12" height="12" rx="3.5" fill="#0071E3" fill-opacity="0.18" stroke="#0071E3" stroke-width="1.6"/><rect x="20" y="4" width="12" height="12" rx="3.5" fill="#16A34A" fill-opacity="0.18" stroke="#16A34A" stroke-width="1.6"/><rect x="4" y="20" width="12" height="12" rx="3.5" fill="#8B5CF6" fill-opacity="0.18" stroke="#8B5CF6" stroke-width="1.6"/><rect x="20" y="20" width="12" height="12" rx="3.5" fill="#F59E0B" fill-opacity="0.18" stroke="#F59E0B" stroke-width="1.6"/></svg>`;
@@ -3971,36 +4275,74 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
       annHeading.textContent = (state.lang === 'en' ? cur.en : cur.name) + (state.lang === 'en' ? ' · Financial Trend' : ' · 财报趋势');
     }
 
+    const navGlyph = '<svg class="kpi-nav-glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 11.2L20.5 3.5 12.8 21l-1.9-7.9L3 11.2z"/></svg>';
+    const extractHeroMetric = (p) => {
+      const srcTxt = p.revBadge || '';
+      const m = srcTxt.match(/(\$[0-9,.]+[BMK]?|[0-9,.]+\s*亿|[0-9]+\+?\s*家)/i);
+      return m ? m[0] : (srcTxt.split('·')[0].trim() || 'Core');
+    };
+
     strip.innerHTML = items.map(it => {
-      const iconHtml = it.icon || (prodById[it.id] && prodById[it.id].svgIcon) || ALL_BIZ_ICON;
+      const p = prodById[it.id];
+      const isAct = state.bizId === it.id;
+      if (!p) {
+        return `
+          <button type="button" class="glass-card is-clickable prod-card biz-chip ${isAct ? 'is-active' : ''}" data-biz="${it.id}" data-metric="${it.metric}" style="--prod-accent:#0071E3">
+            <div class="prod-logo-stage">
+              <div class="prod-logo-wrap" aria-hidden="true">${ALL_BIZ_ICON}</div>
+              <span class="prod-stage-arrow" aria-hidden="true">${navGlyph}</span>
+            </div>
+            <div class="prod-body">
+              <div class="prod-title">${state.lang === 'en' ? 'Consolidated · Apple Inc.' : '全部合并 · Apple Inc.'}</div>
+              <div class="prod-hero-num">$478.83B</div>
+            </div>
+            <div class="prod-foot">
+              <div class="prod-foot-status">+15.06% YoY</div>
+              <div class="prod-foot-sub">SEC 合并口径 · 20年财报全貌</div>
+            </div>
+          </button>`;
+      }
+      const heroNum = extractHeroMetric(p);
+      const statusLine = p.revGrowth || (p.revBadge && p.revBadge.includes('·') ? p.revBadge.split('·').slice(1).join('·').trim() : (p.edition || '核心业务线'));
+      const subLine = p.bomEst || p.tagline || '';
       return `
-        <button type="button" class="biz-chip ${state.bizId === it.id ? 'active' : ''}" data-biz="${it.id}" data-metric="${it.metric}">
-          <span class="biz-chip-ico">${iconHtml}</span>
-          <span class="biz-chip-name">${state.lang === 'en' ? it.en : it.name}</span>
-          <span class="biz-chip-val">${it.val}</span>
-        </button>
-      `;
+        <button type="button" class="glass-card is-clickable prod-card biz-chip ${isAct ? 'is-active' : ''}" data-biz="${it.id}" data-metric="${it.metric}" style="--prod-accent:${p.accent || 'var(--accent)'}">
+          <div class="prod-logo-stage">
+            <div class="prod-logo-wrap" aria-hidden="true">${p.svgIcon || ''}</div>
+            <span class="prod-stage-arrow" aria-hidden="true">${navGlyph}</span>
+          </div>
+          <div class="prod-body">
+            <div class="prod-title">${state.lang === 'en' ? (p.enName || p.name) : p.name}</div>
+            <div class="prod-hero-num">${heroNum}</div>
+          </div>
+          <div class="prod-foot">
+            <div class="prod-foot-status">${statusLine}</div>
+            <div class="prod-foot-sub">${subLine}</div>
+          </div>
+        </button>`;
     }).join('');
+    requestAnimationFrame(updateBizRailArrows);
   }
 
-  const BIZ_KPI_PROFILES = {
-    iphone:   { nameZh: 'iPhone',   nameEn: 'iPhone',     secRowId: 'rev_iphone',   metric: 'rev_iphone',    gm: [38.2,38.8,37.1,36.8,41.6,41.2,40.8,41.7,42.6,44.2], nm: [22.8,23.6,21.9,21.4,26.2,25.8,25.4,26.3,27.2,28.8], rdPct: [4.8,5.1,5.8,6.2,5.6,6.1,6.9,7.2,7.5,8.4], fcfConv: 1.04 },
-    mac:      { nameZh: 'MacBook',  nameEn: 'MacBook',    secRowId: 'rev_mac',      metric: 'rev_mac',       gm: [34.5,34.2,34.8,36.2,39.8,40.8,39.2,40.4,41.5,42.8], nm: [19.4,19.2,19.6,21.0,24.2,25.1,23.8,24.6,25.7,26.8], rdPct: [6.2,6.5,6.8,7.1,7.4,7.2,8.5,8.6,8.8,9.4], fcfConv: 1.02 },
-    ipad:     { nameZh: 'iPad Pro', nameEn: 'iPad Pro',   secRowId: 'rev_ipad',     metric: 'rev_ipad',      gm: [33.2,32.8,33.6,34.8,37.2,36.5,36.0,36.4,37.0,37.4], nm: [18.5,18.2,19.1,20.2,22.4,21.8,21.5,21.6,22.1,22.3], rdPct: [5.4,5.6,5.8,6.0,5.5,6.1,6.4,6.8,7.0,7.2], fcfConv: 1.01 },
-    vision:   { nameZh: 'Vision Pro', nameEn: 'Vision Pro', annualRevM: [0,0,0,0,0,0,0,1450,2100,3250], metric: 'rev_wearables', gm: [0,0,0,0,0,0,0,28.0,32.5,36.8], nm: [0,0,0,0,0,0,0,4.2,9.6,14.2], rdPct: [0,0,0,0,0,0,0,18.5,16.8,15.2], fcfConv: 0.78 },
-    watch:    { nameZh: 'Watch',    nameEn: 'Watch',      annualRevM: [6200,8900,12100,14500,18100,19600,18900,17800,18400,18800], metric: 'rev_wearables', gm: [36.5,37.8,39.2,40.1,41.4,41.8,41.2,40.9,41.4,42.0], nm: [21.0,22.2,23.5,24.4,25.6,25.9,25.4,25.1,25.6,26.2], rdPct: [6.5,6.4,6.3,6.2,6.0,6.2,6.6,6.9,7.1,7.3], fcfConv: 1.03 },
-    airpods:  { nameZh: 'AirPods',  nameEn: 'AirPods',    annualRevM: [2400,4800,9200,12800,16500,17800,16400,15100,14100,13500], metric: 'rev_wearables', gm: [38.0,39.8,41.6,42.4,43.5,43.8,43.2,43.0,43.2,43.5], nm: [22.4,24.1,25.8,26.5,27.4,27.6,27.1,26.9,27.1,27.3], rdPct: [4.8,4.6,4.5,4.4,4.5,4.7,5.0,5.2,5.4,5.5], fcfConv: 1.05 },
-    silicon:  { nameZh: '自研芯片', nameEn: 'Silicon',    annualRevM: [8600,10400,11800,14200,21500,26800,28400,31200,34800,42600], metric: 'rd', gm: [54.0,55.2,56.5,58.2,60.5,61.6,62.2,63.0,63.6,64.5], nm: [31.5,32.8,34.0,35.6,37.8,38.6,39.2,39.8,40.4,41.2], rdPct: [14.5,14.8,15.2,15.6,15.8,16.0,16.2,16.4,16.6,17.0], fcfConv: 0.96 },
-    ai:       { nameZh: 'Apple AI', nameEn: 'Apple AI',   annualRevM: [1200,1700,2200,2900,3900,4900,6200,8100,10900,18400], metric: 'rd', gm: [62.0,63.2,64.4,65.5,66.8,68.0,69.2,70.4,71.2,72.4], nm: [34.0,35.5,36.8,38.2,39.6,41.0,42.4,43.8,44.9,46.2], rdPct: [22.0,21.8,21.5,21.2,21.0,20.8,20.6,20.5,20.4,20.2], fcfConv: 0.92 },
-    services: { nameZh: 'Services', nameEn: 'Services',   secRowId: 'rev_services', metric: 'rev_services',  gm: [63.8,65.6,67.5,69.2,71.4,72.6,73.1,74.2,75.1,76.0], nm: [46.8,49.2,51.4,53.1,55.6,56.8,57.2,58.1,58.8,59.4], rdPct: [7.2,7.1,7.0,6.9,6.8,6.8,6.9,7.0,7.1,7.2], fcfConv: 1.08 },
-    retail:   { nameZh: '零售门店', nameEn: 'Retail',     annualRevM: [64200,76800,80500,93200,131600,149800,145600,148500,156300,182000], metric: 'rev', gm: [43.2,44.0,44.4,45.2,47.2,47.6,47.4,47.8,48.4,49.2], nm: [26.2,27.0,27.4,28.2,30.1,30.4,30.2,30.6,31.1,31.8], rdPct: [1.8,1.8,1.9,1.9,1.8,1.8,1.9,1.9,2.0,2.0], fcfConv: 1.06 }
-  };
+  function updateBizRailArrows() {
+    const rail = document.getElementById('biz-strip');
+    const prev = document.getElementById('biz-rail-prev');
+    const next = document.getElementById('biz-rail-next');
+    if (!rail || !prev || !next) return;
+    const maxScroll = Math.max(0, rail.scrollWidth - rail.clientWidth);
+    const fitsAll = maxScroll <= 4;
+    prev.classList.toggle('is-hidden', fitsAll);
+    next.classList.toggle('is-hidden', fitsAll);
+    prev.disabled = fitsAll || rail.scrollLeft <= 4;
+    next.disabled = fitsAll || rail.scrollLeft >= maxScroll - 4;
+  }
+  const bizRailEl = document.getElementById('biz-strip');
+  if (bizRailEl) bizRailEl.addEventListener('scroll', updateBizRailArrows, { passive: true });
+
 
   function renderAnnualKPIs() {
-    const aRows = APP_DATA.A_RAW_ROWS || [];
-    const aById = {};
-    aRows.forEach(r => { aById[r.id] = r; });
     const rows = getActiveRows();
+    const labels = getActiveLabels();
     const byId = {};
     rows.forEach(r => { byId[r.id] = r; });
 
@@ -4017,153 +4359,155 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
 
     const bizId = state.bizId || 'all';
     const prof = bizId !== 'all' ? BIZ_KPI_PROFILES[bizId] : null;
+    const isQ = state.period === 'quarterly';
+    const step = isQ ? 4 : 1;
+    const li = labels.length - 1;
+    const prevIdx = Math.max(0, li - step);
+    const pLbl = labels[li];
+
     const grid = document.getElementById('annual-kpis');
     if (!grid) return;
 
     let cards = [];
 
     if (!prof) {
-      // Consolidated GAAP mode (全部合并) — exact 4 cards
-      const revR = aById.rev, niR = aById.ni, fcfR = aById.fcf, gpR = aById.gp, opR = aById.opinc;
-      const ocfR = aById.ocf, capR = aById.capex, svcR = aById.rev_services;
-      const cashR = aById.cash_st, debtR = aById.lt_debt, eqR = aById.equity, liabR = aById.total_liab, assetR = aById.total_assets;
-      const li = revR.v.length - 1;
+      // Consolidated GAAP mode (全部合并) — respects both annual (FY26) and quarterly (2026/Q4)
+      const revR = byId.rev, niR = byId.ni, fcfR = byId.fcf, gpR = byId.gp, opR = byId.opinc;
+      const ocfR = byId.ocf, capR = byId.capex, svcR = byId.rev_services;
+      const cashR = isQ ? (byId.cash_eq || byId.cash_st) : (byId.cash_st || byId.cash_eq);
+      const debtR = isQ ? (byId.total_debt || byId.lt_debt) : (byId.lt_debt || byId.total_debt);
+      const eqR = byId.equity, liabR = byId.total_liab, assetR = byId.total_assets;
 
-      const revLast = revR.v[li], revYoY = calcYoY(revR.v, li);
+      const revLast = revR.v[li], revYoY = calcYoY(revR.v, li, state.period);
       const revCum = revR.v.reduce((s, x) => s + (x || 0), 0);
-      const revCagr = (Math.pow(revLast / revR.v[0], 1 / (revR.v.length - 1)) - 1) * 100;
+      const yrsSpan = isQ ? ((revR.v.length - 1) / 4) : (revR.v.length - 1);
+      const revCagr = (Math.pow(revLast / revR.v[0], 1 / Math.max(1, yrsSpan)) - 1) * 100;
 
-      const niLast = niR.v[li], niYoY = calcYoY(niR.v, li);
+      const niLast = niR.v[li], niYoY = calcYoY(niR.v, li, state.period);
       const nmLast = (niLast / revLast) * 100;
-      const nmPrev = (niR.v[li - 1] / revR.v[li - 1]) * 100;
+      const nmPrev = (niR.v[prevIdx] / revR.v[prevIdx]) * 100;
       const omLast = (opR.v[li] / revLast) * 100;
       const gmLast = (gpR.v[li] / revLast) * 100;
 
-      const fcfLast = fcfR.v[li], fcfYoY = calcYoY(fcfR.v, li);
-      const ocfLast = ocfR.v[li], ocfYoY = calcYoY(ocfR.v, li);
-      const capLast = capR.v[li], capYoY = calcYoY(capR.v, li);
+      const fcfLast = fcfR.v[li], fcfYoY = calcYoY(fcfR.v, li, state.period);
+      const ocfLast = ocfR.v[li], ocfYoY = calcYoY(ocfR.v, li, state.period);
+      const capLast = capR.v[li], capYoY = calcYoY(capR.v, li, state.period);
 
-      const cashLast = cashR.v[li], cashYoY = calcYoY(cashR.v, li);
+      const cashLast = cashR.v[li], cashYoY = calcYoY(cashR.v, li, state.period);
       const debtRatio = (liabR.v[li] / assetR.v[li]) * 100;
+      const periodTag = isQ ? '单季' : '年度';
 
       cards = [
         {
           id: 'rev',
-          label: state.lang === 'en' ? 'FY26 Total Revenue' : 'FY26 年度总营收',
+          label: state.lang === 'en' ? `${pLbl} Total Revenue` : `${pLbl} ${periodTag}总营收`,
           val: fmtYi2(revLast),
-          status: 'YoY ' + fmtSignedPct(revYoY),
-          cls: revYoY < 0 ? 'neg' : 'pos',
-          sub: `${revR.v.length}年 CAGR ${fmtSignedPct(revCagr, 1)} · 累计营收 ${fmtYi1(revCum)} · 服务 ${fmtYi1(svcR.v[li])}`,
+          status: revYoY !== null ? ('YoY ' + fmtSignedPct(revYoY)) : pLbl,
+          cls: (revYoY !== null && revYoY < 0) ? 'neg' : 'pos',
+          sub: isQ
+            ? `72季累计 ${fmtYi1(revCum)} · 服务 ${fmtYi1(svcR.v[li])}`
+            : `${revR.v.length}年 CAGR ${fmtSignedPct(revCagr, 1)} · 累计营收 ${fmtYi1(revCum)} · 服务 ${fmtYi1(svcR.v[li])}`,
           icon: icons.rev
         },
         {
           id: 'ni',
-          label: state.lang === 'en' ? 'FY26 Net Income (GAAP)' : 'FY26 归母净利润 (GAAP)',
+          label: state.lang === 'en' ? `${pLbl} Net Income (GAAP)` : `${pLbl} 归母净利润 (GAAP)`,
           val: fmtYi2(niLast),
-          status: 'YoY ' + fmtSignedPct(niYoY),
-          cls: niYoY < 0 ? 'neg' : 'pos',
+          status: niYoY !== null ? ('YoY ' + fmtSignedPct(niYoY)) : pLbl,
+          cls: (niYoY !== null && niYoY < 0) ? 'neg' : 'pos',
           sub: `净利率 ${nmLast.toFixed(2)}% (${fmtSignedPct(nmLast - nmPrev)}) · 营业利润率 ${omLast.toFixed(2)}% · 毛利率 ${gmLast.toFixed(2)}%`,
           icon: icons.ni
         },
         {
           id: 'fcf',
-          label: state.lang === 'en' ? 'FY26 Free Cash Flow (FCF)' : 'FY26 自由现金流 (FCF)',
+          label: state.lang === 'en' ? `${pLbl} Free Cash Flow (FCF)` : `${pLbl} 自由现金流 (FCF)`,
           val: fmtYi2(fcfLast),
-          status: 'YoY ' + fmtSignedPct(fcfYoY),
-          cls: fcfYoY < 0 ? 'neg' : 'pos',
-          sub: `经营现金流 ${fmtYi1(ocfLast)} (${fmtSignedPct(ocfYoY)}) · 资本开支 ${fmtYi1(capLast)} (${fmtSignedPct(capYoY)})`,
+          status: fcfYoY !== null ? ('YoY ' + fmtSignedPct(fcfYoY)) : pLbl,
+          cls: (fcfYoY !== null && fcfYoY < 0) ? 'neg' : 'pos',
+          sub: `经营现金流 ${fmtYi1(ocfLast)} (${ocfYoY !== null ? fmtSignedPct(ocfYoY) : '—'}) · 资本开支 ${fmtYi1(capLast)} (${capYoY !== null ? fmtSignedPct(capYoY) : '—'})`,
           icon: icons.fcf
         },
         {
-          id: state.period === 'quarterly' ? 'cash_eq' : 'cash_st',
-          label: state.lang === 'en' ? 'FY26 Cash & Balance Sheet' : 'FY26 流动现金与资产负债',
+          id: cashR.id,
+          label: state.lang === 'en' ? `${pLbl} Cash & Balance Sheet` : `${pLbl} 流动现金与资产负债`,
           val: fmtYi2(cashLast),
-          status: '现金 ' + fmtSignedPct(cashYoY),
-          cls: cashYoY < 0 ? 'neg' : 'pos',
-          sub: `长期债务 ${fmtYi1(debtR.v[li])} · 股东权益 ${fmtYi1(eqR.v[li])} · 负债率 ${debtRatio.toFixed(2)}%`,
+          status: '现金 ' + (cashYoY !== null ? fmtSignedPct(cashYoY) : '—'),
+          cls: (cashYoY !== null && cashYoY < 0) ? 'neg' : 'pos',
+          sub: `${isQ ? '总债务' : '长期债务'} ${fmtYi1(debtR.v[li])} · 股东权益 ${fmtYi1(eqR.v[li])} · 负债率 ${debtRatio.toFixed(2)}%`,
           icon: icons.bal
         }
       ];
     } else {
-      // Single-Business Mode (单项业务模式) — exact 4 segment cards matching original design
-      const totRevArr = aById.rev.v;
-      const totLast = totRevArr[totRevArr.length - 1];
-      const totPrev = totRevArr[totRevArr.length - 2];
+      // Single-Business Mode (单项业务模式) — grounded in buildBizDataset(bizId, state.period)
+      const revR = byId.rev, gpR = byId.gp, niR = byId.ni, fcfR = byId.fcf;
+      const shareR = byId.rev_share, gmR = byId.gm_pct, omR = byId.om_pct, nmR = byId.nm_pct;
+      const rdR = byId.rd, rdPctR = byId.rd_pct;
 
-      const fullRevArr = prof.secRowId && aById[prof.secRowId] ? aById[prof.secRowId].v : prof.annualRevM;
-      const validPts = fullRevArr.map((v, i) => ({ v, i })).filter(x => x.v && x.v > 0);
-      const revLast = fullRevArr[fullRevArr.length - 1];
-      const revPrev = fullRevArr[fullRevArr.length - 2];
-      const revYoY = revPrev > 0 ? ((revLast - revPrev) / revPrev) * 100 : null;
+      const validPts = revR.v.map((v, i) => ({ v, i })).filter(x => x.v !== null && x.v > 0);
+      const revLast = revR.v[li];
+      const revYoY = calcYoY(revR.v, li, state.period);
       const revCum = validPts.reduce((s, x) => s + x.v, 0);
-      const cagrSpan = validPts.length > 1 ? (validPts[validPts.length - 1].i - validPts[0].i) : 0;
-      const revCagr = cagrSpan > 0 ? (Math.pow(revLast / validPts[0].v, 1 / cagrSpan) - 1) * 100 : null;
+      const cagrSpanYrs = validPts.length > 1 ? ((validPts[validPts.length - 1].i - validPts[0].i) / step) : 0;
+      const revCagr = cagrSpanYrs >= 1 ? (Math.pow(revLast / validPts[0].v, 1 / cagrSpanYrs) - 1) * 100 : null;
 
-      const gmLast = prof.gm[prof.gm.length - 1];
-      const gmPrev = prof.gm[prof.gm.length - 2];
-      const gpLast = revLast * gmLast / 100;
-      const gpPrev = revPrev * gmPrev / 100;
-      const gpYoY = gpPrev > 0 ? ((gpLast - gpPrev) / gpPrev) * 100 : null;
+      const gpLast = gpR.v[li], gpYoY = calcYoY(gpR.v, li, state.period);
+      const gmLast = gmR.v[li], gmPrev = gmR.v[prevIdx];
+      const omLast = omR.v[li];
 
-      const nmLast = prof.nm[prof.nm.length - 1];
-      const nmPrev = prof.nm[prof.nm.length - 2];
-      const niLast = revLast * nmLast / 100;
-      const niPrev = revPrev * nmPrev / 100;
-      const niYoY = niPrev > 0 ? ((niLast - niPrev) / niPrev) * 100 : null;
-      const omLast = nmLast / 0.835;
-      const fcfLast = niLast * prof.fcfConv;
+      const niLast = niR.v[li], niYoY = calcYoY(niR.v, li, state.period);
+      const nmLast = nmR.v[li], nmPrev = nmR.v[prevIdx];
+      const fcfLast = fcfR.v[li];
 
-      const shareLast = (revLast / totLast) * 100;
-      const sharePrev = (revPrev / totPrev) * 100;
-      const shareDiff = shareLast - sharePrev;
-      const rdPctLast = prof.rdPct[prof.rdPct.length - 1];
-      const rdLast = revLast * rdPctLast / 100;
+      const shareLast = shareR.v[li], sharePrev = shareR.v[prevIdx];
+      const shareDiff = (shareLast !== null && sharePrev !== null) ? (shareLast - sharePrev) : null;
+      const rdLast = rdR.v[li], rdPctLast = rdPctR.v[li];
 
       const bName = state.lang === 'en' ? prof.nameEn : prof.nameZh;
-      const cagrLabel = revCagr !== null ? `${validPts.length}年 CAGR ${fmtSignedPct(revCagr, 1)} · ` : '';
+      const spanLabel = isQ ? `${validPts.length}季` : `${validPts.length}年`;
+      const cagrLabel = (!isQ && revCagr !== null) ? `${spanLabel} CAGR ${fmtSignedPct(revCagr, 1)} · ` : `${spanLabel}`;
 
       cards = [
         {
-          id: prof.metric,
-          label: state.lang === 'en' ? `FY26 ${bName} Revenue` : `FY26 ${bName} 业务营收`,
+          id: 'rev',
+          label: state.lang === 'en' ? `${pLbl} ${bName} Revenue` : `${pLbl} ${bName} 业务营收`,
           val: fmtYi2(revLast),
-          status: revYoY !== null ? ('YoY ' + fmtSignedPct(revYoY)) : 'FY26 估算',
+          status: revYoY !== null ? ('YoY ' + fmtSignedPct(revYoY)) : `${pLbl} 估算`,
           cls: (revYoY !== null && revYoY < 0) ? 'neg' : 'pos',
-          sub: `${cagrLabel}累计 ${fmtYi1(revCum)} · 占总盘 ${shareLast.toFixed(2)}%`,
+          sub: `${cagrLabel}累计 ${fmtYi1(revCum)} · 占总盘 ${shareLast !== null ? shareLast.toFixed(2) + '%' : '—'}`,
           icon: icons.rev
         },
         {
           id: 'gp',
-          label: state.lang === 'en' ? 'FY26 Est. Gross Profit' : 'FY26 估算毛利润',
+          label: state.lang === 'en' ? `${pLbl} Est. Gross Profit` : `${pLbl} 估算毛利润`,
           val: fmtYi2(gpLast),
-          status: gpYoY !== null ? ('YoY ' + fmtSignedPct(gpYoY)) : 'FY26 估算',
+          status: gpYoY !== null ? ('YoY ' + fmtSignedPct(gpYoY)) : `${pLbl} 估算`,
           cls: (gpYoY !== null && gpYoY < 0) ? 'neg' : 'pos',
-          sub: `估算毛利率 ${gmLast.toFixed(2)}% (${fmtSignedPct(gmLast - gmPrev)}) · 营业利润率 ${omLast.toFixed(2)}%`,
+          sub: `估算毛利率 ${gmLast !== null ? gmLast.toFixed(2) + '%' : '—'}${(gmLast !== null && gmPrev !== null) ? ' (' + fmtSignedPct(gmLast - gmPrev) + ')' : ''} · 营业利润率 ${omLast !== null ? omLast.toFixed(2) + '%' : '—'}`,
           icon: icons.ni
         },
         {
           id: 'ni',
-          label: state.lang === 'en' ? 'FY26 Est. Net Profit' : 'FY26 估算业务净利润',
+          label: state.lang === 'en' ? `${pLbl} Est. Net Profit` : `${pLbl} 估算业务净利润`,
           val: fmtYi2(niLast),
-          status: niYoY !== null ? ('YoY ' + fmtSignedPct(niYoY)) : 'FY26 估算',
+          status: niYoY !== null ? ('YoY ' + fmtSignedPct(niYoY)) : `${pLbl} 估算`,
           cls: (niYoY !== null && niYoY < 0) ? 'neg' : 'pos',
-          sub: `估算净利率 ${nmLast.toFixed(2)}% (${fmtSignedPct(nmLast - nmPrev)}) · 估算 FCF ${fmtYi1(fcfLast)}`,
+          sub: `估算净利率 ${nmLast !== null ? nmLast.toFixed(2) + '%' : '—'}${(nmLast !== null && nmPrev !== null) ? ' (' + fmtSignedPct(nmLast - nmPrev) + ')' : ''} · 估算 FCF ${fmtYi1(fcfLast)}`,
           icon: icons.fcf
         },
         {
-          id: 'rd',
-          label: state.lang === 'en' ? 'FY26 Share of Apple Rev' : 'FY26 占苹果总营收比重',
-          val: shareLast.toFixed(2) + '%',
-          status: 'YoY ' + fmtSignedPct(shareDiff),
-          cls: shareDiff < 0 ? 'neg' : 'pos',
-          sub: `分摊研发 ${fmtYi1(rdLast)} (占业务营收 ${rdPctLast.toFixed(1)}%)`,
+          id: 'rev_share',
+          label: state.lang === 'en' ? `${pLbl} Share of Apple Rev` : `${pLbl} 占苹果总营收比重`,
+          val: shareLast !== null ? (shareLast.toFixed(2) + '%') : '—',
+          status: shareDiff !== null ? ('YoY ' + fmtSignedPct(shareDiff)) : `${pLbl} 估算`,
+          cls: (shareDiff !== null && shareDiff < 0) ? 'neg' : 'pos',
+          sub: `分摊研发 ${fmtYi1(rdLast)} (占业务营收 ${rdPctLast !== null ? rdPctLast.toFixed(1) + '%' : '—'})`,
           icon: icons.bal
         }
       ];
     }
 
-    grid.innerHTML = cards.map((k, idx) => {
-      const isAct = (!prof && state.selectedMetrics[0] === k.id) || (prof && idx === 0 && state.selectedMetrics[0] === k.id);
+    grid.innerHTML = cards.map((k) => {
+      const isAct = state.selectedMetrics[0] === k.id;
       return `
         <button type="button" class="glass-card is-clickable ${isAct ? 'is-active' : ''}" data-kpi-id="${k.id}">
           <div>
@@ -4235,6 +4579,90 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
     }
   ];
 
+  // Segment-Matched Competitor Benchmarks (FY17-FY26, USD Billions; p0 ON by default, p1 toggleable)
+  const BIZ_PEER_BENCHMARKS = {
+    iphone: [
+      { key: 'p0', nameZh: '三星 MX 手机', nameEn: 'Samsung MX', stroke: '#7C3AED',
+        sales:  [93.5, 89.2, 91.0, 84.6, 95.4, 92.8, 86.2, 85.4, 88.6, 92.4],
+        profit: [10.4, 9.1, 7.9, 9.7, 11.9, 8.8, 9.9, 8.2, 9.1, 10.2], sgaRatio: 0.14 },
+      { key: 'p1', nameZh: '小米手机', nameEn: 'Xiaomi Phone', stroke: '#E11D48',
+        sales:  [12.0, 17.2, 17.6, 22.1, 32.3, 24.8, 22.2, 26.8, 30.5, 34.2],
+        profit: [0.8, 1.1, 1.3, 1.8, 2.9, 1.7, 2.1, 2.7, 3.2, 3.8], sgaRatio: 0.08 }
+    ],
+    mac: [
+      { key: 'p0', nameZh: '联想 IDG (PC)', nameEn: 'Lenovo IDG', stroke: '#7C3AED',
+        sales:  [31.9, 34.5, 38.5, 39.9, 48.5, 62.3, 49.4, 44.6, 48.8, 52.4],
+        profit: [1.5, 1.8, 2.1, 2.4, 3.2, 4.5, 3.4, 3.1, 3.5, 3.9], sgaRatio: 0.10 },
+      { key: 'p1', nameZh: '惠普个人系统', nameEn: 'HP Personal Sys.', stroke: '#E11D48',
+        sales:  [33.4, 37.7, 38.7, 39.0, 43.4, 44.1, 36.2, 36.4, 38.1, 39.6],
+        profit: [1.2, 1.4, 1.9, 2.3, 3.1, 2.9, 2.1, 2.2, 2.4, 2.6], sgaRatio: 0.09 }
+    ],
+    ipad: [
+      { key: 'p0', nameZh: '三星平板估算', nameEn: 'Samsung Tab Est.', stroke: '#7C3AED',
+        sales:  [6.2, 5.8, 5.6, 7.4, 8.6, 8.2, 7.3, 7.8, 8.3, 8.9],
+        profit: [0.7, 0.6, 0.6, 0.9, 1.1, 1.0, 0.9, 1.0, 1.1, 1.2], sgaRatio: 0.12 },
+      { key: 'p1', nameZh: '联想平板估算', nameEn: 'Lenovo Tab Est.', stroke: '#E11D48',
+        sales:  [2.4, 2.2, 2.1, 3.2, 3.9, 3.3, 2.6, 2.8, 3.1, 3.4],
+        profit: [0.2, 0.2, 0.2, 0.3, 0.4, 0.3, 0.2, 0.3, 0.3, 0.4], sgaRatio: 0.10 }
+    ],
+    vision: [
+      { key: 'p0', nameZh: 'Meta Reality Labs', nameEn: 'Meta Reality Labs', stroke: '#7C3AED',
+        sales:  [null, null, 0.5, 1.1, 2.3, 2.2, 1.9, 2.1, 2.5, 3.1],
+        profit: [null, null, -4.5, -6.6, -10.2, -13.7, -16.1, -17.7, -16.8, -15.2], sgaRatio: 0.30 },
+      { key: 'p1', nameZh: '索尼 XR 估算', nameEn: 'Sony XR Est.', stroke: '#E11D48',
+        sales:  [null, null, 0.4, 0.5, 0.5, 0.4, 0.8, 0.7, 0.8, 1.0],
+        profit: [null, null, 0.04, 0.05, 0.05, 0.04, 0.08, 0.07, 0.09, 0.12], sgaRatio: 0.14 }
+    ],
+    watch: [
+      { key: 'p0', nameZh: '佳明 Garmin', nameEn: 'Garmin', stroke: '#7C3AED',
+        sales:  [3.1, 3.3, 3.8, 4.2, 5.0, 4.9, 5.2, 6.3, 7.1, 7.9],
+        profit: [0.7, 0.7, 0.9, 1.0, 1.1, 1.0, 1.3, 1.4, 1.6, 1.9], sgaRatio: 0.18 },
+      { key: 'p1', nameZh: '华为穿戴估算', nameEn: 'Huawei Wearables', stroke: '#E11D48',
+        sales:  [1.2, 1.9, 3.1, 4.2, 4.8, 5.2, 5.9, 6.8, 7.6, 8.5],
+        profit: [0.2, 0.3, 0.5, 0.7, 0.8, 0.9, 1.0, 1.2, 1.4, 1.6], sgaRatio: 0.13 }
+    ],
+    airpods: [
+      { key: 'p0', nameZh: '索尼音频估算', nameEn: 'Sony Audio Est.', stroke: '#7C3AED',
+        sales:  [3.2, 3.6, 4.1, 4.6, 5.2, 5.0, 4.8, 4.9, 5.1, 5.4],
+        profit: [0.4, 0.5, 0.6, 0.7, 0.8, 0.7, 0.7, 0.7, 0.8, 0.8], sgaRatio: 0.14 },
+      { key: 'p1', nameZh: 'Bose 声学估算', nameEn: 'Bose Est.', stroke: '#E11D48',
+        sales:  [3.8, 4.0, 3.9, 3.5, 3.4, 3.2, 3.1, 3.2, 3.3, 3.5],
+        profit: [0.5, 0.5, 0.5, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.5], sgaRatio: 0.16 }
+    ],
+    silicon: [
+      { key: 'p0', nameZh: '高通 QCT 芯片', nameEn: 'Qualcomm QCT', stroke: '#7C3AED',
+        sales:  [16.5, 17.3, 14.6, 16.5, 27.0, 37.7, 30.4, 33.2, 37.8, 41.5],
+        profit: [2.7, 3.0, 2.2, 2.9, 7.8, 12.9, 8.4, 9.6, 11.4, 13.0], sgaRatio: 0.08 },
+      { key: 'p1', nameZh: 'AMD 芯片', nameEn: 'AMD', stroke: '#E11D48',
+        sales:  [5.3, 6.5, 6.7, 9.8, 16.4, 23.6, 22.7, 25.8, 32.4, 39.2],
+        profit: [0.1, 0.3, 0.3, 2.5, 3.2, 1.3, 0.9, 1.6, 4.2, 6.8], sgaRatio: 0.10 }
+    ],
+    ai: [
+      { key: 'p0', nameZh: 'OpenAI 营收估算', nameEn: 'OpenAI Est.', stroke: '#7C3AED',
+        sales:  [null, null, null, null, null, 0.2, 1.6, 3.7, 11.6, 22.5],
+        profit: [null, null, null, null, null, -0.5, -1.2, -5.0, -4.5, -2.0], sgaRatio: 0.25 },
+      { key: 'p1', nameZh: 'Palantir AI', nameEn: 'Palantir', stroke: '#E11D48',
+        sales:  [null, 0.6, 0.7, 1.1, 1.5, 1.9, 2.2, 2.9, 4.1, 5.8],
+        profit: [null, -0.6, -0.6, -1.2, -0.5, -0.4, 0.2, 0.5, 0.9, 1.5], sgaRatio: 0.28 }
+    ],
+    services: [
+      { key: 'p0', nameZh: '微软智能云', nameEn: 'Microsoft Cloud', stroke: '#7C3AED',
+        sales:  [27.4, 32.2, 39.0, 48.4, 60.1, 75.3, 87.9, 105.4, 124.8, 146.2],
+        profit: [9.1, 11.5, 13.9, 18.3, 26.1, 32.7, 37.9, 49.6, 58.2, 68.5], sgaRatio: 0.12 },
+      { key: 'p1', nameZh: '亚马逊 AWS', nameEn: 'Amazon AWS', stroke: '#E11D48',
+        sales:  [17.5, 25.7, 35.0, 45.4, 62.2, 80.1, 90.8, 107.6, 126.4, 144.8],
+        profit: [4.3, 7.3, 9.2, 13.5, 18.5, 22.8, 24.6, 39.8, 46.5, 53.2], sgaRatio: 0.11 }
+    ],
+    retail: [
+      { key: 'p0', nameZh: '百思买 Best Buy', nameEn: 'Best Buy', stroke: '#7C3AED',
+        sales:  [39.4, 42.2, 42.9, 43.6, 47.3, 51.8, 46.3, 43.5, 41.8, 43.2],
+        profit: [1.2, 1.0, 1.5, 1.5, 1.8, 2.5, 1.4, 1.2, 1.1, 1.3], sgaRatio: 0.18 },
+      { key: 'p1', nameZh: 'Costco 科技零售', nameEn: 'Costco Tech Est.', stroke: '#E11D48',
+        sales:  [34.0, 38.2, 41.5, 45.8, 54.6, 61.2, 63.4, 67.2, 72.5, 78.4],
+        profit: [1.1, 1.3, 1.5, 1.7, 2.2, 2.5, 2.6, 2.9, 3.2, 3.5], sgaRatio: 0.09 }
+    ]
+  };
+
   const CHART_PRESETS = {
     rev_growth:   { metrics: ['rev'], badge: '利润表', shortZh: '总营收与增速', titleZh: '总营收（净销售额）(Total Net Sales)', titleEn: 'Total Net Sales' },
     seg_shift:    { metrics: ['rev_iphone', 'rev_services', 'rev_mac'], badge: '产品分部', shortZh: 'iPhone · 服务 · Mac', titleZh: 'iPhone vs 服务 vs Mac 十年跃迁', titleEn: 'iPhone vs Services vs Mac' },
@@ -4247,82 +4675,22 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
 
   function getBusinessPresets(bizId) {
     const id = bizId || 'all';
-    if (id === 'all') {
+    if (id === 'all' || !BIZ_KPI_PROFILES[id]) {
       return Object.keys(CHART_PRESETS).map(k => ({ key: k, ...CHART_PRESETS[k] }));
     }
-    const map = {
-      iphone: [
-        { key: 'biz_solo', metrics: ['rev_iphone'], titleZh: 'iPhone 智能手机营收与同比增速', shortZh: 'iPhone 营收与增速', badge: 'iPhone 业务' },
-        { key: 'biz_vs_peers', metrics: ['rev_iphone', 'rev_services', 'rev_mac'], titleZh: 'iPhone vs 服务业务 vs Mac', shortZh: 'iPhone · 服务 · Mac', badge: '分部对比' },
-        { key: 'biz_vs_hw', metrics: ['rev_iphone', 'rev_ipad', 'rev_wearables'], titleZh: 'iPhone vs iPad vs 可穿戴配件', shortZh: 'iPhone · iPad · 穿戴', badge: '硬件矩阵' },
-        { key: 'biz_vs_profit', metrics: ['rev_iphone', 'opinc', 'ni'], titleZh: 'iPhone 营收 vs 营业利润 · 净利润', shortZh: 'iPhone vs 营利 · 净利', badge: '盈利贡献' },
-        { key: 'biz_vs_fcf', metrics: ['rev_iphone', 'fcf'], titleZh: 'iPhone 营收 vs 自由现金流 (FCF)', shortZh: 'iPhone vs 自由现金流', badge: '现金创造' },
-        { key: 'biz_margins', metrics: ['__gm', '__om', '__nm'], titleZh: '毛利率 · 营业利润率 · 净利率', shortZh: '三项利润率', badge: '盈利质量' }
-      ],
-      mac: [
-        { key: 'biz_solo', metrics: ['rev_mac'], titleZh: 'Mac 电脑营收与同比增速', shortZh: 'Mac 营收与增速', badge: 'Mac 业务' },
-        { key: 'biz_vs_peers', metrics: ['rev_mac', 'rev_ipad', 'rev_wearables'], titleZh: 'Mac vs iPad vs 可穿戴配件', shortZh: 'Mac · iPad · 穿戴', badge: '分部对比' },
-        { key: 'biz_vs_top', metrics: ['rev_mac', 'rev_iphone', 'rev_services'], titleZh: 'Mac vs iPhone vs 服务业务', shortZh: 'Mac · iPhone · 服务', badge: '核心对比' },
-        { key: 'biz_vs_rd', metrics: ['rev_mac', 'rd'], titleZh: 'Mac 营收 vs 研发投入 (R&D)', shortZh: 'Mac vs 研发投入', badge: '研发效率' },
-        { key: 'biz_margins', metrics: ['__gm', '__om', '__nm'], titleZh: '毛利率 · 营业利润率 · 净利率', shortZh: '三项利润率', badge: '盈利质量' }
-      ],
-      ipad: [
-        { key: 'biz_solo', metrics: ['rev_ipad'], titleZh: 'iPad 平板电脑营收与同比增速', shortZh: 'iPad 营收与增速', badge: 'iPad 业务' },
-        { key: 'biz_vs_peers', metrics: ['rev_ipad', 'rev_mac', 'rev_wearables'], titleZh: 'iPad vs Mac vs 可穿戴配件', shortZh: 'iPad · Mac · 穿戴', badge: '分部对比' },
-        { key: 'biz_vs_top', metrics: ['rev_ipad', 'rev_iphone', 'rev_services'], titleZh: 'iPad vs iPhone vs 服务业务', shortZh: 'iPad · iPhone · 服务', badge: '核心对比' },
-        { key: 'biz_vs_rd', metrics: ['rev_ipad', 'rd'], titleZh: 'iPad 营收 vs 研发投入 (R&D)', shortZh: 'iPad vs 研发投入', badge: '研发效率' },
-        { key: 'biz_margins', metrics: ['__gm', '__om', '__nm'], titleZh: '毛利率 · 营业利润率 · 净利率', shortZh: '三项利润率', badge: '盈利质量' }
-      ],
-      services: [
-        { key: 'biz_solo', metrics: ['rev_services'], titleZh: 'Services 服务业务营收与同比增速', shortZh: '服务营收与增速', badge: '服务业务' },
-        { key: 'biz_vs_peers', metrics: ['rev_services', 'rev_iphone', 'rev_mac'], titleZh: '服务业务 vs iPhone vs Mac', shortZh: '服务 · iPhone · Mac', badge: '分部对比' },
-        { key: 'biz_vs_ni', metrics: ['rev_services', 'ni'], titleZh: '服务业务营收 vs 归母净利润', shortZh: '服务 vs 归母净利润', badge: '利润引擎' },
-        { key: 'biz_vs_fcf', metrics: ['rev_services', 'fcf'], titleZh: '服务业务营收 vs 自由现金流 (FCF)', shortZh: '服务 vs 自由现金流', badge: '现金创造' },
-        { key: 'biz_margins', metrics: ['__gm', '__om', '__nm'], titleZh: '毛利率 · 营业利润率 · 净利率', shortZh: '三项利润率', badge: '盈利质量' }
-      ],
-      watch: [
-        { key: 'biz_solo', metrics: ['rev_wearables'], titleZh: 'Watch 所属可穿戴与配件营收及增速', shortZh: 'Watch 穿戴营收与增速', badge: '穿戴业务' },
-        { key: 'biz_vs_peers', metrics: ['rev_wearables', 'rev_mac', 'rev_ipad'], titleZh: '可穿戴 vs Mac vs iPad', shortZh: '穿戴 · Mac · iPad', badge: '分部对比' },
-        { key: 'biz_vs_top', metrics: ['rev_wearables', 'rev_services', 'rev_iphone'], titleZh: '可穿戴 vs 服务 vs iPhone', shortZh: '穿戴 · 服务 · iPhone', badge: '核心对比' },
-        { key: 'biz_vs_rd', metrics: ['rev_wearables', 'rd'], titleZh: '可穿戴营收 vs 研发投入 (R&D)', shortZh: '穿戴 vs 研发投入', badge: '研发效率' },
-        { key: 'biz_margins', metrics: ['__gm', '__om', '__nm'], titleZh: '毛利率 · 营业利润率 · 净利率', shortZh: '三项利润率', badge: '盈利质量' }
-      ],
-      airpods: [
-        { key: 'biz_solo', metrics: ['rev_wearables'], titleZh: 'AirPods 所属可穿戴与配件营收及增速', shortZh: 'AirPods 穿戴营收与增速', badge: '穿戴业务' },
-        { key: 'biz_vs_peers', metrics: ['rev_wearables', 'rev_mac', 'rev_ipad'], titleZh: '可穿戴 vs Mac vs iPad', shortZh: '穿戴 · Mac · iPad', badge: '分部对比' },
-        { key: 'biz_vs_top', metrics: ['rev_wearables', 'rev_services', 'rev_iphone'], titleZh: '可穿戴 vs 服务 vs iPhone', shortZh: '穿戴 · 服务 · iPhone', badge: '核心对比' },
-        { key: 'biz_vs_rd', metrics: ['rev_wearables', 'rd'], titleZh: '可穿戴营收 vs 研发投入 (R&D)', shortZh: '穿戴 vs 研发投入', badge: '研发效率' },
-        { key: 'biz_margins', metrics: ['__gm', '__om', '__nm'], titleZh: '毛利率 · 营业利润率 · 净利率', shortZh: '三项利润率', badge: '盈利质量' }
-      ],
-      vision: [
-        { key: 'biz_solo', metrics: ['rev_wearables'], titleZh: 'Vision Pro 所属可穿戴与配件营收', shortZh: 'Vision 穿戴营收与增速', badge: '空间计算' },
-        { key: 'biz_vs_rd', metrics: ['rev_wearables', 'rd'], titleZh: '可穿戴营收 vs 研发投入 (R&D)', shortZh: '穿戴 vs 研发投入', badge: '前沿投入' },
-        { key: 'biz_vs_peers', metrics: ['rev_wearables', 'rev_mac', 'rev_ipad'], titleZh: '可穿戴 vs Mac vs iPad', shortZh: '穿戴 · Mac · iPad', badge: '分部对比' },
-        { key: 'biz_margins', metrics: ['__gm', '__om', '__nm'], titleZh: '毛利率 · 营业利润率 · 净利率', shortZh: '三项利润率', badge: '盈利质量' }
-      ],
-      silicon: [
-        { key: 'biz_solo', metrics: ['rd'], titleZh: '自研芯片核心研发投入 (R&D) 与增速', shortZh: '研发投入 (R&D) 与增速', badge: '自研芯片' },
-        { key: 'biz_vs_sga', metrics: ['rd', 'sga'], titleZh: '研发投入 (R&D) vs 销管费用 (SG&A)', shortZh: 'R&D vs 销管费用', badge: '费用结构' },
-        { key: 'biz_vs_gp', metrics: ['rd', 'gp', 'ni'], titleZh: '研发投入 vs 毛利润 · 归母净利润', shortZh: 'R&D vs 毛利 · 净利', badge: '毛利驱动' },
-        { key: 'biz_vs_capex', metrics: ['rd', 'capex'], titleZh: '研发投入 (R&D) vs 资本开支 (CapEx)', shortZh: 'R&D vs 资本开支', badge: '资本配置' },
-        { key: 'biz_margins', metrics: ['__gm', '__om', '__nm'], titleZh: '毛利率 · 营业利润率 · 净利率', shortZh: '三项利润率', badge: '盈利质量' }
-      ],
-      ai: [
-        { key: 'biz_solo', metrics: ['rd'], titleZh: 'Apple AI 核心研发投入 (R&D) 与增速', shortZh: 'AI 研发投入与增速', badge: 'Apple AI' },
-        { key: 'biz_vs_capex', metrics: ['rd', 'capex'], titleZh: '研发投入 (R&D) vs 资本开支 (CapEx)', shortZh: 'R&D vs 资本开支', badge: '算力投入' },
-        { key: 'biz_vs_sga', metrics: ['rd', 'sga'], titleZh: '研发投入 (R&D) vs 销管费用 (SG&A)', shortZh: 'R&D vs 销管费用', badge: '费用结构' },
-        { key: 'biz_vs_fcf', metrics: ['rd', 'fcf'], titleZh: '研发投入 (R&D) vs 自由现金流 (FCF)', shortZh: 'R&D vs 自由现金流', badge: '现金支撑' },
-        { key: 'biz_margins', metrics: ['__gm', '__om', '__nm'], titleZh: '毛利率 · 营业利润率 · 净利率', shortZh: '三项利润率', badge: '盈利质量' }
-      ],
-      retail: [
-        { key: 'biz_solo', metrics: ['sga'], titleZh: '零售渠道与销管费用 (SG&A) 走势', shortZh: '零售销管费用 (SG&A)', badge: '零售直营' },
-        { key: 'biz_vs_peers', metrics: ['rev_iphone', 'rev_services', 'rev_mac'], titleZh: '门店核心品类：iPhone · 服务 · Mac', shortZh: 'iPhone · 服务 · Mac', badge: '核心品类' },
-        { key: 'biz_vs_hw', metrics: ['rev_mac', 'rev_ipad', 'rev_wearables'], titleZh: '门店硬件矩阵：Mac · iPad · 穿戴', shortZh: 'Mac · iPad · 穿戴', badge: '硬件矩阵' },
-        { key: 'biz_vs_fcf', metrics: ['ocf', 'capex', 'fcf'], titleZh: '经营现金流 · 资本开支 · 自由现金流', shortZh: 'OCF · CapEx · FCF', badge: '现金流' },
-        { key: 'biz_margins', metrics: ['__gm', '__om', '__nm'], titleZh: '毛利率 · 营业利润率 · 净利率', shortZh: '三项利润率', badge: '盈利质量' }
-      ]
-    };
-    return map[id] || Object.keys(CHART_PRESETS).map(k => ({ key: k, ...CHART_PRESETS[k] }));
+    const prof = BIZ_KPI_PROFILES[id];
+    const zh = prof.nameZh;
+    const en = prof.nameEn;
+    const isVal = id === 'silicon' || id === 'ai';
+    const revWordZh = isVal ? '核算价值' : (id === 'retail' ? '渠道销售额' : '业务营收');
+    return [
+      { key: 'biz_solo',    metrics: ['rev'],                        badge: `${zh} 业务`, shortZh: `${zh} 营收与增速`,     titleZh: `${zh}${revWordZh}与同比增速`,              titleEn: `${en} Revenue & YoY Growth` },
+      { key: 'biz_profit',  metrics: ['rev', 'gp', 'ni'],            badge: '盈利拆解',   shortZh: '营收 · 毛利 · 净利',  titleZh: `${zh} 营收 vs 估算毛利 vs 估算净利`,       titleEn: `${en} Revenue vs Est. GP vs Est. NI` },
+      { key: 'biz_margins', metrics: ['gm_pct', 'om_pct', 'nm_pct'], badge: '利润率',     shortZh: '三项估算利润率',      titleZh: `${zh} 毛利率 · 营业利润率 · 净利率`,       titleEn: `${en} Est. Margins (%)` },
+      { key: 'biz_share',   metrics: ['rev_share'],                  badge: '占比趋势',   shortZh: '占苹果总营收比重',    titleZh: `${zh} 占苹果总营收比重趋势`,               titleEn: `${en} Share of Apple Revenue (%)` },
+      { key: 'biz_rd_fcf',  metrics: ['rd', 'fcf'],                  badge: '研发与现金', shortZh: '分摊研发 · 估算 FCF', titleZh: `${zh} 分摊研发投入 vs 估算自由现金流`,     titleEn: `${en} Alloc. R&D vs Est. FCF` },
+      { key: 'biz_sga',     metrics: ['sga'],                        badge: '费用结构',   shortZh: '分摊销管费用 (SG&A)', titleZh: `${zh} 分摊销管费用 (SG&A) 走势`,          titleEn: `${en} Alloc. SG&A` }
+    ];
   }
 
   function resolvePreset(bizId, key) {
@@ -4356,7 +4724,7 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
     };
   }
 
-  function buildPeerSeries(primary, labels) { return [];
+  function buildPeerSeries(primary, labels) {
     if (!primary || state.selectedMetrics.length > 1) return [];
     let mode = null;
     if (primary.id === 'rev') mode = 'sales';
@@ -4364,12 +4732,17 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
     else if (primary.id === 'sga') mode = 'sga';
     if (!mode) return [];
 
+    const peerList = (state.bizId && state.bizId !== 'all')
+      ? (BIZ_PEER_BENCHMARKS[state.bizId] || [])
+      : PEER_BENCHMARKS;
+    if (!peerList.length) return [];
+
     const isAnn = state.period === 'annual';
     const qW = [0.27, 0.24, 0.24, 0.25];
     const mZh = mode === 'sales' ? '竞品营收' : mode === 'profit' ? '竞品净利' : '竞品销管费用';
     const mEn = mode === 'sales' ? 'Peer Rev' : mode === 'profit' ? 'Peer NI' : 'Peer SG&A';
 
-    return PEER_BENCHMARKS.map(p => {
+    return peerList.map(p => {
       const srcArr = mode === 'sga' ? p.sales : p[mode];
       const vals = labels.map(lbl => {
         if (isAnn) {
@@ -4378,6 +4751,7 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
           const yi = parseInt(m[1], 10) - 17;
           if (yi < 0 || yi >= srcArr.length) return null;
           const raw = srcArr[yi];
+          if (raw === null || raw === undefined) return null;
           return mode === 'sga' ? Math.round(raw * p.sgaRatio * 1000) : Math.round(raw * 1000);
         } else {
           const m = /^(\d{4})\/Q([1-4])$/.exec(lbl);
@@ -4385,7 +4759,9 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
           const yi = parseInt(m[1], 10) - 2017;
           const qi = parseInt(m[2], 10) - 1;
           if (yi < 0 || yi >= srcArr.length) return null;
-          const raw = srcArr[yi] * qW[qi];
+          const baseRaw = srcArr[yi];
+          if (baseRaw === null || baseRaw === undefined) return null;
+          const raw = baseRaw * qW[qi];
           return mode === 'sga' ? Math.round(raw * p.sgaRatio * 1000) : Math.round(raw * 1000);
         }
       });
@@ -4470,12 +4846,12 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
 
     const subEl = document.getElementById('chart-sub');
     if (subEl) {
-      const unitStr = primary.unit === 'pct' ? '单位: %' : (primary.unit === 'eps' ? '单位: USD/股' : '单位: USD（亿/万）');
+      const unitStr = primary.unit === 'pct' ? '单位: %' : (primary.unit === 'eps' ? '单位: USD/股' : (state.unit === 'yi' ? '单位: USD（亿美元）' : '单位: USD（$M 百万）'));
       subEl.textContent = `${unitStr} · ${visLabels[0]} – ${visLabels[count - 1]} · 悬停查看精确数值与同比增速`;
     }
 
     // Compute primary YoY array for visible window
-    const primaryYoY = visLabels.map((_, i) => calcYoY(primary.v, startIdx + i));
+    const primaryYoY = visLabels.map((_, i) => calcYoY(primary.v, startIdx + i, 'annual'));
     const showYoYCurve = isSingle && state.showYoY && !state.hiddenSeries['__yoy'] && primary.unit !== 'pct';
 
     // Visible value series (base + visible peers)
@@ -4539,8 +4915,11 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
 
       ctx.fillStyle = textColor;
       ctx.textAlign = 'right';
-      const leftTick = (g === 0 && minV === 0 && primary.unit === 'usd') ? '0万' :
-        (primary.unit === 'usd' ? Math.round(val / 100) + '亿' : fmtVal(val, primary.unit));
+      const leftTick = (primary.unit === 'usd')
+        ? (state.unit === 'yi'
+            ? ((g === 0 && minV === 0) ? '0亿' : Math.round(val / 100) + '亿')
+            : ((g === 0 && minV === 0) ? '$0M' : '$' + Math.round(val).toLocaleString('en-US') + 'M'))
+        : fmtVal(val, primary.unit);
       ctx.fillText(leftTick, pad.left - 10, y);
 
       if (showYoYCurve) {
@@ -4962,61 +5341,6 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
         </div>
       </div>
 
-      <!-- FULL-WIDTH: Interactive Dual-Axis Trend Chart linked to active product -->
-        <div class="glass-card" id="td-dual-chart-card">
-          <div class="card-head" style="margin-bottom:12px">
-            <div>
-              <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:var(--accent);text-transform:uppercase;margin-bottom:4px">CHAPTER 01 · INTERACTIVE DUAL-AXIS CHART</div>
-              <h3 class="card-title" id="td-chart-card-heading" style="font-size:18px">${state.lang === 'en' ? (p.enName || p.name) : p.name}</h3>
-              <p class="card-sub">渐变圆顶柱状图 + 同比增速平滑曲线 + 底部胶囊图例点击显隐</p>
-            </div>
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-              <span class="badge blue" id="td-chart-stmt-badge">产品分部</span>
-              <button type="button" class="pill-btn" id="td-chart-collapse-btn" aria-expanded="${!state.tdChartCollapsed}">${state.tdChartCollapsed ? '展开图表 ⌄' : '收起图表 ⌃'}</button>
-            </div>
-          </div>
-
-          <div id="td-chart-collapsible-body" class="chart-collapsible ${state.tdChartCollapsed ? 'is-collapsed' : ''}">
-            <div class="card-head" style="margin-bottom:6px;gap:10px">
-              <div>
-                <h4 class="card-title" id="td-chart-title" style="font-size:15.5px">iPhone 智能手机营收</h4>
-                <p class="card-sub" id="td-chart-sub">单位: USD（亿/万）· FY17 – FY26 · 悬停查看精确数值与同比增速</p>
-              </div>
-              <div class="hero-controls" style="margin:0;gap:6px">
-                <div class="seg" id="td-chart-mode-seg" role="group" aria-label="图表形态">
-                  <button type="button" class="${state.tdChartMode === 'combo' ? 'active' : ''}" data-td-mode="combo">柱状+同比</button>
-                  <button type="button" class="${state.tdChartMode === 'line' ? 'active' : ''}" data-td-mode="line">面积折线</button>
-                </div>
-                <div class="seg" id="td-chart-win-seg" role="group" aria-label="时间跨度">
-                  <button type="button" class="${state.tdChartWin === 'all' ? 'active' : ''}" data-td-win="all">全部20年</button>
-                  <button type="button" class="${state.tdChartWin === '10' ? 'active' : ''}" data-td-win="10">近10年</button>
-                  <button type="button" class="${state.tdChartWin === '5' ? 'active' : ''}" data-td-win="5">近5年</button>
-                </div>
-                <div class="seg" id="td-chart-yoy-seg" role="group" aria-label="同比显示">
-                  <button type="button" class="${state.tdShowYoY ? 'active' : ''}" data-td-yoy="on">显示同比</button>
-                  <button type="button" class="${!state.tdShowYoY ? 'active' : ''}" data-td-yoy="off">仅数值</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="preset-dropdown" id="td-chart-presets" data-dropdown="td-presets">
-              <span class="lg-select-label">对比视图</span>
-              <button type="button" class="preset-trigger" data-preset-toggle="td-chart-presets" aria-haspopup="listbox" aria-expanded="false">
-                <span class="preset-trigger-val" id="td-chart-preset-label">${(resolvePreset(p.id, state.tdChartPreset) || getBusinessPresets(p.id)[0]).shortZh}</span>
-                <svg class="preset-trigger-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-              </button>
-              <span class="lg-select-neck" aria-hidden="true"></span>
-              <div class="preset-menu" role="listbox" aria-label="快速财务对比预设">
-                ${getBusinessPresets(p.id).map(pr => `<button type="button" class="preset-option ${(state.tdChartPreset || 'biz_solo') === pr.key ? 'active' : ''}" data-td-preset="${pr.key}"><span>${pr.shortZh}</span><span class="preset-check">✓</span></button>`).join('')}
-              </div>
-            </div>
-
-              <div class="chart-wrap" style="height:360px"><canvas id="td-main-chart"></canvas></div>
-            <div class="chart-pill-legend" id="td-chart-legend"></div>
-            <div class="chart-insight-bar" id="td-chart-insight"></div>
-          </div>
-        </div>
-
       <div class="td-studio-grid">
         <!-- LEFT COLUMN: 2D Teardown Studio -->
         <div class="glass-card td-poster-card">
@@ -5167,17 +5491,16 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
 
-    const rows = APP_DATA.A_RAW_ROWS;
+    const tdDs = buildBizDataset(state.activeProdId, 'annual');
+    const rows = tdDs.rows;
     const synth = getSyntheticMarginRows(rows);
-    const labels = APP_DATA.YEARS;
+    const labels = tdDs.labels;
     const baseSeries = state.tdMetrics.map(id => synth[id] || rows.find(r => r.id === id)).filter(Boolean);
     if (!baseSeries.length) baseSeries.push(rows[0]);
 
     const primary = baseSeries[0];
     const isSingle = baseSeries.length === 1;
-    const peers = (isSingle && (primary.id === 'rev' || primary.id === 'ni' || primary.id === 'sga'))
-      ? buildPeerSeries(primary, labels).map(p => ({ ...p, visible: Boolean(state.tdPeerOn[p.peerKey]) }))
-      : [];
+    const peers = [];
 
     const catNames = { income: '利润表', segment: '产品分部', balance: '资产负债表', cashflow: '现金流量表' };
     const presetMeta = state.tdChartPreset ? resolvePreset(state.activeProdId, state.tdChartPreset) : null;
@@ -5258,7 +5581,7 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
 
       ctx.fillStyle = textColor; ctx.textAlign = 'right';
       const leftTick = (g === 0 && minV === 0 && primary.unit === 'usd') ? '0万' :
-        (primary.unit === 'usd' ? Math.round(val / 100) + '亿' : fmtVal(val, primary.unit));
+        (primary.unit === 'usd' ? Math.round(val / 100) + '亿' : fmtVal(val, primary.unit, 'yi'));
       ctx.fillText(leftTick, pad.left - 8, y);
 
       if (showYoYCurve) {
@@ -5377,7 +5700,7 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
         const marker = s.isPeer
           ? `<span style="display:inline-block;width:14px;border-top:2px dashed ${s.color}"></span>`
           : `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${s.color}"></span>`;
-        return `<span class="chart-top-legend-item" style="color:${s.color}">${marker}${state.lang === 'en' ? s.en : s.zh} (${fmtVal(lastV, s.unit)})</span>`;
+        return `<span class="chart-top-legend-item" style="color:${s.color}">${marker}${state.lang === 'en' ? s.en : s.zh} (${fmtVal(lastV, s.unit, 'yi')})</span>`;
       }).join('<span style="color:var(--ink-3)">·</span>');
       const lastYoY = primaryYoY[count - 1];
       const rightHTML = (showYoYCurve && lastYoY !== null)
@@ -5392,7 +5715,7 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
       allValSeries.forEach(s => {
         if (s.isPeer) return;
         const lastV = s.v[nTotal - 1];
-        pills.push(`<button type="button" class="legend-pill-btn ${s.visible ? '' : 'is-off'}" data-td-toggle-series="${s.id}"><span class="legend-dot" style="background:${s.color}"></span><span>${state.lang === 'en' ? s.en : s.zh} · ${fmtVal(lastV, s.unit)}</span></button>`);
+        pills.push(`<button type="button" class="legend-pill-btn ${s.visible ? '' : 'is-off'}" data-td-toggle-series="${s.id}"><span class="legend-dot" style="background:${s.color}"></span><span>${state.lang === 'en' ? s.en : s.zh} · ${fmtVal(lastV, s.unit, 'yi')}</span></button>`);
       });
       if (isSingle && state.tdShowYoY && primary.unit !== 'pct') {
         const lastYoY = primaryYoY[count - 1];
@@ -5401,7 +5724,7 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
       }
       peers.forEach(p => {
         const lastV = p.v[nTotal - 1];
-        pills.push(`<button type="button" class="legend-pill-btn ${p.visible ? '' : 'is-off'}" data-td-toggle-peer="${p.peerKey}"><span class="legend-dot" style="background:${p.color}"></span><span>${state.lang === 'en' ? p.en : p.zh} · ${fmtVal(lastV, p.unit)}</span></button>`);
+        pills.push(`<button type="button" class="legend-pill-btn ${p.visible ? '' : 'is-off'}" data-td-toggle-peer="${p.peerKey}"><span class="legend-dot" style="background:${p.color}"></span><span>${state.lang === 'en' ? p.en : p.zh} · ${fmtVal(lastV, p.unit, 'yi')}</span></button>`);
       });
       legEl.innerHTML = pills.join('');
     }
@@ -5426,7 +5749,7 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
         const diff = latestV - firstV;
         growthTxt = `，较 ${visLabels[firstIdx]} 累计变动 <strong>${diff >= 0 ? '+' : ''}${diff.toFixed(2)} 个百分点</strong>`;
       }
-      insEl.innerHTML = `<span class="insight-tag">INSIGHT</span><span><strong>${state.lang === 'en' ? primary.en : primary.zh}</strong> 在最新期 <strong>${visLabels[count - 1]}</strong> 录得 <strong>${fmtVal(latestV, primary.unit)}</strong>${yoyTxt}，区间峰值为 <strong>${peakLbl}</strong> 的 <strong>${fmtVal(peakV, primary.unit)}</strong>${growthTxt}。</span>`;
+      insEl.innerHTML = `<span class="insight-tag">INSIGHT</span><span><strong>${state.lang === 'en' ? primary.en : primary.zh}</strong> 在最新期 <strong>${visLabels[count - 1]}</strong> 录得 <strong>${fmtVal(latestV, primary.unit, 'yi')}</strong>${yoyTxt}，区间峰值为 <strong>${peakLbl}</strong> 的 <strong>${fmtVal(peakV, primary.unit, 'yi')}</strong>${growthTxt}。</span>`;
     }
 
     if (!canvas._tdBound) {
@@ -5450,10 +5773,10 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
         const absIdx = startIdx + bestIdx;
         const rowsHTML = allValSeries.filter(s => s.visible).map(s => {
           const v = s.v[absIdx];
-          const yoy = s.isPeer ? null : calcYoY(s.v, absIdx);
+          const yoy = s.isPeer ? null : calcYoY(s.v, absIdx, 'annual');
           return `<div style="display:flex;justify-content:space-between;gap:16px;margin:4px 0;font-size:12.5px">
             <span style="color:var(--ink-2);display:inline-flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:${s.color};display:inline-block"></span>${state.lang === 'en' ? s.en : s.zh}</span>
-            <strong style="font-variant-numeric:tabular-nums">${fmtVal(v, s.unit)}${yoy !== null ? ' <span style="color:' + (yoy >= 0 ? 'var(--green)' : 'var(--red)') + '">(' + (yoy >= 0 ? '+' : '') + yoy.toFixed(2) + '%)</span>' : ''}</strong>
+            <strong style="font-variant-numeric:tabular-nums">${fmtVal(v, s.unit, 'yi')}${yoy !== null ? ' <span style="color:' + (yoy >= 0 ? 'var(--green)' : 'var(--red)') + '">(' + (yoy >= 0 ? '+' : '') + yoy.toFixed(2) + '%)</span>' : ''}</strong>
           </div>`;
         }).join('');
         tooltip.innerHTML = `<div style="font-weight: 700;font-size:13px;margin-bottom:6px">${visLabels[bestIdx]}</div>` + rowsHTML;
@@ -5813,7 +6136,27 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
     `;
     document.getElementById('exec-grid').innerHTML = APP_DATA.APPLE_EXECUTIVES.map(cardHTML).join('');
     document.getElementById('board-grid').innerHTML = APP_DATA.APPLE_BOARD.map(cardHTML).join('');
+    requestAnimationFrame(updateExecBoardRailArrows);
   }
+
+  function updateExecBoardRailArrows() {
+    [['exec-grid', 'exec-rail-prev', 'exec-rail-next'], ['board-grid', 'board-rail-prev', 'board-rail-next']].forEach(([gid, pid, nid]) => {
+      const rail = document.getElementById(gid);
+      const prev = document.getElementById(pid);
+      const next = document.getElementById(nid);
+      if (!rail || !prev || !next) return;
+      const maxScroll = Math.max(0, rail.scrollWidth - rail.clientWidth);
+      const fitsAll = maxScroll <= 4;
+      prev.classList.toggle('is-hidden', fitsAll);
+      next.classList.toggle('is-hidden', fitsAll);
+      prev.disabled = fitsAll || rail.scrollLeft <= 4;
+      next.disabled = fitsAll || rail.scrollLeft >= maxScroll - 4;
+    });
+  }
+  ['exec-grid', 'board-grid'].forEach(gid => {
+    const el = document.getElementById(gid);
+    if (el) el.addEventListener('scroll', updateExecBoardRailArrows, { passive: true });
+  });
 
   // =========================================================================
   // VIEW 4: CULTURE, RADAR & BUFFETT CHECKLIST
@@ -6051,7 +6394,7 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
   let abTotalHoverIdx = null;
   let abTotalGeom = null;
   let scoreFilter = 'all';
-  let bfFilter = 'unchecked'; // Default: show only unchecked items
+  let bfFilter = 'unchecked'; // Default: show unchecked items
   let bfOpenNotes = new Set();
 
   function renderScorecardRows() {
@@ -6569,7 +6912,7 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
     const refYoY = calcPeriodYoY(primary.v, idxRef, isQ);
     const topLeg = document.getElementById('cul-chart-top-legend');
     if (topLeg) {
-      const leftHTML = allValSeries.filter(s => s.visible).map(s => `<span class="chart-top-legend-item" style="color:${s.color}"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${s.color}"></span>${s.zh} (${fmtVal(s.v[idxRef], s.unit)})</span>`).join('<span style="color:var(--ink-3)">·</span>');
+      const leftHTML = allValSeries.filter(s => s.visible).map(s => `<span class="chart-top-legend-item" style="color:${s.color}"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${s.color}"></span>${s.zh} (${fmtVal(s.v[idxRef], s.unit, 'yi')})</span>`).join('<span style="color:var(--ink-3)">·</span>');
       const rightHTML = (refYoY !== null && isFinite(refYoY))
         ? `<span class="chart-top-legend-item" style="color:${refYoY >= 0 ? yoyGreen : yoyRed}"><span style="width:8px;height:8px;border-radius:50%;background:${refYoY >= 0 ? yoyGreen : yoyRed};display:inline-block"></span>${labels[idxRef]} 营收同比 ${refYoY >= 0 ? '+' : ''}${refYoY.toFixed(2)}%</span>`
         : '';
@@ -6583,7 +6926,7 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
         <button type="button" class="legend-pill-btn ${s.visible ? '' : 'is-off'}" data-cul-toggle-series="${s.id}">
           <span class="legend-dot" style="background:${s.color}"></span>
           <span>${s.zh}</span>
-          <span style="color:var(--ink-3);font-variant-numeric:tabular-nums">· ${fmtVal(s.v[idxRef], s.unit)}</span>
+          <span style="color:var(--ink-3);font-variant-numeric:tabular-nums">· ${fmtVal(s.v[idxRef], s.unit, 'yi')}</span>
         </button>
       `).join('');
     }
@@ -6595,7 +6938,7 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
       const selTip = culChartState.selectedIdx !== null
         ? `当前已锁定 <strong>${labels[culChartState.selectedIdx]}</strong>，下方四维财务总览已同步更新。`
         : `点击图表任意${isQ ? '季度' : '年份'}，下方四维财务总览即时切换为该期财报拆解。`;
-      insightEl.innerHTML = `<span class="insight-tag">INSIGHT</span><div><strong>${labels[idxRef]}</strong> 总营收录得 <strong>${fmtVal(lastV, primary.unit)}</strong>${refYoY !== null ? `（同比 <strong>${refYoY >= 0 ? '+' : ''}${refYoY.toFixed(2)}%</strong>）` : ''}。${selTip}</div>`;
+      insightEl.innerHTML = `<span class="insight-tag">INSIGHT</span><div><strong>${labels[idxRef]}</strong> 总营收录得 <strong>${fmtVal(lastV, primary.unit, 'yi')}</strong>${refYoY !== null ? `（同比 <strong>${refYoY >= 0 ? '+' : ''}${refYoY.toFixed(2)}%</strong>）` : ''}。${selTip}</div>`;
     }
   }
 
@@ -6636,7 +6979,7 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
         return `
           <div style="display:flex;justify-content:space-between;gap:14px;margin:3px 0;font-size:12.5px">
             <span style="color:var(--ink-2)">${s.zh}</span>
-            <strong style="color:${s.color};font-variant-numeric:tabular-nums">${fmtVal(s.v[absIdx], s.unit)}${yStr}</strong>
+            <strong style="color:${s.color};font-variant-numeric:tabular-nums">${fmtVal(s.v[absIdx], s.unit, 'yi')}${yStr}</strong>
           </div>
         `;
       }).join('');
@@ -6697,59 +7040,61 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
     const progEl = document.getElementById('bf-prog-fill');
     if (progEl) progEl.style.width = pct.toFixed(1) + '%';
 
-    const groups = [
-      { key: 'model', title: '一、商业模式 · Business (1–9)' },
-      { key: 'mgmt', title: '二、管理层 · Management (10–18)' },
-      { key: 'fin', title: '三、财务状况 · Financials (19–24)' }
-    ];
+    const grpLabels = { model: '商业模式', mgmt: '管理层', fin: '财务状况' };
+    const filtered = BUFFETT_ITEMS.filter(x => {
+      if (bfFilter === 'unchecked') return !state.bfChecked.has(x.id);
+      if (bfFilter === 'flag') return Boolean(x.flag);
+      if (bfFilter === 'model' || bfFilter === 'mgmt' || bfFilter === 'fin') return x.g === bfFilter;
+      return true;
+    });
 
     const grid = document.getElementById('bf-grid');
     if (!grid) return;
 
-    const htmlParts = [];
-    groups.forEach(grp => {
-      const grpAll = BUFFETT_ITEMS.filter(x => x.g === grp.key);
-      const grpPassed = grpAll.filter(x => state.bfChecked.has(x.id)).length;
-      const filtered = grpAll.filter(x => {
-        if (bfFilter === 'unchecked') return !state.bfChecked.has(x.id);
-        if (bfFilter === 'flag') return Boolean(x.flag);
-        if (bfFilter === 'model' || bfFilter === 'mgmt' || bfFilter === 'fin') return x.g === bfFilter;
-        return true;
-      });
-      if (!filtered.length) return;
+    if (!filtered.length) {
+      grid.innerHTML = '<div class="glass-card bf-card" style="justify-content:center;align-items:center;text-align:center;min-height:180px"><p class="bf-card-h">当前筛选条件下暂无条款（24/24 已全部勾选通过）</p></div>';
+      requestAnimationFrame(updateBfRailArrows);
+      return;
+    }
 
-      htmlParts.push(`
-        <div class="bf-group-head">
-          <span>${grp.title}</span>
-          <span style="color:var(--ink-2);font-weight:600;font-size:12px">${grpPassed} / ${grpAll.length} 已通过</span>
-        </div>
-      `);
-      filtered.forEach(it => {
-        const chk = state.bfChecked.has(it.id);
-        const isOpen = bfOpenNotes.has(it.id);
-        htmlParts.push(`
-          <div class="bf-row ${chk ? 'is-checked' : ''} ${isOpen ? 'is-open' : ''}">
-            <div class="bf-row-main">
-              <div class="bf-row-left" data-bf-toggle="${it.id}">
-                <span class="bf-checkbox" aria-hidden="true">✓</span>
-                <div>
-                  <div style="font-size:13.5px;font-weight:700"><span style="color:var(--accent);font-variant-numeric:tabular-nums;margin-right:6px">#${it.id}</span>${it.q}</div>
-                  <div style="font-size:12px;color:var(--ink-2);margin-top:3px">${it.h}</div>
-                </div>
-              </div>
-              <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
-                ${it.flag ? '<span title="重点警示" style="color:var(--red);font-size:13px">⚑</span>' : ''}
-                <button type="button" class="bf-exp-btn" data-bf-note="${it.id}" aria-label="展开说明">${isOpen ? '−' : '+'}</button>
-              </div>
+    grid.innerHTML = filtered.map(it => {
+      const chk = state.bfChecked.has(it.id);
+      const gName = grpLabels[it.g] || '核查项';
+      return `
+        <div class="glass-card bf-card ${chk ? 'is-checked' : ''} ${it.flag ? 'is-flag' : ''}">
+          <div class="bf-card-top">
+            <button type="button" class="bf-card-check-btn" data-bf-toggle="${it.id}" aria-pressed="${chk ? 'true' : 'false'}">
+              <span class="bf-card-check-box" aria-hidden="true">✓</span>
+              <span class="bf-card-num">#${String(it.id).padStart(2, '0')}</span>
+            </button>
+            <div style="display:flex;align-items:center;gap:6px">
+              ${it.flag ? '<span class="badge neg">⚑ 警示</span>' : `<span class="badge ${chk ? 'pos' : 'blue'}">${chk ? '已通过' : '待核验'}</span>`}
+              <span class="badge blue">${gName}</span>
             </div>
-            <div class="bf-note">${it.note || ''}</div>
           </div>
-        `);
-      });
-    });
-
-    grid.innerHTML = htmlParts.join('') || '<div class="kpi-sub" style="padding:14px 4px">当前筛选条件下暂无条款（24/24 已全部勾选通过）</div>';
+          <h3 class="bf-card-q">${it.q}</h3>
+          <p class="bf-card-h">${it.h}</p>
+          <div class="bf-card-note">${it.note || ''}</div>
+        </div>
+      `;
+    }).join('');
+    requestAnimationFrame(updateBfRailArrows);
   }
+
+  function updateBfRailArrows() {
+    const rail = document.getElementById('bf-grid');
+    const prev = document.getElementById('bf-rail-prev');
+    const next = document.getElementById('bf-rail-next');
+    if (!rail || !prev || !next) return;
+    const maxScroll = Math.max(0, rail.scrollWidth - rail.clientWidth);
+    const fitsAll = maxScroll <= 4;
+    prev.classList.toggle('is-hidden', fitsAll);
+    next.classList.toggle('is-hidden', fitsAll);
+    prev.disabled = fitsAll || rail.scrollLeft <= 4;
+    next.disabled = fitsAll || rail.scrollLeft >= maxScroll - 4;
+  }
+  const bfRailEl = document.getElementById('bf-grid');
+  if (bfRailEl) bfRailEl.addEventListener('scroll', updateBfRailArrows, { passive: true });
 
   // =========================================================================
   // EVENT WIRING
@@ -7135,6 +7480,15 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
     const pBtn = t.closest('#period-seg button');
     if (pBtn) {
       state.period = pBtn.getAttribute('data-period');
+      if (state.bizId === 'all') {
+        state.selectedMetrics = state.selectedMetrics.map(m => {
+          if (state.period === 'quarterly' && m === 'cash_st') return 'cash_eq';
+          if (state.period === 'quarterly' && m === 'lt_debt') return 'total_debt';
+          if (state.period === 'annual' && m === 'cash_eq') return 'cash_st';
+          if (state.period === 'annual' && m === 'total_debt') return 'lt_debt';
+          return m;
+        });
+      }
       document.querySelectorAll('#period-seg button').forEach(b => b.classList.toggle('active', b === pBtn));
       renderAnnualKPIs(); renderFinTable(); drawMainChart();
       return;
@@ -7304,6 +7658,42 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
       const rail = document.getElementById('prod-grid');
       if (rail) rail.scrollLeft = 0;
       renderBusinessView();
+      return;
+    }
+    if (t.closest('#bf-rail-prev') || t.closest('#bf-rail-next')) {
+      const rail = document.getElementById('bf-grid');
+      if (rail) {
+        const dir = t.closest('#bf-rail-prev') ? -1 : 1;
+        const step = Math.max(280, Math.round(rail.clientWidth * 0.72));
+        rail.scrollBy({ left: dir * step, behavior: 'smooth' });
+      }
+      return;
+    }
+    if (t.closest('#exec-rail-prev') || t.closest('#exec-rail-next')) {
+      const rail = document.getElementById('exec-grid');
+      if (rail) {
+        const dir = t.closest('#exec-rail-prev') ? -1 : 1;
+        const step = Math.max(280, Math.round(rail.clientWidth * 0.72));
+        rail.scrollBy({ left: dir * step, behavior: 'smooth' });
+      }
+      return;
+    }
+    if (t.closest('#board-rail-prev') || t.closest('#board-rail-next')) {
+      const rail = document.getElementById('board-grid');
+      if (rail) {
+        const dir = t.closest('#board-rail-prev') ? -1 : 1;
+        const step = Math.max(280, Math.round(rail.clientWidth * 0.72));
+        rail.scrollBy({ left: dir * step, behavior: 'smooth' });
+      }
+      return;
+    }
+    if (t.closest('#biz-rail-prev') || t.closest('#biz-rail-next')) {
+      const rail = document.getElementById('biz-strip');
+      if (rail) {
+        const dir = t.closest('#biz-rail-prev') ? -1 : 1;
+        const step = Math.max(200, Math.round(rail.clientWidth * 0.65));
+        rail.scrollBy({ left: dir * step, behavior: 'smooth' });
+      }
       return;
     }
     if (t.closest('#prod-rail-prev') || t.closest('#prod-rail-next')) {
