@@ -1412,37 +1412,158 @@ html[data-theme="dark"] .prod-foot-status {
   justify-content: space-between;
   gap: 8px;
 }
-.bf-card-check-btn {
+/* Liquid Glass v4.0 Checkbox (Clear Glass Cap + Spring Swell 1.18 + Clipped SVG Mark) */
+.bf-card-check-btn,
+.lg-checkbox-label {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 0;
+  gap: 9px;
+  padding: 2px 4px 2px 0;
   border: 0;
   background: transparent;
   cursor: pointer;
   color: var(--ink);
   font-size: 12.5px;
   font-weight: 700;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
-.bf-card-check-box {
-  width: 22px;
-  height: 22px;
-  border-radius: 7px;
-  border: 1.5px solid var(--ink-3);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
-  font-weight: 800;
-  color: transparent;
-  background: transparent;
-  transition: all 0.2s ease;
+.lg-checkbox {
+  --lg-cb-size: 22px;
+  --lg-cb-radius: 7px;
+  --lg-cb-color: #3291FF;
+  --lg-cb-swell: 1.18;
+  position: relative;
+  width: var(--lg-cb-size);
+  height: var(--lg-cb-size);
+  border-radius: var(--lg-cb-radius);
+  display: inline-grid;
+  place-items: center;
   flex-shrink: 0;
+  isolation: isolate;
 }
-.bf-card.is-checked .bf-card-check-box {
-  background: var(--green);
-  border-color: var(--green);
+.lg-checkbox-box {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(15, 23, 42, 0.06);
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+html[data-theme="dark"] .lg-checkbox-box {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.20);
+}
+/* Always-present Crystal-Clear Optical Glass Cap (Zero Blur so Box & Checkmark Stay Razor-Sharp) */
+.lg-checkbox-cap {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--lg-cb-radius);
+  pointer-events: none;
+  background: linear-gradient(180deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.10) 38%,
+    rgba(255, 255, 255, 0.00) 58%,
+    rgba(255, 255, 255, 0.14) 100%);
+  box-shadow:
+    inset 0 1px 0.6px rgba(255, 255, 255, 0.88),
+    inset 0 -1px 1px rgba(15, 23, 42, 0.14),
+    inset 0 0 0 0.75px rgba(255, 255, 255, 0.55),
+    0 1.5px 4px rgba(15, 23, 42, 0.10);
+  transform: scale(1);
+  transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.28s ease;
+  z-index: 2;
+}
+html[data-theme="dark"] .lg-checkbox-cap {
+  background: linear-gradient(180deg,
+    rgba(255, 255, 255, 0.26) 0%,
+    rgba(255, 255, 255, 0.06) 38%,
+    rgba(255, 255, 255, 0.00) 58%,
+    rgba(255, 255, 255, 0.08) 100%);
+  box-shadow:
+    inset 0 1px 0.6px rgba(255, 255, 255, 0.48),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.38),
+    inset 0 0 0 0.75px rgba(255, 255, 255, 0.24),
+    0 2px 6px rgba(0, 0, 0, 0.28);
+}
+/* Clipped SVG Checkmark (completely hidden when unchecked, zero dot artifact) */
+.lg-checkbox-mark {
+  width: 13px;
+  height: 13px;
   color: #FFFFFF;
+  position: relative;
+  z-index: 1;
+  overflow: visible;
+  opacity: 0;
+  transform: scale(0.72);
+  transition: opacity 0.18s ease, transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.lg-checkbox-mark path {
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  stroke-dasharray: 22;
+  stroke-dashoffset: 22;
+  transition: stroke-dashoffset 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Hover & Active Spring Swell (1.18) */
+.bf-card-check-btn:hover .lg-checkbox-cap,
+.lg-checkbox-label:hover .lg-checkbox-cap {
+  transform: scale(1.07);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.96),
+    inset 0 -1px 1.4px rgba(15, 23, 42, 0.16),
+    0 4px 10px rgba(15, 23, 42, 0.16);
+}
+.bf-card-check-btn:active .lg-checkbox-cap,
+.bf-card-check-btn.is-pressing .lg-checkbox-cap,
+.lg-checkbox-label:active .lg-checkbox-cap {
+  transform: scale(var(--lg-cb-swell));
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.98),
+    inset 0 -1.5px 2px rgba(15, 23, 42, 0.18),
+    0 6px 14px rgba(50, 145, 255, 0.24);
+}
+.bf-card-check-btn:active .lg-checkbox-box,
+.bf-card-check-btn.is-pressing .lg-checkbox-box {
+  transform: scale(1.08);
+}
+.bf-card-check-btn:focus-visible .lg-checkbox-cap {
+  outline: 2px solid var(--lg-cb-color);
+  outline-offset: 2px;
+}
+/* Checked State */
+.bf-card-check-btn[aria-checked="true"] .lg-checkbox-box,
+.bf-card.is-checked .lg-checkbox-box {
+  background: var(--lg-cb-color);
+  border-color: rgba(50, 145, 255, 0.85);
+  box-shadow: 0 2px 10px rgba(50, 145, 255, 0.36);
+}
+.bf-card-check-btn[aria-checked="true"] .lg-checkbox-mark,
+.bf-card.is-checked .lg-checkbox-mark {
+  opacity: 1;
+  transform: scale(1);
+}
+.bf-card-check-btn[aria-checked="true"] .lg-checkbox-mark path,
+.bf-card.is-checked .lg-checkbox-mark path {
+  stroke-dashoffset: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lg-checkbox-box,
+  .lg-checkbox-cap,
+  .lg-checkbox-mark,
+  .lg-checkbox-mark path {
+    transition: none !important;
+  }
 }
 .bf-card-num {
   color: var(--accent);
@@ -1806,99 +1927,138 @@ html[data-theme="dark"] .preset-trigger {
     inset 0 -1px 2px rgba(0, 0, 0, 0.38),
     0 0 0 1px rgba(255, 255, 255, 0.12);
 }
+.preset-trigger {
+  overflow: hidden;
+  outline: none;
+}
+.preset-trigger::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle 76px at var(--lg-px, 50%) var(--lg-py, 50%), rgba(255, 255, 255, 0.54) 0%, rgba(255, 255, 255, 0.14) 55%, transparent 100%);
+  transition: opacity 0.28s ease;
+}
 .preset-trigger:hover {
-  transform: scale(1.012);
+  transform: scale(1.018);
+}
+.preset-trigger:hover::after {
+  opacity: 0.55;
 }
 .preset-trigger:active,
 .preset-dropdown.open .preset-trigger {
-  transform: scale(1.018);
+  transform: scale(1.024);
+}
+.preset-trigger:active::after,
+.preset-dropdown.is-pressing .preset-trigger::after {
+  opacity: 1;
+}
+.preset-trigger:focus {
+  outline: none;
+}
+.preset-trigger:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px rgba(50, 145, 255, 0.42),
+    0 10px 26px -10px rgba(15, 23, 42, 0.18),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.94);
 }
 .preset-trigger-val {
   color: var(--ink);
-  font-weight: 500;
+  font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   text-align: left;
+  position: relative;
+  z-index: 1;
 }
 .preset-trigger-chev {
   width: 14px;
   height: 14px;
   color: var(--ink-3);
   flex-shrink: 0;
-  transition: transform 0.28s cubic-bezier(0.22, 1.28, 0.36, 1), color 0.18s ease;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.30s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.18s ease;
 }
 .preset-dropdown.open .preset-trigger-chev {
   transform: rotate(180deg);
   color: var(--ink);
 }
 
-/* Liquid neck that stretches between the pill and list, thins, and snaps */
+/* Liquid Glass v4.0 Select — Gooey Neck that stretches across the 12px gap and snaps */
 .lg-select-neck {
   position: absolute;
   left: 50%;
-  top: calc(100% - 4px);
-  width: 72px;
-  height: 18px;
+  top: calc(100% - 3px);
+  width: 78px;
+  height: 20px;
   transform: translateX(-50%) scaleY(0);
   transform-origin: top center;
   border-radius: 0 0 9999px 9999px;
   pointer-events: none;
   z-index: 79;
   opacity: 0;
-  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.28) 65%, transparent 100%);
-  filter: blur(2px);
+  background: radial-gradient(ellipse at 50% 35%, rgba(255, 255, 255, 0.90) 0%, rgba(240, 245, 255, 0.56) 58%, transparent 100%);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.95);
+  filter: blur(1.2px);
 }
 html[data-theme="dark"] .lg-select-neck {
-  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 65%, transparent 100%);
+  background: radial-gradient(ellipse at 50% 35%, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.08) 62%, transparent 100%);
+  box-shadow: none;
 }
 @keyframes lgNeckSnap {
-  0%   { opacity: 0.95; transform: translateX(-50%) scaleX(1.35) scaleY(0.25); }
-  45%  { opacity: 0.85; transform: translateX(-50%) scaleX(0.52) scaleY(1.25); }
-  78%  { opacity: 0.38; transform: translateX(-50%) scaleX(0.18) scaleY(1.05); }
-  100% { opacity: 0;    transform: translateX(-50%) scaleX(0.05) scaleY(0.6); }
+  0%   { opacity: 0.96; transform: translateX(-50%) scaleX(1.28) scaleY(0.28); }
+  42%  { opacity: 0.88; transform: translateX(-50%) scaleX(0.46) scaleY(1.22); }
+  76%  { opacity: 0.35; transform: translateX(-50%) scaleX(0.16) scaleY(1.02); }
+  100% { opacity: 0;    transform: translateX(-50%) scaleX(0.04) scaleY(0.55); }
 }
 .preset-dropdown.open .lg-select-neck {
-  animation: lgNeckSnap 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: lgNeckSnap 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+/* Liquid Glass v4.0 Select Popup — Always Frosted Glass in Card's Frame (High Legibility) */
 .preset-menu {
   position: absolute;
-  top: calc(100% + 10px);
+  top: calc(100% + 12px);
   left: 0;
   width: 100%;
-  min-width: min(240px, calc(100vw - 44px));
+  min-width: min(232px, calc(100vw - 44px));
   z-index: 80;
-  padding: 8px;
-  border-radius: 24px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(246, 248, 253, 0.76));
-  backdrop-filter: blur(34px) saturate(220%);
-  -webkit-backdrop-filter: blur(34px) saturate(220%);
+  padding: 7px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(246, 248, 253, 0.86) 100%) !important;
+  backdrop-filter: blur(36px) saturate(210%) !important;
+  -webkit-backdrop-filter: blur(36px) saturate(210%) !important;
   box-shadow:
-    0 24px 54px -14px rgba(15, 23, 42, 0.24),
-    inset 0 1px 1.5px rgba(255, 255, 255, 0.95),
-    inset 0 -1px 2px rgba(15, 23, 42, 0.05),
-    0 0 0 1px rgba(15, 23, 42, 0.07);
+    0 24px 52px -12px rgba(15, 23, 42, 0.24),
+    0 8px 20px -6px rgba(15, 23, 42, 0.10),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+    inset 0 -1px 1.5px rgba(15, 23, 42, 0.05),
+    0 0 0 1px rgba(15, 23, 42, 0.08) !important;
   display: flex;
   flex-direction: column;
   gap: 2px;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translateY(-14px) scale(0.94, 0.82);
+  transform: translateY(-16px) scale(0.92, 0.76);
   transform-origin: top center;
   transition:
-    opacity 0.22s ease,
-    transform 0.36s cubic-bezier(0.22, 1.24, 0.36, 1),
-    visibility 0s linear 0.24s;
+    opacity 0.18s ease,
+    transform 0.24s cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0s linear 0.22s;
 }
 html[data-theme="dark"] .preset-menu {
-  background: linear-gradient(180deg, rgba(26, 28, 34, 0.88), rgba(14, 15, 19, 0.86));
+  background: linear-gradient(180deg, rgba(28, 31, 40, 0.93) 0%, rgba(18, 20, 27, 0.89) 100%) !important;
   box-shadow:
     0 28px 60px -12px rgba(0, 0, 0, 0.78),
-    inset 0 1px 1.2px rgba(255, 255, 255, 0.22),
-    inset 0 -1px 2px rgba(0, 0, 0, 0.5),
-    0 0 0 1px rgba(255, 255, 255, 0.12);
+    inset 0 1px 1.2px rgba(255, 255, 255, 0.24),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.52),
+    0 0 0 1px rgba(255, 255, 255, 0.14) !important;
 }
 .preset-dropdown.open .preset-menu {
   opacity: 1;
@@ -1906,46 +2066,74 @@ html[data-theme="dark"] .preset-menu {
   pointer-events: auto;
   transform: translateY(0) scale(1, 1);
   transition:
-    opacity 0.20s ease,
-    transform 0.40s cubic-bezier(0.22, 1.22, 0.36, 1),
+    opacity 0.18s ease,
+    transform 0.36s cubic-bezier(0.22, 1.26, 0.36, 1),
     visibility 0s linear 0s;
 }
 .preset-option {
+  position: relative;
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 11px 15px;
-  border-radius: 15px;
+  padding: 9.5px 13px;
+  border-radius: 14px;
   border: none;
   background: transparent;
   color: var(--ink);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 500;
   text-align: left;
   cursor: pointer;
-  transition: background 0.16s ease, color 0.16s ease, transform 0.14s ease;
+  outline: none;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    background 0.16s ease,
+    color 0.16s ease,
+    opacity 0.20s ease,
+    transform 0.26s cubic-bezier(0.22, 1.2, 0.36, 1);
 }
-.preset-option:hover {
-  background: rgba(15, 23, 42, 0.055);
+.preset-dropdown.open .preset-option {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0s, 0s, calc(min(var(--glass-i, 0), 7) * 24ms), calc(min(var(--glass-i, 0), 7) * 24ms);
 }
-html[data-theme="dark"] .preset-option:hover {
-  background: rgba(255, 255, 255, 0.08);
+.preset-option:hover,
+.preset-option:focus-visible {
+  background: rgba(15, 23, 42, 0.065);
+}
+html[data-theme="dark"] .preset-option:hover,
+html[data-theme="dark"] .preset-option:focus-visible {
+  background: rgba(255, 255, 255, 0.09);
 }
 .preset-option.active {
-  background: var(--accent-soft);
+  background: rgba(50, 145, 255, 0.13);
   color: var(--accent);
   font-weight: 600;
+}
+html[data-theme="dark"] .preset-option.active {
+  background: rgba(50, 145, 255, 0.22);
+  color: #60A5FA;
 }
 .preset-option .preset-check {
   opacity: 0;
   font-size: 13px;
   font-weight: 700;
   flex-shrink: 0;
-  transition: opacity 0.16s ease;
+  transform: scale(0.7);
+  transition: opacity 0.16s ease, transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.preset-option.active .preset-check { opacity: 1; }
+.preset-option.active .preset-check {
+  opacity: 1;
+  transform: scale(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .preset-dropdown.open .lg-select-neck { animation: none; display: none; }
+  .preset-menu, .preset-option, .preset-trigger, .preset-trigger-chev { transition: none !important; }
+  .preset-option { opacity: 1; transform: none; }
+}
 .chart-preset-pill {
   border: none;
   background: var(--pill-bg);
@@ -3526,7 +3714,7 @@ html[data-theme="dark"] .radar-pill.focused {
         <div id="chart-collapsible-body" class="chart-collapsible">
           <div class="card-head" style="margin-bottom:14px;gap:10px;align-items:center">
             <div class="preset-dropdown" id="chart-presets" data-dropdown="annual-presets">
-              <button type="button" class="preset-trigger" data-preset-toggle="chart-presets" aria-haspopup="listbox" aria-expanded="false" aria-label="对比视图">
+              <button type="button" class="preset-trigger" role="combobox" data-preset-toggle="chart-presets" aria-haspopup="listbox" aria-expanded="false" aria-label="对比视图">
                 <span class="preset-trigger-val" id="chart-preset-label">总营收与增速</span>
                 <svg class="preset-trigger-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
               </button>
@@ -4968,7 +5156,7 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
     const lbl = document.getElementById('chart-preset-label');
     const list = getBusinessPresets(state.bizId);
     if (menu) {
-      menu.innerHTML = list.map(p => `<button type="button" class="preset-option ${state.chartPreset === p.key ? 'active' : ''}" data-preset="${p.key}"><span>${p.shortZh}</span><span class="preset-check">✓</span></button>`).join('');
+      menu.innerHTML = list.map((p, idx) => `<button type="button" role="option" aria-selected="${state.chartPreset === p.key ? 'true' : 'false'}" class="preset-option ${state.chartPreset === p.key ? 'active' : ''}" style="--glass-i:${idx}" data-preset="${p.key}"><span>${p.shortZh}</span><span class="preset-check">✓</span></button>`).join('');
     }
     const cur = resolvePreset(state.bizId, state.chartPreset);
     if (lbl) lbl.textContent = cur ? cur.shortZh : '单科目视图';
@@ -7343,8 +7531,13 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
       return `
         <div class="glass-card bf-card ${chk ? 'is-checked' : ''} ${it.flag ? 'is-flag' : ''}">
           <div class="bf-card-top">
-            <button type="button" class="bf-card-check-btn" data-bf-toggle="${it.id}" aria-pressed="${chk ? 'true' : 'false'}">
-              <span class="bf-card-check-box" aria-hidden="true">✓</span>
+            <button type="button" class="bf-card-check-btn" role="checkbox" data-bf-toggle="${it.id}" aria-checked="${chk ? 'true' : 'false'}">
+              <span class="lg-checkbox" aria-hidden="true">
+                <span class="lg-checkbox-box">
+                  <svg class="lg-checkbox-mark" viewBox="0 0 14 14"><path d="M2.6 7.3L5.6 10.3L11.4 3.8"/></svg>
+                </span>
+                <span class="lg-checkbox-cap"></span>
+              </span>
               <span class="bf-card-num">#${String(it.id).padStart(2, '0')}</span>
             </button>
             <div style="display:flex;align-items:center;gap:6px">
@@ -7844,6 +8037,14 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
       const ddId = presetToggle.getAttribute('data-preset-toggle');
       const dd = document.getElementById(ddId);
       if (dd) {
+        const rect = presetToggle.getBoundingClientRect();
+        if (e.clientX && e.clientY) {
+          presetToggle.style.setProperty('--lg-px', `${Math.round(e.clientX - rect.left)}px`);
+          presetToggle.style.setProperty('--lg-py', `${Math.round(e.clientY - rect.top)}px`);
+        } else {
+          presetToggle.style.setProperty('--lg-px', '50%');
+          presetToggle.style.setProperty('--lg-py', '50%');
+        }
         const willOpen = !dd.classList.contains('open');
         document.querySelectorAll('.preset-dropdown.open').forEach(el => {
           el.classList.remove('open');
@@ -7851,8 +8052,9 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
           if (tr) tr.setAttribute('aria-expanded', 'false');
         });
         if (willOpen) {
-          dd.classList.add('open');
+          dd.classList.add('open', 'is-pressing');
           presetToggle.setAttribute('aria-expanded', 'true');
+          setTimeout(() => dd.classList.remove('is-pressing'), 240);
         }
       }
       return;
@@ -8230,8 +8432,35 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
     const bfTog = t.closest('[data-bf-toggle]');
     if (bfTog) {
       const id = parseInt(bfTog.getAttribute('data-bf-toggle'), 10);
-      if (state.bfChecked.has(id)) state.bfChecked.delete(id); else state.bfChecked.add(id);
-      renderBuffettChecklist();
+      const willCheck = !state.bfChecked.has(id);
+      if (willCheck) state.bfChecked.add(id); else state.bfChecked.delete(id);
+      bfTog.setAttribute('aria-checked', willCheck ? 'true' : 'false');
+      const card = bfTog.closest('.bf-card');
+      if (card) card.classList.toggle('is-checked', willCheck);
+      bfTog.classList.add('is-pressing');
+      setTimeout(() => bfTog.classList.remove('is-pressing'), 190);
+      if (bfFilter === 'unchecked' && willCheck) {
+        setTimeout(() => renderBuffettChecklist(), 300);
+      } else {
+        // Update progress bar & counts smoothly without destroying the animating DOM node
+        const total = BUFFETT_ITEMS.length;
+        const passed = state.bfChecked.size;
+        const flagged = BUFFETT_ITEMS.filter(x => x.flag).length;
+        const scoreEl = document.getElementById('bf-score');
+        if (scoreEl) scoreEl.textContent = `${passed}/${total} 已核验`;
+        const sumEl = document.getElementById('bf-summary-text');
+        if (sumEl) sumEl.innerHTML = `<span style="color:var(--green)">${passed} / ${total} 已通过</span> · <span style="color:var(--red)">${flagged} 项警示</span>`;
+        const progEl = document.getElementById('bf-prog-fill');
+        if (progEl) progEl.style.width = (total ? (passed / total) * 100 : 0).toFixed(1) + '%';
+        if (card) {
+          const statusBadge = card.querySelector('.bf-card-top .badge:not(.neg)');
+          const it = BUFFETT_ITEMS.find(x => x.id === id);
+          if (statusBadge && it && !it.flag) {
+            statusBadge.className = `badge ${willCheck ? 'pos' : 'blue'}`;
+            statusBadge.textContent = willCheck ? '已通过' : '待核验';
+          }
+        }
+      }
       return;
     }
 
@@ -8652,6 +8881,35 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
     grp.style.setProperty('--btn-x', (e.clientX - r.left).toFixed(1) + 'px');
     grp.style.setProperty('--btn-y', (e.clientY - r.top).toFixed(1) + 'px');
   }, { passive: true });
+
+  // Liquid Glass v4.0 Select WAI-ARIA Keyboard Navigation (ArrowUp/Down, Home, End, Escape)
+  document.addEventListener('keydown', (e) => {
+    const openDd = document.querySelector('.preset-dropdown.open');
+    if (!openDd) return;
+    const opts = Array.from(openDd.querySelectorAll('.preset-option:not(:disabled)'));
+    if (!opts.length) return;
+    const trigger = openDd.querySelector('.preset-trigger');
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      openDd.classList.remove('open');
+      if (trigger) { trigger.setAttribute('aria-expanded', 'false'); trigger.focus(); }
+      return;
+    }
+    const idx = opts.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      opts[(idx + 1) % opts.length].focus();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      opts[(idx <= 0 ? opts.length - 1 : idx - 1)].focus();
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      opts[0].focus();
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      opts[opts.length - 1].focus();
+    }
+  });
 
   // Initial render
   renderBizStrip();
