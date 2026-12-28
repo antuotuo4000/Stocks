@@ -1,0 +1,2679 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-surface="clear">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>伯克希尔 × 莱纳建筑（LEN）深度研报 · Liquid Glass Atlas</title>
+<style>
+/* ============================================================================
+   LIQUID GLASS DESIGN SYSTEM v4.0 (Refractive Clear / Frosted / Hybrid)
+   ============================================================================ */
+:root,
+html[data-theme="light"] {
+  --bg-base: #F5F5F7;
+  --ink: #1D1D1F;
+  --ink-2: #515154;
+  --ink-3: #86868B;
+  --accent: #0071E3;
+  --accent-soft: rgba(0, 113, 227, 0.11);
+  --accent-glow: rgba(0, 113, 227, 0.26);
+  --green: #16A34A;
+  --green-soft: rgba(22, 163, 74, 0.12);
+  --amber: #D97706;
+  --amber-soft: rgba(217, 119, 6, 0.12);
+  --red: #DC2626;
+  --red-soft: rgba(220, 38, 38, 0.11);
+  --purple: #7C3AED;
+  --purple-soft: rgba(124, 58, 237, 0.11);
+  --sep: rgba(15, 23, 42, 0.10);
+  --row-sep: rgba(15, 23, 42, 0.06);
+  --glass-bg: rgba(255, 255, 255, 0.62);
+
+  --card-bg: rgba(255, 255, 255, 0.46);
+  --card-bg-active: rgba(240, 247, 255, 0.72);
+  --card-blur: 26px;
+  --card-sat: 235%;
+  --card-shadow:
+    0 12px 34px -10px rgba(15, 23, 42, 0.10),
+    0 2px 8px -2px rgba(15, 23, 42, 0.04),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.68);
+  --card-shadow-hover:
+    0 20px 46px -12px rgba(15, 35, 75, 0.15),
+    0 4px 12px -2px rgba(15, 23, 42, 0.06),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.86);
+  --group-bg: rgba(255, 255, 255, 0.56);
+  --group-bg-hover: rgba(255, 255, 255, 0.74);
+  --group-shadow:
+    0 12px 32px -10px rgba(15, 23, 42, 0.14),
+    0 2px 8px -2px rgba(15, 23, 42, 0.06),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.78);
+  --seg-track: rgba(15, 23, 42, 0.06);
+  --seg-active: rgba(255, 255, 255, 0.92);
+  --pill-bg: rgba(255, 255, 255, 0.54);
+  --pill-hover: rgba(255, 255, 255, 0.82);
+  --sheen: rgba(255, 255, 255, 0.54);
+}
+
+html[data-theme="dark"] {
+  --bg-base: #000000;
+  --ink: #F5F5F7;
+  --ink-2: #A1A1A6;
+  --ink-3: #86868B;
+  --accent: #2997FF;
+  --accent-soft: rgba(41, 151, 255, 0.16);
+  --accent-glow: rgba(41, 151, 255, 0.34);
+  --green: #34D399;
+  --green-soft: rgba(52, 211, 153, 0.16);
+  --amber: #FBBF24;
+  --amber-soft: rgba(251, 191, 36, 0.16);
+  --red: #F87171;
+  --red-soft: rgba(248, 113, 113, 0.16);
+  --purple: #C4B5FD;
+  --purple-soft: rgba(167, 139, 250, 0.20);
+  --sep: rgba(255, 255, 255, 0.16);
+  --row-sep: rgba(255, 255, 255, 0.08);
+  --glass-bg: rgba(24, 24, 30, 0.62);
+
+  --card-bg: rgba(20, 22, 30, 0.42);
+  --card-bg-active: rgba(41, 151, 255, 0.20);
+  --card-blur: 26px;
+  --card-sat: 245%;
+  --card-shadow:
+    0 18px 44px -12px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(0, 0, 0, 0.52),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.32),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.42);
+  --card-shadow-hover:
+    0 24px 54px -12px rgba(0, 0, 0, 0.82),
+    0 0 0 1px rgba(0, 0, 0, 0.58),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.44),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.54);
+  --group-bg: rgba(34, 36, 44, 0.58);
+  --group-bg-hover: rgba(46, 48, 58, 0.68);
+  --group-shadow:
+    0 16px 40px -10px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(0, 0, 0, 0.50),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.30),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  --seg-track: rgba(255, 255, 255, 0.08);
+  --seg-active: rgba(255, 255, 255, 0.18);
+  --pill-bg: rgba(255, 255, 255, 0.08);
+  --pill-hover: rgba(255, 255, 255, 0.15);
+  --sheen: rgba(255, 255, 255, 0.16);
+}
+
+/* Live Surface Modes: Clear (default) / Frosted / Hybrid */
+html[data-surface="clear"][data-theme="light"] {
+  --card-bg: rgba(255, 255, 255, 0.22);
+  --card-blur: 7px;
+  --card-sat: 205%;
+  --group-bg: rgba(255, 255, 255, 0.22);
+  --group-bg-hover: rgba(255, 255, 255, 0.34);
+  --pill-bg: rgba(255, 255, 255, 0.24);
+  --pill-hover: rgba(255, 255, 255, 0.42);
+}
+html[data-surface="clear"][data-theme="dark"] {
+  --card-bg: rgba(16, 20, 30, 0.24);
+  --card-blur: 7px;
+  --card-sat: 215%;
+  --group-bg: rgba(18, 22, 34, 0.28);
+  --group-bg-hover: rgba(30, 36, 50, 0.40);
+  --pill-bg: rgba(255, 255, 255, 0.08);
+  --pill-hover: rgba(255, 255, 255, 0.16);
+}
+html[data-surface="hybrid"][data-theme="light"] {
+  --card-bg: rgba(255, 255, 255, 0.68);
+  --card-blur: 32px;
+  --card-sat: 210%;
+}
+html[data-surface="hybrid"][data-theme="dark"] {
+  --card-bg: rgba(28, 30, 38, 0.60);
+  --card-blur: 32px;
+  --card-sat: 215%;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg-base);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.011em;
+  overflow-x: hidden;
+}
+button, input { font-family: inherit; color: inherit; }
+
+/* Luminous Ambient Mesh Backdrop */
+@keyframes orbDriftA {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(4%, 3%, 0) scale(1.06); }
+}
+@keyframes orbDriftB {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-4%, -3%, 0) scale(1.07); }
+}
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: linear-gradient(155deg, #EAEFF8 0%, #F4F6FB 45%, #EEF4F8 100%);
+}
+html[data-theme="dark"] .ambient-bg {
+  background: radial-gradient(circle at 50% 0%, #11131C 0%, #07080D 58%, #040508 100%);
+}
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(56px);
+  opacity: 0.42;
+  will-change: transform;
+}
+html[data-theme="dark"] .orb {
+  filter: blur(50px);
+  opacity: 0.62;
+}
+.orb-1 {
+  width: 42vw; height: 26vw; max-width: 540px; max-height: 320px; min-width: 220px; min-height: 150px;
+  top: 4%; left: -6%;
+  background: linear-gradient(135deg, #0EA5E9 0%, #3B82F6 65%, #38BDF8 100%);
+  animation: orbDriftA 18s ease-in-out infinite;
+}
+.orb-2 {
+  width: 38vw; height: 24vw; max-width: 500px; max-height: 300px; min-width: 200px; min-height: 140px;
+  top: 6%; right: -4%;
+  background: linear-gradient(135deg, #FACC15 0%, #F59E0B 70%, #FB923C 100%);
+  animation: orbDriftB 21s ease-in-out infinite;
+}
+.orb-3 {
+  width: 34vw; height: 24vw; max-width: 460px; max-height: 300px; min-width: 190px; min-height: 140px;
+  top: 38%; left: 10%;
+  background: linear-gradient(135deg, #10B981 0%, #22C55E 65%, #34D399 100%);
+  animation: orbDriftB 24s ease-in-out infinite reverse;
+}
+.orb-4 {
+  width: 38vw; height: 25vw; max-width: 500px; max-height: 310px; min-width: 210px; min-height: 145px;
+  top: 44%; right: -6%;
+  background: linear-gradient(135deg, #A855F7 0%, #8B5CF6 65%, #C084FC 100%);
+  animation: orbDriftA 22s ease-in-out infinite reverse;
+}
+.orb-5 {
+  width: 36vw; height: 24vw; max-width: 480px; max-height: 300px; min-width: 200px; min-height: 140px;
+  bottom: 4%; left: -4%;
+  background: linear-gradient(135deg, #FB7185 0%, #F43F5E 65%, #FB923C 100%);
+  animation: orbDriftA 26s ease-in-out infinite;
+}
+.orb-6 {
+  width: 40vw; height: 26vw; max-width: 520px; max-height: 320px; min-width: 210px; min-height: 150px;
+  bottom: 2%; right: 8%;
+  background: linear-gradient(135deg, #0A84FF 0%, #38BDF8 65%, #2DD4BF 100%);
+  animation: orbDriftB 25s ease-in-out infinite;
+}
+
+/* ============================================================================
+   TOPBAR & UTILITY DROPDOWN
+   ============================================================================ */
+.topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 120;
+  padding: 14px 22px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.glass-group {
+  pointer-events: auto;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  border: none;
+  background: var(--group-bg);
+  backdrop-filter: blur(22px) saturate(210%);
+  -webkit-backdrop-filter: blur(22px) saturate(210%);
+  box-shadow: var(--group-shadow);
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.24s ease;
+}
+.glass-group:hover {
+  transform: scale(1.028);
+  background: var(--group-bg-hover);
+}
+.brand-pill {
+  padding: 0 16px 0 14px;
+  gap: 8px;
+  cursor: pointer;
+}
+.brand-dot {
+  width: 10px; height: 10px; border-radius: 9999px;
+  background: linear-gradient(135deg, #0071E3, #38BDF8);
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+.brand-name { font-size: 13.5px; font-weight: 700; letter-spacing: -0.02em; }
+.brand-sep { width: 1px; height: 15px; background: var(--sep); }
+.brand-ticker { font-size: 11.5px; font-weight: 600; color: var(--ink-3); letter-spacing: 0.04em; }
+
+.util-menu-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  pointer-events: auto;
+  z-index: 160;
+}
+.util-menu-trigger {
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  border: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--ink);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(28px) saturate(200%);
+  backdrop-filter: blur(28px) saturate(200%);
+  box-shadow:
+    0 10px 26px -10px rgba(15, 23, 42, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.06),
+    0 0 0 1px rgba(255, 255, 255, 0.56);
+  transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.24s ease;
+}
+html[data-theme="dark"] .util-menu-trigger {
+  background: rgba(24, 24, 30, 0.62);
+  box-shadow:
+    0 12px 28px -10px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+.util-menu-trigger:hover { transform: scale(1.05); }
+.util-menu-trigger:active { transform: scale(0.95); }
+.util-menu-wrap.is-open .util-menu-trigger {
+  transform: scale(0.96);
+  color: var(--accent);
+}
+.util-menu-trigger svg {
+  width: 19px; height: 19px;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.util-menu-wrap.is-open .util-menu-trigger svg { transform: rotate(90deg); }
+
+.util-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 224px;
+  padding: 8px;
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: blur(42px) saturate(220%);
+  backdrop-filter: blur(42px) saturate(220%);
+  box-shadow:
+    0 24px 52px -16px rgba(15, 23, 42, 0.28),
+    0 4px 14px -4px rgba(15, 23, 42, 0.10),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.94),
+    0 0 0 1px rgba(255, 255, 255, 0.58);
+  transform-origin: top right;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-10px) scale(0.92);
+  transition: opacity 0.22s ease, transform 0.30s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.22s ease;
+}
+html[data-theme="dark"] .util-dropdown-menu {
+  background: rgba(20, 20, 24, 0.86);
+  box-shadow:
+    0 26px 56px -14px rgba(0, 0, 0, 0.78),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.22),
+    0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+.util-menu-wrap.is-open .util-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+.util-menu-item {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  padding: 10px 12px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.18s ease, transform 0.16s ease;
+}
+.util-menu-item:hover { background: rgba(15, 23, 42, 0.065); }
+html[data-theme="dark"] .util-menu-item:hover { background: rgba(255, 255, 255, 0.10); }
+.util-menu-item-left { display: inline-flex; align-items: center; gap: 10px; pointer-events: none; }
+.util-menu-item svg { width: 17px; height: 17px; opacity: 0.86; flex-shrink: 0; }
+.util-menu-badge {
+  font-size: 11.5px; font-weight: 600; color: var(--ink-2);
+  padding: 2px 8px; border-radius: 999px;
+  background: rgba(15, 23, 42, 0.06);
+}
+html[data-theme="dark"] .util-menu-badge { background: rgba(255, 255, 255, 0.12); }
+.util-menu-sep { height: 1px; margin: 5px 10px; background: var(--sep); }
+
+/* ============================================================================
+   CORE GLASSCARD v4.0
+   ============================================================================ */
+.glass-card {
+  position: relative;
+  border-radius: 26px;
+  border: none;
+  background: var(--card-bg);
+  background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.03) 52%, rgba(255, 255, 255, 0.14) 100%);
+  backdrop-filter: blur(var(--card-blur)) saturate(var(--card-sat)) brightness(1.04);
+  -webkit-backdrop-filter: blur(var(--card-blur)) saturate(var(--card-sat)) brightness(1.04);
+  box-shadow: var(--card-shadow);
+  padding: 22px 24px;
+  isolation: isolate;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease, background 0.25s ease;
+  --mx: 50%; --my: 50%;
+}
+html[data-theme="dark"] .glass-card {
+  background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.02) 48%, rgba(255, 255, 255, 0.06) 100%);
+  backdrop-filter: blur(var(--card-blur)) saturate(var(--card-sat)) brightness(1.08);
+  -webkit-backdrop-filter: blur(var(--card-blur)) saturate(var(--card-sat)) brightness(1.08);
+}
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(340px circle at var(--mx) var(--my), var(--sheen) 0%, transparent 68%);
+  transition: opacity 0.28s ease;
+  z-index: 0;
+}
+.glass-card:hover::before { opacity: 1; }
+.glass-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  z-index: 0;
+  background: conic-gradient(
+    from 210deg at 50% 50%,
+    rgba(255, 255, 255, 0.92) 0deg,
+    rgba(250, 204, 21, 0.44) 55deg,
+    rgba(255, 59, 107, 0.42) 125deg,
+    rgba(168, 85, 247, 0.38) 195deg,
+    rgba(34, 197, 94, 0.42) 265deg,
+    rgba(56, 189, 248, 0.48) 315deg,
+    rgba(255, 255, 255, 0.92) 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0.72;
+  transition: opacity 0.25s ease;
+}
+html[data-theme="dark"] .glass-card::after { opacity: 0.88; }
+.glass-card:hover::after { opacity: 1; }
+.glass-card > * { position: relative; z-index: 2; }
+
+/* ============================================================================
+   WORKSPACE LAYOUT & TYPOGRAPHY
+   ============================================================================ */
+.app-main {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 82px 20px 112px;
+}
+@keyframes viewIn {
+  0% { opacity: 0; transform: translateY(10px) scale(0.992); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.view-pane { display: none; }
+.view-pane.active { display: block; animation: viewIn 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+
+.hero-header { padding: 8px 4px 22px; display: flex; flex-direction: column; gap: 10px; }
+.kicker {
+  display: inline-flex; align-self: flex-start; align-items: center; gap: 6px;
+  padding: 5px 12px; border-radius: 9999px;
+  background: var(--accent-soft); color: var(--accent);
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em;
+}
+.hero-title {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 800; letter-spacing: -0.032em; line-height: 1.18;
+}
+.hero-sub {
+  margin: 0; font-size: 14.5px; line-height: 1.62; color: var(--ink-2); max-width: 840px;
+}
+
+.section-heading {
+  margin: 30px 4px 14px;
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap;
+}
+.section-heading h2 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.024em; }
+.section-heading p { margin: 4px 0 0; font-size: 13px; color: var(--ink-2); }
+
+/* Grids */
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 1024px) {
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+  .app-main { padding: 74px 14px 104px; }
+  .topbar { padding: 10px 14px 0; }
+}
+
+/* KPI Cards */
+.kpi-label { font-size: 12px; font-weight: 600; color: var(--ink-3); }
+.kpi-val {
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 800; letter-spacing: -0.03em; margin: 6px 0 4px;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-sub { font-size: 12.5px; color: var(--ink-2); line-height: 1.45; }
+
+/* Badges, Pills, Segmented Controls */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 9px; border-radius: 9999px;
+  font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.badge.pos { background: var(--green-soft); color: var(--green); }
+.badge.neg { background: var(--red-soft); color: var(--red); }
+.badge.amber { background: var(--amber-soft); color: var(--amber); }
+.badge.blue { background: var(--accent-soft); color: var(--accent); }
+.badge.purple { background: var(--purple-soft); color: var(--purple); }
+
+.seg {
+  display: inline-flex; align-items: center; padding: 3px;
+  border-radius: 9999px; background: var(--seg-track); gap: 2px; flex-wrap: wrap;
+}
+.seg button {
+  height: 32px; padding: 0 13px; border-radius: 9999px; border: none;
+  background: transparent; color: var(--ink-2); font-size: 12.5px; font-weight: 600;
+  cursor: pointer; transition: all 0.22s ease; white-space: nowrap;
+}
+.seg button.active {
+  background: var(--seg-active); color: var(--ink);
+  box-shadow: 0 3px 10px -2px rgba(15, 23, 42, 0.14);
+}
+.pill-btn {
+  height: 34px; padding: 0 14px; border-radius: 9999px; border: none;
+  background: var(--pill-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  color: var(--ink); font-size: 12.5px; font-weight: 600; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
+}
+.pill-btn:hover { background: var(--pill-hover); transform: translateY(-1px); }
+.pill-btn.active { background: var(--accent); color: #FFF; box-shadow: 0 8px 18px -4px var(--accent-glow); }
+
+/* Expandable Reason Accordions (Open by default) */
+.acc-list { display: flex; flex-direction: column; gap: 12px; }
+.acc-card { padding: 0; overflow: hidden; }
+.acc-head {
+  width: 100%; border: 0; background: transparent; cursor: pointer;
+  padding: 18px 22px; display: flex; align-items: center; justify-content: space-between;
+  gap: 14px; text-align: left;
+}
+.acc-head-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+.acc-num {
+  width: 30px; height: 30px; border-radius: 10px; flex-shrink: 0;
+  display: grid; place-items: center; font-size: 13px; font-weight: 800;
+  background: var(--accent-soft); color: var(--accent);
+}
+.acc-title { font-size: 15.5px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+.acc-chev {
+  width: 28px; height: 28px; border-radius: 999px; flex-shrink: 0;
+  display: grid; place-items: center; background: var(--pill-bg);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.acc-card[data-open="true"] .acc-chev { transform: rotate(180deg); }
+.acc-body {
+  display: none; padding: 0 22px 20px 64px;
+  font-size: 13.8px; line-height: 1.68; color: var(--ink-2);
+}
+.acc-card[data-open="true"] .acc-body { display: block; }
+@media (max-width: 640px) { .acc-body { padding: 0 18px 18px 18px; } }
+
+/* Context Note Banner */
+.context-banner {
+  padding: 16px 20px; border-radius: 22px;
+  background: var(--accent-soft);
+  font-size: 13.5px; line-height: 1.65; color: var(--ink);
+  margin-bottom: 18px;
+}
+.context-banner strong { color: var(--accent); }
+
+/* Data Table */
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 660px; }
+.data-table th {
+  text-align: left; padding: 11px 12px; font-size: 11.5px; font-weight: 700;
+  color: var(--ink-3); border-bottom: 1px solid var(--sep); white-space: nowrap;
+}
+.data-table td {
+  padding: 12px; border-bottom: 1px solid var(--row-sep);
+  color: var(--ink); font-variant-numeric: tabular-nums; vertical-align: middle;
+}
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr:hover td { background: rgba(0, 113, 227, 0.04); }
+
+/* Chart Containers */
+.chart-box { position: relative; width: 100%; height: 270px; }
+.chart-box.tall { height: 310px; }
+.chart-box canvas { width: 100%; height: 100%; display: block; }
+
+/* HOPP'R Flow Steps */
+.flow-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 900px) { .flow-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .flow-grid { grid-template-columns: 1fr; } }
+.flow-step {
+  border: 0; width: 100%; text-align: left; cursor: pointer;
+  padding: 16px; border-radius: 20px; background: var(--pill-bg);
+  transition: all 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+}
+.flow-step:hover { transform: translateY(-2px); background: var(--pill-hover); }
+.flow-step.active {
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 1.5px var(--accent), 0 10px 24px -8px var(--accent-glow);
+}
+.flow-step-idx { font-size: 11px; font-weight: 800; color: var(--accent); letter-spacing: 0.05em; }
+.flow-step-title { font-size: 14px; font-weight: 700; margin: 5px 0 4px; color: var(--ink); }
+.flow-step-sub { font-size: 12px; color: var(--ink-2); line-height: 1.45; }
+.flow-detail {
+  margin-top: 14px; padding: 16px 18px; border-radius: 18px;
+  background: var(--pill-bg); font-size: 13.5px; line-height: 1.65; color: var(--ink-2);
+}
+
+/* Stress-Test Simulator Slider */
+.sim-slider-wrap { display: flex; flex-direction: column; gap: 10px; margin: 14px 0 18px; }
+.sim-slider-head { display: flex; justify-content: space-between; align-items: baseline; }
+.sim-pct-big { font-size: 32px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+input[type="range"].lg-range {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 10px;
+  border-radius: 999px; background: var(--seg-track); outline: none; cursor: pointer;
+}
+input[type="range"].lg-range::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 26px; height: 26px; border-radius: 999px;
+  background: #FFF; border: 2px solid var(--accent);
+  box-shadow: 0 4px 12px rgba(0, 113, 227, 0.35); cursor: grab;
+  transition: transform 0.16s ease;
+}
+input[type="range"].lg-range::-webkit-slider-thumb:active { transform: scale(1.14); cursor: grabbing; }
+
+/* ============================================================================
+   FLOATING BOTTOM LIQUID GLASS TAB BAR (v4.0 Sliding Lens)
+   ============================================================================ */
+.lg-tab-bar {
+  --tab-bar-accent: var(--accent);
+  --bar-tx: 0px;
+  --bar-scale: 1;
+  position: fixed;
+  left: 50%;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  z-index: 160;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(60px, 92px));
+  align-items: center;
+  height: 62px;
+  padding: 5px;
+  border-radius: 9999px;
+  max-width: calc(100vw - 20px);
+  background: rgba(255, 255, 255, 0.64);
+  -webkit-backdrop-filter: blur(28px) saturate(215%);
+  backdrop-filter: blur(28px) saturate(215%);
+  box-shadow:
+    0 20px 44px -14px rgba(15, 23, 42, 0.24),
+    0 4px 12px -4px rgba(15, 23, 42, 0.10),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.94),
+    0 0 0 1px rgba(255, 255, 255, 0.62);
+  transform: translate3d(calc(-50% + var(--bar-tx)), 0, 0) scale(var(--bar-scale));
+  transition: transform 0.38s cubic-bezier(0.22, 1.25, 0.36, 1), background 0.24s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+html[data-theme="dark"] .lg-tab-bar {
+  background: rgba(24, 24, 30, 0.72);
+  box-shadow:
+    0 22px 48px -12px rgba(0, 0, 0, 0.80),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.24),
+    0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+.lg-lens {
+  position: absolute;
+  top: 5px; bottom: 5px; left: 5px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.84);
+  box-shadow:
+    0 6px 16px -4px rgba(15, 23, 42, 0.14),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    0 0 0 0.75px rgba(255, 255, 255, 0.75);
+  pointer-events: none;
+  z-index: 1;
+  transition: transform 0.42s cubic-bezier(0.22, 1.22, 0.36, 1), width 0.32s ease;
+}
+html[data-theme="dark"] .lg-lens {
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 6px 18px -4px rgba(0, 0, 0, 0.50),
+    inset 0 1px 0 rgba(255, 255, 255, 0.30);
+}
+.lg-tab-btn {
+  position: relative;
+  z-index: 2;
+  border: 0; background: transparent; height: 52px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  color: var(--ink-2); cursor: pointer; padding: 0 4px; border-radius: 9999px;
+  transition: color 0.22s ease;
+}
+.lg-tab-btn svg { width: 18px; height: 18px; pointer-events: none; }
+.lg-tab-btn span { font-size: 10.5px; font-weight: 700; white-space: nowrap; pointer-events: none; }
+.lg-tab-btn.active { color: var(--accent); }
+
+/* ============================================================================
+   SHARE POSTER MODAL & TOAST
+   ============================================================================ */
+.share-backdrop {
+  position: fixed; inset: 0; z-index: 220;
+  background: rgba(10, 14, 24, 0.48);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  display: none; align-items: center; justify-content: center; padding: 18px;
+}
+.share-backdrop.open { display: flex; animation: viewIn 0.24s ease; }
+.share-sheet {
+  width: 100%; max-width: 780px; max-height: 90vh; overflow-y: auto;
+  border-radius: 28px; padding: 22px 24px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 32px 72px -18px rgba(0, 0, 0, 0.36), inset 0 1.5px 0 rgba(255,255,255,0.95);
+}
+html[data-theme="dark"] .share-sheet {
+  background: rgba(22, 24, 32, 0.92);
+  box-shadow: 0 32px 72px -18px rgba(0, 0, 0, 0.84), inset 0 1px 0 rgba(255,255,255,0.22);
+}
+.share-sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.share-close-btn {
+  width: 34px; height: 34px; border-radius: 999px; border: 0;
+  background: var(--pill-bg); color: var(--ink); font-size: 15px; cursor: pointer;
+}
+.share-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 18px; align-items: start; }
+@media (max-width: 720px) { .share-grid { grid-template-columns: 1fr; } }
+.share-poster-frame {
+  border-radius: 20px; overflow: hidden; background: #0B1220;
+  box-shadow: 0 16px 36px -12px rgba(0,0,0,0.25);
+}
+.share-poster-frame canvas { width: 100%; height: auto; display: block; }
+.share-controls-col { display: flex; flex-direction: column; gap: 14px; }
+.url-input {
+  width: 100%; height: 38px; padding: 0 12px; border-radius: 12px;
+  border: 1px solid var(--sep); background: var(--pill-bg); color: var(--ink);
+  font-size: 12.5px; outline: none;
+}
+.url-input:focus { border-color: var(--accent); }
+
+
+/* Floating Liquid Glass Chart Tooltip & Legend Pills (v4.0 Reference Style) */
+.glass-tooltip {
+  position: fixed;
+  z-index: 260;
+  pointer-events: none;
+  padding: 11px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(24px) saturate(210%);
+  -webkit-backdrop-filter: blur(24px) saturate(210%);
+  box-shadow:
+    0 16px 36px -10px rgba(15, 23, 42, 0.22),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    0 0 0 1px rgba(255, 255, 255, 0.65);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.14s ease, transform 0.14s ease;
+  min-width: 175px;
+  max-width: 260px;
+}
+html[data-theme="dark"] .glass-tooltip {
+  background: rgba(22, 24, 32, 0.88);
+  box-shadow:
+    0 18px 40px -10px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+.glass-tooltip.show { opacity: 1; transform: translateY(0); }
+.gt-title { font-weight: 800; font-size: 12.5px; margin-bottom: 5px; color: var(--ink); }
+.gt-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 3px; font-variant-numeric: tabular-nums; }
+.gt-k { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); }
+.gt-dot { width: 8px; height: 8px; border-radius: 999px; flex-shrink: 0; }
+.gt-v { font-weight: 700; color: var(--ink); }
+.gt-note { margin-top: 6px; padding-top: 5px; border-top: 1px solid var(--sep); font-size: 11px; color: var(--ink-3); }
+
+.chart-legend-row {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 10px; font-size: 12px; font-weight: 600; color: var(--ink-2);
+}
+.legend-chip { display: inline-flex; align-items: center; gap: 6px; }
+.legend-swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.legend-line { width: 14px; height: 2.5px; border-radius: 2px; display: inline-block; }
+.chart-box canvas { cursor: crosshair; }
+
+.toast {
+  position: fixed; top: 72px; left: 50%; transform: translateX(-50%) translateY(-10px);
+  z-index: 300; padding: 9px 18px; border-radius: 9999px;
+  background: rgba(20, 22, 30, 0.88); color: #FFF; font-size: 13px; font-weight: 600;
+  opacity: 0; pointer-events: none; transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Footer */
+.site-footer { margin-top: 36px; display: flex; flex-direction: column; gap: 14px; }
+.disclaimer-card { font-size: 12.5px; line-height: 1.65; color: var(--ink-2); }
+.sources-list {
+  display: none; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--sep);
+  font-size: 12px; line-height: 1.7; color: var(--ink-2);
+}
+.sources-list.open { display: block; }
+.sources-list a { color: var(--accent); text-decoration: none; word-break: break-all; }
+.sources-list a:hover { text-decoration: underline; }
+.copyright-bar { text-align: center; font-size: 12px; color: var(--ink-3); padding: 4px 0 8px; }
+
+/* iOS Safari Full-Page Screenshot / Print Fix */
+@media print {
+  html, body, * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  .glass-card::before, .glass-card::after { display: none !important; content: none !important; }
+  .glass-card {
+    background: rgba(255, 255, 255, 0.84) !important;
+    border: 1px solid rgba(15, 23, 42, 0.12) !important;
+    backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  }
+  html[data-theme="dark"] .glass-card {
+    background: rgba(22, 26, 36, 0.90) !important;
+    border: 1px solid rgba(255, 255, 255, 0.20) !important;
+  }
+  .lg-tab-bar, .topbar { display: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="ambient-bg" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="orb orb-4"></div>
+  <div class="orb orb-5"></div>
+  <div class="orb orb-6"></div>
+</div>
+
+<!-- Top Floating Bar -->
+<header class="topbar">
+  <button type="button" class="glass-group brand-pill" id="brand-home-btn" aria-label="返回顶部与买入逻辑">
+    <span class="brand-dot" aria-hidden="true"></span>
+    <span class="brand-name">伯克希尔 × 莱纳建筑</span>
+    <span class="brand-sep" aria-hidden="true"></span>
+    <span class="brand-ticker">LEN · 2026 专题</span>
+  </button>
+
+  <div class="util-menu-wrap" id="util-menu-wrap">
+    <button type="button" class="util-menu-trigger" id="util-menu-trigger" aria-label="打开工具菜单" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="1.5"></circle>
+        <circle cx="19" cy="12" r="1.5"></circle>
+        <circle cx="5" cy="12" r="1.5"></circle>
+      </svg>
+    </button>
+    <div class="util-dropdown-menu" id="util-dropdown-menu" role="menu">
+      <button type="button" class="util-menu-item" id="menu-share-btn" role="menuitem">
+        <span class="util-menu-item-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          分享海报
+        </span>
+        <span class="util-menu-badge">PNG</span>
+      </button>
+      <div class="util-menu-sep"></div>
+      <button type="button" class="util-menu-item" id="menu-surface-btn" role="menuitem">
+        <span class="util-menu-item-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          玻璃材质
+        </span>
+        <span class="util-menu-badge" id="surface-badge">通透</span>
+      </button>
+      <button type="button" class="util-menu-item" id="menu-theme-btn" role="menuitem">
+        <span class="util-menu-item-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          深色模式
+        </span>
+        <span class="util-menu-badge" id="theme-badge">浅色</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="app-main">
+  <!-- ======================== VIEW 1: 买入逻辑 ======================== -->
+  <section id="view-thesis" class="view-pane active" aria-label="买入逻辑">
+    <div class="hero-header">
+      <span class="kicker">深度复盘 · 截至 2026年12月24日收盘</span>
+      <h1 class="hero-title">伯克希尔为什么逆势重仓莱纳建筑（LEN）？</h1>
+      <p class="hero-sub">当华尔街仅剩 13% 分析师给予买入评级、股价跌至四年低位时，伯克希尔·哈撒韦却在 2026 年连续三个季度大举扫货至总股本 11% 以上。本研报整合五大买入逻辑、美股建商三强对比、伯克希尔 2026 地产全盘战略、Millrose 做空风波拆解与 72.36 亿美元期权定金交互式压测。</p>
+    </div>
+
+    <div class="context-banner">
+      <strong>决策主体与时间线澄清：</strong>格雷格·阿贝尔（Greg Abel）已于 2026 年 1 月 1 日正式接任伯克希尔 CEO，沃伦·巴菲特于 2026 年 12 月 1 日逝世（享年 96 岁）。伯克希尔早在 2023 年 Q2 曾小幅建仓莱纳 B 类股，2025 年重新建仓 A 类股，2026 年在阿贝尔治下连续加仓；鉴于持仓市值约 18–22 亿美元（仅占超 3,000 亿美元股票组合的 0.59%–0.75%），《巴伦周刊》指出实际执行者很可能是投资经理 Ted Weschler，并获阿贝尔公开背书。
+    </div>
+
+    <div class="grid-4">
+      <div class="glass-card">
+        <div class="kpi-label">莱纳股价 / 破净倍数</div>
+        <div class="kpi-val">$63.16</div>
+        <div class="kpi-sub"><span class="badge blue">0.73x P/B</span> <span class="badge pos">0.83x TBV</span><br>52周区间 $61.26–$124.16</div>
+      </div>
+      <div class="glass-card">
+        <div class="kpi-label">伯克希尔最新披露持股</div>
+        <div class="kpi-val">2,844万股</div>
+        <div class="kpi-sub">A类股 + 56.8万股 B类股<br>占总股本 <strong>&gt;11%</strong>（投票权 ~6.0%）</div>
+      </div>
+      <div class="glass-card">
+        <div class="kpi-label">土地轻资产化程度</div>
+        <div class="kpi-val">98%</div>
+        <div class="kpi-sub">仅 ~2% 自有土地，分拆 Millrose 剥离 $55亿 土地资产</div>
+      </div>
+      <div class="glass-card">
+        <div class="kpi-label">华尔街逆向情绪指标</div>
+        <div class="kpi-val">13%</div>
+        <div class="kpi-sub">仅 13% 分析师评“买入”<br>大摩给减持评级（目标价 $65）</div>
+      </div>
+    </div>
+
+    <div class="section-heading">
+      <div>
+        <h2>伯克希尔 2025–2026 持续加仓轨迹（LEN A类股）</h2>
+        <p>在 2026 年 9 月 17 日至 10 月 2 日股价承压期间，伯克希尔单笔逆势加仓约 5.95 亿美元（悬停查看明细）</p>
+      </div>
+      <div class="seg" id="accum-mode-seg">
+        <button type="button" class="active" data-mode="combo">柱状 + 占比曲线</button>
+        <button type="button" data-mode="area">平滑面积图</button>
+      </div>
+    </div>
+    <div class="glass-card">
+      <div class="chart-legend-row">
+        <span class="legend-chip"><span class="legend-swatch" style="background:var(--accent)"></span>A类股持股数（左轴，百万股）</span>
+        <span class="legend-chip"><span class="legend-line" style="background:var(--green)"></span>占总股本估算比例（右轴，%）</span>
+      </div>
+      <div class="chart-box"><canvas id="chart-accum" aria-label="伯克希尔加仓莱纳建筑A类股数量双轴图表"></canvas></div>
+    </div>
+
+    <div class="section-heading">
+      <div>
+        <h2>五大核心买入逻辑</h2>
+        <p>默认全部展开，点击任意卡片标题可折叠或展开</p>
+      </div>
+      <button type="button" class="pill-btn" id="toggle-all-acc-btn">全部折叠</button>
+    </div>
+
+    <div class="acc-list" id="reason-acc-list">
+      <div class="glass-card acc-card" data-open="true">
+        <button type="button" class="acc-head">
+          <span class="acc-head-left"><span class="acc-num">01</span><span class="acc-title">美国住房长期结构性短缺 + 阿贝尔 5–10 年逆周期视角</span></span>
+          <span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="acc-body">
+          2026 年 10 月格雷格·阿贝尔在接受 CNBC 专访时明确表态：伯克希尔是以 <strong>5–10 年周期</strong>看待美国住宅市场，坚信“美国梦将继续存在”。他坦承短期道路仍会颠簸、不会迅速复苏，但正是高利率冻结二手房供给（锁定效应）与周期低迷期，才让手握约 3,655 亿美元现金（截至 2026 年 6 月 30 日）的伯克希尔能以极低成本吸收全美头部建商筹码。
+        </div>
+      </div>
+
+      <div class="glass-card acc-card" data-open="true">
+        <button type="button" class="acc-head">
+          <span class="acc-head-left"><span class="acc-num">02</span><span class="acc-title">分拆 Millrose 实现 98% 轻资产转型与资产负债表瘦身</span></span>
+          <span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="acc-body">
+          莱纳于 2025 年 2 月将约 <strong>55 亿美元土地资产</strong>（跨越 26 个州、862 个社区的 10.5 万块宅基地）及 10 亿美元现金剥离为上市 REIT <strong>Millrose Properties</strong>。转型后莱纳自有土地降至约 2%、期权控制比例达 98%，住宅业务账上持有 13 亿美元现金与 37.95 亿美元未提取授信，债务占总资本比例仅 <strong>16.6%</strong>，显著降低了传统重资产囤地引发的流动性危机风险。
+        </div>
+      </div>
+
+      <div class="glass-card acc-card" data-open="true">
+        <button type="button" class="acc-head">
+          <span class="acc-head-left"><span class="acc-num">03</span><span class="acc-title">深度破净估值（0.73x P/B / 0.83x TBV）与高股息安全边际</span></span>
+          <span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="acc-body">
+          截至 2026 年 12 月 24 日收盘，莱纳股价 $63.16 对应每股账面净资产 $90.11 仅 <strong>0.73 倍市净率</strong>，对应剔除 34.42 亿美元商誉后的每股有形净资产 $76.15 仅 <strong>0.83 倍</strong>，同时提供 <strong>3.17% 股息率</strong>。相比之下，D.R. Horton 市净率约 1.4x–1.7x，NVR 高达 3.83x——市场已提前将巨额减值与短期盈利谷底折价进莱纳股价。
+        </div>
+      </div>
+
+      <div class="glass-card acc-card" data-open="true">
+        <button type="button" class="acc-head">
+          <span class="acc-head-left"><span class="acc-num">04</span><span class="acc-title">伯克希尔庞大住宅产业链的底层生态协同</span></span>
+          <span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="acc-body">
+          伯克希尔不仅拥有全美最大制造房企业 <strong>Clayton Homes</strong>，还在 2026 年 7 月斥资 68 亿美元现金全资收购了第 6 大建商 <strong>Taylor Morrison</strong>，外加 Shaw 地毯、Benjamin Moore 涂料、Johns Manville 建材等家居供应链。投资莱纳既是对美房长期周期的加注，也是对自有住宅生态的横向数据与周期对冲。
+        </div>
+      </div>
+
+      <div class="glass-card acc-card" data-open="true">
+        <button type="button" class="acc-head">
+          <span class="acc-head-left"><span class="acc-num">05</span><span class="acc-title">“以价换量”保规模份额，逆华尔街悲观共识左侧布局</span></span>
+          <span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="acc-body">
+          莱纳在低迷期坚持“维持开工节奏、通过按揭利率买断与价格激励去化库存”的策略，FY2026 仍交付 <strong>77,670 套</strong>住宅（营收 302.5 亿美元）。尽管华尔街因毛利率下滑一致看空（仅 13% 买入评级），伯克希尔反而利用恐慌抛盘将 A 类持股从 2026 年 6 月底的 1,311 万股翻倍至 10 月初的 2,844 万股。
+        </div>
+      </div>
+    </div>
+
+    <div class="section-heading">
+      <div>
+        <h2>不可忽视的三大现实风险</h2>
+        <p>左侧抄底并非没有代价，2026 Q4 财报已显露盈利阵痛</p>
+      </div>
+    </div>
+    <div class="grid-3">
+      <div class="glass-card">
+        <span class="badge neg">风险 01 · 盈利谷底</span>
+        <h3 style="margin:10px 0 6px;font-size:15.5px">毛利率逼近盈亏平衡线</h3>
+        <p style="margin:0;font-size:13px;line-height:1.6;color:var(--ink-2)">FY26 净利润暴跌 60% 至 8.32 亿美元；Q4 毛利率跌至 <strong>12.2%</strong>（剔除减值为 14.4%），GAAP EPS 仅 $0.06；公司更指引 2027 Q1 毛利率约 <strong>11%</strong>、SG&amp;A 费率约 <strong>11%</strong>，意味着主营营业利润短期近乎归零。</p>
+      </div>
+      <div class="glass-card">
+        <span class="badge amber">风险 02 · 治理与做空</span>
+        <h3 style="margin:10px 0 6px;font-size:15.5px">Millrose 关联交易与集体诉讼</h3>
+        <p style="margin:0;font-size:13px;line-height:1.6;color:var(--ink-2)">2026 年 10 月做空机构 Hunterbrook 揭露 Millrose 突击买入 1,233 套莱纳成房（$3.33 亿），引发证券集体诉讼；此外莱纳双层股权下 Stuart Miller 掌 ~43% 投票权，伯克希尔仅占 ~6.0% 被动持股。</p>
+      </div>
+      <div class="glass-card">
+        <span class="badge neg">风险 03 · 表外杠杆反噬</span>
+        <h3 style="margin:10px 0 6px;font-size:15.5px">72.36 亿美元不可退还期权定金</h3>
+        <p style="margin:0;font-size:13px;line-height:1.6;color:var(--ink-2)">轻资产并非零风险：莱纳账上挂着 72.36 亿美元不可退还土地期权定金。若 2027 年房市继续恶化、弃权违约激增，定金核销将直接击穿利润表并侵蚀净资产。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== VIEW 2: 三强对比 ======================== -->
+  <section id="view-peers" class="view-pane" aria-label="三强对比">
+    <div class="hero-header">
+      <span class="kicker">同业横向解剖 · 2026年12月24日 NYSE 收盘</span>
+      <h1 class="hero-title">LEN vs D.R. Horton vs NVR：商业模式与估值分化</h1>
+      <p class="hero-sub">同属美国顶级上市建商，三家公司在“土地轻资产纯度、盈利韧性、资本回报率与估值定价”上走出截然不同的三条路线。</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="glass-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+          <div>
+            <h3 style="margin:0;font-size:16px">核心指标横向对比</h3>
+            <p style="margin:3px 0 0;font-size:12px;color:var(--ink-3)">点击切换下方维度实时重绘</p>
+          </div>
+          <div class="seg" id="peer-metric-seg">
+            <button type="button" class="active" data-metric="gm">毛利率</button>
+            <button type="button" data-metric="roe">ROE</button>
+            <button type="button" data-metric="opt">期权化%</button>
+            <button type="button" data-metric="pb">P/B</button>
+            <button type="button" data-metric="pe">TTM P/E</button>
+          </div>
+        </div>
+        <div class="chart-box"><canvas id="chart-peer-bar" aria-label="三大建商指标对比柱状图"></canvas></div>
+      </div>
+
+      <div class="glass-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+          <div>
+            <h3 style="margin:0;font-size:16px">五维商业质量雷达图</h3>
+            <p style="margin:3px 0 0;font-size:12px;color:var(--ink-3)">点击图例聚焦单家公司</p>
+          </div>
+          <div class="seg" id="radar-focus-seg">
+            <button type="button" class="active" data-focus="all">全部</button>
+            <button type="button" data-focus="LEN">LEN</button>
+            <button type="button" data-focus="DHI">DHI</button>
+            <button type="button" data-focus="NVR">NVR</button>
+          </div>
+        </div>
+        <div class="chart-box"><canvas id="chart-peer-radar" aria-label="三大建商五维雷达图"></canvas></div>
+      </div>
+    </div>
+
+    <div class="section-heading">
+      <div>
+        <h2>全维度财务与估值对比矩阵</h2>
+        <p>所有股价与市值均锚定 2026-12-24 NYSE 收盘，财报口径为 FY2026 最新披露</p>
+      </div>
+    </div>
+    <div class="glass-card" style="padding:14px 18px">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>对比维度</th>
+              <th>莱纳建筑 (LEN)</th>
+              <th>D.R. Horton (DHI)</th>
+              <th>NVR (NVR)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>最新股价 / 52周区间</strong></td><td><strong>$63.16</strong> ($61.26–$124.16)</td><td><strong>$131.49</strong> ($127.78–$170.79)</td><td><strong>$4,857.21</strong> ($4,741.74–$8,200)</td></tr>
+            <tr><td><strong>总市值</strong></td><td>$149.5 亿</td><td><strong>$351.5 亿</strong>（行业第一）</td><td>$128.5 亿</td></tr>
+            <tr><td><strong>业务规模与版图</strong></td><td>FY26 营收 $302.5 亿 / 交付 77,670 套</td><td>FY26 营收 $330.4 亿 / 36 州 126 城</td><td>Q3 营收 $24.0 亿 / 16 州 + DC</td></tr>
+            <tr><td><strong>土地期权化比例</strong></td><td><span class="badge blue">~98%</span>（仅 ~2% 自有）</td><td><span class="badge amber">77%</span>（57.1 万块地，23% 自有）</td><td><span class="badge pos">~100%</span>（固定价期权协议）</td></tr>
+            <tr><td><strong>住宅销售毛利率</strong></td><td>FY26 14.7%（Q4 降至 <strong>12.2%</strong>）</td><td>FY26 ~20.5%–21.2%（Q4 <strong>19.5%</strong>）</td><td>Q3 <strong>~20.1%</strong>（净利率 10.3%）</td></tr>
+            <tr><td><strong>净资产收益率 (ROE)</strong></td><td>~6%（盈利谷底承压）</td><td>~13%–14.8%</td><td><strong>29.5%–30.5%</strong>（10年均值 39.8%）</td></tr>
+            <tr><td><strong>动态市盈率 (TTM P/E)</strong></td><td>~18.4x（GAAP EPS $3.44）</td><td><strong>13.0x</strong>（EPS $10.11）</td><td>13.4x（EPS $362.81）</td></tr>
+            <tr><td><strong>市净率 (P/B)</strong></td><td><strong>0.73x</strong>（TBV 0.83x）</td><td>~1.4x–1.7x</td><td>~3.83x</td></tr>
+            <tr><td><strong>股东回报方式</strong></td><td>股息率 <strong>3.17%</strong> + 回购</td><td>股息率 1.52% + FY27 计划 $30 亿回购</td><td>0% 股息，<strong>100% 纯回购</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section-heading">
+      <div><h2>三强商业基因拆解</h2></div>
+    </div>
+    <div class="grid-3">
+      <div class="glass-card">
+        <span class="badge blue">LEN · 激进轻资产 + 以价换量</span>
+        <h3 style="margin:10px 0 6px;font-size:15.5px">深度破净的“周期反攻期权”</h3>
+        <p style="margin:0;font-size:13px;line-height:1.62;color:var(--ink-2)">通过分拆 Millrose 一步跨入 98% 轻资产阵营，但短期靠激进补贴保销量导致毛利率被压缩至同行最低。适合博弈估值均值回归与房市复苏弹性。</p>
+      </div>
+      <div class="glass-card">
+        <span class="badge amber">DHI · 规模王者 + 稳健混合</span>
+        <h3 style="margin:10px 0 6px;font-size:15.5px">全美覆盖最广的“现金牛”</h3>
+        <p style="margin:0;font-size:13px;line-height:1.62;color:var(--ink-2)">借助控股子公司 Forestar 形成 77% 期权化（68% 交付来自外部地块），FY26 自由现金流达 $32–33 亿，盈利韧性远胜莱纳，估值也处于合理溢价。</p>
+      </div>
+      <div class="glass-card">
+        <span class="badge pos">NVR · 极致轻资产标杆</span>
+        <h3 style="margin:10px 0 6px;font-size:15.5px">美股地产界的“高 ROE 机器”</h3>
+        <p style="margin:0;font-size:13px;line-height:1.62;color:var(--ink-2)">近 100% 固定价格地块期权协议 + 严苛的订单驱动开工，从不囤地、不发股息、常年回购注销股本，实现约 30%（十年均值近 40%）的惊人 ROE。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== VIEW 3: 地产全布局 ======================== -->
+  <section id="view-portfolio" class="view-pane" aria-label="地产全布局">
+    <div class="hero-header">
+      <span class="kicker">2026 战略全景 · 阿贝尔时代首秀</span>
+      <h1 class="hero-title">全资收购 Taylor Morrison、重仓莱纳、清仓 D.R. Horton 的底层逻辑</h1>
+      <p class="hero-sub">同样看好美国长期住房需求，伯克希尔对三家建商却采取了“全资控股整合”、“二级市场破净重仓”和“周期波段获利了结”三种截然不同的资本配置手段。</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="glass-card">
+        <span class="badge pos">战略 01 · 全资并购整合</span>
+        <h3 style="margin:10px 0 6px;font-size:16px">Taylor Morrison（$68亿现金）</h3>
+        <div style="font-size:12.5px;color:var(--ink-3);margin-bottom:8px">2026年5月31日宣布 · 7月24日交割</div>
+        <p style="margin:0;font-size:13.2px;line-height:1.65;color:var(--ink-2)">
+          格雷格·阿贝尔任内<strong>首笔重磅并购</strong>：以 $72.50/股（溢价 24%、报价前约 1.1x P/B，企业价值 ~$85 亿）全资私有化全美第 6 大建商，锁定阳光带 12 州 21 城（达拉斯、奥斯汀、凤凰城、坦帕等；上年交付 12,997 套，约 30% 首置 + 改善/度假）。与 Clayton Properties（7 月同步收购 McGuinn Homes）合并后，伯克希尔一举跃升为<strong>全美第 4 大现场施工建商</strong>。
+        </p>
+      </div>
+
+      <div class="glass-card">
+        <span class="badge blue">战略 02 · 破净财务重仓</span>
+        <h3 style="margin:10px 0 6px;font-size:16px">Lennar（&gt;11% 股本 / ~$18–22亿）</h3>
+        <div style="font-size:12.5px;color:var(--ink-3);margin-bottom:8px">2025 Q1 重入 · 2026 连续加仓</div>
+        <p style="margin:0;font-size:13.2px;line-height:1.65;color:var(--ink-2)">
+          为什么不收购莱纳？因为莱纳采用<strong>双层股权结构</strong>（B 类股 1 股 10 票，董事长 Stuart Miller 牢牢掌控约 43% 投票权），伯克希尔虽持股超 11% 却仅享约 6.0% 投票权，且提交被动 13G 文件。因此买莱纳纯属<strong>二级市场深度价值投资</strong>——用 0.73x P/B 捡拾被华尔街错杀的轻资产龙头。
+        </p>
+      </div>
+
+      <div class="glass-card">
+        <span class="badge amber">战略 03 · 周期波段套利</span>
+        <h3 style="margin:10px 0 6px;font-size:16px">D.R. Horton（两度精准清仓）</h3>
+        <div style="font-size:12.5px;color:var(--ink-3);margin-bottom:8px">2026 Q2–Q3 仅留 3,564 股观察仓</div>
+        <p style="margin:0;font-size:13.2px;line-height:1.65;color:var(--ink-2)">
+          伯克希尔对 DHI 完成了教科书级的两轮高抛低吸：<strong>第一轮</strong> 2023 Q2 约 $109 建仓 597 万股 → Q4 约 $123 清仓；<strong>第二轮</strong> 2025 Q1 约 $134 建仓 151 万股 → Q3 约 $157 清仓。2026 年仅保留不到 60 万美元（0.00% 权重）的追踪观察仓——DHI 估值比莱纳贵一倍，且已有全资 Taylor Morrison，无需高溢价重仓。
+        </p>
+      </div>
+    </div>
+
+    <div class="section-heading">
+      <div>
+        <h2>D.R. Horton 两轮波段复盘 vs 伯克希尔地产资本配置</h2>
+        <p>切换视图查看 DHI 精准高抛低吸价位，或三大住宅资产资金投入规模对比</p>
+      </div>
+      <div class="seg" id="port-chart-seg">
+        <button type="button" class="active" data-mode="dhi">DHI 两轮波段</button>
+        <button type="button" data-mode="alloc">2026 资金配置</button>
+      </div>
+    </div>
+    <div class="glass-card">
+      <div class="chart-box"><canvas id="chart-portfolio" aria-label="伯克希尔地产交易与资金配置图表"></canvas></div>
+    </div>
+
+    <div class="section-heading">
+      <div><h2>伯克希尔全美住宅生态拼图</h2></div>
+    </div>
+    <div class="grid-4">
+      <div class="glass-card">
+        <div class="kpi-label">制造房绝对龙头</div>
+        <div class="kpi-val" style="font-size:19px">Clayton Homes</div>
+        <div class="kpi-sub">长期全资控股，覆盖全美刚需与经济型住宅，2026 年 7 月旗下 Mungo Homes 另购 McGuinn Homes</div>
+      </div>
+      <div class="glass-card">
+        <div class="kpi-label">现场施工核心平台</div>
+        <div class="kpi-val" style="font-size:19px">Taylor Morrison</div>
+        <div class="kpi-sub">$68 亿现金私有化，与 Clayton Properties 整合跃居全美第 4 大现场施工建商</div>
+      </div>
+      <div class="glass-card">
+        <div class="kpi-label">二级市场轻资产权益</div>
+        <div class="kpi-val" style="font-size:19px">Lennar (LEN)</div>
+        <div class="kpi-sub">被动持股 &gt;11%，押注 0.73x P/B 破净估值修复与 98% 期权化模式弹性</div>
+      </div>
+      <div class="glass-card">
+        <div class="kpi-label">家居建材供应链</div>
+        <div class="kpi-val" style="font-size:19px">Shaw / 涂料 / 建材</div>
+        <div class="kpi-sub">地毯、涂料、保温材料与家具零售形成上下游闭环，共享美国长期住房刚需</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== VIEW 4: Millrose与做空 ======================== -->
+  <section id="view-millrose" class="view-pane" aria-label="Millrose与做空">
+    <div class="hero-header">
+      <span class="kicker">财务工程与做空博弈 · 2026年10月风波</span>
+      <h1 class="hero-title">Millrose Properties（MRP）运作机制与 Hunterbrook 做空拆解</h1>
+      <p class="hero-sub">2025 年 2 月分拆的 Millrose 原本是莱纳迈向轻资产的“神来之笔”，但 2026 年 10 月 2 日 Hunterbrook Capital 的重磅做空报告撕开了“表外土地银行反手买成房”的争议面纱。</p>
+    </div>
+
+    <div class="section-heading">
+      <div>
+        <h2>HOPP'R 资本循环运作机制（四步闭环全景）</h2>
+        <p>Millrose 零雇员，由 Kennedy Lewis（Darren Richman 任 CEO）外部管理，Stuart Miller 掌 ~43% 投票权</p>
+      </div>
+    </div>
+    <div class="grid-4">
+      <div class="glass-card">
+        <span class="badge blue">STEP 01 · 分拆剥离</span>
+        <h3 style="margin:10px 0 6px;font-size:15.5px">资产剥离与分拆上市</h3>
+        <p style="margin:0;font-size:13px;line-height:1.62;color:var(--ink-2)">2025年2月7日，莱纳将约 <strong>$55亿</strong> 土地资产（26州、862个社区、超 10.5万块宅基地）及 <strong>$10亿</strong> 现金注入 Millrose（MRP），80% 股权分派给莱纳股东，将重资产土地移出表外。</p>
+      </div>
+      <div class="glass-card">
+        <span class="badge pos">STEP 02 · 期权费用</span>
+        <h3 style="margin:10px 0 6px;font-size:15.5px">莱纳月付 ~8.5% 期权费</h3>
+        <p style="margin:0;font-size:13px;line-height:1.62;color:var(--ink-2)">莱纳按月向 Millrose 支付土地期权费，年化收益率约 <strong>8.5%</strong>（约 <strong>$4,300万/月</strong>，贡献 MRP 约 72% 营收），锁定未来优先购地权而不占用自身资产负债表。</p>
+      </div>
+      <div class="glass-card">
+        <span class="badge purple">STEP 03 · 准时拿地</span>
+        <h3 style="margin:10px 0 6px;font-size:15.5px">准时制（JIT）回购熟地</h3>
+        <p style="margin:0;font-size:13px;line-height:1.62;color:var(--ink-2)">莱纳无需提前囤地压占资金，仅在房屋即将动工前按约定价格从 Millrose 逐批回购已平整熟地，大幅压缩存货周期，自有土地占比降至仅约 <strong>2%</strong>。</p>
+      </div>
+      <div class="glass-card">
+        <span class="badge amber">STEP 04 · 资金循环</span>
+        <h3 style="margin:10px 0 6px;font-size:15.5px">回款再投永续土地银行</h3>
+        <p style="margin:0;font-size:13px;line-height:1.62;color:var(--ink-2)">Millrose 收到售地回款后，继续收购新地块并锁定给莱纳，形成“永续土地银行”循环——直至 2026 年 10 月被做空机构曝出反向扫货莱纳成房。</p>
+      </div>
+    </div>
+
+    <div class="section-heading">
+      <div>
+        <h2>2026 年 10 月做空风波：负利差与多空交锋</h2>
+        <p>报告发布当日 MRP 暴跌 8.5%、LEN 跌 6.7% 创四年新低，并触发证券集体诉讼（2025/02/07–2026/10/02）</p>
+      </div>
+      <div class="seg" id="short-side-seg">
+        <button type="button" class="active" data-side="bear">做空方 4 大质疑</button>
+        <button type="button" data-side="bull">Millrose &amp; 莱纳回应</button>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="glass-card">
+        <h3 style="margin:0 0 6px;font-size:16px">Millrose 资金成本 vs 资产收益率拆解</h3>
+        <p style="margin:0 0 12px;font-size:12.5px;color:var(--ink-3)">买成房做长租的净回报（~5%）明显低于 9 月发债利率（6.5%–6.75%），形成显著负利差</p>
+        <div class="chart-box"><canvas id="chart-yield-spread" aria-label="Millrose资金成本与收益率负利差图表"></canvas></div>
+      </div>
+
+      <div class="glass-card" id="short-debate-card">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== VIEW 5: 72亿压测 ======================== -->
+  <section id="view-stress" class="view-pane" aria-label="72亿压测">
+    <div class="hero-header">
+      <span class="kicker">2027 下行压力测试 · 资产负债表透视</span>
+      <h1 class="hero-title">72.36 亿美元不可退还期权定金：2027 减值风险交互模拟器</h1>
+      <p class="hero-sub">“轻资产”把拿地风险从全额购地款浓缩成了高杠杆的“不可退还定金”。一旦房价跌穿盈亏线，放弃拿地即意味着定金 100% 归零核销。拖动下方滑块，实时测算不同减值比例对莱纳每股有形净资产（$76.15）与现价（$63.16）的冲击。</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="glass-card">
+        <h3 style="margin:0 0 6px;font-size:16px">莱纳土地期权定金与预收购成本飙升轨迹</h3>
+        <p style="margin:0 0 12px;font-size:12.5px;color:var(--ink-3)">截至 2026-08-31（Q3 10-Q）达 $73.27 亿，其中 $72.36 亿不可退还；FY26 存货减值加速至 $2.63 亿（Q4 单季 $1.63 亿）</p>
+        <div class="chart-box"><canvas id="chart-deposits" aria-label="莱纳土地期权定金增长柱状图"></canvas></div>
+      </div>
+
+      <div class="glass-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <h3 style="margin:0;font-size:16px">2027 减值压力测试控制台</h3>
+          <div class="seg" id="tax-rate-seg">
+            <button type="button" data-tax="0.21">税盾 21%</button>
+            <button type="button" class="active" data-tax="0.25">税盾 25%</button>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px" id="scenario-presets">
+          <button type="button" class="pill-btn" data-rate="15">基准低迷 (15%)</button>
+          <button type="button" class="pill-btn active" data-rate="30">深度衰退 (30%)</button>
+          <button type="button" class="pill-btn" data-rate="50">极端危机 (50%)</button>
+        </div>
+
+        <div class="sim-slider-wrap">
+          <div class="sim-slider-head">
+            <span style="font-size:13px;font-weight:700;color:var(--ink-2)">自定义期权定金核销比例</span>
+            <span class="sim-pct-big" id="sim-rate-label">30%</span>
+          </div>
+          <input type="range" class="lg-range" id="sim-rate-slider" min="0" max="60" step="1" value="30" aria-label="期权定金核销比例滑块">
+          <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-3)">
+            <span>0%（无新增减值）</span>
+            <span>30%（深度衰退）</span>
+            <span>60%（系统性崩盘）</span>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px">
+          <div style="padding:12px 14px;border-radius:16px;background:var(--pill-bg)">
+            <div class="kpi-label">税前减值损失</div>
+            <div style="font-size:20px;font-weight:800;margin-top:3px" id="sim-pretax">$21.71 亿</div>
+          </div>
+          <div style="padding:12px 14px;border-radius:16px;background:var(--pill-bg)">
+            <div class="kpi-label">税后净资产冲击</div>
+            <div style="font-size:20px;font-weight:800;margin-top:3px" id="sim-aftertax">$16.28 亿</div>
+          </div>
+          <div style="padding:12px 14px;border-radius:16px;background:var(--pill-bg)">
+            <div class="kpi-label">压测后每股有形净资产</div>
+            <div style="font-size:20px;font-weight:800;margin-top:3px;color:var(--accent)" id="sim-post-tbv">$69.31</div>
+          </div>
+          <div style="padding:12px 14px;border-radius:16px;background:var(--pill-bg)">
+            <div class="kpi-label">相对现价 $63.16 缓冲</div>
+            <div style="font-size:20px;font-weight:800;margin-top:3px" id="sim-cushion">+$6.15</div>
+          </div>
+        </div>
+        <div style="margin-top:12px;font-size:12.5px;line-height:1.55;color:var(--ink-2)" id="sim-verdict"></div>
+      </div>
+    </div>
+
+    <div class="section-heading">
+      <div>
+        <h2>每股有形净资产（TBVPS）压测前后对比 vs 现价 $63.16</h2>
+        <p>基准参数：有形净资产 $181.17 亿（权益 $215.59 亿 − 商誉 $34.42 亿）÷ 2.379 亿股 = $76.15/股；现价折价约 $30.9 亿</p>
+      </div>
+    </div>
+    <div class="glass-card">
+      <div class="chart-box"><canvas id="chart-stress-bar" aria-label="压测后有形净资产与现价对比图"></canvas></div>
+    </div>
+  </section>
+
+  <!-- ======================== FOOTER ======================== -->
+  <footer class="site-footer">
+    <div class="glass-card disclaimer-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px">
+        <strong style="color:var(--ink);font-size:13.5px">数据来源与免责声明</strong>
+        <button type="button" class="pill-btn" id="toggle-sources-btn" style="height:30px;font-size:12px">展开原始引用链接 (14)</button>
+      </div>
+      <div>本页面所有财务数据、持仓变动与市场报价均基于 SEC 公开申报文件（10-Q / 8-K / 13F / Form 4）、公司新闻稿及 2026 年 12 月 24 日 NYSE 收盘价整理，仅供投研交流与教学参考，不构成任何投资建议。</div>
+      <div class="sources-list" id="sources-list">
+        <div>1. <a href="https://investors.lennar.com/press-releases/2026/12-16-2026-213047809" target="_blank" rel="noopener">Lennar Q4 &amp; FY2026 Earnings Release (Dec 16, 2026)</a></div>
+        <div>2. <a href="https://investors.lennar.com/~/media/Files/L/Lennar-IR-V3/documents/earnings-releases/len-3q26-10-q.pdf" target="_blank" rel="noopener">Lennar Q3 FY2026 Form 10-Q (Aug 31, 2026 Balance Sheet &amp; Option Deposits)</a></div>
+        <div>3. <a href="https://www.sec.gov/Archives/edgar/data/920760/000162828026079770/ex991-20261130x8kq4.htm" target="_blank" rel="noopener">SEC EDGAR Exhibit 99.1 — Lennar Q4 FY2026 8-K</a></div>
+        <div>4. <a href="https://fortune.com/2026/10/15/berkshire-hathaway-greg-abel-lennar-taylor-morrison-housing-american-dream/" target="_blank" rel="noopener">Fortune — Greg Abel on Lennar, Taylor Morrison &amp; the American Dream (Oct 2026)</a></div>
+        <div>5. <a href="https://www.nasdaq.com/articles/warren-buffetts-successor-greg-abel-entering-2027-56-berkshire-hathaways-343-billion" target="_blank" rel="noopener">Nasdaq — Greg Abel Entering 2027 Leading Berkshire Hathaway</a></div>
+        <div>6. <a href="https://www.fool.com/investing/2026/12/26/does-greg-abel-know-something-wall-street-doesnt-berkshire-hathaways-buying-a-stock-just-13-of-analysts-rate-a-buy/" target="_blank" rel="noopener">Motley Fool — Berkshire Buying Lennar When Only 13% Rate Buy (Dec 26, 2026)</a></div>
+        <div>7. <a href="https://www.navnoorbawaresearch.com/p/berkshire-is-betting-on-lennar-up" target="_blank" rel="noopener">Navnoor Bawa Research — Berkshire Lennar Stake &amp; Voting Power Breakdown</a></div>
+        <div>8. <a href="https://lighttowergroup.co/insights/berkshire-taylor-morrison-abel-housing-bet.html" target="_blank" rel="noopener">Lighttower Group — Berkshire $6.8B Taylor Morrison Acquisition Analysis</a></div>
+        <div>9. <a href="https://stockcircle.com/portfolio/warren-buffett/dhi/transactions" target="_blank" rel="noopener">Stockcircle — Berkshire D.R. Horton (DHI) 2023–2026 Trade History</a></div>
+        <div>10. <a href="https://investors.lennar.com/press-releases/2025/02-07-2025" target="_blank" rel="noopener">Lennar — Completion of Millrose Properties Spin-Off (Feb 7, 2025)</a></div>
+        <div>11. <a href="https://newsletter.hntrbrk.com/p/exclusive-lennars-big-new-customer" target="_blank" rel="noopener">Hunterbrook Media — Exclusive: Lennar's Big New Customer (Oct 2, 2026)</a></div>
+        <div>12. <a href="https://ir.millroseproperties.com/news/news-details/2026/Millrose-Properties-Reports-Third-Quarter-2026-Financial-Results/default.aspx" target="_blank" rel="noopener">Millrose Properties Q3 2026 Financial Results (Oct 27, 2026)</a></div>
+        <div>13. <a href="https://www.prnewswire.com/news-releases/mrp-shareholder-alert-december-8-2026-lead-plaintiff-deadline-in-millrose-properties-inc-securities-class-action---contact-levi--korsinsky-302908129.html" target="_blank" rel="noopener">PR Newswire — Millrose Properties Securities Class Action Notice</a></div>
+        <div>14. <a href="https://www.nasdaq.com/articles/lennar-vs-nvr-which-homebuilder-stock-better-buy-2026" target="_blank" rel="noopener">Nasdaq — Lennar vs. NVR &amp; Homebuilder Valuation Comparison 2026</a></div>
+      </div>
+    </div>
+    <div class="copyright-bar">© 2026 王安安数据中心 · Anan Research. All rights reserved.</div>
+  </footer>
+</main>
+
+<!-- Floating Bottom Liquid Glass Tab Bar (5 Tabs + Sliding Lens) -->
+<nav class="lg-tab-bar" id="lg-tab-bar" role="tablist" aria-label="研报章节导航">
+  <div class="lg-lens" id="lg-lens" aria-hidden="true"></div>
+  <button type="button" class="lg-tab-btn active" data-view="thesis" role="tab" aria-selected="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+    <span>买入逻辑</span>
+  </button>
+  <button type="button" class="lg-tab-btn" data-view="peers" role="tab" aria-selected="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+    <span>三强对比</span>
+  </button>
+  <button type="button" class="lg-tab-btn" data-view="portfolio" role="tab" aria-selected="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <span>地产全布局</span>
+  </button>
+  <button type="button" class="lg-tab-btn" data-view="millrose" role="tab" aria-selected="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    <span>Millrose</span>
+  </button>
+  <button type="button" class="lg-tab-btn" data-view="stress" role="tab" aria-selected="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+    <span>72亿压测</span>
+  </button>
+</nav>
+
+<!-- Share Poster Modal -->
+<div id="share-modal" class="share-backdrop" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+  <div class="share-sheet">
+    <div class="share-sheet-head">
+      <div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:var(--accent)">SHARE STUDIO · LIQUID GLASS</div>
+        <h2 id="share-modal-title" style="margin:3px 0 0;font-size:18px;font-weight:800">分享伯克希尔 × 莱纳建筑（LEN）研报海报</h2>
+      </div>
+      <button type="button" class="share-close-btn" id="share-close-btn" aria-label="关闭分享窗口">✕</button>
+    </div>
+    <div class="share-grid">
+      <div class="share-poster-frame">
+        <canvas id="share-poster-canvas" width="760" height="960" aria-label="研报分享海报预览"></canvas>
+      </div>
+      <div class="share-controls-col">
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:8px">切换分享海报模板</div>
+          <div class="seg" id="poster-variant-seg" style="width:100%">
+            <button type="button" class="active" data-variant="thesis" style="flex:1">买入逻辑核心版</button>
+            <button type="button" data-variant="stress" style="flex:1">72亿压测速览版</button>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:6px">海报二维码指向链接（可自定义）</div>
+          <input type="text" class="url-input" id="share-url-input" value="https://ananresearch.com/berkshire-lennar-2026" aria-label="分享链接地址">
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button type="button" class="pill-btn active" id="download-poster-btn" style="flex:1;justify-content:center;height:40px">下载高清 PNG 海报</button>
+          <button type="button" class="pill-btn" id="copy-link-btn" style="flex:1;justify-content:center;height:40px">复制分享链接</button>
+        </div>
+        <div style="font-size:12px;line-height:1.6;color:var(--ink-3)">
+          海报内置纯前端高清 Canvas 渲染与实时二维码矩阵，支持深浅色自动适配与一键导出 PNG 图片。
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="glass-tooltip" id="glass-tooltip" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function() {
+  'use strict';
+
+  /* ==========================================================================
+     STATE & GROUNDED DATASETS
+     ========================================================================== */
+  const STATE = {
+    view: 'thesis',
+    theme: 'light',
+    surface: 'clear',
+    accumMode: 'combo',
+    peerMetric: 'gm',
+    radarFocus: 'all',
+    portMode: 'dhi',
+    hopprStep: 0,
+    shortSide: 'bear',
+    simRate: 30,
+    simTax: 0.25,
+    posterVariant: 'thesis'
+  };
+
+  const HOVER = {
+    accum: -1,
+    peerBar: -1,
+    radarAxis: -1,
+    portfolio: -1,
+    yieldSpread: -1,
+    deposits: -1,
+    stress: -1
+  };
+
+  const SURFACES = ['clear', 'frosted', 'hybrid'];
+  const SURFACE_LABELS = { clear: '通透', frosted: '磨砂', hybrid: '混合' };
+
+  const ACCUM_DATA = [
+    { label: '2025 Q1', shares: 1.93, pct: 0.8, note: '重新建仓 A类股' },
+    { label: '2025 Q2', shares: 7.05, pct: 2.9, note: '单季加仓 512万股' },
+    { label: '2026 Q2', shares: 13.11, pct: 5.5, note: '阿贝尔任内持续买入' },
+    { label: '2026 Q3', shares: 26.03, pct: 10.9, note: '单季持股几乎翻倍' },
+    { label: '2026/10/02', shares: 28.44, pct: 11.9, note: '9/17-10/2 抄底 ~$5.95亿' }
+  ];
+
+  const PEER_METRICS = {
+    gm:  { title: 'FY2026 住宅销售毛利率 (%)', unit: '%', vals: [14.7, 20.8, 20.1], sub: ['LEN', 'DHI', 'NVR'], notes: ['FY26 14.7%（Q4 降至 12.2%）', 'FY26 ~20.5%-21.2%（Q4 19.5%）', 'Q3 20.1%（净利率 10.3%）'] },
+    roe: { title: '最新净资产收益率 ROE (%)', unit: '%', vals: [6.0, 14.0, 30.0], sub: ['LEN', 'DHI', 'NVR'], notes: ['盈利谷底承压（~6%）', '稳健现金牛（13%-14.8%）', '十年均值 39.8%（行业天花板）'] },
+    opt: { title: '土地期权化控制比例 (%)', unit: '%', vals: [98, 77, 100], sub: ['LEN', 'DHI', 'NVR'], notes: ['分拆 Millrose 后自有仅 ~2%', '57.1万块地，23% 自有', '近 100% 固定价期权协议'] },
+    pb:  { title: '最新市净率 P/B (倍)', unit: 'x', vals: [0.73, 1.55, 3.83], sub: ['LEN', 'DHI', 'NVR'], notes: ['深度破净（TBV 0.83x）', '合理溢价区间（1.4x-1.7x）', '高 ROE 支撑高市净率'] },
+    pe:  { title: '动态市盈率 TTM P/E (倍)', unit: 'x', vals: [18.4, 13.0, 13.4], sub: ['LEN', 'DHI', 'NVR'], notes: ['GAAP EPS $3.44（周期谷底）', 'EPS $10.11（盈利稳健）', 'EPS $362.81（纯回购驱动）'] }
+  };
+
+  const RADAR_AXES = [
+    { label: '轻资产纯度', detail: ['98% 期权化', '77% 期权化', '~100% 期权化'] },
+    { label: '盈利毛利率', detail: ['14.7% (Q4 12.2%)', '~20.8% (Q4 19.5%)', '~20.1%'] },
+    { label: 'ROE 回报',   detail: ['~6%', '~14%', '~30% (10Y 39.8%)'] },
+    { label: '估值安全边际', detail: ['0.73x P/B (极高)', '~1.55x P/B (中等)', '3.83x P/B (偏贵)'] },
+    { label: '全国规模',   detail: ['$302.5亿 / 7.77万套', '$330.4亿 / 36州126城', '16州+DC 区域聚焦'] }
+  ];
+
+  const HOPPR_DETAILS = [
+    '<strong>Step 01 · 资产剥离与分拆上市（2025年2月7日）：</strong>莱纳将约 55 亿美元土地资产（跨越 26 个州、862 个社区、超 10.5 万块宅基地）和约 10 亿美元现金打包注入 Millrose Properties（NYSE: MRP），并将 80% 股权分配给莱纳股东。莱纳借此把重资产土地彻底移出资产负债表。',
+    '<strong>Step 02 · 莱纳月付期权费（~8.5% 年化）：</strong>分拆后莱纳按月向 Millrose 支付土地期权费，年化收益率约 8.5%（约 4,300 万美元/月，贡献 Millrose 约 72% 营收）。Millrose 零雇员，由 Kennedy Lewis 外部管理，莱纳董事长 Stuart Miller 持有约 43% 投票权。',
+    '<strong>Step 03 · 准时制（JIT）拿地与建房：</strong>莱纳无需提前囤地占用资本，只需在房屋即将动工前按约定价格从 Millrose 逐批回购已平整好的熟地，将存货周转周期大幅压缩，自有土地占比降至仅约 2%。',
+    '<strong>Step 04 · 资金回笼与永久循环：</strong>Millrose 收到莱纳的售地回款后，按 HOPP\'R（Homesite Option Purchase Platform）机制继续购入新地块并锁定给莱纳，形成“永续土地银行”闭环——直到 2026 年 10 月被做空机构曝出反向买入莱纳成房。'
+  ];
+
+  /* ==========================================================================
+     TOOLTIP, TOAST & CANVAS HELPERS (v4.0 REFERENCE ENGINE)
+     ========================================================================== */
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  const tooltipEl = document.getElementById('glass-tooltip');
+  function showTooltip(clientX, clientY, htmlContent) {
+    if (!tooltipEl) return;
+    tooltipEl.innerHTML = htmlContent;
+    tooltipEl.classList.add('show');
+    const pad = 14;
+    const tw = tooltipEl.offsetWidth || 210;
+    const th = tooltipEl.offsetHeight || 96;
+    let left = clientX + 16;
+    let top = clientY - th / 2;
+    if (left + tw + pad > window.innerWidth) left = clientX - tw - 16;
+    if (top < pad) top = pad;
+    if (top + th + pad > window.innerHeight) top = window.innerHeight - th - pad;
+    tooltipEl.style.left = left + 'px';
+    tooltipEl.style.top = top + 'px';
+  }
+  function hideTooltip() {
+    if (tooltipEl) tooltipEl.classList.remove('show');
+  }
+
+  function themeColors() {
+    const dark = STATE.theme === 'dark';
+    return {
+      dark,
+      ink: dark ? '#F5F5F7' : '#1D1D1F',
+      ink2: dark ? '#A1A1A6' : '#6E6E73',
+      grid: dark ? 'rgba(255,255,255,0.085)' : 'rgba(15,23,42,0.075)',
+      crosshair: dark ? 'rgba(255,255,255,0.24)' : 'rgba(0,113,227,0.28)',
+      dotCore: dark ? '#0B0F19' : '#FFFFFF',
+      accent: dark ? '#2997FF' : '#0071E3',
+      accentHover: dark ? '#60A5FA' : '#005BBF',
+      green: dark ? '#34D399' : '#16A34A',
+      amber: dark ? '#FBBF24' : '#D97706',
+      red: dark ? '#F87171' : '#DC2626',
+      purple: dark ? '#C4B5FD' : '#7C3AED'
+    };
+  }
+
+  function prepCanvas(canvas) {
+    if (!canvas) return null;
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(280, Math.round(rect.width || canvas.parentElement.clientWidth || 480));
+    const h = Math.max(200, Math.round(rect.height || 260));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    return { ctx, w, h };
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    if (Array.isArray(r) && typeof ctx.roundRect === 'function') {
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+      return;
+    }
+    const rr = Array.isArray(r) ? r[0] : r;
+    const rad = Math.min(rr, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rad);
+    ctx.arcTo(x + w, y + h, x, y + h, rad);
+    ctx.arcTo(x, y + h, x, y, rad);
+    ctx.arcTo(x, y, x + w, y, rad);
+    ctx.closePath();
+  }
+
+  function drawSmoothCurve(ctx, pts) {
+    if (pts.length < 2) return;
+    ctx.moveTo(pts[0].x, pts[0].y);
+    if (pts.length === 2) { ctx.lineTo(pts[1].x, pts[1].y); return; }
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[Math.max(0, i - 1)];
+      const p1 = pts[i];
+      const p2 = pts[i + 1];
+      const p3 = pts[Math.min(pts.length - 1, i + 2)];
+      const cp1x = p1.x + (p2.x - p0.x) / 6;
+      const cp1y = p1.y + (p2.y - p0.y) / 6;
+      const cp2x = p2.x - (p3.x - p1.x) / 6;
+      const cp2y = p2.y - (p3.y - p1.y) / 6;
+      ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, p2.x, p2.y);
+    }
+  }
+
+  function drawTopRoundedBar(ctx, x, y, w, h, topColor, bottomColor, isHov) {
+    const grad = ctx.createLinearGradient(0, y, 0, y + h);
+    grad.addColorStop(0, topColor);
+    grad.addColorStop(1, bottomColor);
+    ctx.save();
+    if (isHov) {
+      ctx.shadowColor = topColor;
+      ctx.shadowBlur = 14;
+    }
+    ctx.fillStyle = grad;
+    roundRect(ctx, x, y, w, h, [10, 10, 3, 3]);
+    ctx.fill();
+    ctx.restore();
+    // Crisp top glass highlight edge
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+    ctx.lineWidth = 1;
+    roundRect(ctx, x + 0.5, y + 0.5, w - 1, Math.max(2, h - 1), [9.5, 9.5, 2.5, 2.5]);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawHollowDot(ctx, x, y, color, coreColor, radius) {
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.fillStyle = coreColor;
+    ctx.fill();
+    ctx.lineWidth = 2.4;
+    ctx.strokeStyle = color;
+    ctx.stroke();
+  }
+
+  function drawCrosshair(ctx, x, topY, botY, color) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(x, topY);
+    ctx.lineTo(x, botY);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  const GEOM = {};
+
+  /* ==========================================================================
+     CHART 1: DUAL-AXIS COMBO / SMOOTH AREA (TAB 1)
+     ========================================================================== */
+  function drawAccumChart() {
+    const canvas = document.getElementById('chart-accum');
+    const c = prepCanvas(canvas);
+    if (!c) return;
+    const { ctx, w, h } = c;
+    const col = themeColors();
+    const pad = { t: 26, r: 48, b: 44, l: 48 };
+    const cw = w - pad.l - pad.r;
+    const ch = h - pad.t - pad.b;
+    const maxV = 32;
+    const maxPct = 14;
+    const n = ACCUM_DATA.length;
+
+    ctx.font = '600 11px -apple-system, "PingFang SC", Inter, sans-serif';
+    ctx.textBaseline = 'middle';
+    for (let i = 0; i <= 4; i++) {
+      const y = pad.t + ch - (i / 4) * ch;
+      ctx.strokeStyle = col.grid;
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+      ctx.fillStyle = col.ink2;
+      ctx.textAlign = 'right';
+      ctx.fillText(((maxV / 4) * i).toFixed(0) + 'M', pad.l - 10, y);
+      ctx.fillStyle = col.green;
+      ctx.textAlign = 'left';
+      ctx.fillText(((maxPct / 4) * i).toFixed(1) + '%', w - pad.r + 10, y);
+    }
+
+    const xFor = i => STATE.accumMode === 'combo'
+      ? pad.l + ((i + 0.5) / n) * cw
+      : pad.l + (i / (n - 1)) * cw;
+
+    const ptsBar = ACCUM_DATA.map((d, i) => ({
+      x: xFor(i),
+      y: pad.t + ch - (d.shares / maxV) * ch,
+      yp: pad.t + ch - (d.pct / maxPct) * ch
+    }));
+
+    GEOM.accum = { pad, cw, ch, pts: ptsBar };
+
+    if (HOVER.accum >= 0 && HOVER.accum < n) {
+      drawCrosshair(ctx, ptsBar[HOVER.accum].x, pad.t, pad.t + ch, col.crosshair);
+    }
+
+    if (STATE.accumMode === 'combo') {
+      const barW = Math.min(48, (cw / n) * 0.48);
+      ACCUM_DATA.forEach((d, i) => {
+        const p = ptsBar[i];
+        const isHov = HOVER.accum === i;
+        drawTopRoundedBar(
+          ctx, p.x - barW / 2, p.y, barW, pad.t + ch - p.y,
+          isHov ? col.accentHover : col.accent,
+          col.dark ? 'rgba(41,151,255,0.18)' : 'rgba(0,113,227,0.14)',
+          isHov
+        );
+        ctx.fillStyle = col.ink;
+        ctx.textAlign = 'center';
+        ctx.font = '700 11.5px -apple-system, "PingFang SC", Inter, sans-serif';
+        ctx.fillText(d.shares.toFixed(2) + 'M', p.x, p.y - 10);
+      });
+    } else {
+      // Smooth area fill
+      ctx.save();
+      ctx.beginPath();
+      drawSmoothCurve(ctx, ptsBar);
+      ctx.lineTo(ptsBar[n - 1].x, pad.t + ch);
+      ctx.lineTo(ptsBar[0].x, pad.t + ch);
+      ctx.closePath();
+      const ag = ctx.createLinearGradient(0, pad.t, 0, pad.t + ch);
+      ag.addColorStop(0, col.dark ? 'rgba(41,151,255,0.34)' : 'rgba(0,113,227,0.26)');
+      ag.addColorStop(1, 'rgba(0,113,227,0.01)');
+      ctx.fillStyle = ag;
+      ctx.fill();
+      ctx.restore();
+
+      ctx.beginPath();
+      drawSmoothCurve(ctx, ptsBar);
+      ctx.strokeStyle = col.accent;
+      ctx.lineWidth = 2.8;
+      ctx.stroke();
+
+      ptsBar.forEach((p, i) => {
+        drawHollowDot(ctx, p.x, p.y, col.accent, col.dotCore, HOVER.accum === i ? 5.5 : 4);
+        ctx.fillStyle = col.ink;
+        ctx.textAlign = 'center';
+        ctx.font = '700 11.5px -apple-system, "PingFang SC", Inter, sans-serif';
+        ctx.fillText(ACCUM_DATA[i].shares.toFixed(2) + 'M', p.x, p.y - 13);
+      });
+    }
+
+    // Secondary smooth curve: % of total shares
+    const pctPts = ptsBar.map(p => ({ x: p.x, y: p.yp }));
+    ctx.beginPath();
+    drawSmoothCurve(ctx, pctPts);
+    ctx.strokeStyle = col.green;
+    ctx.lineWidth = 2.4;
+    ctx.stroke();
+    pctPts.forEach((p, i) => {
+      drawHollowDot(ctx, p.x, p.y, col.green, col.dotCore, HOVER.accum === i ? 5 : 3.5);
+    });
+
+    // X-axis labels
+    ctx.textBaseline = 'top';
+    ACCUM_DATA.forEach((d, i) => {
+      ctx.fillStyle = HOVER.accum === i ? col.accent : col.ink2;
+      ctx.font = (HOVER.accum === i ? '700' : '600') + ' 11.5px -apple-system, "PingFang SC", Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(d.label, ptsBar[i].x, pad.t + ch + 10);
+    });
+  }
+
+  /* ==========================================================================
+     CHART 2: PEER BAR COMPARISON (TAB 2)
+     ========================================================================== */
+  function drawPeerBarChart() {
+    const c = prepCanvas(document.getElementById('chart-peer-bar'));
+    if (!c) return;
+    const { ctx, w, h } = c;
+    const col = themeColors();
+    const m = PEER_METRICS[STATE.peerMetric];
+    const pad = { t: 36, r: 22, b: 40, l: 48 };
+    const cw = w - pad.l - pad.r;
+    const ch = h - pad.t - pad.b;
+    const maxV = Math.max(...m.vals) * 1.24;
+
+    ctx.fillStyle = col.ink2;
+    ctx.font = '700 12px -apple-system, "PingFang SC", Inter, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(m.title, pad.l, 14);
+
+    for (let i = 0; i <= 4; i++) {
+      const val = (maxV / 4) * i;
+      const y = pad.t + ch - (i / 4) * ch;
+      ctx.strokeStyle = col.grid;
+      ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+      ctx.fillStyle = col.ink2;
+      ctx.font = '600 11px -apple-system, "PingFang SC", Inter, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText((maxV > 15 ? val.toFixed(0) : val.toFixed(1)) + m.unit, pad.l - 10, y);
+    }
+
+    const palette = [
+      { top: col.accent, bot: col.dark ? 'rgba(41,151,255,0.18)' : 'rgba(0,113,227,0.15)' },
+      { top: col.amber,  bot: col.dark ? 'rgba(251,191,36,0.18)' : 'rgba(217,119,6,0.14)' },
+      { top: col.green,  bot: col.dark ? 'rgba(52,211,153,0.18)' : 'rgba(22,163,74,0.14)' }
+    ];
+    const gap = cw / 3;
+    const barW = Math.min(62, gap * 0.46);
+    const centers = [];
+
+    m.vals.forEach((v, i) => {
+      const cx = pad.l + gap * i + gap / 2;
+      centers.push({ x: cx });
+      const bh = (v / maxV) * ch;
+      const y = pad.t + ch - bh;
+      const isHov = HOVER.peerBar === i;
+      if (isHov) drawCrosshair(ctx, cx, pad.t, pad.t + ch, col.crosshair);
+      drawTopRoundedBar(ctx, cx - barW / 2, y, barW, bh, palette[i].top, palette[i].bot, isHov);
+
+      ctx.fillStyle = col.ink;
+      ctx.textAlign = 'center';
+      ctx.font = '800 13px -apple-system, "PingFang SC", Inter, sans-serif';
+      ctx.fillText(v + m.unit, cx, y - 12);
+
+      ctx.fillStyle = isHov ? palette[i].top : col.ink2;
+      ctx.font = '700 12px -apple-system, "PingFang SC", Inter, sans-serif';
+      ctx.fillText(m.sub[i], cx, pad.t + ch + 18);
+    });
+    GEOM.peerBar = { pad, cw, ch, pts: centers };
+  }
+
+  /* ==========================================================================
+     CHART 3: APPLE LIQUID GLASS RADAR CHART (TAB 2)
+     ========================================================================== */
+  function drawPeerRadarChart() {
+    const c = prepCanvas(document.getElementById('chart-peer-radar'));
+    if (!c) return;
+    const { ctx, w, h } = c;
+    const col = themeColors();
+    const N = RADAR_AXES.length;
+    const cx = w / 2, cy = h / 2 + 8;
+    const R = Math.min(w * 0.30, h * 0.35);
+    const series = [
+      { key: 'LEN', color: col.accent, fill: col.dark ? 'rgba(41,151,255,0.20)' : 'rgba(0,113,227,0.16)', dash: null, scores: [9.8, 5.2, 3.0, 9.6, 8.8] },
+      { key: 'DHI', color: col.amber,  fill: col.dark ? 'rgba(251,191,36,0.16)' : 'rgba(217,119,6,0.13)', dash: [5, 4], scores: [7.7, 8.8, 6.2, 6.5, 10.0] },
+      { key: 'NVR', color: col.green,  fill: col.dark ? 'rgba(52,211,153,0.16)' : 'rgba(22,163,74,0.13)', dash: [3, 3], scores: [10.0, 8.6, 9.8, 3.5, 5.2] }
+    ];
+
+    GEOM.radar = { cx, cy, R, N };
+
+    // Outer subtle fill
+    ctx.beginPath();
+    for (let i = 0; i < N; i++) {
+      const a = -Math.PI / 2 + (i * 2 * Math.PI) / N;
+      const px = cx + Math.cos(a) * R, py = cy + Math.sin(a) * R;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.fillStyle = col.dark ? 'rgba(255,255,255,0.03)' : 'rgba(15,23,42,0.025)';
+    ctx.fill();
+
+    // Concentric rings
+    for (let ring = 1; ring <= 4; ring++) {
+      ctx.beginPath();
+      for (let i = 0; i < N; i++) {
+        const a = -Math.PI / 2 + (i * 2 * Math.PI) / N;
+        const px = cx + Math.cos(a) * (R * ring / 4);
+        const py = cy + Math.sin(a) * (R * ring / 4);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.strokeStyle = col.grid;
+      ctx.lineWidth = ring === 4 ? 1.2 : 0.9;
+      ctx.stroke();
+    }
+
+    // Spokes
+    for (let i = 0; i < N; i++) {
+      const a = -Math.PI / 2 + (i * 2 * Math.PI) / N;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R);
+      ctx.strokeStyle = i === HOVER.radarAxis
+        ? (col.dark ? 'rgba(41,151,255,0.65)' : 'rgba(0,113,227,0.48)')
+        : col.grid;
+      ctx.lineWidth = i === HOVER.radarAxis ? 1.9 : 1;
+      ctx.stroke();
+    }
+
+    // Draw non-focused first, focused on top
+    const ordered = [...series].sort((a, b) => (a.key === STATE.radarFocus ? 1 : b.key === STATE.radarFocus ? -1 : 0));
+    ordered.forEach(s => {
+      const isDim = STATE.radarFocus !== 'all' && STATE.radarFocus !== s.key;
+      ctx.save();
+      ctx.globalAlpha = isDim ? 0.16 : 1;
+      const pts = s.scores.map((val, i) => {
+        const a = -Math.PI / 2 + (i * 2 * Math.PI) / N;
+        return { x: cx + Math.cos(a) * (R * val / 10), y: cy + Math.sin(a) * (R * val / 10) };
+      });
+      ctx.beginPath();
+      pts.forEach((p, i) => { if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); });
+      ctx.closePath();
+      ctx.fillStyle = s.fill;
+      ctx.fill();
+      if (s.dash && STATE.radarFocus !== s.key) ctx.setLineDash(s.dash);
+      ctx.strokeStyle = s.color;
+      ctx.lineWidth = STATE.radarFocus === s.key ? 2.8 : 2.1;
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      pts.forEach((p, i) => {
+        drawHollowDot(ctx, p.x, p.y, s.color, col.dotCore, i === HOVER.radarAxis ? 4.8 : 3.4);
+      });
+      ctx.restore();
+    });
+
+    // Smart axis labels
+    RADAR_AXES.forEach((ax, i) => {
+      const a = -Math.PI / 2 + (i * 2 * Math.PI) / N;
+      const cosA = Math.cos(a), sinA = Math.sin(a);
+      const lx = cx + cosA * (R + 15);
+      const ly = cy + sinA * (R + 16);
+      ctx.font = (i === HOVER.radarAxis ? '700' : '600') + ' 11.5px -apple-system, "PingFang SC", Inter, sans-serif';
+      ctx.fillStyle = i === HOVER.radarAxis ? col.accent : col.ink2;
+      ctx.textAlign = Math.abs(cosA) < 0.2 ? 'center' : (cosA > 0 ? 'left' : 'right');
+      ctx.textBaseline = sinA < -0.5 ? 'bottom' : (sinA > 0.5 ? 'top' : 'middle');
+      ctx.fillText(ax.label, lx, ly);
+    });
+  }
+
+  /* ==========================================================================
+     CHART 4: PORTFOLIO SWING CURVE / CAPITAL ALLOCATION (TAB 3)
+     ========================================================================== */
+  function drawPortfolioChart() {
+    const c = prepCanvas(document.getElementById('chart-portfolio'));
+    if (!c) return;
+    const { ctx, w, h } = c;
+    const col = themeColors();
+    const pad = { t: 28, r: 28, b: 46, l: 54 };
+    const cw = w - pad.l - pad.r;
+    const ch = h - pad.t - pad.b;
+
+    if (STATE.portMode === 'dhi') {
+      const ptsData = [
+        { label: '2023 Q2', action: '首次建仓', val: 109, sub: '买 597万股', color: col.green },
+        { label: '2023 Q4', action: '首次清仓', val: 123, sub: '+12.8% 获利', color: col.amber },
+        { label: '2025 Q1', action: '二次建仓', val: 134, sub: '买 151万股', color: col.green },
+        { label: '2025 Q3', action: '二次清仓', val: 157, sub: '+17.2% 获利', color: col.amber },
+        { label: '2026/12', action: '最新现价', val: 131.49, sub: '仅留 3,564 股', color: col.accent }
+      ];
+      const maxV = 180;
+      ctx.textBaseline = 'middle';
+      for (let i = 0; i <= 4; i++) {
+        const y = pad.t + (ch / 4) * i;
+        ctx.strokeStyle = col.grid;
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+        ctx.fillStyle = col.ink2;
+        ctx.font = '600 11px -apple-system, "PingFang SC", Inter, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText('$' + (maxV - (maxV / 4) * i).toFixed(0), pad.l - 10, y);
+      }
+
+      const gap = cw / (ptsData.length - 1);
+      const pts = ptsData.map((p, i) => ({ x: pad.l + gap * i, y: pad.t + ch - (p.val / maxV) * ch }));
+      GEOM.portfolio = { pad, cw, ch, pts, data: ptsData };
+
+      if (HOVER.portfolio >= 0 && HOVER.portfolio < pts.length) {
+        drawCrosshair(ctx, pts[HOVER.portfolio].x, pad.t, pad.t + ch, col.crosshair);
+      }
+
+      // Smooth gradient area under swing curve
+      ctx.save();
+      ctx.beginPath();
+      drawSmoothCurve(ctx, pts);
+      ctx.lineTo(pts[pts.length - 1].x, pad.t + ch);
+      ctx.lineTo(pts[0].x, pad.t + ch);
+      ctx.closePath();
+      const grad = ctx.createLinearGradient(0, pad.t, 0, pad.t + ch);
+      grad.addColorStop(0, col.dark ? 'rgba(41,151,255,0.28)' : 'rgba(0,113,227,0.20)');
+      grad.addColorStop(1, 'rgba(0,113,227,0.01)');
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.restore();
+
+      ctx.beginPath();
+      drawSmoothCurve(ctx, pts);
+      ctx.strokeStyle = col.accent;
+      ctx.lineWidth = 2.8;
+      ctx.stroke();
+
+      pts.forEach((p, i) => {
+        const d = ptsData[i];
+        const isHov = HOVER.portfolio === i;
+        drawHollowDot(ctx, p.x, p.y, d.color, col.dotCore, isHov ? 6.2 : 4.6);
+        ctx.fillStyle = col.ink;
+        ctx.textAlign = 'center';
+        ctx.font = '800 12px -apple-system, "PingFang SC", Inter, sans-serif';
+        ctx.fillText('$' + d.val, p.x, p.y - 14);
+        ctx.fillStyle = isHov ? col.accent : col.ink2;
+        ctx.font = '600 11px -apple-system, "PingFang SC", Inter, sans-serif';
+        ctx.fillText(d.label + ' ' + d.action, p.x, pad.t + ch + 18);
+      });
+    } else {
+      const items = [
+        { label: 'Taylor Morrison', val: 6.80, sub: '100% 现金私有化', color: col.green, bot: col.dark ? 'rgba(52,211,153,0.18)' : 'rgba(22,163,74,0.14)' },
+        { label: 'Lennar (LEN)', val: 2.00, sub: '~$1.8B-$2.2B 被动持股', color: col.accent, bot: col.dark ? 'rgba(41,151,255,0.18)' : 'rgba(0,113,227,0.14)' },
+        { label: 'D.R. Horton (DHI)', val: 0.0005, sub: '<$60万 (3,564股)', color: col.amber, bot: col.dark ? 'rgba(251,191,36,0.18)' : 'rgba(217,119,6,0.14)' }
+      ];
+      const maxV = 8.0;
+      for (let i = 0; i <= 4; i++) {
+        const y = pad.t + ch - (i / 4) * ch;
+        ctx.strokeStyle = col.grid;
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+        ctx.fillStyle = col.ink2;
+        ctx.font = '600 11px -apple-system, "PingFang SC", Inter, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText('$' + ((maxV / 4) * i).toFixed(0) + 'B', pad.l - 10, y + 4);
+      }
+      const gap = cw / 3;
+      const barW = Math.min(72, gap * 0.45);
+      const pts = [];
+      items.forEach((d, i) => {
+        const cx = pad.l + gap * i + gap / 2;
+        pts.push({ x: cx });
+        const bh = Math.max(8, (d.val / maxV) * ch);
+        const y = pad.t + ch - bh;
+        const isHov = HOVER.portfolio === i;
+        if (isHov) drawCrosshair(ctx, cx, pad.t, pad.t + ch, col.crosshair);
+        drawTopRoundedBar(ctx, cx - barW / 2, y, barW, bh, d.color, d.bot, isHov);
+        ctx.fillStyle = col.ink;
+        ctx.textAlign = 'center';
+        ctx.font = '800 13px -apple-system, "PingFang SC", Inter, sans-serif';
+        ctx.fillText(d.val >= 1 ? '$' + d.val.toFixed(1) + 'B' : '<$0.001B', cx, y - 10);
+        ctx.fillStyle = col.ink2;
+        ctx.font = '600 11.5px -apple-system, "PingFang SC", Inter, sans-serif';
+        ctx.fillText(d.label, cx, pad.t + ch + 18);
+      });
+      GEOM.portfolio = { pad, cw, ch, pts, data: items };
+    }
+  }
+
+  /* ==========================================================================
+     CHART 5: MILLROSE YIELD SPREAD WITH BOND COST BENCHMARK LINE (TAB 4)
+     ========================================================================== */
+  function drawYieldSpreadChart() {
+    const c = prepCanvas(document.getElementById('chart-yield-spread'));
+    if (!c) return;
+    const { ctx, w, h } = c;
+    const col = themeColors();
+    const pad = { t: 28, r: 24, b: 46, l: 48 };
+    const cw = w - pad.l - pad.r;
+    const ch = h - pad.t - pad.b;
+    const maxV = 10;
+    const bars = [
+      { label: '土地银行期权费', val: 8.50, sub: '较债息 +1.87% 正利差', color: col.green, bot: col.dark ? 'rgba(52,211,153,0.18)' : 'rgba(22,163,74,0.14)' },
+      { label: '9月发债成本', val: 6.63, sub: '票息区间 6.5%-6.75%', color: col.amber, bot: col.dark ? 'rgba(251,191,36,0.18)' : 'rgba(217,119,6,0.14)' },
+      { label: '成房长租净回报', val: 5.00, sub: '较债息 -1.63% 负利差', color: col.red, bot: col.dark ? 'rgba(248,113,113,0.20)' : 'rgba(220,38,38,0.15)' }
+    ];
+
+    ctx.textBaseline = 'middle';
+    for (let i = 0; i <= 4; i++) {
+      const val = (maxV / 4) * i;
+      const y = pad.t + ch - (val / maxV) * ch;
+      ctx.strokeStyle = col.grid;
+      ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+      ctx.fillStyle = col.ink2;
+      ctx.font = '600 11px -apple-system, "PingFang SC", Inter, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(val.toFixed(1) + '%', pad.l - 10, y);
+    }
+
+    // Dashed bond cost benchmark line at 6.63%
+    const refY = pad.t + ch - (6.63 / maxV) * ch;
+    ctx.save();
+    ctx.strokeStyle = col.amber;
+    ctx.lineWidth = 1.4;
+    ctx.setLineDash([5, 4]);
+    ctx.beginPath(); ctx.moveTo(pad.l, refY); ctx.lineTo(w - pad.r, refY); ctx.stroke();
+    ctx.restore();
+
+    const gap = cw / 3;
+    const barW = Math.min(60, gap * 0.46);
+    const pts = [];
+    bars.forEach((b, i) => {
+      const cx = pad.l + gap * i + gap / 2;
+      pts.push({ x: cx });
+      const bh = (b.val / maxV) * ch;
+      const y = pad.t + ch - bh;
+      const isHov = HOVER.yieldSpread === i;
+      if (isHov) drawCrosshair(ctx, cx, pad.t, pad.t + ch, col.crosshair);
+      drawTopRoundedBar(ctx, cx - barW / 2, y, barW, bh, b.color, b.bot, isHov);
+      ctx.fillStyle = col.ink;
+      ctx.textAlign = 'center';
+      ctx.font = '800 13px -apple-system, "PingFang SC", Inter, sans-serif';
+      ctx.fillText(b.val.toFixed(2) + '%', cx, y - 12);
+      ctx.fillStyle = col.ink2;
+      ctx.font = '600 11.5px -apple-system, "PingFang SC", Inter, sans-serif';
+      ctx.fillText(b.label, cx, pad.t + ch + 18);
+    });
+    GEOM.yieldSpread = { pad, cw, ch, pts, data: bars };
+  }
+
+  /* ==========================================================================
+     CHART 6 & 7: DEPOSITS GROWTH & STRESS TEST WITH $63.16 BENCHMARK (TAB 5)
+     ========================================================================== */
+  function drawDepositsChart() {
+    const c = prepCanvas(document.getElementById('chart-deposits'));
+    if (!c) return;
+    const { ctx, w, h } = c;
+    const col = themeColors();
+    const pad = { t: 28, r: 22, b: 46, l: 50 };
+    const cw = w - pad.l - pad.r;
+    const ch = h - pad.t - pad.b;
+    const maxV = 8.5;
+    const data = [
+      { label: 'FY2024 末', val: 3.625, sub: '分拆 Millrose 前常规水平', color: col.accent, bot: col.dark ? 'rgba(41,151,255,0.18)' : 'rgba(0,113,227,0.14)' },
+      { label: 'FY2025 末', val: 6.384, sub: '轻资产首年激增 +76%', color: col.amber, bot: col.dark ? 'rgba(251,191,36,0.18)' : 'rgba(217,119,6,0.14)' },
+      { label: 'Q3 FY2026', val: 7.327, sub: '其中 $72.36亿 不可退还', color: col.red, bot: col.dark ? 'rgba(248,113,113,0.20)' : 'rgba(220,38,38,0.15)' }
+    ];
+
+    ctx.textBaseline = 'middle';
+    for (let i = 0; i <= 4; i++) {
+      const val = (maxV / 4) * i;
+      const y = pad.t + ch - (val / maxV) * ch;
+      ctx.strokeStyle = col.grid;
+      ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+      ctx.fillStyle = col.ink2;
+      ctx.font = '600 11px -apple-system, "PingFang SC", Inter, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('$' + val.toFixed(1) + 'B', pad.l - 10, y);
+    }
+
+    const gap = cw / 3;
+    const barW = Math.min(64, gap * 0.46);
+    const pts = [];
+    data.forEach((d, i) => {
+      const cx = pad.l + gap * i + gap / 2;
+      pts.push({ x: cx });
+      const bh = (d.val / maxV) * ch;
+      const y = pad.t + ch - bh;
+      const isHov = HOVER.deposits === i;
+      if (isHov) drawCrosshair(ctx, cx, pad.t, pad.t + ch, col.crosshair);
+      drawTopRoundedBar(ctx, cx - barW / 2, y, barW, bh, d.color, d.bot, isHov);
+      ctx.fillStyle = col.ink;
+      ctx.textAlign = 'center';
+      ctx.font = '800 13px -apple-system, "PingFang SC", Inter, sans-serif';
+      ctx.fillText('$' + d.val.toFixed(3) + 'B', cx, y - 12);
+      ctx.fillStyle = col.ink2;
+      ctx.font = '600 11.5px -apple-system, "PingFang SC", Inter, sans-serif';
+      ctx.fillText(d.label, cx, pad.t + ch + 18);
+    });
+    GEOM.deposits = { pad, cw, ch, pts, data };
+  }
+
+  function computeStress() {
+    const dep = 7.236, shares = 237.9, baseTbv = 76.15, price = 63.16;
+    const preTax = dep * (STATE.simRate / 100);
+    const afterTax = preTax * (1 - STATE.simTax);
+    const epsHit = (afterTax * 1000) / shares;
+    const postTbv = Math.max(0, baseTbv - epsHit);
+    const cushion = postTbv - price;
+    return { preTax, afterTax, epsHit, postTbv, cushion, baseTbv, price };
+  }
+
+  function updateStressUI() {
+    const r = computeStress();
+    document.getElementById('sim-rate-label').textContent = STATE.simRate + '%';
+    document.getElementById('sim-pretax').textContent = '$' + r.preTax.toFixed(2) + ' 亿';
+    document.getElementById('sim-aftertax').textContent = '$' + r.afterTax.toFixed(2) + ' 亿';
+    document.getElementById('sim-post-tbv').textContent = '$' + r.postTbv.toFixed(2);
+    const cushEl = document.getElementById('sim-cushion');
+    cushEl.textContent = (r.cushion >= 0 ? '+$' : '-$') + Math.abs(r.cushion).toFixed(2);
+    cushEl.style.color = r.cushion >= 0 ? 'var(--green)' : 'var(--red)';
+
+    const verdict = document.getElementById('sim-verdict');
+    if (r.cushion >= 0) {
+      verdict.innerHTML = `<span class="badge pos">安全边际仍在</span> 即便 2027 年核销 <strong>${STATE.simRate}%</strong> 期权定金（税后每股冲击 -$${r.epsHit.toFixed(2)}），压测后每股有形净资产仍达 <strong>$${r.postTbv.toFixed(2)}</strong>，高于现价 $63.16 约 <strong>+${((r.cushion / r.price) * 100).toFixed(1)}%</strong>。`;
+    } else {
+      verdict.innerHTML = `<span class="badge neg">击穿现价支撑</span> 在 <strong>${STATE.simRate}%</strong> 极端核销情景下，压测后有形净资产将降至 <strong>$${r.postTbv.toFixed(2)}</strong>，低于现价 $63.16 约 <strong>${((r.cushion / r.price) * 100).toFixed(1)}%</strong>，市场折价缓冲已被完全耗尽。`;
+    }
+    drawStressBarChart(r);
+  }
+
+  function drawStressBarChart(r) {
+    const c = prepCanvas(document.getElementById('chart-stress-bar'));
+    if (!c) return;
+    const { ctx, w, h } = c;
+    const col = themeColors();
+    const pad = { t: 28, r: 28, b: 44, l: 50 };
+    const cw = w - pad.l - pad.r;
+    const ch = h - pad.t - pad.b;
+    const maxV = 90;
+    const bars = [
+      { label: '压测前有形净资产', val: r.baseTbv, sub: 'Q3 10-Q 基准 TBVPS', color: col.accent, bot: col.dark ? 'rgba(41,151,255,0.18)' : 'rgba(0,113,227,0.14)' },
+      { label: `压测后有形净资产 (${STATE.simRate}%)`, val: r.postTbv, sub: `税后每股扣减 -$${r.epsHit.toFixed(2)}`, color: r.cushion >= 0 ? col.green : col.red, bot: r.cushion >= 0 ? (col.dark ? 'rgba(52,211,153,0.18)' : 'rgba(22,163,74,0.14)') : (col.dark ? 'rgba(248,113,113,0.20)' : 'rgba(220,38,38,0.15)') },
+      { label: '当前市场股价 (LEN)', val: r.price, sub: '2026-12-24 NYSE 收盘', color: col.amber, bot: col.dark ? 'rgba(251,191,36,0.18)' : 'rgba(217,119,6,0.14)' }
+    ];
+
+    ctx.textBaseline = 'middle';
+    for (let i = 0; i <= 4; i++) {
+      const val = (maxV / 4) * i;
+      const y = pad.t + ch - (val / maxV) * ch;
+      ctx.strokeStyle = col.grid;
+      ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+      ctx.fillStyle = col.ink2;
+      ctx.font = '600 11px -apple-system, "PingFang SC", Inter, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('$' + val.toFixed(0), pad.l - 10, y);
+    }
+
+    // Dashed horizontal market price reference line at $63.16
+    const priceY = pad.t + ch - (r.price / maxV) * ch;
+    ctx.save();
+    ctx.strokeStyle = col.amber;
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([6, 4]);
+    ctx.beginPath(); ctx.moveTo(pad.l, priceY); ctx.lineTo(w - pad.r, priceY); ctx.stroke();
+    ctx.restore();
+
+    const gap = cw / 3;
+    const barW = Math.min(70, gap * 0.45);
+    const pts = [];
+    bars.forEach((b, i) => {
+      const cx = pad.l + gap * i + gap / 2;
+      pts.push({ x: cx });
+      const bh = (b.val / maxV) * ch;
+      const y = pad.t + ch - bh;
+      const isHov = HOVER.stress === i;
+      if (isHov) drawCrosshair(ctx, cx, pad.t, pad.t + ch, col.crosshair);
+      drawTopRoundedBar(ctx, cx - barW / 2, y, barW, bh, b.color, b.bot, isHov);
+      ctx.fillStyle = col.ink;
+      ctx.textAlign = 'center';
+      ctx.font = '800 13.5px -apple-system, "PingFang SC", Inter, sans-serif';
+      ctx.fillText('$' + b.val.toFixed(2), cx, y - 12);
+      ctx.fillStyle = col.ink2;
+      ctx.font = '600 11.5px -apple-system, "PingFang SC", Inter, sans-serif';
+      ctx.fillText(b.label, cx, pad.t + ch + 18);
+    });
+    GEOM.stress = { pad, cw, ch, pts, data: bars };
+  }
+
+  /* ==========================================================================
+     INTERACTIVE HOVER BINDING FOR ALL 7 CANVASES
+     ========================================================================== */
+  function nearestXIdx(pts, mx) {
+    let best = -1, dist = 1e9;
+    pts.forEach((p, i) => {
+      const d = Math.abs(p.x - mx);
+      if (d < dist) { dist = d; best = i; }
+    });
+    return best;
+  }
+
+  function bindLinearHover(canvasId, key, redrawFn, buildTip) {
+    const cv = document.getElementById(canvasId);
+    if (!cv) return;
+    cv.addEventListener('pointermove', e => {
+      const g = GEOM[key];
+      if (!g || !g.pts || !g.pts.length) return;
+      const rect = cv.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const idx = nearestXIdx(g.pts, mx);
+      if (HOVER[key] !== idx) {
+        HOVER[key] = idx;
+        redrawFn();
+      }
+      if (idx >= 0) showTooltip(e.clientX, e.clientY, buildTip(idx, g));
+    });
+    cv.addEventListener('pointerleave', () => {
+      HOVER[key] = -1;
+      hideTooltip();
+      redrawFn();
+    });
+  }
+
+  bindLinearHover('chart-accum', 'accum', drawAccumChart, idx => {
+    const d = ACCUM_DATA[idx];
+    const col = themeColors();
+    return `<div class="gt-title">${d.label} 伯克希尔持股</div>
+      <div class="gt-row"><span class="gt-k"><span class="gt-dot" style="background:${col.accent}"></span>LEN A类股</span><span class="gt-v">${d.shares.toFixed(2)} 百万股</span></div>
+      <div class="gt-row"><span class="gt-k"><span class="gt-dot" style="background:${col.green}"></span>总股本占比</span><span class="gt-v">~${d.pct.toFixed(1)}%</span></div>
+      <div class="gt-note">${d.note}</div>`;
+  });
+
+  bindLinearHover('chart-peer-bar', 'peerBar', drawPeerBarChart, idx => {
+    const m = PEER_METRICS[STATE.peerMetric];
+    const col = themeColors();
+    const colors = [col.accent, col.amber, col.green];
+    return `<div class="gt-title">${m.sub[idx]} · ${m.title}</div>
+      <div class="gt-row"><span class="gt-k"><span class="gt-dot" style="background:${colors[idx]}"></span>当前数值</span><span class="gt-v">${m.vals[idx]}${m.unit}</span></div>
+      <div class="gt-note">${m.notes[idx]}</div>`;
+  });
+
+  bindLinearHover('chart-portfolio', 'portfolio', drawPortfolioChart, (idx, g) => {
+    const d = g.data[idx];
+    if (STATE.portMode === 'dhi') {
+      return `<div class="gt-title">${d.label} · ${d.action}</div>
+        <div class="gt-row"><span class="gt-k"><span class="gt-dot" style="background:${d.color}"></span>参考价格</span><span class="gt-v">$${d.val}</span></div>
+        <div class="gt-note">${d.sub}</div>`;
+    }
+    return `<div class="gt-title">${d.label}</div>
+      <div class="gt-row"><span class="gt-k"><span class="gt-dot" style="background:${d.color}"></span>投入规模</span><span class="gt-v">${d.val >= 1 ? '$' + d.val.toFixed(1) + 'B' : '<$0.001B'}</span></div>
+      <div class="gt-note">${d.sub}</div>`;
+  });
+
+  bindLinearHover('chart-yield-spread', 'yieldSpread', drawYieldSpreadChart, (idx, g) => {
+    const b = g.data[idx];
+    return `<div class="gt-title">${b.label}</div>
+      <div class="gt-row"><span class="gt-k"><span class="gt-dot" style="background:${b.color}"></span>年化收益率/成本</span><span class="gt-v">${b.val.toFixed(2)}%</span></div>
+      <div class="gt-note">${b.sub}</div>`;
+  });
+
+  bindLinearHover('chart-deposits', 'deposits', drawDepositsChart, (idx, g) => {
+    const d = g.data[idx];
+    return `<div class="gt-title">${d.label} 期权定金</div>
+      <div class="gt-row"><span class="gt-k"><span class="gt-dot" style="background:${d.color}"></span>账面余额</span><span class="gt-v">$${d.val.toFixed(3)}B</span></div>
+      <div class="gt-note">${d.sub}</div>`;
+  });
+
+  bindLinearHover('chart-stress-bar', 'stress', () => drawStressBarChart(computeStress()), (idx, g) => {
+    const b = g.data[idx];
+    return `<div class="gt-title">${b.label}</div>
+      <div class="gt-row"><span class="gt-k"><span class="gt-dot" style="background:${b.color}"></span>每股价值</span><span class="gt-v">$${b.val.toFixed(2)}</span></div>
+      <div class="gt-note">${b.sub}</div>`;
+  });
+
+  // Radar axis hover
+  const radarCv = document.getElementById('chart-peer-radar');
+  if (radarCv) {
+    radarCv.addEventListener('pointermove', e => {
+      const g = GEOM.radar;
+      if (!g) return;
+      const rect = radarCv.getBoundingClientRect();
+      const dx = (e.clientX - rect.left) - g.cx;
+      const dy = (e.clientY - rect.top) - g.cy;
+      let ang = Math.atan2(dy, dx) + Math.PI / 2;
+      if (ang < 0) ang += Math.PI * 2;
+      const idx = Math.round((ang / (Math.PI * 2)) * g.N) % g.N;
+      if (HOVER.radarAxis !== idx) {
+        HOVER.radarAxis = idx;
+        drawPeerRadarChart();
+      }
+      const ax = RADAR_AXES[idx];
+      const col = themeColors();
+      showTooltip(e.clientX, e.clientY, `
+        <div class="gt-title">维度：${ax.label}</div>
+        <div class="gt-row"><span class="gt-k"><span class="gt-dot" style="background:${col.accent}"></span>LEN</span><span class="gt-v">${ax.detail[0]}</span></div>
+        <div class="gt-row"><span class="gt-k"><span class="gt-dot" style="background:${col.amber}"></span>DHI</span><span class="gt-v">${ax.detail[1]}</span></div>
+        <div class="gt-row"><span class="gt-k"><span class="gt-dot" style="background:${col.green}"></span>NVR</span><span class="gt-v">${ax.detail[2]}</span></div>
+      `);
+    });
+    radarCv.addEventListener('pointerleave', () => {
+      HOVER.radarAxis = -1;
+      hideTooltip();
+      drawPeerRadarChart();
+    });
+  }
+
+  /* ==========================================================================
+     BULL/BEAR DEBATE, TAB NAVIGATION & SHARE POSTER
+     ========================================================================== */
+  function renderShortDebate() {
+    const card = document.getElementById('short-debate-card');
+    if (STATE.shortSide === 'bear') {
+      card.innerHTML = `
+        <span class="badge neg">Hunterbrook Capital · 2026年10月2日做空核心</span>
+        <h3 style="margin:10px 0 12px;font-size:16px">四大核心质疑（做空 LEN &amp; MRP）</h3>
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:1.62;color:var(--ink-2)">
+          <div><strong>1. 财季末“左兜倒右兜”冲交付：</strong>1 个月内扫货超 700 套（MRP Q3 确认为 <strong>1,233 套 / $3.33 亿</strong>，均价 ~$27万 vs 莱纳 ~$37万）。至少 <strong>356 套</strong>在莱纳财季最后一周过户，而莱纳当季交付 20,840 套仅超指引下限 20,500 套 <strong>340 套</strong>。</div>
+          <div><strong>2. 突击修改契约打破承诺：</strong>8 月 27 日修改《创始人权利协议》，违背 Millrose 年报中“不拥有租客或住户”的公开承诺。</div>
+          <div><strong>3. 严重负利差财务模型：</strong>毛租金回报约 8.4%，扣约 40% 持有维护费后净回报仅 ~5%，低于 9 月 22 日发债成本（6.5%–6.75%）与 8.5% 土地银行收益。</div>
+          <div><strong>4. “先租后买”叙事落空：</strong>超 95% 房源挂牌为普通长租；实地走访 75 套（含德州 Princeton 39 套）空置率 <strong>100%（0 入住）</strong>。</div>
+        </div>`;
+    } else {
+      card.innerHTML = `
+        <span class="badge pos">Millrose &amp; 莱纳官方回应 · 2026年10月27日 Q3 财报</span>
+        <h3 style="margin:10px 0 12px;font-size:16px">创纪录盈利 + $2.5 亿回购对冲质疑</h3>
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:1.62;color:var(--ink-2)">
+          <div><strong>1. 创纪录业绩证伪崩盘论：</strong>Millrose Q3 录得创纪录 <strong>$1.30 亿</strong>净利润（AFFO 每股 $0.80），并宣布启动 <strong>$2.50 亿</strong>股票回购计划提振信心。</div>
+          <div><strong>2. 独立租赁投资承销标准：</strong>官方确认共收购 1,233 套莱纳成房（总价 $3.33 亿），但辩称所有标的均按独立租赁投资回报模型审批，并非利益输送。</div>
+          <div><strong>3. 商业互利与多元资产化：</strong>帮助莱纳高效去化尾盘以维持高周转，同时为 Millrose 拓展土地期权之外的住宅资产收益来源。</div>
+          <div><strong>4. 长期观察焦点：</strong>市场仍紧盯后续租金出租率爬坡、债券再融资利差以及证券集体诉讼的法律进展。</div>
+        </div>`;
+    }
+  }
+
+  const tabBar = document.getElementById('lg-tab-bar');
+  const lens = document.getElementById('lg-lens');
+  const tabBtns = Array.from(tabBar.querySelectorAll('.lg-tab-btn'));
+
+  function positionLens() {
+    const activeBtn = tabBtns.find(b => b.dataset.view === STATE.view) || tabBtns[0];
+    if (!activeBtn || !lens) return;
+    const barRect = tabBar.getBoundingClientRect();
+    const btnRect = activeBtn.getBoundingClientRect();
+    lens.style.width = btnRect.width + 'px';
+    lens.style.transform = `translate3d(${btnRect.left - barRect.left - 5}px, 0, 0)`;
+  }
+
+  function renderActiveViewCharts() {
+    if (STATE.view === 'thesis') drawAccumChart();
+    if (STATE.view === 'peers') { drawPeerBarChart(); drawPeerRadarChart(); }
+    if (STATE.view === 'portfolio') drawPortfolioChart();
+    if (STATE.view === 'millrose') drawYieldSpreadChart();
+    if (STATE.view === 'stress') { drawDepositsChart(); updateStressUI(); }
+  }
+
+  function switchView(viewId) {
+    STATE.view = viewId;
+    hideTooltip();
+    document.querySelectorAll('.view-pane').forEach(p => p.classList.toggle('active', p.id === 'view-' + viewId));
+    tabBtns.forEach(b => {
+      const isAct = b.dataset.view === viewId;
+      b.classList.toggle('active', isAct);
+      b.setAttribute('aria-selected', isAct ? 'true' : 'false');
+    });
+    positionLens();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    requestAnimationFrame(renderActiveViewCharts);
+  }
+  tabBtns.forEach(btn => btn.addEventListener('click', () => switchView(btn.dataset.view)));
+
+  function drawDeterministicQR(ctx, text, x, y, size) {
+    const N = 21, cell = size / N;
+    ctx.fillStyle = '#FFFFFF';
+    roundRect(ctx, x - 8, y - 8, size + 16, size + 16, 12);
+    ctx.fill();
+    const drawFinder = (r0, c0) => {
+      ctx.fillStyle = '#0F172A'; ctx.fillRect(x + c0 * cell, y + r0 * cell, 7 * cell, 7 * cell);
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(x + (c0 + 1) * cell, y + (r0 + 1) * cell, 5 * cell, 5 * cell);
+      ctx.fillStyle = '#0F172A'; ctx.fillRect(x + (c0 + 2) * cell, y + (r0 + 2) * cell, 3 * cell, 3 * cell);
+    };
+    drawFinder(0, 0); drawFinder(0, N - 7); drawFinder(N - 7, 0);
+    let seed = 2166136261;
+    for (let i = 0; i < text.length; i++) { seed ^= text.charCodeAt(i); seed = Math.imul(seed, 16777619); }
+    ctx.fillStyle = '#0F172A';
+    for (let r = 0; r < N; r++) {
+      for (let c = 0; c < N; c++) {
+        if ((r < 8 && c < 8) || (r < 8 && c >= N - 8) || (r >= N - 8 && c < 8)) continue;
+        seed = Math.imul(seed ^ (r * 31 + c * 17), 1664525) + 1013904223;
+        if ((seed >>> 28) & 1) ctx.fillRect(x + c * cell, y + r * cell, Math.ceil(cell), Math.ceil(cell));
+      }
+    }
+  }
+
+  function renderSharePoster() {
+    const canvas = document.getElementById('share-poster-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const W = 760, H = 960;
+    const urlVal = (document.getElementById('share-url-input').value || 'https://ananresearch.com/berkshire-lennar-2026').trim();
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#091122'); bg.addColorStop(0.55, '#0F1E3A'); bg.addColorStop(1, '#08101E');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    const g1 = ctx.createRadialGradient(140, 140, 20, 140, 140, 280);
+    g1.addColorStop(0, 'rgba(41,151,255,0.34)'); g1.addColorStop(1, 'transparent');
+    ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
+    const g2 = ctx.createRadialGradient(620, 740, 20, 620, 740, 300);
+    g2.addColorStop(0, 'rgba(52,211,153,0.24)'); g2.addColorStop(1, 'transparent');
+    ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+
+    ctx.fillStyle = 'rgba(41,151,255,0.22)'; roundRect(ctx, 48, 52, 260, 36, 18); ctx.fill();
+    ctx.fillStyle = '#7DD3FC'; ctx.font = '700 15px -apple-system, sans-serif';
+    ctx.fillText('ANAN RESEARCH · 2026 深度研报', 68, 75);
+
+    ctx.fillStyle = '#FFFFFF'; ctx.font = '800 38px -apple-system, sans-serif';
+    if (STATE.posterVariant === 'thesis') {
+      ctx.fillText('伯克希尔为什么逆势重仓', 48, 148);
+      ctx.fillText('莱纳建筑（LEN）？', 48, 198);
+    } else {
+      ctx.fillText('莱纳 72.36 亿美元期权定金', 48, 148);
+      ctx.fillText('2027 减值压力测试速览', 48, 198);
+    }
+    ctx.fillStyle = '#94A3B8'; ctx.font = '500 18px -apple-system, sans-serif';
+    ctx.fillText('截至 2026-12-24 NYSE 收盘 · SEC 10-Q / 8-K / 13F 实证数据', 48, 240);
+
+    const r = computeStress();
+    const cards = STATE.posterVariant === 'thesis' ? [
+      { k: '最新股价 / 破净估值', v: '$63.16', s: '0.73x P/B · 0.83x TBV' },
+      { k: '伯克希尔持股比例', v: '>11%', s: '2,844万股 A类 + 56.8万股 B类' },
+      { k: '土地期权化比例', v: '98%', s: '分拆 Millrose 剥离 $55亿 土地' },
+      { k: '2026 地产全盘协同', v: '$68亿', s: '现金全资收购 Taylor Morrison' }
+    ] : [
+      { k: '不可退还土地期权定金', v: '$72.36亿', s: 'Q3 10-Q 较 FY24 翻倍' },
+      { k: `当前压测核销比例 (${STATE.simRate}%)`, v: '$' + r.preTax.toFixed(2) + '亿', s: `税后净资产冲击 $${r.afterTax.toFixed(2)}亿` },
+      { k: '压测后每股有形净资产', v: '$' + r.postTbv.toFixed(2), s: '基准 TBVPS $76.15/股' },
+      { k: '相对现价 $63.16 缓冲', v: (r.cushion >= 0 ? '+$' : '-$') + Math.abs(r.cushion).toFixed(2), s: r.cushion >= 0 ? '市场折价已提前计提' : '已击穿现价安全垫' }
+    ];
+    cards.forEach((item, idx) => {
+      const x = 48 + (idx % 2) * 340, y = 286 + Math.floor(idx / 2) * 176;
+      ctx.fillStyle = 'rgba(255,255,255,0.08)'; roundRect(ctx, x, y, 320, 152, 22); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.fillStyle = '#94A3B8'; ctx.font = '600 15px -apple-system, sans-serif'; ctx.fillText(item.k, x + 22, y + 36);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = '800 36px -apple-system, sans-serif'; ctx.fillText(item.v, x + 22, y + 92);
+      ctx.fillStyle = '#7DD3FC'; ctx.font = '600 14px -apple-system, sans-serif'; ctx.fillText(item.s, x + 22, y + 126);
+    });
+
+    ctx.fillStyle = 'rgba(255,255,255,0.07)'; roundRect(ctx, 48, 666, 664, 210, 24); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.16)'; ctx.stroke();
+    ctx.fillStyle = '#FFFFFF'; ctx.font = '700 20px -apple-system, sans-serif'; ctx.fillText('核心结论速览', 74, 712);
+    ctx.fillStyle = '#CBD5E1'; ctx.font = '500 16px -apple-system, sans-serif';
+    ctx.fillText('• 阿贝尔以 5–10 年视角逆周期重仓，华尔街仅 13% 买入评级', 74, 750);
+    ctx.fillText('• 三强分化：LEN 买破净弹性、DHI 稳健现金牛、NVR 极致 ROE', 74, 784);
+    ctx.fillText('• Millrose 1,233 套成房负利差与 72 亿定金是 2027 核心风险点', 74, 818);
+    ctx.fillStyle = '#64748B'; ctx.font = '500 13px -apple-system, sans-serif';
+    ctx.fillText('© 2026 王安安数据中心 · Anan Research', 74, 854);
+    drawDeterministicQR(ctx, urlVal, 566, 702, 120);
+  }
+
+  /* ==========================================================================
+     EVENT WIRING
+     ========================================================================== */
+  document.addEventListener('pointermove', e => {
+    const card = e.target.closest('.glass-card');
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+  }, { passive: true });
+
+  document.getElementById('brand-home-btn').addEventListener('click', () => switchView('thesis'));
+
+  const menuWrap = document.getElementById('util-menu-wrap');
+  const menuTrigger = document.getElementById('util-menu-trigger');
+  menuTrigger.addEventListener('click', e => {
+    e.stopPropagation();
+    const open = menuWrap.classList.toggle('is-open');
+    menuTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.addEventListener('click', e => {
+    if (!menuWrap.contains(e.target)) {
+      menuWrap.classList.remove('is-open');
+      menuTrigger.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  document.getElementById('menu-surface-btn').addEventListener('click', () => {
+    STATE.surface = SURFACES[(SURFACES.indexOf(STATE.surface) + 1) % SURFACES.length];
+    document.documentElement.setAttribute('data-surface', STATE.surface);
+    document.getElementById('surface-badge').textContent = SURFACE_LABELS[STATE.surface];
+    showToast('已切换玻璃材质：' + SURFACE_LABELS[STATE.surface]);
+  });
+
+  document.getElementById('menu-theme-btn').addEventListener('click', () => {
+    STATE.theme = STATE.theme === 'light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', STATE.theme);
+    document.getElementById('theme-badge').textContent = STATE.theme === 'dark' ? '深色' : '浅色';
+    renderActiveViewCharts();
+    showToast('已切换至' + (STATE.theme === 'dark' ? '深色模式' : '浅色模式'));
+  });
+
+  document.querySelectorAll('#accum-mode-seg button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#accum-mode-seg button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      STATE.accumMode = btn.dataset.mode;
+      drawAccumChart();
+    });
+  });
+
+  document.querySelectorAll('.acc-card .acc-head').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.acc-card');
+      card.dataset.open = card.dataset.open === 'true' ? 'false' : 'true';
+    });
+  });
+  document.getElementById('toggle-all-acc-btn').addEventListener('click', e => {
+    const cards = Array.from(document.querySelectorAll('.acc-card'));
+    const anyOpen = cards.some(c => c.dataset.open === 'true');
+    cards.forEach(c => c.dataset.open = anyOpen ? 'false' : 'true');
+    e.target.textContent = anyOpen ? '全部展开' : '全部折叠';
+  });
+
+  document.querySelectorAll('#peer-metric-seg button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#peer-metric-seg button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      STATE.peerMetric = btn.dataset.metric;
+      drawPeerBarChart();
+    });
+  });
+  document.querySelectorAll('#radar-focus-seg button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#radar-focus-seg button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      STATE.radarFocus = btn.dataset.focus;
+      drawPeerRadarChart();
+    });
+  });
+
+  document.querySelectorAll('#port-chart-seg button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#port-chart-seg button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      STATE.portMode = btn.dataset.mode;
+      drawPortfolioChart();
+    });
+  });
+
+
+  document.querySelectorAll('#short-side-seg button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#short-side-seg button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      STATE.shortSide = btn.dataset.side;
+      renderShortDebate();
+    });
+  });
+
+  const simSlider = document.getElementById('sim-rate-slider');
+  simSlider.addEventListener('input', () => {
+    STATE.simRate = Number(simSlider.value);
+    document.querySelectorAll('#scenario-presets button').forEach(b => b.classList.toggle('active', Number(b.dataset.rate) === STATE.simRate));
+    updateStressUI();
+  });
+  document.querySelectorAll('#scenario-presets button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      STATE.simRate = Number(btn.dataset.rate);
+      simSlider.value = String(STATE.simRate);
+      document.querySelectorAll('#scenario-presets button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      updateStressUI();
+    });
+  });
+  document.querySelectorAll('#tax-rate-seg button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#tax-rate-seg button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      STATE.simTax = Number(btn.dataset.tax);
+      updateStressUI();
+    });
+  });
+
+  document.getElementById('toggle-sources-btn').addEventListener('click', e => {
+    const list = document.getElementById('sources-list');
+    const open = list.classList.toggle('open');
+    e.target.textContent = open ? '收起原始引用链接' : '展开原始引用链接 (14)';
+  });
+
+  const shareModal = document.getElementById('share-modal');
+  document.getElementById('menu-share-btn').addEventListener('click', () => {
+    menuWrap.classList.remove('is-open');
+    shareModal.classList.add('open');
+    renderSharePoster();
+  });
+  document.getElementById('share-close-btn').addEventListener('click', () => shareModal.classList.remove('open'));
+  shareModal.addEventListener('click', e => { if (e.target === shareModal) shareModal.classList.remove('open'); });
+  document.querySelectorAll('#poster-variant-seg button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#poster-variant-seg button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      STATE.posterVariant = btn.dataset.variant;
+      renderSharePoster();
+    });
+  });
+  document.getElementById('share-url-input').addEventListener('input', renderSharePoster);
+  document.getElementById('download-poster-btn').addEventListener('click', () => {
+    const canvas = document.getElementById('share-poster-canvas');
+    const a = document.createElement('a');
+    a.download = 'berkshire-lennar-2026-poster.png';
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+    showToast('高清研报海报 PNG 已开始下载');
+  });
+  document.getElementById('copy-link-btn').addEventListener('click', () => {
+    const val = document.getElementById('share-url-input').value;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(val).then(() => showToast('分享链接已复制')).catch(() => fallbackCopy(val));
+    } else {
+      fallbackCopy(val);
+    }
+  });
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast('分享链接已复制'); } catch (e) { showToast('复制失败，请手动复制输入框链接'); }
+    document.body.removeChild(ta);
+  }
+
+  window.addEventListener('resize', () => {
+    positionLens();
+    renderActiveViewCharts();
+  });
+
+  renderShortDebate();
+  updateStressUI();
+  requestAnimationFrame(() => {
+    positionLens();
+    renderActiveViewCharts();
+  });
+})();
+</script>
+</body>
+</html>
