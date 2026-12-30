@@ -669,6 +669,11 @@ html[data-theme="dark"] .glass-card.tint-amber { background: rgba(48, 36, 18, 0.
   gap: 12px;
   flex-wrap: wrap;
 }
+#teardown-detail,
+#annual-chart-anchor,
+#sup-treemap-anchor {
+  scroll-margin-top: 80px;
+}
 .section-heading h2 {
   margin: 4px 0 0;
   font-size: 20px;
@@ -3690,7 +3695,7 @@ html[data-theme="dark"] .radar-pill.focused {
       </div>
 
       <!-- Open-Canvas Section Heading above Dual-Axis Trend Chart -->
-      <div class="section-heading" style="margin-top:8px;margin-bottom:-6px">
+      <div class="section-heading" id="annual-chart-anchor" style="margin-top:8px;margin-bottom:-6px">
         <div>
           <span class="kicker">CHAPTER 01 · INTERACTIVE DUAL-AXIS CHART</span>
           <h2 id="annual-chart-card-heading">全部合并 · 财报趋势</h2>
@@ -3857,7 +3862,7 @@ html[data-theme="dark"] .radar-pill.focused {
       </div>
 
       <!-- 2. BOM Cost Treemap -->
-      <div class="section-heading" style="margin-top:4px;margin-bottom:-6px">
+      <div class="section-heading" id="sup-treemap-anchor" style="margin-top:4px;margin-bottom:-6px">
         <div>
           <span class="kicker" id="sup-tm-kicker">CHAPTER 01 · BOM COST TREEMAP</span>
           <h2 id="sup-tm-heading">iPhone 18 Pro / Duo · 核心零件 BOM 占比热力图</h2>
@@ -7988,7 +7993,9 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
       state.hiddenSeries = { __yoy: Boolean(state.hiddenSeries['__yoy']) };
       renderAnnualPresetMenu();
       requestAnimationFrame(() => positionTabBarLens(state.view));
-  renderBizStrip(); renderAnnualKPIs(); renderFinTable(); drawMainChart();
+      renderBizStrip(); renderAnnualKPIs(); renderFinTable(); drawMainChart();
+      const annAnchor = document.getElementById('annual-chart-anchor') || document.getElementById('dual-chart-card');
+      if (annAnchor) annAnchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
       return;
     }
 
@@ -8347,6 +8354,8 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
       renderSupplyView();
       const cardsRail = document.getElementById('sup-cards-rail');
       if (cardsRail) cardsRail.scrollTo({ left: 0, behavior: 'smooth' });
+      const supAnchor = document.getElementById('sup-treemap-anchor') || document.getElementById('sup-treemap-card');
+      if (supAnchor) supAnchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
       return;
     }
     const spPart = t.closest('[data-sp-part]');
