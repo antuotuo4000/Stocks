@@ -1230,10 +1230,10 @@ html[data-theme="dark"] .prod-logo-wrap {
 }
 .prod-stage-arrow {
   position: absolute;
-  top: 9px;
-  right: 10px;
-  width: 24px;
-  height: 24px;
+  top: 8px;
+  right: 8px;
+  width: 18px;
+  height: 18px;
   border-radius: 999px;
   display: grid;
   place-items: center;
@@ -1242,6 +1242,13 @@ html[data-theme="dark"] .prod-logo-wrap {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
   opacity: 0.78;
   transition: transform 0.25s ease, opacity 0.2s ease, color 0.2s ease;
+}
+.prod-stage-arrow svg {
+  width: 9px;
+  height: 9px;
+  display: block;
+  color: inherit;
+  opacity: 1;
 }
 html[data-theme="dark"] .prod-stage-arrow {
   background: rgba(255, 255, 255, 0.12);
@@ -1281,9 +1288,45 @@ html[data-theme="dark"] .prod-stage-arrow {
   font-variant-numeric: tabular-nums;
   color: var(--ink);
   margin: 2px 0 3px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+.prod-hero-val {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  min-width: 0;
+}
+.prod-hero-roe {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--prod-accent, var(--accent));
+  background: color-mix(in srgb, var(--prod-accent, var(--accent)) 11%, rgba(255, 255, 255, 0.72));
+  border: 1px solid color-mix(in srgb, var(--prod-accent, var(--accent)) 20%, transparent);
+  text-shadow: none;
+}
+.prod-hero-roe-k {
+  font-size: 9.5px;
+  font-weight: 600;
+  opacity: 0.76;
+  letter-spacing: 0.02em;
+}
+html[data-theme="dark"] .prod-hero-roe {
+  background: color-mix(in srgb, var(--prod-accent, var(--accent)) 20%, rgba(255, 255, 255, 0.06));
+  border-color: color-mix(in srgb, var(--prod-accent, var(--accent)) 34%, transparent);
 }
 html[data-theme="dark"] .prod-hero-num {
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.36);
@@ -1413,11 +1456,19 @@ html[data-theme="dark"] .prod-ring-item.is-margin .prod-metric-v {
   }
   .prod-logo-wrap { width: 58px; height: 56px; }
   .prod-logo-wrap svg { width: 56px; height: 54px; }
-  .prod-stage-arrow { top: 7px; right: 7px; width: 21px; height: 21px; }
+  .prod-stage-arrow { top: 6px; right: 6px; width: 16px; height: 16px; }
+  .prod-stage-arrow svg { width: 8px; height: 8px; }
   .prod-title { font-size: 12px; min-height: 31px; }
   .prod-hero-num {
     font-size: 17.5px;
     margin: 1px 0 2px;
+  }
+  .prod-hero-roe {
+    font-size: 9.5px;
+    padding: 1.5px 6px;
+  }
+  .prod-hero-roe-k {
+    font-size: 8.5px;
   }
   .prod-metrics-row { gap: 5px; padding: 2px 0; }
   .prod-ring-item { gap: 4px; }
@@ -3108,6 +3159,7 @@ html[data-theme="dark"] .buffett-moat-risk { background: rgba(248, 113, 113, 0.1
 html[data-theme="dark"] .buffett-moat-blue { background: rgba(41, 151, 255, 0.18); }
 
 .buffett-flow-panel {
+  position: relative;
   background: rgba(255, 255, 255, 0.54);
   border: 1px solid var(--row-sep);
   border-radius: 16px;
@@ -3128,14 +3180,16 @@ html[data-theme="dark"] .buffett-flow-panel {
   margin-bottom: 9px;
 }
 .buffett-dollar-bar {
+  position: relative;
   display: flex;
   height: 28px;
   border-radius: 10px;
-  overflow: hidden;
+  overflow: visible;
   gap: 2px;
   margin-bottom: 9px;
 }
 .buffett-dollar-seg {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3144,8 +3198,74 @@ html[data-theme="dark"] .buffett-flow-panel {
   color: #FFFFFF;
   white-space: nowrap;
   overflow: hidden;
+  cursor: pointer;
   font-variant-numeric: tabular-nums;
-  transition: width 0.35s ease;
+  transition: width 0.35s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, filter 0.2s ease, box-shadow 0.22s ease, border-radius 0.2s ease;
+}
+.buffett-dollar-seg:first-of-type {
+  border-radius: 10px 0 0 10px;
+}
+.buffett-dollar-seg:last-of-type {
+  border-radius: 0 10px 10px 0;
+}
+.buffett-dollar-seg:only-of-type {
+  border-radius: 10px;
+}
+.buffett-flow-panel.has-seg-hover .buffett-dollar-seg {
+  opacity: 0.38;
+  filter: saturate(0.72);
+}
+.buffett-flow-panel.has-seg-hover .buffett-dollar-seg.is-hl {
+  opacity: 1;
+  filter: brightness(1.07) saturate(1.12);
+  transform: scaleY(1.14);
+  border-radius: 7px;
+  z-index: 3;
+  box-shadow: 0 5px 14px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+.buffett-seg-tip {
+  position: absolute;
+  bottom: calc(100% + 9px);
+  left: 50%;
+  transform: translate(-50%, 5px) scale(0.96);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 20;
+  opacity: 0;
+  color: #FFFFFF;
+  background: rgba(17, 24, 39, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+  font-variant-numeric: tabular-nums;
+  transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), left 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.buffett-seg-tip.is-show {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+.buffett-seg-tip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 2.5px;
+  flex-shrink: 0;
+}
+.buffett-seg-tip-pct {
+  opacity: 0.72;
+  font-weight: 500;
+}
+html[data-theme="dark"] .buffett-seg-tip {
+  color: #0F172A;
+  background: rgba(248, 250, 252, 0.94);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
 }
 .buffett-dollar-legend {
   display: flex;
@@ -3159,12 +3279,36 @@ html[data-theme="dark"] .buffett-flow-panel {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  padding: 3px 7px;
+  margin: -3px -7px;
+  border-radius: 8px;
+  transition: background 0.18s ease, color 0.18s ease, opacity 0.18s ease, transform 0.18s ease;
+}
+.buffett-flow-panel.has-seg-hover .buffett-leg-item {
+  opacity: 0.42;
+}
+.buffett-flow-panel.has-seg-hover .buffett-leg-item.is-hl {
+  opacity: 1;
+  background: rgba(15, 23, 42, 0.06);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+html[data-theme="dark"] .buffett-flow-panel.has-seg-hover .buffett-leg-item.is-hl {
+  background: rgba(255, 255, 255, 0.12);
 }
 .buffett-leg-dot {
   width: 8px;
   height: 8px;
   border-radius: 3px;
   flex-shrink: 0;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.buffett-leg-item.is-hl .buffett-leg-dot {
+  transform: scale(1.28);
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.09);
+}
+html[data-theme="dark"] .buffett-leg-item.is-hl .buffett-leg-dot {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.16);
 }
 
 .buffett-vis-grid {
@@ -5430,13 +5574,13 @@ html[data-theme="dark"] .cust-lockin-meter {
       <div class="bento-2">
         <div class="glass-card tint-green">
           <div class="kpi-top" style="margin-bottom:10px">
-            <h3 class="card-title" style="font-size:17px">结构性优势 · ¥5,711 亿零负债现金堡垒与 9.18× 深度折价</h3>
+            <h3 class="card-title" style="font-size:17px">结构性优势 · ¥5,711 亿零负债现金堡垒与 9.21× 深度折价</h3>
             <span class="badge pos">核心护城河</span>
           </div>
           <p class="kpi-sub" style="color:var(--ink-2);font-size:13.5px;line-height:1.7">
             • 截至 Q3 2026 末，非受限现金及短期投资 ¥4,553.8 亿（$679 亿）+ 长期存款及债权投资 ¥1,157.5 亿（$173 亿）= ¥5,711.3 亿（$852 亿，约占总市值 69%），且 2025 Q4 已清偿全部可转债实现零有息负债。<br>
-            • 25,474 名精简组织创造 TTM ¥4,508.4 亿营收与 ¥1,092.5 亿经营现金流（FY25 人均创收 ¥1,695 万 / $242 万），多多买菜以 ~62% 份额成为全网唯一全国性社区团购赢家。<br>
-            • 截至 2026/12/31 股价 $86.25（总市值 $1,227.7 亿，P/E 仅 9.18×），扣除净现金后主业隐含估值不足 4×；段永平 (H&amp;H $21.8 亿) 与李录 (喜马拉雅 $9.17 亿) 重仓持有。
+            • 25,474 名精简组织创造 TTM ¥4,508.4 亿营收与 ¥1,092.2 亿经营现金流（FY25 人均创收 ¥1,695 万 / $242 万），多多买菜以 ~62% 份额成为全网唯一全国性社区团购赢家。<br>
+            • 截至 2026/12/31 股价 $86.48（总市值 $1,231.0 亿，P/E 仅 9.21×），扣除净现金后主业隐含估值不足 4×；段永平 (H&amp;H $21.8 亿) 与李录 (喜马拉雅 $9.17 亿) 重仓持有。
           </p>
         </div>
         <div class="glass-card tint-amber">
@@ -5697,7 +5841,7 @@ html[data-theme="dark"] .cust-lockin-meter {
         <span class="kicker" style="margin-bottom:0">CORE THESIS · LAND-LIGHT × EVEN-FLOW × MORTGAGE CAPTURE</span>
       </div>
       <h1 class="hero-thesis-title">拼多多 PDD Holdings 商业模式与治理深度研究报告：<span class="hl-blue">2.5 万人极简人效、Temu 全球突围与</span><span class="hl-green">¥5,711 亿现金堡垒的估值重估</span></h1>
-      <p class="hero-sub" style="max-width:980px">从上海起步、2023 年迁址都柏林，拼多多仅以 25,474 名员工撬动 TTM <strong>¥4,508.4 亿</strong>营收与全球前二跨境平台 Temu；本报告穿透 FY17–Q3’26 十年 SEC 20-F/6-K、欧美关税冲击、阿里/京东同业矩阵与零分红现金争议，量化 <strong>9.18× P/E</strong> 的真实赔率。</p>
+      <p class="hero-sub" style="max-width:980px">从上海起步、2023 年迁址都柏林，拼多多仅以 25,474 名员工撬动 TTM <strong>¥4,508.4 亿</strong>营收与全球前二跨境平台 Temu；本报告穿透 FY17–Q3’26 十年 SEC 20-F/6-K、欧美关税冲击、阿里/京东同业矩阵与零分红现金争议，量化 <strong>9.21× P/E</strong> 的真实赔率。</p>
     </div>
 
     <div class="stack-lg">
@@ -5781,7 +5925,7 @@ html[data-theme="dark"] .cust-lockin-meter {
               <span class="kpi-label">动态市盈率 P/E</span>
               <svg class="kpi-nav-glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 11.2L20.5 3.5 12.8 21l-1.9-7.9L3 11.2z"/></svg>
             </div>
-            <div class="kpi-val">9.18×</div>
+            <div class="kpi-val">9.21×</div>
           </div>
           <div class="kpi-foot">
             <svg class="kpi-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
@@ -5935,7 +6079,7 @@ html[data-theme="dark"] .cust-lockin-meter {
           </div>
 
           <div class="peer-note-box">
-            <strong>同行形态对比：</strong>京东 (JD) 营收规模居首 (¥1.32 万亿) 但自营重资产净利率仅 1.2%；阿里巴巴 (BABA) 正大举投入 AI 资本开支导致 TTM FCF 转负 (-¥851 亿) 但坚持派息回购；<strong>拼多多 (PDD)</strong> 以 23.6% 营业利润率、20.8% 净利率和 ¥5,711 亿净现金碾压盈利质量，却因零分红与关税不确定性折价至 9.18× P/E。
+            <strong>同行形态对比：</strong>京东 (JD) 营收规模居首 (¥1.32 万亿) 但自营重资产净利率仅 1.2%；阿里巴巴 (BABA) 正大举投入 AI 资本开支导致 TTM FCF 转负 (-¥851 亿) 但坚持派息回购；<strong>拼多多 (PDD)</strong> 以 23.6% 营业利润率、20.8% 净利率和 ¥5,711 亿净现金碾压盈利质量，却因零分红与关税不确定性折价至 9.21× P/E。
           </div>
         </div>
 
@@ -6097,7 +6241,7 @@ html[data-theme="dark"] .cust-lockin-meter {
 
 <script>
 
-  const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"pdd_main","entityId":"biz-pdd_main","groupId":"pdd_core","name":"拼多多中国主站","enName":"Pinduoduo China Main App","edition":"FY2025 OMS ¥217.8B · 9亿+年活买家","revBadge":"¥2,274亿 · 主站 OMS","revGrowth":"","bomEst":"","hub":"","accent":"#0071E3","tagline":"","releaseMeta":"","specsRight":"","svgIcon":"<svg viewBox=\"0 0 112 80\" class=\"td-card-art\" aria-hidden=\"true\"><rect x=\"18\" y=\"16\" width=\"76\" height=\"50\" rx=\"10\" fill=\"currentColor\" fill-opacity=\"0.09\" stroke=\"currentColor\" stroke-width=\"2.1\"/><path d=\"M36 16v-4a20 8 0 0 1 40 0v4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\"/><rect x=\"26\" y=\"24\" width=\"60\" height=\"34\" rx=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"0.72\" stroke-width=\"1.35\" stroke-dasharray=\"3 2\"/><circle cx=\"44\" cy=\"41\" r=\"8\" fill=\"currentColor\" fill-opacity=\"0.16\" stroke=\"currentColor\" stroke-width=\"1.8\"/><circle cx=\"68\" cy=\"41\" r=\"8\" fill=\"currentColor\" fill-opacity=\"0.16\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M52 41h8\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>","parts":[{"code":"01","slot":"display","name":"百亿补贴与品牌黑标","en":"Billion-Yuan Subsidy & Black Label","bomShare":"376万日单峰值","accent":"#0071E3","summary":"","suppliers":[{"name":"Apple / 品牌旗舰直供","ticker":"品牌生态","role":"百亿补贴流量锚","share":"核心 3C 引流","bargain":42,"replace":35,"quad":"bottleneck","note":"通过直接现金补贴拉低标品全网价，将一二线品质客群转化为高频留存用户。"},{"name":"微信支付 / 多多支付","ticker":"0700.HK","role":"底层支付与社交入口","share":"腾讯持股 13.8%","bargain":68,"replace":30,"quad":"core","note":"2023 年续签微信支付战略合作，叠加「先用后付」与微信好友代付大幅降低下单摩擦。"}]},{"code":"02","slot":"chip","name":"全站推广 AI 算法引擎","en":"Full-Site Promotion Ad Tech","bomShare":"¥217.8B 营销收入","accent":"#0071E3","summary":"","suppliers":[{"name":"拼多多自研推荐算法","ticker":"PDD 自研","role":"千人千面分发与竞价","share":"10,351 名研发人员","bargain":94,"replace":92,"quad":"moat","note":"FY2025 研发费用同比大增 30.3% 至 ¥165.0 亿，研发团队占全司员工 40.6%。"},{"name":"阿里云 / 腾讯云算力底座","ticker":"BABA / 0700.HK","role":"弹性云计算与 CDN","share":"多云架构","bargain":76,"replace":58,"quad":"scale","note":"支撑日均 1.2 亿+ 订单与大促峰值并发，服务器及带宽投入随 AI 推荐持续加码。"}]},{"code":"03","slot":"frame","name":"全国通达系低价包裹网","en":"National Low-Cost Parcel Network","bomShare":"日均 1.2 亿+ 包裹","accent":"#0071E3","summary":"","suppliers":[{"name":"中通快递 (ZTO)","ticker":"ZTO","role":"核心加盟制快递龙头","share":"2025年 385亿件 #1","bargain":84,"replace":72,"quad":"scale","note":"全美上市快递龙头，规模效应与自动化分拨中心深度匹配拼多多海量白牌与农货包裹。"},{"name":"圆通 / 申通 / 韵达 / 极兔","ticker":"600233.SH / 1519.HK","role":"主力电商包裹承运商","share":"合计超 1,049亿件","bargain":88,"replace":78,"quad":"scale","note":"四大加盟网合计占全国超 50% 份额，充分竞争赋予拼多多生态极强的物流议价权。"}]},{"code":"04","slot":"glass","name":"产业带白牌与 C2M 工厂","en":"Industrial Belt C2M Factories","bomShare":"1,680 万活跃商家","accent":"#0071E3","summary":"","suppliers":[{"name":"长三角 / 珠三角 C2M 产业带","ticker":"1,680万商家","role":"极致低价源头供给","share":"均摊交易费 ¥12,742","bargain":90,"replace":82,"quad":"scale","note":"通过需求预测与爆款聚合实现去中间商直供，白牌标品价格较传统货架低 30%–40%。"}]},{"code":"05","slot":"housing","name":"顺丰高值标品与生鲜履约","en":"SF Express Premium Fulfillment","bomShare":"百亿补贴/生鲜专线","accent":"#0071E3","summary":"","suppliers":[{"name":"顺丰控股 (SF Express)","ticker":"002352.SZ","role":"高端时效件与冷链","share":"2025年 166.3亿件","bargain":64,"replace":55,"quad":"scale","note":"保障百亿补贴手机数码与原产地鲜果的次日达履约体验。"}]},{"code":"06","slot":"battery","name":"微信社交裂变与互动游戏","en":"Social Viral & Gamified Retention","bomShare":"9 亿+ 年活买家","accent":"#0071E3","summary":"","suppliers":[{"name":"腾讯微信生态","ticker":"0700.HK","role":"超级社交入口与小程序","share":"战略股东 13.8%","bargain":62,"replace":28,"quad":"bottleneck","note":"林海峰代表腾讯担任拼多多非执行董事，微信生态仍是下沉市场裂变核心护城河。"}]},{"code":"07","slot":"cooling","name":"百亿减免与千亿扶持计划","en":"RMB 100B Merchant Support","bomShare":"千亿级生态让利","accent":"#0071E3","summary":"","suppliers":[{"name":"平台规则与风控中台","ticker":"PDD 内部","role":"商家减免与品控治理","share":"覆盖超 1,000万商家","bargain":86,"replace":85,"quad":"moat","note":"2025.04 废除已签收订单强制「仅退款」，2026.06 强化店铺星级门槛。"}]},{"code":"08","slot":"assembly","name":"县域「村村通」末端交付","en":"Village-Level Last-Mile Delivery","bomShare":"覆盖 70% 行政村","accent":"#0071E3","summary":"","suppliers":[{"name":"中通 / 极兔县乡网点","ticker":"ZTO / 1519.HK","role":"县乡末端共配交付","share":"西部订单 +40% YoY","bargain":85,"replace":74,"quad":"scale","note":"电商西进叠加村村通补贴，推动日用百货订单翻倍、潮玩宠粮增超 60%。"}]}]},{"id":"temu_global","entityId":"biz-temu_global","groupId":"pdd_core","name":"Temu 全球跨境电商","enName":"Temu Global Marketplace","edition":"2025E GMV $92.5B (+72%) · 50+ 国","revBadge":"$925亿 · 2025E GMV","revGrowth":"","bomEst":"","hub":"","accent":"#8B5CF6","tagline":"","releaseMeta":"","specsRight":"","svgIcon":"<svg viewBox=\"0 0 112 80\" class=\"td-card-art\" aria-hidden=\"true\"><circle cx=\"46\" cy=\"42\" r=\"24\" fill=\"currentColor\" fill-opacity=\"0.09\" stroke=\"currentColor\" stroke-width=\"2.1\"/><ellipse cx=\"46\" cy=\"42\" rx=\"11\" ry=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"0.72\" stroke-width=\"1.35\" stroke-dasharray=\"3 2\"/><line x1=\"22\" y1=\"42\" x2=\"70\" y2=\"42\" stroke=\"currentColor\" stroke-opacity=\"0.72\" stroke-width=\"1.35\"/><path d=\"M62 24l30-8-11 26-7-8-12-10z\" fill=\"currentColor\" fill-opacity=\"0.16\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linejoin=\"round\"/><path d=\"M74 34l-14 14\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"2.5 2\"/></svg>","parts":[{"code":"01","slot":"frame","name":"全托管向半托管/海外仓转型","en":"Semi-Managed & Local Warehouses","bomShare":"目标 80% 海外仓履约","accent":"#8B5CF6","summary":"","suppliers":[{"name":"海外 3PL 本地仓网络","ticker":"美欧本地仓","role":"3–5 天本地履约提速","share":"半托管抽佣 8%–15%","bargain":78,"replace":68,"quad":"scale","note":"缩短美欧配送时效至 3–5 天，同时规避单件直邮的高额固定关税与处理费。"}]},{"code":"02","slot":"glass","name":"美欧关税冲击与合规清关","en":"US/EU Tariff & Customs Pivot","bomShare":"Q3’26 交易收入 -11.7%","accent":"#8B5CF6","summary":"","suppliers":[{"name":"美欧海关与 DSA 合规体系","ticker":"CBP / EU DSA","role":"T01 正式报关与安全审计","share":"2026.05 €2亿 DSA 罚单","bargain":22,"replace":15,"quad":"bottleneck","note":"2026.10 欧盟接受 Temu 5 项整改计划，11.17 仍发布 Art.35 补充初步调查结论。"}]},{"code":"03","slot":"chip","name":"跨洋干线空运包机与海运","en":"Trans-Pacific Air Charter & Ocean","bomShare":"干线运价 $7–12/kg","accent":"#8B5CF6","summary":"","suppliers":[{"name":"Atlas Air 宽体货机包机","ticker":"宽体全货机","role":"中美/中欧航空干线","share":"长期包机锁定运力","bargain":68,"replace":52,"quad":"scale","note":"2025.05 免税取消后中美空运运价一度飙至 $7–12/kg，随后约 6 个月逐步企稳。"}]},{"code":"04","slot":"assembly","name":"欧美尾程派送与支付网络","en":"USPS/UPS/DHL & Global Payments","bomShare":"4.4 亿买家 / 31.8 亿单","accent":"#8B5CF6","summary":"","suppliers":[{"name":"USPS / UPS / DHL","ticker":"UPS / DHL.DE","role":"美欧尾程派送","share":"2025.09 强制 HTS 编码","bargain":55,"replace":42,"quad":"bottleneck","note":"严禁虚假面单与跑水账号，强化本土合规履约。"},{"name":"Adyen / Stripe / PayPal","ticker":"ADYEN / PYPL","role":"全球多币种收单","share":"PCI DSS L1 直连","bargain":74,"replace":66,"quad":"scale","note":"覆盖 Visa/Mastercard/Apple Pay 及日本/巴西本土支付，降低拒付损耗。"}]}]},{"id":"duoduo_grocery","entityId":"biz-duoduo_grocery","groupId":"pdd_core","name":"多多买菜社区团购","enName":"DuoDuo Grocery Fresh Network","edition":"全国唯一剩存巨头 · ~62% 份额","revBadge":"~62% · 社区团购份额","revGrowth":"","bomEst":"","hub":"","accent":"#16A34A","tagline":"","releaseMeta":"","specsRight":"","svgIcon":"<svg viewBox=\"0 0 112 80\" class=\"td-card-art\" aria-hidden=\"true\"><path d=\"M18 32h76l-8 34H26z\" fill=\"currentColor\" fill-opacity=\"0.09\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linejoin=\"round\"/><path d=\"M36 32l10-16M76 32L66 16\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\"/><rect x=\"30\" y=\"40\" width=\"52\" height=\"18\" rx=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"0.72\" stroke-width=\"1.35\" stroke-dasharray=\"3 2\"/><circle cx=\"44\" cy=\"49\" r=\"5\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"60\" cy=\"49\" r=\"5\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M72 44v10M67 49h10\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg>","parts":[{"code":"01","slot":"cooling","name":"2,600+ 县市冷链网格仓","en":"2,600+ County Grid Warehouses","bomShare":"降本 15%–20%","accent":"#16A34A","summary":"","suppliers":[{"name":"县域第三方冷链与网格仓加盟商","ticker":"2,600+ 县市","role":"夜间干支线分拣履约","share":"日均 4,000万+ 生鲜单","bargain":86,"replace":74,"quad":"scale","note":"竞争对手出清后单仓件量密度大幅抬升，规模效应直接兑现为利润。"}]},{"code":"02","slot":"glass","name":"200 万+ 社区与村级自提点","en":"2M+ Pickup Stations (70% Villages)","bomShare":"全国 62% 市占率","accent":"#16A34A","summary":"","suppliers":[{"name":"全国夫妻店与驿站团长网络","ticker":"200万+ 点位","role":"末端自提与冷柜暂存","share":"覆盖 70% 行政村","bargain":88,"replace":80,"quad":"moat","note":"极低固定成本与极高用户日活频次，反向为拼多多主站导流。"}]},{"code":"03","slot":"battery","name":"10 万+ 农业直采基地","en":"100,000+ Direct Agricultural Bases","bomShare":"砍掉两级中间商","accent":"#16A34A","summary":"","suppliers":[{"name":"原产地农业合作社与农批龙头","ticker":"10万+ 基地","role":"果蔬肉蛋源头直供","share":"2025 GMV ~¥300B","bargain":82,"replace":70,"quad":"scale","note":"减少农产流通环节，兼顾农民增收与消费者低价买菜需求。"}]},{"code":"04","slot":"assembly","name":"竞对出清后的盈利兑现","en":"Post-Shakeout Profit Harvest","bomShare":"2026E 利润 >¥10B","accent":"#16A34A","summary":"","suppliers":[{"name":"多多买菜省区精细化运营团队","ticker":"PDD 内部","role":"毛利与损耗管控","share":"Temu 核心干将回流","bargain":92,"replace":88,"quad":"moat","note":"极致平效与人效管控使多多买菜成为唯一跑通全国盈利的社区团购玩家。"}]}]},{"id":"ad_algo","entityId":"biz-ad_algo","groupId":"pdd_core","name":"在线营销与算法广告","enName":"Online Marketing & Ad Tech","edition":"FY2025 ¥217.8B · Q3’26 加速 +12.1%","revBadge":"¥2,274亿 · TTM 广告","revGrowth":"","bomEst":"","hub":"","accent":"#F59E0B","tagline":"","releaseMeta":"","specsRight":"","svgIcon":"<svg viewBox=\"0 0 112 80\" class=\"td-card-art\" aria-hidden=\"true\"><rect x=\"16\" y=\"14\" width=\"80\" height=\"52\" rx=\"8\" fill=\"currentColor\" fill-opacity=\"0.08\" stroke=\"currentColor\" stroke-width=\"2.1\"/><rect x=\"23\" y=\"21\" width=\"66\" height=\"38\" rx=\"4\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"0.65\" stroke-width=\"1.3\" stroke-dasharray=\"3 2\"/><path d=\"M28 50l14-14 12 8 16-18 14 10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"42\" cy=\"36\" r=\"3\" fill=\"currentColor\"/><circle cx=\"70\" cy=\"26\" r=\"3.5\" fill=\"currentColor\"/><circle cx=\"84\" cy=\"36\" r=\"3\" fill=\"currentColor\"/></svg>","parts":[{"code":"01","slot":"chip","name":"全站推广智能投放引擎","en":"Automated ROI Bidding Engine","bomShare":"Q3’26 ¥59.8B (+12.1%)","accent":"#F59E0B","summary":"","suppliers":[{"name":"拼多多广告算法工程团队","ticker":"PDD 内部","role":"ROI 预测与竞价模型","share":"FY25 研发 ¥165亿","bargain":95,"replace":94,"quad":"moat","note":"核心盈利护城河，FY2025 研发费用同比大增 30.3% 重点加码推荐与风控模型。"}]},{"code":"02","slot":"display","name":"单品信息流瀑布分发","en":"SKU-Centric Feed Architecture","bomShare":"极高转化密度","accent":"#F59E0B","summary":"","suppliers":[{"name":"拼多多主站 App 客户端","ticker":"PDD 内部","role":"零门槛交互界面","share":"9 亿+ 活跃买家","bargain":92,"replace":90,"quad":"moat","note":"极简路径缩短决策链路，天然适配下沉市场与碎片化移动浏览。"}]},{"code":"03","slot":"housing","name":"品牌黑标与活动技术服务","en":"Black Label & Campaign Tech Fees","bomShare":"品牌化变现增量","accent":"#F59E0B","summary":"","suppliers":[{"name":"品牌旗舰与授权经销商","ticker":"品牌生态","role":"高客单价广告预算方","share":"一二线消费升级","bargain":72,"replace":64,"quad":"scale","note":"补齐白牌广告天花板，提升平台高溢价品类占比。"}]},{"code":"04","slot":"assembly","name":"推广软件服务费退返机制","en":"Ad Fee Rebate Mechanism","bomShare":"年省商家数十亿元","accent":"#F59E0B","summary":"","suppliers":[{"name":"商家财务对账结算系统","ticker":"PDD 内部","role":"实时退费核算","share":"惠及千万商家","bargain":88,"replace":85,"quad":"moat","note":"通过让利修复生态信任，换取更长期的广告复投留存。"}]}]},{"id":"txn_fulfill","entityId":"biz-txn_fulfill","groupId":"pdd_eco","name":"交易服务与跨境履约","enName":"Transaction & Fulfillment Services","edition":"FY2025 ¥214.1B · Q3’26 -11.7%","revBadge":"¥2,234亿 · TTM 交易","revGrowth":"","bomEst":"","hub":"","accent":"#0071E3","tagline":"","releaseMeta":"","specsRight":"","svgIcon":"<svg viewBox=\"0 0 112 80\" class=\"td-card-art\" aria-hidden=\"true\"><rect x=\"12\" y=\"22\" width=\"54\" height=\"36\" rx=\"5\" fill=\"currentColor\" fill-opacity=\"0.09\" stroke=\"currentColor\" stroke-width=\"2.1\"/><path d=\"M66 32h18l12 12v14H66z\" fill=\"currentColor\" fill-opacity=\"0.14\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linejoin=\"round\"/><rect x=\"18\" y=\"28\" width=\"42\" height=\"22\" rx=\"2.5\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"0.72\" stroke-width=\"1.35\" stroke-dasharray=\"3 2\"/><circle cx=\"30\" cy=\"60\" r=\"7\" fill=\"rgba(255,255,255,0.85)\" stroke=\"currentColor\" stroke-width=\"2.1\"/><circle cx=\"80\" cy=\"60\" r=\"7\" fill=\"rgba(255,255,255,0.85)\" stroke=\"currentColor\" stroke-width=\"2.1\"/></svg>","parts":[{"code":"01","slot":"frame","name":"Temu 跨境集运与清关结算","en":"Cross-Border Consolidation","bomShare":"交易服务核心增量","accent":"#0071E3","summary":"","suppliers":[{"name":"华南跨境集运与报关行","ticker":"跨境干线","role":"国内集货质检与报关","share":"广佛/义乌核心仓","bargain":82,"replace":70,"quad":"scale","note":"全托管模式下承担高密度品控与合包，降低国际段单位运费。"}]},{"code":"02","slot":"display","name":"国内支付与商家结算网关","en":"Domestic Payment Clearing","bomShare":"均摊 ¥12,742/商家","accent":"#0071E3","summary":"","suppliers":[{"name":"微信支付 / 支付宝 / 银联","ticker":"国内支付网","role":"全渠道收单清算","share":"多轨并行","bargain":70,"replace":55,"quad":"scale","note":"保障亿级并发支付稳定性与极低通道费率。"}]},{"code":"03","slot":"cooling","name":"欧洲 €3 关税与 €2 处理费应对","en":"EU Parcel Duty Adaptation","bomShare":"2026.07 & 11 落地","accent":"#0071E3","summary":"","suppliers":[{"name":"欧洲本土 3PL 与 DHL/GLS","ticker":"DHL.DE","role":"欧洲本地仓派送","share":"欧洲占 Temu 43% GMV","bargain":56,"replace":48,"quad":"bottleneck","note":"通过提前海运备货至欧洲仓规避单件直邮固定税费。"}]},{"code":"04","slot":"assembly","name":"受限现金商家资金托管池","en":"Merchant Escrow Restricted Cash","bomShare":"¥822 亿受限现金","accent":"#0071E3","summary":"","suppliers":[{"name":"商业银行托管账户","ticker":"合规存管","role":"在途资金合规托管","share":"Q3’26 ¥822.0B","bargain":80,"replace":78,"quad":"scale","note":"体现庞大 GMV 流水的负营运资金沉淀优势。"}]}]},{"id":"agri_c2m","entityId":"biz-agri_c2m","groupId":"pdd_eco","name":"农货上行与新拼姆 1P","enName":"Agri-Tech & RMB 100B Supply Chain","edition":"10万+ 基地 · 2026.04 宣布 3 年千亿 1P","revBadge":"¥1,000亿 · 3年1P投入","revGrowth":"","bomEst":"","hub":"","accent":"#16A34A","tagline":"","releaseMeta":"","specsRight":"","svgIcon":"<svg viewBox=\"0 0 112 80\" class=\"td-card-art\" aria-hidden=\"true\"><path d=\"M56 64V26\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\"/><path d=\"M56 44C38 44 26 34 26 20c14 0 30 8 30 24z\" fill=\"currentColor\" fill-opacity=\"0.12\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M56 36c16 0 28-8 28-20-14 0-28 6-28 20z\" fill=\"currentColor\" fill-opacity=\"0.16\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M18 64h76\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M26 56h60\" stroke=\"currentColor\" stroke-opacity=\"0.7\" stroke-width=\"1.35\" stroke-dasharray=\"3 2\"/></svg>","parts":[{"code":"01","slot":"battery","name":"2025 多多好特产原产地项目","en":"Duoduo Quality Specialties","bomShare":"全国核心农产带","accent":"#16A34A","summary":"","suppliers":[{"name":"全国原产地农货合作社","ticker":"农货上行","role":"地理标志农产直供","share":"零佣金核心赛道","bargain":84,"replace":72,"quad":"moat","note":"强化「买农货上拼多多」的不可替代心智，拉升全站复购率。"}]},{"code":"02","slot":"frame","name":"3 年 ¥1,000 亿「新拼姆」1P 战略","en":"RMB 100B 1P Supply Chain Initiative","bomShare":"2026.04 官宣启动","accent":"#16A34A","summary":"","suppliers":[{"name":"优质中国制造品牌工厂","ticker":"产业带升级","role":"1P 严选高品质供给","share":"3年 ¥1,000亿资金池","bargain":86,"replace":76,"quad":"moat","note":"从纯白牌低价向「高质价比新品牌」跃迁，对冲单纯低价内卷。"}]},{"code":"03","slot":"chip","name":"多多农研与食品安全科技","en":"Smart Agriculture & Food Safety","bomShare":"前沿农业科技竞赛","accent":"#16A34A","summary":"","suppliers":[{"name":"农业科研院所合作网络","ticker":"产学研生态","role":"品控与智慧农业","share":"长期 ESG 锚点","bargain":78,"replace":70,"quad":"scale","note":"提升农产品标准化分级能力，降低生鲜售后退货率。"}]},{"code":"04","slot":"assembly","name":"产地冷链预冷与分级打包","en":"Origin Cold-Chain Packing","bomShare":"损耗率持续压降","accent":"#16A34A","summary":"","suppliers":[{"name":"产地冷链与农批分选中心","ticker":"产地基建","role":"预冷分级打包","share":"10万+ 基地联动","bargain":80,"replace":72,"quad":"scale","note":"支撑多多买菜与主站农货双渠道复用。"}]}]},{"id":"merchant_eco","entityId":"biz-merchant_eco","groupId":"pdd_eco","name":"千亿扶持与商家治理","enName":"Merchant Ecosystem & Policy Reset","edition":"1,680 万商家 · 2025.04 纠偏仅退款","revBadge":"1,680万 · 活跃商家","revGrowth":"","bomEst":"","hub":"","accent":"#F59E0B","tagline":"","releaseMeta":"","specsRight":"","svgIcon":"<svg viewBox=\"0 0 112 80\" class=\"td-card-art\" aria-hidden=\"true\"><path d=\"M16 32l8-16h64l8 16z\" fill=\"currentColor\" fill-opacity=\"0.13\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linejoin=\"round\"/><rect x=\"22\" y=\"32\" width=\"68\" height=\"34\" rx=\"3\" fill=\"currentColor\" fill-opacity=\"0.08\" stroke=\"currentColor\" stroke-width=\"2.1\"/><rect x=\"28\" y=\"38\" width=\"24\" height=\"20\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"0.72\" stroke-width=\"1.35\" stroke-dasharray=\"3 2\"/><path d=\"M62 46l6 6 12-12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","parts":[{"code":"01","slot":"display","name":"「仅退款」规则全面纠偏","en":"Refund-Only Policy Overhaul","bomShare":"2025.04 落地改革","accent":"#F59E0B","summary":"","suppliers":[{"name":"商家申诉与风控仲裁系统","ticker":"生态治理","role":"拦截恶意「羊毛党」","share":"覆盖 1,680万商家","bargain":90,"replace":88,"quad":"moat","note":"显著降低中小商家异常战损，修复平台与产业带商家的长期合作关系。"}]},{"code":"02","slot":"glass","name":"基础保证金腰斩与费率减免","en":"Deposit Cut & Fee Waivers","bomShare":"70 类目保证金减半","accent":"#F59E0B","summary":"","suppliers":[{"name":"中小微个体与工厂商家","ticker":"1,680万商家","role":"平台核心供给底座","share":"FY25 净增 +100万","bargain":86,"replace":78,"quad":"scale","note":"降低开店资金占用，持续吸引源头工厂入驻。"}]},{"code":"03","slot":"cooling","name":"电商西进偏远地区免中转费","en":"Western China Transit Waiver","bomShare":"西部订单 +40% YoY","accent":"#F59E0B","summary":"","suppliers":[{"name":"中通 / 极兔西部干线集运仓","ticker":"ZTO / 1519.HK","role":"西安/成都西部集运中转","share":"订单同比 +40%","bargain":85,"replace":74,"quad":"scale","note":"既为商家开辟增量蓝海，又契合共同富裕与消费普惠导向。"}]},{"code":"04","slot":"assembly","name":"2026.06 店铺星级质量门槛","en":"Store Star-Rating Quality Gate","bomShare":"优胜劣汰机制","accent":"#F59E0B","summary":"","suppliers":[{"name":"品控抽检与星级评分引擎","ticker":"PDD 内部","role":"劣质商品出清","share":"全站常态化巡检","bargain":92,"replace":90,"quad":"moat","note":"在欧盟 DSA 与国内质检趋严背景下，抬高平台商品合规底线。"}]}]},{"id":"cash_fortress","entityId":"biz-cash_fortress","groupId":"pdd_eco","name":"¥5,711 亿现金堡垒","enName":"RMB 571B Net Cash Fortress","edition":"0 负债 · 现金及投资占市值 ~69%","revBadge":"¥5,711亿 · 零债现金","revGrowth":"","bomEst":"","hub":"","accent":"#8B5CF6","tagline":"","releaseMeta":"","specsRight":"","svgIcon":"<svg viewBox=\"0 0 112 80\" class=\"td-card-art\" aria-hidden=\"true\"><rect x=\"18\" y=\"14\" width=\"76\" height=\"52\" rx=\"10\" fill=\"currentColor\" fill-opacity=\"0.09\" stroke=\"currentColor\" stroke-width=\"2.1\"/><rect x=\"25\" y=\"21\" width=\"62\" height=\"38\" rx=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"0.72\" stroke-width=\"1.35\" stroke-dasharray=\"3 2\"/><circle cx=\"56\" cy=\"40\" r=\"13\" fill=\"currentColor\" fill-opacity=\"0.15\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"56\" cy=\"40\" r=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M56 27v4M56 49v4M43 40h4M65 40h4\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"/></svg>","parts":[{"code":"01","slot":"battery","name":"¥4,554 亿现金与短期投资","en":"Cash & Short-Term Investments","bomShare":"$67.9B (截至 26Q3)","accent":"#8B5CF6","summary":"","suppliers":[{"name":"国有大行与国际托管银行","ticker":"高流动性存单","role":"定存与货币理财","share":"FY25 利息净入 ¥256B","bargain":90,"replace":88,"quad":"moat","note":"仅利息与投资收益一项即相当于一家中型千亿市值公司的全年净利。"}]},{"code":"02","slot":"glass","name":"¥1,158 亿长期定存与债券","en":"Long-Term Deposits & Debt Securities","bomShare":"$17.3B (其他非流动资产)","accent":"#8B5CF6","summary":"","suppliers":[{"name":"高评级主权与金融债券","ticker":"HTM / AFS 债券","role":"锁定中长期无风险收益","share":"Q3’26 ¥115.8B","bargain":88,"replace":86,"quad":"scale","note":"与短期现金合计构成 ¥5,711 亿（$85.2B）超级流动性蓄水池。"}]},{"code":"03","slot":"chip","name":"2025 Q4 清偿可转债实现零负债","en":"Zero-Debt Balance Sheet","bomShare":"Total Debt = ¥0.00","accent":"#8B5CF6","summary":"","suppliers":[{"name":"资产负债表清零管理","ticker":"Debt/Equity 0%","role":"极致财务稳健","share":"净现金 ¥455.4B","bargain":96,"replace":95,"quad":"moat","note":"对比阿里 ¥2,672 亿总债务与京东 ¥737 亿总债务，PDD 资产负债表最干净。"}]},{"code":"04","slot":"assembly","name":"零分红零回购与估值折价博弈","en":"Zero Capital Return Discount","bomShare":"P/E 9.18× · EV/EBIT ~2.5×","accent":"#8B5CF6","summary":"","suppliers":[{"name":"长期价值投资人阵营","ticker":"H&H / 喜马拉雅","role":"深度价值逆势增持","share":"段永平 $21.8B / 李录 $9.2B","bargain":50,"replace":40,"quad":"bottleneck","note":"资本配置透明度是未来解锁 9.18× 估值天花板的最大单一催化剂。"}]}]}],"APPLE_ECOSYSTEM_BLOCKS":[{"id":"eco-main","teardownId":"pdd_main","groupId":"pdd_core","title":"拼多多中国主站","metric":"9 亿+ 年活买家","sub":"日均 1.2 亿+ 单 · 1,680 万活跃商家","color":"#E02E24","tag":"现金牛基石"},{"id":"eco-temu","teardownId":"temu_global","groupId":"pdd_core","title":"Temu 全球跨境","metric":"2025E $925 亿","sub":"50+ 国 · 欧盟 1.24 亿 MAU · 转轨半托管","color":"#EA580C","tag":"第二曲线"},{"id":"eco-groc","teardownId":"duoduo_grocery","groupId":"pdd_core","title":"多多买菜独赢","metric":"~62% 市占率","sub":"2026E GMV ~¥4,000 亿 · 利润 >¥100 亿","color":"#16A34A","tag":"终局赢家"},{"id":"eco-cash","teardownId":"cash_fortress","groupId":"pdd_eco","title":"零负债现金堡垒","metric":"¥5,711 亿 ($852 亿)","sub":"占总市值 69% · FY25 利息 ¥256 亿","color":"#0071E3","tag":"极致安全垫"},{"id":"eco-risk","teardownId":"merchant_eco","groupId":"pdd_eco","title":"关税与资本配置观察","metric":"P/E 9.18× · $0 回购","sub":"Q3 增速 +0.06% · EU DSA €2 亿罚单","color":"#D97706","tag":"核心折价源"}],"APPLE_EXECUTIVES":[{"id":"chen_lei","initials":"陈磊","name":"陈磊 (Lei Chen)","role":"联席董事长兼联席 CEO","badge":"掌舵全球化 · 0.5% 持股","badgeTone":"blue","desc":"清华大学学士、威斯康星大学计算机博士，2016 年出任 CTO、2020 年接任 CEO、2021 年接任董事长；主导技术算法底层与 Temu 全球化扩张，推动公司总部迁至爱尔兰都柏林以应对跨国合规。","committees":["战略与全球化","Temu 跨境业务"],"tags":["CS 博士出身","0.5% 持股"],"signal":"极度克制的工程师掌舵人，面临欧美关税重塑与资本配置透明度双重大考。"},{"id":"zhao_jiazhen","initials":"赵佳臻","name":"赵佳臻 (Jiazhen Zhao)","role":"联席董事长兼联席 CEO","badge":"2025.12 晋升联席董事长","badgeTone":"green","desc":"拼多多创始团队核心成员（花名“冬枣”），曾一手打赢多多买菜全国战役；2023 年升任联席 CEO，2025 年 12 月晋升联席董事长，主抓中国主站供应链与“千亿扶持”，2026 年 4 月牵头 ¥1,000 亿 1P“新拼姆”战略。","committees":["中国主站供应链","新拼姆 1P 战略"],"tags":["创始老将","多多买菜功臣"],"signal":"一线实战派核心，其主导的 1P 供应链重投将决定主站未来 3 年利润率中枢。"},{"id":"liu_jun","initials":"刘珺","name":"刘珺 (Jun Liu)","role":"财务副总裁 (VP of Finance)","badge":"¥5,711 亿现金管家","badgeTone":"blue","desc":"2017 年加入拼多多，全面执掌集团财务报告、资金管理与 SEC 20-F 合规；2025 年 7 月主导将审计师更换为安永香港 (EY HK)，管理高达 ¥5,711 亿现金及长期存款（FY25 创利息收入 ¥256 亿），至今未设正式 CFO 头衔。","committees":["财务与资金池","SEC 审计合规"],"tags":["零有息负债","EY HK 审计"],"signal":"现金调度效率极高，但零分红/零回购与极简财报披露成为估值折价核心争论点。"},{"id":"xiao_junyun","initials":"肖军","name":"Junyun Xiao","role":"运营高级副总裁 (SVP Ops)","badge":"1,680 万商家生态","badgeTone":"green","desc":"统领平台日常商业运营与商家治理体系（持股 0.1%）；2025 年 4 月主导废除强制“仅退款”政策并落地百亿减免与“千亿扶持”计划，修复平台与产业带商家信任关系。","committees":["商家生态治理","千亿扶持执行"],"tags":["取消强制仅退款","0.1% 持股"],"signal":"在消费者低价心智与商家合理利润间重新寻找长期稳态平衡。"},{"id":"zheng_zhenwei","initials":"郑振","name":"Zhenwei Zheng","role":"产品高级副总裁 (SVP Prod)","badge":"全站推算法变现","badgeTone":"blue","desc":"负责拼多多主站核心产品架构、推荐算法与“全站推”广告变现工具（持股 0.1%），支撑 Q3 2026 在线营销服务收入仍保持 +12.1% 稳健同比增长。","committees":["推荐与广告产品","互动裂变留存"],"tags":["全站推引擎","OMS +12.1%"],"signal":"主站广告变现韧性的关键操盘手，持续挖掘 9 亿+ 买家的流量效率。"},{"id":"wang_mi","initials":"王密","name":"Mi Wang","role":"工程高级副总裁 (SVP Eng)","badge":"2025.12 新任 SVP","badgeTone":"blue","desc":"2025 年 12 月正式获任工程高级副总裁，统领 10,351 名研发工程师团队（占全司员工 40.6%），FY25 研发投入同比大增 +30.3% 至 ¥165 亿（TTM 达 ¥190.4 亿）。","committees":["基础架构与 AI","研发效能"],"tags":["10,351 研发","R&D +30.3%"],"signal":"新生代技术高管进入核心层，确保算法推荐与全球跨境高并发系统稳定性。"},{"id":"li_jiong","initials":"李炯","name":"Jiong Li","role":"财务总监 (Financial Director)","badge":"33 岁 · 2025.12 晋升","badgeTone":"green","desc":"年仅 33 岁于 2025 年 12 月晋升财务总监，协助刘珺推进跨国税务、欧盟/美国多法域财务合规与新拼姆 1P 供应链财务核算体系搭建。","committees":["跨国税务合规","1P 成本核算"],"tags":["新生代提拔","内部培养"],"signal":"体现拼多多“不看资历看战功”的极简年轻化晋升梯队。"},{"id":"huang_zheng","initials":"黄峥","name":"黄峥 (Colin Huang)","role":"创始人（非执行 / 第一大股东）","badge":"持股 24.8% · 0 B类股","badgeTone":"amber","desc":"2021 年 3 月辞任董事长并放弃 1:10 超级投票权（现持有 0 股 B 类股），目前个人实益持股 24.8%（另通过 PDD Partnership GP 关联 6.5%，因合伙人少于 5 位该提名权暂未激活），长期专注食品与生命科学基础研究。","committees":["创始人与第一大股东","本分文化源头"],"tags":["24.8% 持股","同股同权"],"signal":"彻底退出日常经营并放弃超级投票权，展现罕见的创始人克制，但亦削弱市场对资本配置的预期锚。"}],"APPLE_BOARD":[{"id":"leung_anthony","initials":"梁锦","name":"梁锦屏 (Anthony Kam Ping Leung)","role":"独立董事 · 审计委员会主席","badge":"前汇丰中国 CFO","badgeTone":"green","desc":"曾任汇丰银行（中国）CFO 与多家跨国金融机构高管（注：非前香港财政司司长梁锦松 Antony Leung），主导监督 2025 年审计师切换至安永香港及 ¥5,711 亿现金审计核查。","committees":["审计委员会主席","薪酬委员会"],"tags":["前汇丰中国 CFO","现金审计把关"],"signal":"庞大现金储备真实性与 EY HK 审计独立性的核心董事会守门人。"},{"id":"lin_haifeng","initials":"林海","name":"林海峰 (Haifeng Lin)","role":"非执行董事（腾讯集团副总）","badge":"腾讯 13.8% 持股代表","badgeTone":"blue","desc":"腾讯金融科技 (FiT) 总裁兼战略投资核心高管，代表持股 13.8% 的第二大股东腾讯坐镇董事会，维系微信生态支付与社交流量入口的长期战略默契。","committees":["董事会成员","生态战略协同"],"tags":["腾讯 13.8%","微信支付协同"],"signal":"微信 13 亿流量底座与支付通道稳定性的制度性保障。"},{"id":"yeo_george","initials":"杨荣","name":"杨荣文 (George Yong-Boon Yeo)","role":"独立董事 · 提名与治理主席","badge":"新加坡前外交部长","badgeTone":"blue","desc":"曾任新加坡外交部长、贸工部长及嘉里物流主席，深谙地缘政治、国际贸易与跨境供应链规则，在 Temu 应对欧美关税与监管博弈中具备极高战略咨询价值。","committees":["提名与治理委员会主席","地缘战略顾问"],"tags":["新加坡前外长","跨境贸易专家"],"signal":"中概出海企业在欧美地缘博弈期最稀缺的国际治理压舱石。"},{"id":"rietjens","initials":"IR","name":"Ivonne M.C.M. Rietjens","role":"独立董事（瓦赫宁根大学教授）","badge":"食品安全毒理专家","badgeTone":"amber","desc":"荷兰瓦赫宁根大学毒理学教授，曾为拼多多农业科技与食品安全提供专业背书；注：未出现在 2026 年 12 月 AGM 5 人董事提名名单中（前独董陆奇已于 2023 年 11 月辞任）。","committees":["农业与食安顾问","2026 AGM 换届"],"tags":["瓦赫宁根教授","董事会精简"],"signal":"伴随 2026 年底董事会精简至 5 人，独立董事监督密度需持续跟踪。"}],"APPLE_SCORECARD_ROWS":[{"dim":"现金堡垒","metric":"广义现金及长期存款（零负债）","val":"¥5,711.3 亿 ($852 亿 · 69% 市值)","grade":"A"},{"dim":"盈利质量","metric":"TTM 营业利润率 & 经营现金流","val":"OM 23.6% · OCF ¥1,092.5 亿","grade":"A"},{"dim":"组织人效","metric":"25,474 员工人均创收与净利","val":"¥1,695 万创收 · ¥384 万净利","grade":"A"},{"dim":"估值安全边际","metric":"动态 P/E 与扣除净现金主业估值","val":"9.18× P/E · 剔现金主业 <4×","grade":"A"},{"dim":"社区团购终局","metric":"多多买菜全国市占率与盈利","val":"~62% 份额 · 2026E 利润 >¥100 亿","grade":"A"},{"dim":"跨境突围","metric":"Temu 全球 GMV 与半托管转型","val":"2025E $925 亿 · 冲刺 80% 海外仓","grade":"B"},{"dim":"营收增速","metric":"Q3 2026 单季总营收与交易服务增速","val":"总营收 +0.06% · TS -11.7%","grade":"C"},{"dim":"地缘与合规","metric":"美国取消免税 & 欧盟 DSA / 关税","val":"DSA €2 亿罚单 · EU €3+€2 征税","grade":"C"},{"dim":"资本配置","metric":"股东分红、回购与 IR 透明度","val":"$0 分红 · $0 回购 · 无业绩指引","grade":"C"}],"APPLE_RADAR_AXES":[{"key":"rev","label":"营收规模","apple":"¥4,508 亿","msft":"¥10,687 亿","googl":"¥13,240 亿"},{"key":"gm","label":"综合毛利率","apple":"56.7%","msft":"37.9%","googl":"16.9%"},{"key":"om","label":"营业利润率","apple":"23.6%","msft":"5.1%","googl":"0.6%"},{"key":"fcf","label":"净现金与 FCF","apple":"¥5,711 亿 · FCF ¥1,079 亿","msft":"¥2,207 亿 · FCF -¥851 亿","googl":"¥1,410 亿 · FCF ¥188 亿"},{"key":"ret","label":"估值与股东回报","apple":"9.18× · 0% 回报","msft":"11.42× · 1.28% 息+回购","googl":"15.65× · $44 亿回报"}],"APPLE_RADAR_SERIES":[{"id":"pdd","name":"拼多多 (PDD)","color":"#E02E24","fill":"rgba(224,46,36,0.16)","dash":[],"vals":[56,98,98,98,62]},{"id":"baba","name":"阿里巴巴 (BABA)","color":"#EA580C","fill":"rgba(234,88,12,0.13)","dash":[5,4],"vals":[84,68,36,48,82]},{"id":"jd","name":"京东 (JD)","color":"#0071E3","fill":"rgba(0,113,227,0.12)","dash":[2,3],"vals":[98,32,18,44,88]}],"AB_FIN_SERIES":{"q10":{"title":"近11季单季趋势","sub":"2024/Q1–2026/Q3","unitLabel":"RMB ¥M","footerStat":"11 季 SEC 6-K 核验","maxBar":135000,"rows":[]},"y10":{"title":"近10年年度趋势","sub":"FY17–TTM26","unitLabel":"RMB ¥M","footerStat":"10 年 SEC 20-F 核验","maxBar":480000,"rows":[]}},"YEARS":["FY17","FY18","FY19","FY20","FY21","FY22","FY23","FY24","FY25","TTM26"],"A_RAW_ROWS":[{"id":"rev","cat":"income","major":true,"unit":"usd","zh":"总营收（Total Revenues）","en":"Total Revenues","v":[1744,13120,30142,59492,93950,130558,247639,393836,431850,450840],"prior16":null},{"id":"cor","cat":"income","major":false,"unit":"usd","zh":"营业成本（Cost of Revenues）","en":"Cost of Revenues","v":[722,2905,6339,19279,31721,31458,91721,153898,188810,195310],"prior16":null},{"id":"gp","cat":"income","major":true,"unit":"usd","zh":"毛利润（Gross Profit）","en":"Gross Profit","v":[1022,10215,23803,40213,62229,99100,155918,239938,243040,255530],"prior16":null},{"id":"sga","cat":"income","major":true,"unit":"usd","zh":"销售与市场费用（S&M）","en":"Sales & Marketing (S&M)","v":[1345,13442,27174,41195,44802,54344,82189,111301,125290,121500],"prior16":null},{"id":"rd","cat":"income","major":true,"unit":"usd","zh":"研发费用（R&D）","en":"Research & Development (R&D)","v":[129,1116,3870,6892,8993,10385,10952,12659,16500,19040],"prior16":null},{"id":"opinc","cat":"income","major":true,"unit":"usd","zh":"营业利润（Operating Profit）","en":"Operating Profit","v":[-596,-10800,-8538,-9380,6897,30402,58699,108423,94620,106210],"prior16":null},{"id":"ni","cat":"income","major":true,"unit":"usd","zh":"归母净利润（GAAP Net Income）","en":"GAAP Net Income","v":[-499,-10298,-6968,-7180,7769,31538,60027,112435,99360,93810],"prior16":null},{"id":"ngaap_ni","cat":"income","major":false,"unit":"usd","zh":"非 GAAP 净利润（Non-GAAP NI）","en":"Non-GAAP Net Income","v":[-370,-3456,-4266,-2965,13830,39530,67899,122344,107300,99880],"prior16":null},{"id":"eps","cat":"income","major":true,"unit":"eps","zh":"稀释每 ADS 收益（RMB / ADS）","en":"Diluted EPS (RMB/ADS)","v":[-1.12,-13.88,-6.04,-6.02,5.44,21.93,41.15,76.01,67.03,63.44],"prior16":null},{"id":"gm_pct","cat":"income","major":false,"unit":"pct","zh":"综合毛利率（Gross Margin %）","en":"Gross Margin (%)","v":[58.6,77.9,79.0,67.6,66.2,75.9,63.0,60.9,56.3,56.7],"prior16":null},{"id":"rev_oms","cat":"segment","major":true,"unit":"usd","zh":"在线营销服务营收（Online Marketing）","en":"Online Marketing Services","v":[1209,11516,26814,47954,72563,102722,153541,197934,217784,227400],"prior16":null},{"id":"rev_ts","cat":"segment","major":true,"unit":"usd","zh":"交易服务营收（Transaction Services）","en":"Transaction Services","v":[535,1604,3328,5787,14140,27627,94099,195902,214066,223440],"prior16":null},{"id":"cash_st","cat":"balance","major":true,"unit":"usd","zh":"非受限现金及短期投资（Cash & ST Inv）","en":"Cash & Short-Term Investments","v":[3110,21790,41060,86970,92940,149440,217210,331560,422310,455380],"prior16":null},{"id":"cash_all","cat":"balance","major":true,"unit":"usd","zh":"广义现金含长期存款（Total Cash Fortress）","en":"Total Cash incl. LT Deposits","v":[3110,21790,41060,86970,92940,149440,217210,385000,527030,571130],"prior16":null},{"id":"total_assets","cat":"balance","major":true,"unit":"usd","zh":"总资产（Total Assets）","en":"Total Assets","v":[13300,43180,76060,158910,181210,237100,348080,505030,619800,687970],"prior16":null},{"id":"lt_debt","cat":"balance","major":true,"unit":"usd","zh":"有息债务/可转债（Total Debt）","en":"Total Debt (Zero since Q4'25)","v":[0,0,5840,14510,11900,13960,14250,5270,0,0],"prior16":null},{"id":"equity","cat":"balance","major":true,"unit":"usd","zh":"股东权益合计（Total Equity）","en":"Shareholders' Equity","v":[2450,18940,24630,60190,75110,118190,187240,312910,405200,475660],"prior16":null},{"id":"ocf","cat":"cashflow","major":true,"unit":"usd","zh":"经营活动现金流（OCF）","en":"Operating Cash Flow (OCF)","v":[9686,7768,14821,28197,28783,48508,94163,121929,106940,109250],"prior16":null},{"id":"capex","cat":"cashflow","major":false,"unit":"usd","zh":"资本开支（CapEx）","en":"Capital Expenditures (CapEx)","v":[18,26,48,43,3287,639,580,965,1150,1320],"prior16":null},{"id":"fcf","cat":"cashflow","major":true,"unit":"usd","zh":"自由现金流（FCF）","en":"Free Cash Flow (FCF)","v":[9668,7742,14773,28154,25496,47869,93583,120964,105790,107930],"prior16":null}],"QUARTERS":["2024/Q1","2024/Q2","2024/Q3","2024/Q4","2025/Q1","2025/Q2","2025/Q3","2025/Q4","2026/Q1","2026/Q2","2026/Q3"],"Q_RAW_ROWS":[{"id":"rev","cat":"income","major":true,"unit":"usd","zh":"单季总营收（Total Revenues）","en":"Quarterly Revenue","v":[86812,97060,99354,110610,95672,103985,108277,123916,106230,112360,108340],"prior":null},{"id":"cor","cat":"income","major":false,"unit":"usd","zh":"单季营业成本","en":"Cost of Revenues","v":[32728,33680,39742,47784,40948,45857,46884,55143,46847,47978,45286],"prior":null},{"id":"gp","cat":"income","major":true,"unit":"usd","zh":"单季毛利润","en":"Gross Profit","v":[54084,63380,59612,62826,54724,58128,61393,68773,59383,64382,63054],"prior":null},{"id":"gm_pct","cat":"income","major":false,"unit":"pct","zh":"单季毛利率（%）","en":"Gross Margin (%)","v":[62.3,65.3,60.0,56.8,57.2,55.9,56.7,55.5,55.9,57.3,58.2],"prior":null},{"id":"opinc","cat":"income","major":true,"unit":"usd","zh":"单季营业利润（Operating Profit）","en":"Operating Profit","v":[25974,32565,24293,25592,16086,25793,25026,27715,19570,27760,31160],"prior":null},{"id":"ni","cat":"income","major":true,"unit":"usd","zh":"单季归母净利润（GAAP）","en":"GAAP Net Income","v":[27998,32009,24981,27447,14742,30754,29328,24536,12550,27180,29540],"prior":null},{"id":"rev_oms","cat":"segment","major":true,"unit":"usd","zh":"单季在线营销服务营收","en":"Online Marketing Services","v":[42456,49116,49351,57011,48722,55703,53348,60011,49940,57640,59820],"prior":null},{"id":"rev_ts","cat":"segment","major":true,"unit":"usd","zh":"单季交易服务营收","en":"Transaction Services","v":[44356,47944,50003,53599,46950,48282,54929,63905,56290,54720,48520],"prior":null},{"id":"ocf","cat":"cashflow","major":true,"unit":"usd","zh":"单季经营现金流（OCF）","en":"Operating Cash Flow","v":[21070,43790,27520,29550,15520,21640,45660,24120,16450,25670,43020],"prior":null}],"BIZ_CATALOG":[{"id":"all","group":"all","color":"#E02E24","basis":"sec_all","shortZh":"全部合并","shortEn":"Consolidated","zh":"拼多多 PDD Holdings 全部合并","en":"PDD Holdings Consolidated"},{"id":"pdd_main","group":"hw","color":"#E02E24","basis":"sec_seg","shortZh":"拼多多中国主站","shortEn":"PDD Main App","zh":"拼多多中国主站核心商城","en":"PDD China Main App"},{"id":"temu_global","group":"hw","color":"#EA580C","basis":"sec_seg","shortZh":"Temu 全球跨境","shortEn":"Temu Global","zh":"Temu 全球跨境电商平台","en":"Temu Global Marketplace"},{"id":"duoduo_grocery","group":"hw","color":"#16A34A","basis":"reg_split","shortZh":"多多买菜","shortEn":"DuoDuo Grocery","zh":"多多买菜社区团购","en":"DuoDuo Grocery"},{"id":"ad_algo","group":"hw","color":"#2563EB","basis":"sec_seg","shortZh":"在线营销广告","shortEn":"Online Marketing","zh":"在线营销服务与全站推算法","en":"Online Marketing & Ad Algo"},{"id":"txn_fulfill","group":"eco","color":"#7C3AED","basis":"sec_seg","shortZh":"交易服务与履约","shortEn":"Transaction Svc","zh":"交易服务与跨境履约网络","en":"Transaction & Fulfillment"},{"id":"agri_c2m","group":"eco","color":"#059669","basis":"eco_attr","shortZh":"农货与新拼姆 1P","shortEn":"Agri & 1P C2M","zh":"农货上行与新拼姆 1P 供应链","en":"Agri-Tech & 1P Supply Chain"},{"id":"merchant_eco","group":"eco","color":"#D97706","basis":"eco_attr","shortZh":"千亿扶持治理","shortEn":"Merchant Eco","zh":"千亿扶持与商家生态治理","en":"Merchant Support & Governance"},{"id":"cash_fortress","group":"eco","color":"#0071E3","basis":"eco_attr","shortZh":"¥5,711 亿现金堡垒","shortEn":"Cash Fortress","zh":"零负债现金堡垒与资本配置","en":"Zero-Debt Cash Fortress"}],"APPLE_BIZ_ANALYSIS":{"pdd_main":{"zh":{"title":"拼多多中国主站 — 9 亿买家的现金牛底座","what":"汇聚 9 亿+ 年活买家、日均 1.2 亿+ 订单与 1,680 万活跃商家，百亿补贴 2025 618 峰值日单超 376 万，电商西进订单同比 +40%。","pricing":"「百亿补贴心智 + 全站推竞价」：不向中小商家收取高额固定年费，通过精准 ROI 广告与技术服务费实现高毛利变现。","customers":"下沉市场高频刚需家庭、一二线理性消费群体及追求品牌正品低价的百亿补贴用户。","peers":"<strong>vs 淘天 (BABA)：</strong>淘天仍具品牌旗舰厚度，但拼多多在日用标品与白牌性价比心智占据绝对优势；<strong>vs 京东 (JD)：</strong>拼多多轻资产平台模式盈利效率数倍于自营重资产。"},"en":{"title":"PDD China Main App — 900M+ Buyer Cash-Cow Engine","what":"Serves 900M+ annual active buyers, 120M+ daily orders, and 16.8M active merchants; 2025 618 Billion-Subsidy peaked >3.76M daily orders.","pricing":"Zero heavy upfront store fees; monetizes via full-site ad bidding (OMS) and transaction fees.","customers":"Value-driven households across Tier 1–5 cities seeking everyday staples and subsidized branded goods.","peers":"Significantly higher operating margin (23.6% TTM) than Alibaba (5.1%) and JD.com (0.6%)."}},"temu_global":{"zh":{"title":"Temu 全球跨境 — 50+ 国扩张与半托管转轨","what":"2025E 全球 GMV 达 $925 亿 (+72.2%) 超越速卖通 ($765 亿) 与 Shein ($718 亿)，覆盖 4.403 亿买家、31.8 亿年订单（AOV $29.06）。","pricing":"欧盟市场跃居第一 (~43% GMV，1.24 亿 MAU)；应对美欧取消小额免税，正从全托管直邮加速转向 80% 海外仓半托管（佣金 8%–15%，美国净利率 ~4%）。","customers":"欧美及拉美通胀周期下对极致性价比有强需求的日常百货消费者。","peers":"<strong>vs Amazon：</strong>通过中国产业带直连大幅削减中间溢价；但面临美国 T86 终结、欧盟 €3+€2 征税及 DSA €2 亿罚单的严峻合规挑战。"},"en":{"title":"Temu Global — 50+ Countries & Semi-Managed Pivot","what":"2025E GMV reached $92.5B (+72.2%) across 440.3M buyers and 3.18B orders, overtaking AliExpress and Shein.","pricing":"Europe is #1 (~43% GMV, 124M EU MAUs); pivoting toward 80% local-warehouse semi-managed fulfillment (8%–15% take rate) after US/EU de minimis repeals.","customers":"Price-sensitive global consumers across Europe, the US, and emerging markets.","peers":"Undercuts Amazon on factory-direct goods but faces severe US/EU tariff and DSA regulatory headwinds."}},"duoduo_grocery":{"zh":{"title":"多多买菜 — 社区团购终局唯一全国赢家","what":"在淘菜菜 (2025 初) 与美团优选 (2025 底) 相继退出后，以 ~62% 份额成为全网唯一全国性玩家，2025 GMV ~¥3,000 亿 → 2026E ~¥4,000 亿。","pricing":"200 万+ 提货点覆盖 70% 行政村、2,600+ 县级网格仓与日均 4,000 万+ 生鲜订单，2026E 有望贡献超 ¥100 亿净利润。","customers":"每日高频买菜的家庭主妇与县域乡镇居民，为拼多多主站提供极低获客成本的日活入口。","peers":"终局格局彻底出清，已从烧钱补贴期进入高周转规模盈利期。"},"en":{"title":"DuoDuo Grocery — Sole National Community Group-Buy Winner","what":"Commands ~62% share after Taocaicai and Meituan Select exited in 2025; scaling from ~RMB 300B (2025) to ~RMB 400B GMV and >RMB 10B profit in 2026E.","pricing":"2M+ pickup stations (70% admin villages) and 2,600+ county grid warehouses powering 40M+ daily fresh orders.","customers":"High-frequency daily grocery shoppers reinforcing main-app DAU retention.","peers":"Clear category winner with zero remaining nationwide rivals."}},"ad_algo":{"zh":{"title":"在线营销服务 (OMS) — 穿越周期的高毛利广告引擎","what":"FY25 收入 ¥2,177.8 亿 (+10.0%)，占总营收 50.4%；Q3 2026 单季仍录得 ¥598.2 亿 (+12.1% YoY)，显著强于交易服务。","pricing":"全站推算法以 ROI 确定性为核心，自动匹配付费与自然流量，吸引 1,680 万商家持续竞价投放。","customers":"中国产业带工厂、品牌旗舰店及农产品直供商家。","peers":"在宏观消费承压期仍保持双位数广告增长，印证主站流量效率与转化率居行业第一梯队。"},"en":{"title":"Online Marketing Services — Resilient High-Margin Ad Engine","what":"Generated RMB 217.8B (+10.0%) in FY25 (50.4% of revenue) and grew +12.1% YoY to RMB 59.8B in Q3 2026.","pricing":"ROI-guaranteed full-site promotion algorithms maximize merchant ad efficiency.","customers":"16.8M active domestic merchants competing on SKU-level value.","peers":"Outperforms domestic e-commerce peers in ad monetization resilience."}},"txn_fulfill":{"zh":{"title":"交易服务 (TS) — Temu 履约与关税敏感度晴雨表","what":"FY25 收入 ¥2,140.7 亿 (+9.3%)，占总营收 49.6%；受欧美取消小额免税及半托管净额法切换影响，Q3 2026 单季同比回落 -11.7% 至 ¥485.2 亿。","pricing":"涵盖国内支付通道费、多多买菜佣金及 Temu 跨境履约与佣金收入；单商家平均交易服务费约 ¥12,742。","customers":"跨境全托管/半托管供货商、中通/圆通/极兔等通达系快递与 Atlas Air 国际包机伙伴。","peers":"半托管占比提升虽压低表观收入增速，但显著降低跨境头程干线重履约风险。"},"en":{"title":"Transaction Services — Temu Fulfillment & Tariff Barometer","what":"Reached RMB 214.1B (+9.3%) in FY25 (49.6% of revenue), before declining -11.7% YoY in Q3 2026 amid US/EU tariff shocks and semi-managed accounting shifts.","pricing":"Combines payment processing, DuoDuo Grocery commissions, and Temu fulfillment/marketplace fees.","customers":"Cross-border suppliers, Chinese express networks, and global logistics carriers.","peers":"Semi-managed transition lowers gross revenue recognition while improving tariff resilience."}},"agri_c2m":{"zh":{"title":"农货上行与“新拼姆”1P 供应链 — 下一个三年千亿押注","what":"直连 10 万+ 农产基地，2026 年 4 月联席董事长赵佳臻宣布未来 3 年投入 ¥1,000 亿切入 1P 自营供应链（“新拼姆”模式）。","pricing":"通过产地直采与 C2M 定制压缩中间流通环节，同时提升生鲜品控与高客单品质心智。","customers":"全国生鲜消费者、中产家庭及产地农合作社。","peers":"切入自营供应链将检验拼多多轻资产高毛利基因与重供应链品控能力的兼容度。"},"en":{"title":"Agri-Tech & RMB 100B 1P Supply Chain ('New Pinduoduo')","what":"Connects 100k+ farm bases; in April 2026 Co-Chairman Jiazhen Zhao announced a 3-year RMB 100B push into 1P supply chain.","pricing":"Eliminates wholesale intermediaries while upgrading quality control and private-label economics.","customers":"Domestic fresh-produce buyers and quality-upgrading households.","peers":"Strategic pivot toward quality supply chain introduces near-term margin investment."}},"merchant_eco":{"zh":{"title":"千亿扶持与商家治理 — 从极致偏向买家转向双边平衡","what":"2025 年 4 月正式废除备受争议的强制“仅退款”，同步推进“百亿减免”与“千亿扶持”计划，FY25 活跃商家逆势净增 100 万至 1,680 万。","pricing":"通过下调技术服务费、退还推广软件服务费及西部物流中转费减免，换取优质产业带品牌长期留存。","customers":"1,680 万平台活跃商家及偏远地区（电商西进）消费者。","peers":"以短期毛利率从 60.9% 回落至 56.3% 为代价，换取生态长期健康与政策合规安全。"},"en":{"title":"RMB 100B Merchant Support & Ecosystem Rebalancing","what":"Abolished forced 'refund-only' in April 2025 and rolled out fee waivers; active merchants grew +1M to 16.8M in FY25.","pricing":"Traded ~4.6pp of gross margin (60.9% to 56.3%) for merchant retention and Western China logistics expansion (+40% orders).","customers":"Domestic SME factories, brands, and Western China consumers.","peers":"Directly addresses prior merchant backlash and regulatory scrutiny."}},"cash_fortress":{"zh":{"title":"¥5,711 亿零负债现金堡垒 — 终极安全垫与资本配置悬念","what":"Q3 2026 末非受限现金及短期投资 ¥4,553.8 亿 + 长期存款/债权投资 ¥1,157.5 亿 = ¥5,711.3 亿 ($852 亿)，占总市值 69%，有息负债清零。","pricing":"FY25 仅利息与投资收益即贡献 ¥256 亿；但至今坚持 $0 分红、$0 回购，管理层表态“未来数年不打算派息或回购”。","customers":"全球机构股东、段永平 (H&H $21.8 亿)、李录 (喜马拉雅 $9.17 亿) 及高瓴 ($3.46 亿)。","peers":"相比阿里派息+回购及京东 2025 年 $44 亿股东回报，拼多多一旦启动回购或分红将触发剧烈的估值重估。"},"en":{"title":"RMB 571.1B Zero-Debt Cash Fortress — Valuation Catalyst","what":"Holds RMB 455.4B cash & ST inv plus RMB 115.8B LT deposits ($85.2B total, ~69% of market cap) with zero debt after Q4'25 CB repayment.","pricing":"Earned RMB 25.6B FY25 interest income, yet maintains $0 dividends and $0 buybacks.","customers":"Institutional holders including H&H ($2.18B), Himalaya Capital ($917M), and Hillhouse.","peers":"Capital-return initiation remains the single biggest potential re-rating catalyst versus BABA and JD."}}}};
+  const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"pdd_main","entityId":"biz-pdd_main","groupId":"pdd_core","name":"拼多多中国主站","enName":"Pinduoduo China Main App","edition":"FY2025 OMS ¥217.8B · 9亿+年活买家","revBadge":"¥2,274亿 · 主站 OMS","revGrowth":"","bomEst":"","hub":"","accent":"#0071E3","tagline":"","releaseMeta":"","specsRight":"","svgIcon":"<svg viewBox=\"0 0 112 80\" class=\"td-card-art\" aria-hidden=\"true\"><rect x=\"18\" y=\"16\" width=\"76\" height=\"50\" rx=\"10\" fill=\"currentColor\" fill-opacity=\"0.09\" stroke=\"currentColor\" stroke-width=\"2.1\"/><path d=\"M36 16v-4a20 8 0 0 1 40 0v4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\"/><rect x=\"26\" y=\"24\" width=\"60\" height=\"34\" rx=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"0.72\" stroke-width=\"1.35\" stroke-dasharray=\"3 2\"/><circle cx=\"44\" cy=\"41\" r=\"8\" fill=\"currentColor\" fill-opacity=\"0.16\" stroke=\"currentColor\" stroke-width=\"1.8\"/><circle cx=\"68\" cy=\"41\" r=\"8\" fill=\"currentColor\" fill-opacity=\"0.16\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M52 41h8\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>","parts":[{"code":"01","slot":"display","name":"百亿补贴与品牌黑标","en":"Billion-Yuan Subsidy & Black Label","bomShare":"376万日单峰值","accent":"#0071E3","summary":"","suppliers":[{"name":"Apple / 品牌旗舰直供","ticker":"品牌生态","role":"百亿补贴流量锚","share":"核心 3C 引流","bargain":42,"replace":35,"quad":"bottleneck","note":"通过直接现金补贴拉低标品全网价，将一二线品质客群转化为高频留存用户。"},{"name":"微信支付 / 多多支付","ticker":"0700.HK","role":"底层支付与社交入口","share":"腾讯持股 13.8%","bargain":68,"replace":30,"quad":"core","note":"2023 年续签微信支付战略合作，叠加「先用后付」与微信好友代付大幅降低下单摩擦。"}]},{"code":"02","slot":"chip","name":"全站推广 AI 算法引擎","en":"Full-Site Promotion Ad Tech","bomShare":"¥217.8B 营销收入","accent":"#0071E3","summary":"","suppliers":[{"name":"拼多多自研推荐算法","ticker":"PDD 自研","role":"千人千面分发与竞价","share":"10,351 名研发人员","bargain":94,"replace":92,"quad":"moat","note":"FY2025 研发费用同比大增 30.3% 至 ¥165.0 亿，研发团队占全司员工 40.6%。"},{"name":"阿里云 / 腾讯云算力底座","ticker":"BABA / 0700.HK","role":"弹性云计算与 CDN","share":"多云架构","bargain":76,"replace":58,"quad":"scale","note":"支撑日均 1.2 亿+ 订单与大促峰值并发，服务器及带宽投入随 AI 推荐持续加码。"}]},{"code":"03","slot":"frame","name":"全国通达系低价包裹网","en":"National Low-Cost Parcel Network","bomShare":"日均 1.2 亿+ 包裹","accent":"#0071E3","summary":"","suppliers":[{"name":"中通快递 (ZTO)","ticker":"ZTO","role":"核心加盟制快递龙头","share":"2025年 385亿件 #1","bargain":84,"replace":72,"quad":"scale","note":"全美上市快递龙头，规模效应与自动化分拨中心深度匹配拼多多海量白牌与农货包裹。"},{"name":"圆通 / 申通 / 韵达 / 极兔","ticker":"600233.SH / 1519.HK","role":"主力电商包裹承运商","share":"合计超 1,049亿件","bargain":88,"replace":78,"quad":"scale","note":"四大加盟网合计占全国超 50% 份额，充分竞争赋予拼多多生态极强的物流议价权。"}]},{"code":"04","slot":"glass","name":"产业带白牌与 C2M 工厂","en":"Industrial Belt C2M Factories","bomShare":"1,680 万活跃商家","accent":"#0071E3","summary":"","suppliers":[{"name":"长三角 / 珠三角 C2M 产业带","ticker":"1,680万商家","role":"极致低价源头供给","share":"均摊交易费 ¥12,742","bargain":90,"replace":82,"quad":"scale","note":"通过需求预测与爆款聚合实现去中间商直供，白牌标品价格较传统货架低 30%–40%。"}]},{"code":"05","slot":"housing","name":"顺丰高值标品与生鲜履约","en":"SF Express Premium Fulfillment","bomShare":"百亿补贴/生鲜专线","accent":"#0071E3","summary":"","suppliers":[{"name":"顺丰控股 (SF Express)","ticker":"002352.SZ","role":"高端时效件与冷链","share":"2025年 166.3亿件","bargain":64,"replace":55,"quad":"scale","note":"保障百亿补贴手机数码与原产地鲜果的次日达履约体验。"}]},{"code":"06","slot":"battery","name":"微信社交裂变与互动游戏","en":"Social Viral & Gamified Retention","bomShare":"9 亿+ 年活买家","accent":"#0071E3","summary":"","suppliers":[{"name":"腾讯微信生态","ticker":"0700.HK","role":"超级社交入口与小程序","share":"战略股东 13.8%","bargain":62,"replace":28,"quad":"bottleneck","note":"林海峰代表腾讯担任拼多多非执行董事，微信生态仍是下沉市场裂变核心护城河。"}]},{"code":"07","slot":"cooling","name":"百亿减免与千亿扶持计划","en":"RMB 100B Merchant Support","bomShare":"千亿级生态让利","accent":"#0071E3","summary":"","suppliers":[{"name":"平台规则与风控中台","ticker":"PDD 内部","role":"商家减免与品控治理","share":"覆盖超 1,000万商家","bargain":86,"replace":85,"quad":"moat","note":"2025.04 废除已签收订单强制「仅退款」，2026.06 强化店铺星级门槛。"}]},{"code":"08","slot":"assembly","name":"县域「村村通」末端交付","en":"Village-Level Last-Mile Delivery","bomShare":"覆盖 70% 行政村","accent":"#0071E3","summary":"","suppliers":[{"name":"中通 / 极兔县乡网点","ticker":"ZTO / 1519.HK","role":"县乡末端共配交付","share":"西部订单 +40% YoY","bargain":85,"replace":74,"quad":"scale","note":"电商西进叠加村村通补贴，推动日用百货订单翻倍、潮玩宠粮增超 60%。"}]}]},{"id":"temu_global","entityId":"biz-temu_global","groupId":"pdd_core","name":"Temu 全球跨境电商","enName":"Temu Global Marketplace","edition":"2025E GMV $92.5B (+72%) · 50+ 国","revBadge":"$925亿 · 2025E GMV","revGrowth":"","bomEst":"","hub":"","accent":"#8B5CF6","tagline":"","releaseMeta":"","specsRight":"","svgIcon":"<svg viewBox=\"0 0 112 80\" class=\"td-card-art\" aria-hidden=\"true\"><circle cx=\"46\" cy=\"42\" r=\"24\" fill=\"currentColor\" fill-opacity=\"0.09\" stroke=\"currentColor\" stroke-width=\"2.1\"/><ellipse cx=\"46\" cy=\"42\" rx=\"11\" ry=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"0.72\" stroke-width=\"1.35\" stroke-dasharray=\"3 2\"/><line x1=\"22\" y1=\"42\" x2=\"70\" y2=\"42\" stroke=\"currentColor\" stroke-opacity=\"0.72\" stroke-width=\"1.35\"/><path d=\"M62 24l30-8-11 26-7-8-12-10z\" fill=\"currentColor\" fill-opacity=\"0.16\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linejoin=\"round\"/><path d=\"M74 34l-14 14\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"2.5 2\"/></svg>","parts":[{"code":"01","slot":"frame","name":"全托管向半托管/海外仓转型","en":"Semi-Managed & Local Warehouses","bomShare":"目标 80% 海外仓履约","accent":"#8B5CF6","summary":"","suppliers":[{"name":"海外 3PL 本地仓网络","ticker":"美欧本地仓","role":"3–5 天本地履约提速","share":"半托管抽佣 8%–15%","bargain":78,"replace":68,"quad":"scale","note":"缩短美欧配送时效至 3–5 天，同时规避单件直邮的高额固定关税与处理费。"}]},{"code":"02","slot":"glass","name":"美欧关税冲击与合规清关","en":"US/EU Tariff & Customs Pivot","bomShare":"Q3’26 交易收入 -11.7%","accent":"#8B5CF6","summary":"","suppliers":[{"name":"美欧海关与 DSA 合规体系","ticker":"CBP / EU DSA","role":"T01 正式报关与安全审计","share":"2026.05 €2亿 DSA 罚单","bargain":22,"replace":15,"quad":"bottleneck","note":"2026.10 欧盟接受 Temu 5 项整改计划，11.17 仍发布 Art.35 补充初步调查结论。"}]},{"code":"03","slot":"chip","name":"跨洋干线空运包机与海运","en":"Trans-Pacific Air Charter & Ocean","bomShare":"干线运价 $7–12/kg","accent":"#8B5CF6","summary":"","suppliers":[{"name":"Atlas Air 宽体货机包机","ticker":"宽体全货机","role":"中美/中欧航空干线","share":"长期包机锁定运力","bargain":68,"replace":52,"quad":"scale","note":"2025.05 免税取消后中美空运运价一度飙至 $7–12/kg，随后约 6 个月逐步企稳。"}]},{"code":"04","slot":"assembly","name":"欧美尾程派送与支付网络","en":"USPS/UPS/DHL & Global Payments","bomShare":"4.4 亿买家 / 31.8 亿单","accent":"#8B5CF6","summary":"","suppliers":[{"name":"USPS / UPS / DHL","ticker":"UPS / DHL.DE","role":"美欧尾程派送","share":"2025.09 强制 HTS 编码","bargain":55,"replace":42,"quad":"bottleneck","note":"严禁虚假面单与跑水账号，强化本土合规履约。"},{"name":"Adyen / Stripe / PayPal","ticker":"ADYEN / PYPL","role":"全球多币种收单","share":"PCI DSS L1 直连","bargain":74,"replace":66,"quad":"scale","note":"覆盖 Visa/Mastercard/Apple Pay 及日本/巴西本土支付，降低拒付损耗。"}]}]},{"id":"duoduo_grocery","entityId":"biz-duoduo_grocery","groupId":"pdd_core","name":"多多买菜社区团购","enName":"DuoDuo Grocery Fresh Network","edition":"全国唯一剩存巨头 · ~62% 份额","revBadge":"~62% · 社区团购份额","revGrowth":"","bomEst":"","hub":"","accent":"#16A34A","tagline":"","releaseMeta":"","specsRight":"","svgIcon":"<svg viewBox=\"0 0 112 80\" class=\"td-card-art\" aria-hidden=\"true\"><path d=\"M18 32h76l-8 34H26z\" fill=\"currentColor\" fill-opacity=\"0.09\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linejoin=\"round\"/><path d=\"M36 32l10-16M76 32L66 16\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\"/><rect x=\"30\" y=\"40\" width=\"52\" height=\"18\" rx=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"0.72\" stroke-width=\"1.35\" stroke-dasharray=\"3 2\"/><circle cx=\"44\" cy=\"49\" r=\"5\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"60\" cy=\"49\" r=\"5\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M72 44v10M67 49h10\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg>","parts":[{"code":"01","slot":"cooling","name":"2,600+ 县市冷链网格仓","en":"2,600+ County Grid Warehouses","bomShare":"降本 15%–20%","accent":"#16A34A","summary":"","suppliers":[{"name":"县域第三方冷链与网格仓加盟商","ticker":"2,600+ 县市","role":"夜间干支线分拣履约","share":"日均 4,000万+ 生鲜单","bargain":86,"replace":74,"quad":"scale","note":"竞争对手出清后单仓件量密度大幅抬升，规模效应直接兑现为利润。"}]},{"code":"02","slot":"glass","name":"200 万+ 社区与村级自提点","en":"2M+ Pickup Stations (70% Villages)","bomShare":"全国 62% 市占率","accent":"#16A34A","summary":"","suppliers":[{"name":"全国夫妻店与驿站团长网络","ticker":"200万+ 点位","role":"末端自提与冷柜暂存","share":"覆盖 70% 行政村","bargain":88,"replace":80,"quad":"moat","note":"极低固定成本与极高用户日活频次，反向为拼多多主站导流。"}]},{"code":"03","slot":"battery","name":"10 万+ 农业直采基地","en":"100,000+ Direct Agricultural Bases","bomShare":"砍掉两级中间商","accent":"#16A34A","summary":"","suppliers":[{"name":"原产地农业合作社与农批龙头","ticker":"10万+ 基地","role":"果蔬肉蛋源头直供","share":"2025 GMV ~¥300B","bargain":82,"replace":70,"quad":"scale","note":"减少农产流通环节，兼顾农民增收与消费者低价买菜需求。"}]},{"code":"04","slot":"assembly","name":"竞对出清后的盈利兑现","en":"Post-Shakeout Profit Harvest","bomShare":"2026E 利润 >¥10B","accent":"#16A34A","summary":"","suppliers":[{"name":"多多买菜省区精细化运营团队","ticker":"PDD 内部","role":"毛利与损耗管控","share":"Temu 核心干将回流","bargain":92,"replace":88,"quad":"moat","note":"极致平效与人效管控使多多买菜成为唯一跑通全国盈利的社区团购玩家。"}]}]},{"id":"ad_algo","entityId":"biz-ad_algo","groupId":"pdd_core","name":"在线营销与算法广告","enName":"Online Marketing & Ad Tech","edition":"FY2025 ¥217.8B · Q3’26 加速 +12.1%","revBadge":"¥2,274亿 · TTM 广告","revGrowth":"","bomEst":"","hub":"","accent":"#F59E0B","tagline":"","releaseMeta":"","specsRight":"","svgIcon":"<svg viewBox=\"0 0 112 80\" class=\"td-card-art\" aria-hidden=\"true\"><rect x=\"16\" y=\"14\" width=\"80\" height=\"52\" rx=\"8\" fill=\"currentColor\" fill-opacity=\"0.08\" stroke=\"currentColor\" stroke-width=\"2.1\"/><rect x=\"23\" y=\"21\" width=\"66\" height=\"38\" rx=\"4\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"0.65\" stroke-width=\"1.3\" stroke-dasharray=\"3 2\"/><path d=\"M28 50l14-14 12 8 16-18 14 10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"42\" cy=\"36\" r=\"3\" fill=\"currentColor\"/><circle cx=\"70\" cy=\"26\" r=\"3.5\" fill=\"currentColor\"/><circle cx=\"84\" cy=\"36\" r=\"3\" fill=\"currentColor\"/></svg>","parts":[{"code":"01","slot":"chip","name":"全站推广智能投放引擎","en":"Automated ROI Bidding Engine","bomShare":"Q3’26 ¥59.8B (+12.1%)","accent":"#F59E0B","summary":"","suppliers":[{"name":"拼多多广告算法工程团队","ticker":"PDD 内部","role":"ROI 预测与竞价模型","share":"FY25 研发 ¥165亿","bargain":95,"replace":94,"quad":"moat","note":"核心盈利护城河，FY2025 研发费用同比大增 30.3% 重点加码推荐与风控模型。"}]},{"code":"02","slot":"display","name":"单品信息流瀑布分发","en":"SKU-Centric Feed Architecture","bomShare":"极高转化密度","accent":"#F59E0B","summary":"","suppliers":[{"name":"拼多多主站 App 客户端","ticker":"PDD 内部","role":"零门槛交互界面","share":"9 亿+ 活跃买家","bargain":92,"replace":90,"quad":"moat","note":"极简路径缩短决策链路，天然适配下沉市场与碎片化移动浏览。"}]},{"code":"03","slot":"housing","name":"品牌黑标与活动技术服务","en":"Black Label & Campaign Tech Fees","bomShare":"品牌化变现增量","accent":"#F59E0B","summary":"","suppliers":[{"name":"品牌旗舰与授权经销商","ticker":"品牌生态","role":"高客单价广告预算方","share":"一二线消费升级","bargain":72,"replace":64,"quad":"scale","note":"补齐白牌广告天花板，提升平台高溢价品类占比。"}]},{"code":"04","slot":"assembly","name":"推广软件服务费退返机制","en":"Ad Fee Rebate Mechanism","bomShare":"年省商家数十亿元","accent":"#F59E0B","summary":"","suppliers":[{"name":"商家财务对账结算系统","ticker":"PDD 内部","role":"实时退费核算","share":"惠及千万商家","bargain":88,"replace":85,"quad":"moat","note":"通过让利修复生态信任，换取更长期的广告复投留存。"}]}]},{"id":"txn_fulfill","entityId":"biz-txn_fulfill","groupId":"pdd_eco","name":"交易服务与跨境履约","enName":"Transaction & Fulfillment Services","edition":"FY2025 ¥214.1B · Q3’26 -11.7%","revBadge":"¥2,234亿 · TTM 交易","revGrowth":"","bomEst":"","hub":"","accent":"#0071E3","tagline":"","releaseMeta":"","specsRight":"","svgIcon":"<svg viewBox=\"0 0 112 80\" class=\"td-card-art\" aria-hidden=\"true\"><rect x=\"12\" y=\"22\" width=\"54\" height=\"36\" rx=\"5\" fill=\"currentColor\" fill-opacity=\"0.09\" stroke=\"currentColor\" stroke-width=\"2.1\"/><path d=\"M66 32h18l12 12v14H66z\" fill=\"currentColor\" fill-opacity=\"0.14\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linejoin=\"round\"/><rect x=\"18\" y=\"28\" width=\"42\" height=\"22\" rx=\"2.5\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"0.72\" stroke-width=\"1.35\" stroke-dasharray=\"3 2\"/><circle cx=\"30\" cy=\"60\" r=\"7\" fill=\"rgba(255,255,255,0.85)\" stroke=\"currentColor\" stroke-width=\"2.1\"/><circle cx=\"80\" cy=\"60\" r=\"7\" fill=\"rgba(255,255,255,0.85)\" stroke=\"currentColor\" stroke-width=\"2.1\"/></svg>","parts":[{"code":"01","slot":"frame","name":"Temu 跨境集运与清关结算","en":"Cross-Border Consolidation","bomShare":"交易服务核心增量","accent":"#0071E3","summary":"","suppliers":[{"name":"华南跨境集运与报关行","ticker":"跨境干线","role":"国内集货质检与报关","share":"广佛/义乌核心仓","bargain":82,"replace":70,"quad":"scale","note":"全托管模式下承担高密度品控与合包，降低国际段单位运费。"}]},{"code":"02","slot":"display","name":"国内支付与商家结算网关","en":"Domestic Payment Clearing","bomShare":"均摊 ¥12,742/商家","accent":"#0071E3","summary":"","suppliers":[{"name":"微信支付 / 支付宝 / 银联","ticker":"国内支付网","role":"全渠道收单清算","share":"多轨并行","bargain":70,"replace":55,"quad":"scale","note":"保障亿级并发支付稳定性与极低通道费率。"}]},{"code":"03","slot":"cooling","name":"欧洲 €3 关税与 €2 处理费应对","en":"EU Parcel Duty Adaptation","bomShare":"2026.07 & 11 落地","accent":"#0071E3","summary":"","suppliers":[{"name":"欧洲本土 3PL 与 DHL/GLS","ticker":"DHL.DE","role":"欧洲本地仓派送","share":"欧洲占 Temu 43% GMV","bargain":56,"replace":48,"quad":"bottleneck","note":"通过提前海运备货至欧洲仓规避单件直邮固定税费。"}]},{"code":"04","slot":"assembly","name":"受限现金商家资金托管池","en":"Merchant Escrow Restricted Cash","bomShare":"¥822 亿受限现金","accent":"#0071E3","summary":"","suppliers":[{"name":"商业银行托管账户","ticker":"合规存管","role":"在途资金合规托管","share":"Q3’26 ¥82.2B","bargain":80,"replace":78,"quad":"scale","note":"体现庞大 GMV 流水的负营运资金沉淀优势。"}]}]},{"id":"agri_c2m","entityId":"biz-agri_c2m","groupId":"pdd_eco","name":"农货上行与新拼姆 1P","enName":"Agri-Tech & RMB 100B Supply Chain","edition":"10万+ 基地 · 2026.04 宣布 3 年千亿 1P","revBadge":"¥1,000亿 · 3年1P投入","revGrowth":"","bomEst":"","hub":"","accent":"#16A34A","tagline":"","releaseMeta":"","specsRight":"","svgIcon":"<svg viewBox=\"0 0 112 80\" class=\"td-card-art\" aria-hidden=\"true\"><path d=\"M56 64V26\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\"/><path d=\"M56 44C38 44 26 34 26 20c14 0 30 8 30 24z\" fill=\"currentColor\" fill-opacity=\"0.12\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M56 36c16 0 28-8 28-20-14 0-28 6-28 20z\" fill=\"currentColor\" fill-opacity=\"0.16\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M18 64h76\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M26 56h60\" stroke=\"currentColor\" stroke-opacity=\"0.7\" stroke-width=\"1.35\" stroke-dasharray=\"3 2\"/></svg>","parts":[{"code":"01","slot":"battery","name":"2025 多多好特产原产地项目","en":"Duoduo Quality Specialties","bomShare":"全国核心农产带","accent":"#16A34A","summary":"","suppliers":[{"name":"全国原产地农货合作社","ticker":"农货上行","role":"地理标志农产直供","share":"零佣金核心赛道","bargain":84,"replace":72,"quad":"moat","note":"强化「买农货上拼多多」的不可替代心智，拉升全站复购率。"}]},{"code":"02","slot":"frame","name":"3 年 ¥1,000 亿「新拼姆」1P 战略","en":"RMB 100B 1P Supply Chain Initiative","bomShare":"2026.04 官宣启动","accent":"#16A34A","summary":"","suppliers":[{"name":"优质中国制造品牌工厂","ticker":"产业带升级","role":"1P 严选高品质供给","share":"3年 ¥1,000亿资金池","bargain":86,"replace":76,"quad":"moat","note":"从纯白牌低价向「高质价比新品牌」跃迁，对冲单纯低价内卷。"}]},{"code":"03","slot":"chip","name":"多多农研与食品安全科技","en":"Smart Agriculture & Food Safety","bomShare":"前沿农业科技竞赛","accent":"#16A34A","summary":"","suppliers":[{"name":"农业科研院所合作网络","ticker":"产学研生态","role":"品控与智慧农业","share":"长期 ESG 锚点","bargain":78,"replace":70,"quad":"scale","note":"提升农产品标准化分级能力，降低生鲜售后退货率。"}]},{"code":"04","slot":"assembly","name":"产地冷链预冷与分级打包","en":"Origin Cold-Chain Packing","bomShare":"损耗率持续压降","accent":"#16A34A","summary":"","suppliers":[{"name":"产地冷链与农批分选中心","ticker":"产地基建","role":"预冷分级打包","share":"10万+ 基地联动","bargain":80,"replace":72,"quad":"scale","note":"支撑多多买菜与主站农货双渠道复用。"}]}]},{"id":"merchant_eco","entityId":"biz-merchant_eco","groupId":"pdd_eco","name":"千亿扶持与商家治理","enName":"Merchant Ecosystem & Policy Reset","edition":"1,680 万商家 · 2025.04 纠偏仅退款","revBadge":"1,680万 · 活跃商家","revGrowth":"","bomEst":"","hub":"","accent":"#F59E0B","tagline":"","releaseMeta":"","specsRight":"","svgIcon":"<svg viewBox=\"0 0 112 80\" class=\"td-card-art\" aria-hidden=\"true\"><path d=\"M16 32l8-16h64l8 16z\" fill=\"currentColor\" fill-opacity=\"0.13\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linejoin=\"round\"/><rect x=\"22\" y=\"32\" width=\"68\" height=\"34\" rx=\"3\" fill=\"currentColor\" fill-opacity=\"0.08\" stroke=\"currentColor\" stroke-width=\"2.1\"/><rect x=\"28\" y=\"38\" width=\"24\" height=\"20\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"0.72\" stroke-width=\"1.35\" stroke-dasharray=\"3 2\"/><path d=\"M62 46l6 6 12-12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","parts":[{"code":"01","slot":"display","name":"「仅退款」规则全面纠偏","en":"Refund-Only Policy Overhaul","bomShare":"2025.04 落地改革","accent":"#F59E0B","summary":"","suppliers":[{"name":"商家申诉与风控仲裁系统","ticker":"生态治理","role":"拦截恶意「羊毛党」","share":"覆盖 1,680万商家","bargain":90,"replace":88,"quad":"moat","note":"显著降低中小商家异常战损，修复平台与产业带商家的长期合作关系。"}]},{"code":"02","slot":"glass","name":"基础保证金腰斩与费率减免","en":"Deposit Cut & Fee Waivers","bomShare":"70 类目保证金减半","accent":"#F59E0B","summary":"","suppliers":[{"name":"中小微个体与工厂商家","ticker":"1,680万商家","role":"平台核心供给底座","share":"FY25 净增 +100万","bargain":86,"replace":78,"quad":"scale","note":"降低开店资金占用，持续吸引源头工厂入驻。"}]},{"code":"03","slot":"cooling","name":"电商西进偏远地区免中转费","en":"Western China Transit Waiver","bomShare":"西部订单 +40% YoY","accent":"#F59E0B","summary":"","suppliers":[{"name":"中通 / 极兔西部干线集运仓","ticker":"ZTO / 1519.HK","role":"西安/成都西部集运中转","share":"订单同比 +40%","bargain":85,"replace":74,"quad":"scale","note":"既为商家开辟增量蓝海，又契合共同富裕与消费普惠导向。"}]},{"code":"04","slot":"assembly","name":"2026.06 店铺星级质量门槛","en":"Store Star-Rating Quality Gate","bomShare":"优胜劣汰机制","accent":"#F59E0B","summary":"","suppliers":[{"name":"品控抽检与星级评分引擎","ticker":"PDD 内部","role":"劣质商品出清","share":"全站常态化巡检","bargain":92,"replace":90,"quad":"moat","note":"在欧盟 DSA 与国内质检趋严背景下，抬高平台商品合规底线。"}]}]},{"id":"cash_fortress","entityId":"biz-cash_fortress","groupId":"pdd_eco","name":"¥5,711 亿现金堡垒","enName":"RMB 571B Net Cash Fortress","edition":"0 负债 · 现金及投资占市值 ~69%","revBadge":"¥5,711亿 · 零债现金","revGrowth":"","bomEst":"","hub":"","accent":"#8B5CF6","tagline":"","releaseMeta":"","specsRight":"","svgIcon":"<svg viewBox=\"0 0 112 80\" class=\"td-card-art\" aria-hidden=\"true\"><rect x=\"18\" y=\"14\" width=\"76\" height=\"52\" rx=\"10\" fill=\"currentColor\" fill-opacity=\"0.09\" stroke=\"currentColor\" stroke-width=\"2.1\"/><rect x=\"25\" y=\"21\" width=\"62\" height=\"38\" rx=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"0.72\" stroke-width=\"1.35\" stroke-dasharray=\"3 2\"/><circle cx=\"56\" cy=\"40\" r=\"13\" fill=\"currentColor\" fill-opacity=\"0.15\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"56\" cy=\"40\" r=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M56 27v4M56 49v4M43 40h4M65 40h4\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"/></svg>","parts":[{"code":"01","slot":"battery","name":"¥4,554 亿现金与短期投资","en":"Cash & Short-Term Investments","bomShare":"$67.9B (截至 26Q3)","accent":"#8B5CF6","summary":"","suppliers":[{"name":"国有大行与国际托管银行","ticker":"高流动性存单","role":"定存与货币理财","share":"FY25 利息净入 ¥25.6B","bargain":90,"replace":88,"quad":"moat","note":"仅利息与投资收益一项即相当于一家中型千亿市值公司的全年净利。"}]},{"code":"02","slot":"glass","name":"¥1,158 亿长期定存与债券","en":"Long-Term Deposits & Debt Securities","bomShare":"$17.3B (其他非流动资产)","accent":"#8B5CF6","summary":"","suppliers":[{"name":"高评级主权与金融债券","ticker":"HTM / AFS 债券","role":"锁定中长期无风险收益","share":"Q3’26 ¥115.8B","bargain":88,"replace":86,"quad":"scale","note":"与短期现金合计构成 ¥5,711 亿（$85.2B）超级流动性蓄水池。"}]},{"code":"03","slot":"chip","name":"2025 Q4 清偿可转债实现零负债","en":"Zero-Debt Balance Sheet","bomShare":"Total Debt = ¥0.00","accent":"#8B5CF6","summary":"","suppliers":[{"name":"资产负债表清零管理","ticker":"Debt/Equity 0%","role":"极致财务稳健","share":"净现金 ¥455.4B","bargain":96,"replace":95,"quad":"moat","note":"对比阿里 ¥2,672 亿总债务与京东 ¥737 亿总债务，PDD 资产负债表最干净。"}]},{"code":"04","slot":"assembly","name":"零分红零回购与估值折价博弈","en":"Zero Capital Return Discount","bomShare":"P/E 9.21× · EV/EBIT ~2.5×","accent":"#8B5CF6","summary":"","suppliers":[{"name":"长期价值投资人阵营","ticker":"H&H / 喜马拉雅","role":"深度价值逆势增持","share":"段永平 $21.8B / 李录 $9.2B","bargain":50,"replace":40,"quad":"bottleneck","note":"资本配置透明度是未来解锁 9.21× 估值天花板的最大单一催化剂。"}]}]}],"APPLE_ECOSYSTEM_BLOCKS":[{"id":"eco-main","teardownId":"pdd_main","groupId":"pdd_core","title":"拼多多中国主站","metric":"9 亿+ 年活买家","sub":"日均 1.2 亿+ 单 · 1,680 万活跃商家","color":"#E02E24","tag":"现金牛基石"},{"id":"eco-temu","teardownId":"temu_global","groupId":"pdd_core","title":"Temu 全球跨境","metric":"2025E $925 亿","sub":"50+ 国 · 欧盟 1.24 亿 MAU · 转轨半托管","color":"#EA580C","tag":"第二曲线"},{"id":"eco-groc","teardownId":"duoduo_grocery","groupId":"pdd_core","title":"多多买菜独赢","metric":"~62% 市占率","sub":"2026E GMV ~¥4,000 亿 · 利润 >¥100 亿","color":"#16A34A","tag":"终局赢家"},{"id":"eco-cash","teardownId":"cash_fortress","groupId":"pdd_eco","title":"零负债现金堡垒","metric":"¥5,711 亿 ($852 亿)","sub":"占总市值 69% · FY25 利息 ¥256 亿","color":"#0071E3","tag":"极致安全垫"},{"id":"eco-risk","teardownId":"merchant_eco","groupId":"pdd_eco","title":"关税与资本配置观察","metric":"P/E 9.21× · $0 回购","sub":"Q3 增速 +0.06% · EU DSA €2 亿罚单","color":"#D97706","tag":"核心折价源"}],"APPLE_EXECUTIVES":[{"id":"chen_lei","initials":"陈磊","name":"陈磊 (Lei Chen)","role":"联席董事长兼联席 CEO","badge":"掌舵全球化 · 0.5% 持股","badgeTone":"blue","desc":"清华大学学士、威斯康星大学计算机博士，2016 年出任 CTO、2020 年接任 CEO、2021 年接任董事长；主导技术算法底层与 Temu 全球化扩张，推动公司总部迁至爱尔兰都柏林以应对跨国合规。","committees":["战略与全球化","Temu 跨境业务"],"tags":["CS 博士出身","0.5% 持股"],"signal":"极度克制的工程师掌舵人，面临欧美关税重塑与资本配置透明度双重大考。"},{"id":"zhao_jiazhen","initials":"赵佳臻","name":"赵佳臻 (Jiazhen Zhao)","role":"联席董事长兼联席 CEO","badge":"2025.12 晋升联席董事长","badgeTone":"green","desc":"拼多多创始团队核心成员（花名“冬枣”），曾一手打赢多多买菜全国战役；2023 年升任联席 CEO，2025 年 12 月晋升联席董事长，主抓中国主站供应链与“千亿扶持”，2026 年 4 月牵头 ¥1,000 亿 1P“新拼姆”战略。","committees":["中国主站供应链","新拼姆 1P 战略"],"tags":["创始老将","多多买菜功臣"],"signal":"一线实战派核心，其主导的 1P 供应链重投将决定主站未来 3 年利润率中枢。"},{"id":"liu_jun","initials":"刘珺","name":"刘珺 (Jun Liu)","role":"财务副总裁 (VP of Finance)","badge":"¥5,711 亿现金管家","badgeTone":"blue","desc":"2017 年加入拼多多，全面执掌集团财务报告、资金管理与 SEC 20-F 合规；2025 年 7 月主导将审计师更换为安永香港 (EY HK)，管理高达 ¥5,711 亿现金及长期存款（FY25 创利息收入 ¥256 亿），至今未设正式 CFO 头衔。","committees":["财务与资金池","SEC 审计合规"],"tags":["零有息负债","EY HK 审计"],"signal":"现金调度效率极高，但零分红/零回购与极简财报披露成为估值折价核心争论点。"},{"id":"xiao_junyun","initials":"肖军","name":"Junyun Xiao","role":"运营高级副总裁 (SVP Ops)","badge":"1,680 万商家生态","badgeTone":"green","desc":"统领平台日常商业运营与商家治理体系（持股 0.1%）；2025 年 4 月主导废除强制“仅退款”政策并落地百亿减免与“千亿扶持”计划，修复平台与产业带商家信任关系。","committees":["商家生态治理","千亿扶持执行"],"tags":["取消强制仅退款","0.1% 持股"],"signal":"在消费者低价心智与商家合理利润间重新寻找长期稳态平衡。"},{"id":"zheng_zhenwei","initials":"郑振","name":"Zhenwei Zheng","role":"产品高级副总裁 (SVP Prod)","badge":"全站推算法变现","badgeTone":"blue","desc":"负责拼多多主站核心产品架构、推荐算法与“全站推”广告变现工具（持股 0.1%），支撑 Q3 2026 在线营销服务收入仍保持 +12.1% 稳健同比增长。","committees":["推荐与广告产品","互动裂变留存"],"tags":["全站推引擎","OMS +12.1%"],"signal":"主站广告变现韧性的关键操盘手，持续挖掘 9 亿+ 买家的流量效率。"},{"id":"wang_mi","initials":"王密","name":"Mi Wang","role":"工程高级副总裁 (SVP Eng)","badge":"2025.12 新任 SVP","badgeTone":"blue","desc":"2025 年 12 月正式获任工程高级副总裁，统领 10,351 名研发工程师团队（占全司员工 40.6%），FY25 研发投入同比大增 +30.3% 至 ¥165 亿（TTM 达 ¥190.4 亿）。","committees":["基础架构与 AI","研发效能"],"tags":["10,351 研发","R&D +30.3%"],"signal":"新生代技术高管进入核心层，确保算法推荐与全球跨境高并发系统稳定性。"},{"id":"li_jiong","initials":"李炯","name":"Jiong Li","role":"财务总监 (Financial Director)","badge":"33 岁 · 2025.12 晋升","badgeTone":"green","desc":"年仅 33 岁于 2025 年 12 月晋升财务总监，协助刘珺推进跨国税务、欧盟/美国多法域财务合规与新拼姆 1P 供应链财务核算体系搭建。","committees":["跨国税务合规","1P 成本核算"],"tags":["新生代提拔","内部培养"],"signal":"体现拼多多“不看资历看战功”的极简年轻化晋升梯队。"},{"id":"huang_zheng","initials":"黄峥","name":"黄峥 (Colin Huang)","role":"创始人（非执行 / 第一大股东）","badge":"持股 24.8% · 0 B类股","badgeTone":"amber","desc":"2021 年 3 月辞任董事长并放弃 1:10 超级投票权（现持有 0 股 B 类股），目前个人实益持股 24.8%（另通过 PDD Partnership GP 关联 6.5%，因合伙人少于 5 位该提名权暂未激活），长期专注食品与生命科学基础研究。","committees":["创始人与第一大股东","本分文化源头"],"tags":["24.8% 持股","同股同权"],"signal":"彻底退出日常经营并放弃超级投票权，展现罕见的创始人克制，但亦削弱市场对资本配置的预期锚。"}],"APPLE_BOARD":[{"id":"leung_anthony","initials":"梁锦","name":"梁锦屏 (Anthony Kam Ping Leung)","role":"独立董事 · 审计委员会主席","badge":"前汇丰中国 CFO","badgeTone":"green","desc":"曾任汇丰银行（中国）CFO 与多家跨国金融机构高管（注：非前香港财政司司长梁锦松 Antony Leung），主导监督 2025 年审计师切换至安永香港及 ¥5,711 亿现金审计核查。","committees":["审计委员会主席","薪酬委员会"],"tags":["前汇丰中国 CFO","现金审计把关"],"signal":"庞大现金储备真实性与 EY HK 审计独立性的核心董事会守门人。"},{"id":"lin_haifeng","initials":"林海","name":"林海峰 (Haifeng Lin)","role":"非执行董事（腾讯集团副总）","badge":"腾讯 13.8% 持股代表","badgeTone":"blue","desc":"腾讯金融科技 (FiT) 总裁兼战略投资核心高管，代表持股 13.8% 的第二大股东腾讯坐镇董事会，维系微信生态支付与社交流量入口的长期战略默契。","committees":["董事会成员","生态战略协同"],"tags":["腾讯 13.8%","微信支付协同"],"signal":"微信 13 亿流量底座与支付通道稳定性的制度性保障。"},{"id":"yeo_george","initials":"杨荣","name":"杨荣文 (George Yong-Boon Yeo)","role":"独立董事 · 提名与治理主席","badge":"新加坡前外交部长","badgeTone":"blue","desc":"曾任新加坡外交部长、贸工部长及嘉里物流主席，深谙地缘政治、国际贸易与跨境供应链规则，在 Temu 应对欧美关税与监管博弈中具备极高战略咨询价值。","committees":["提名与治理委员会主席","地缘战略顾问"],"tags":["新加坡前外长","跨境贸易专家"],"signal":"中概出海企业在欧美地缘博弈期最稀缺的国际治理压舱石。"},{"id":"rietjens","initials":"IR","name":"Ivonne M.C.M. Rietjens","role":"独立董事（瓦赫宁根大学教授）","badge":"食品安全毒理专家","badgeTone":"amber","desc":"荷兰瓦赫宁根大学毒理学教授，曾为拼多多农业科技与食品安全提供专业背书；注：未出现在 2026 年 12 月 AGM 5 人董事提名名单中（前独董陆奇已于 2023 年 11 月辞任）。","committees":["农业与食安顾问","2026 AGM 换届"],"tags":["瓦赫宁根教授","董事会精简"],"signal":"伴随 2026 年底董事会精简至 5 人，独立董事监督密度需持续跟踪。"}],"APPLE_SCORECARD_ROWS":[{"dim":"现金堡垒","metric":"广义现金及长期存款（零负债）","val":"¥5,711.3 亿 ($852 亿 · 69% 市值)","grade":"A"},{"dim":"盈利质量","metric":"TTM 营业利润率 & 经营现金流","val":"OM 23.6% · OCF ¥1,092.2 亿","grade":"A"},{"dim":"组织人效","metric":"25,474 员工人均创收与净利","val":"¥1,695 万创收 · ¥384 万净利","grade":"A"},{"dim":"估值安全边际","metric":"动态 P/E 与扣除净现金主业估值","val":"9.21× P/E · 剔现金主业 <4×","grade":"A"},{"dim":"社区团购终局","metric":"多多买菜全国市占率与盈利","val":"~62% 份额 · 2026E 利润 >¥100 亿","grade":"A"},{"dim":"跨境突围","metric":"Temu 全球 GMV 与半托管转型","val":"2025E $925 亿 · 冲刺 80% 海外仓","grade":"B"},{"dim":"营收增速","metric":"Q3 2026 单季总营收与交易服务增速","val":"总营收 +0.06% · TS -11.7%","grade":"C"},{"dim":"地缘与合规","metric":"美国取消免税 & 欧盟 DSA / 关税","val":"DSA €2 亿罚单 · EU €3+€2 征税","grade":"C"},{"dim":"资本配置","metric":"股东分红、回购与 IR 透明度","val":"$0 分红 · $0 回购 · 无业绩指引","grade":"C"}],"APPLE_RADAR_AXES":[{"key":"rev","label":"营收规模","apple":"¥4,508 亿","msft":"¥10,687 亿","googl":"¥13,240 亿"},{"key":"gm","label":"综合毛利率","apple":"56.7%","msft":"37.9%","googl":"16.9%"},{"key":"om","label":"营业利润率","apple":"23.6%","msft":"5.1%","googl":"0.6%"},{"key":"fcf","label":"净现金与 FCF","apple":"¥5,711 亿 · FCF ¥1,079 亿","msft":"¥2,207 亿 · FCF -¥851 亿","googl":"¥1,410 亿 · FCF ¥188 亿"},{"key":"ret","label":"估值与股东回报","apple":"9.21× · 0% 回报","msft":"11.46× · 1.28% 息+回购","googl":"15.70× · $44 亿回报"}],"APPLE_RADAR_SERIES":[{"id":"pdd","name":"拼多多 (PDD)","color":"#E02E24","fill":"rgba(224,46,36,0.16)","dash":[],"vals":[56,98,98,98,62]},{"id":"baba","name":"阿里巴巴 (BABA)","color":"#EA580C","fill":"rgba(234,88,12,0.13)","dash":[5,4],"vals":[84,68,36,48,82]},{"id":"jd","name":"京东 (JD)","color":"#0071E3","fill":"rgba(0,113,227,0.12)","dash":[2,3],"vals":[98,32,18,44,88]}],"AB_FIN_SERIES":{"q10":{"title":"近11季单季趋势","sub":"2024/Q1–2026/Q3","unitLabel":"RMB ¥M","footerStat":"11 季 SEC 6-K 核验","maxBar":135000,"rows":[]},"y10":{"title":"近10年年度趋势","sub":"FY17–TTM26","unitLabel":"RMB ¥M","footerStat":"10 年 SEC 20-F 核验","maxBar":480000,"rows":[]}},"YEARS":["FY17","FY18","FY19","FY20","FY21","FY22","FY23","FY24","FY25","TTM26"],"A_RAW_ROWS":[{"id":"rev","cat":"income","major":true,"unit":"usd","zh":"总营收（Total Revenues）","en":"Total Revenues","v":[1744,13120,30142,59492,93950,130558,247639,393836,431846,450846],"prior16":null},{"id":"cor","cat":"income","major":false,"unit":"usd","zh":"营业成本（Cost of Revenues）","en":"Cost of Revenues","v":[722,2905,6339,19279,31721,31458,91724,153900,188788,195243],"prior16":null},{"id":"gp","cat":"income","major":true,"unit":"usd","zh":"毛利润（Gross Profit）","en":"Gross Profit","v":[1022,10215,23803,40213,62229,99100,155915,239936,243058,255603],"prior16":null},{"id":"sga","cat":"income","major":true,"unit":"usd","zh":"销售与市场费用（S&M）","en":"Sales & Marketing (S&M)","v":[1345,13442,27174,41195,44802,54344,82189,111301,125290,123167],"prior16":null},{"id":"rd","cat":"income","major":true,"unit":"usd","zh":"研发费用（R&D）","en":"Research & Development (R&D)","v":[129,1116,3870,6892,8993,10385,10952,12659,16496,19095],"prior16":null},{"id":"opinc","cat":"income","major":true,"unit":"usd","zh":"营业利润（Operating Profit）","en":"Operating Profit","v":[-596,-10800,-8538,-9380,6897,30402,58699,108423,94624,106205],"prior16":null},{"id":"ni","cat":"income","major":true,"unit":"usd","zh":"归母净利润（GAAP Net Income）","en":"GAAP Net Income","v":[-499,-10298,-6968,-7180,7769,31538,60027,112435,99364,93811],"prior16":null},{"id":"ngaap_ni","cat":"income","major":false,"unit":"usd","zh":"非 GAAP 净利润（Non-GAAP NI）","en":"Non-GAAP Net Income","v":[-370,-3456,-4266,-2965,13830,39530,67899,122344,107301,99895],"prior16":null},{"id":"eps","cat":"income","major":true,"unit":"eps","zh":"稀释每 ADS 收益（RMB / ADS）","en":"Diluted EPS (RMB/ADS)","v":[-1.12,-13.88,-6.04,-6.02,5.44,21.93,41.15,76.01,67.03,63.48],"prior16":null},{"id":"gm_pct","cat":"income","major":false,"unit":"pct","zh":"综合毛利率（Gross Margin %）","en":"Gross Margin (%)","v":[58.6,77.9,79.0,67.6,66.2,75.9,63.0,60.9,56.3,56.7],"prior16":null},{"id":"rev_oms","cat":"segment","major":true,"unit":"usd","zh":"在线营销服务营收（Online Marketing）","en":"Online Marketing Services","v":[1209,11516,26814,47954,72563,102722,153541,197934,217783,227411],"prior16":null},{"id":"rev_ts","cat":"segment","major":true,"unit":"usd","zh":"交易服务营收（Transaction Services）","en":"Transaction Services","v":[535,1604,3328,5787,14140,27627,94099,195902,214063,223432],"prior16":null},{"id":"cash_st","cat":"balance","major":true,"unit":"usd","zh":"非受限现金及短期投资（Cash & ST Inv）","en":"Cash & Short-Term Investments","v":[3110,21790,41060,86970,92940,149440,217210,331560,422310,455380],"prior16":null},{"id":"cash_all","cat":"balance","major":true,"unit":"usd","zh":"广义现金含长期存款（Total Cash Fortress）","en":"Total Cash incl. LT Deposits","v":[3110,21790,41060,86970,92940,149440,265161,414967,527018,571127],"prior16":null},{"id":"total_assets","cat":"balance","major":true,"unit":"usd","zh":"总资产（Total Assets）","en":"Total Assets","v":[13300,43180,76060,158910,181210,237100,348078,505034,630044,687968],"prior16":null},{"id":"lt_debt","cat":"balance","major":true,"unit":"usd","zh":"有息债务/可转债（Total Debt）","en":"Total Debt (Zero since Q4'25)","v":[0,0,5840,14510,11900,13960,5880,5310,0,0],"prior16":null},{"id":"equity","cat":"balance","major":true,"unit":"usd","zh":"股东权益合计（Total Equity）","en":"Shareholders' Equity","v":[2450,18940,24630,60190,75110,118190,187242,313313,414907,475661],"prior16":null},{"id":"ocf","cat":"cashflow","major":true,"unit":"usd","zh":"经营活动现金流（OCF）","en":"Operating Cash Flow (OCF)","v":[9686,7768,14821,28197,28783,48508,94163,121929,106939,109220],"prior16":null},{"id":"capex","cat":"cashflow","major":false,"unit":"usd","zh":"资本开支（CapEx）","en":"Capital Expenditures (CapEx)","v":[18,26,48,43,3287,639,580,965,1150,1320],"prior16":null},{"id":"fcf","cat":"cashflow","major":true,"unit":"usd","zh":"自由现金流（FCF）","en":"Free Cash Flow (FCF)","v":[9668,7742,14773,28154,25496,47869,93583,120964,105789,107900],"prior16":null}],"QUARTERS":["2024/Q1","2024/Q2","2024/Q3","2024/Q4","2025/Q1","2025/Q2","2025/Q3","2025/Q4","2026/Q1","2026/Q2","2026/Q3"],"Q_RAW_ROWS":[{"id":"rev","cat":"income","major":true,"unit":"usd","zh":"单季总营收（Total Revenues）","en":"Quarterly Revenue","v":[86812,97060,99354,110610,95672,103985,108277,123916,106230,112360,108340]},{"id":"cor","cat":"income","major":false,"unit":"usd","zh":"单季营业成本（Cost of Revenues）","en":"Cost of Revenues","v":[32695,33698,39709,47798,40948,45857,46840,55143,46900,48000,45200]},{"id":"gp","cat":"income","major":true,"unit":"usd","zh":"单季毛利（Gross Profit）","en":"Gross Profit","v":[54117,63362,59645,62812,54724,58128,61437,68773,59330,64360,63140]},{"id":"sga","cat":"income","major":false,"unit":"usd","zh":"单季销售与营销费用（S&M）","en":"Sales & Marketing","v":[23411,26049,30484,31357,33400,27200,30323,34367,33800,29700,25300]},{"id":"rd","cat":"income","major":false,"unit":"usd","zh":"单季研发费用（R&D）","en":"Research & Development","v":[2910,2909,3063,3777,3578,3591,4332,4995,4400,4600,5100]},{"id":"opinc","cat":"income","major":true,"unit":"usd","zh":"单季营业利润（Operating Profit）","en":"Operating Profit","v":[25974,32565,24293,25592,16086,25793,25026,27715,19570,27760,31160]},{"id":"ni","cat":"income","major":true,"unit":"usd","zh":"单季 GAAP 净利润（Net Income）","en":"GAAP Net Income","v":[27998,32009,24981,27447,14742,30754,29328,24541,12547,27182,29541]},{"id":"ngaap_ni","cat":"income","major":false,"unit":"usd","zh":"单季 Non-GAAP 净利润","en":"Non-GAAP Net Income","v":[30602,34432,27459,29851,16916,32708,31382,26295,14100,28500,31000]},{"id":"eps","cat":"income","major":false,"unit":"eps","zh":"单季稀释每 ADS 收益（RMB）","en":"Diluted EPS / ADS (RMB)","v":[18.96,21.61,16.91,18.53,9.94,20.75,19.7,16.51,8.48,18.45,20.04]},{"id":"gm_pct","cat":"income","major":false,"unit":"pct","zh":"单季毛利率（Gross Margin %）","en":"Gross Margin %","v":[62.3,65.3,60.0,56.8,57.2,55.9,56.7,55.5,55.9,57.3,58.3]},{"id":"rev_oms","cat":"segment","major":true,"unit":"usd","zh":"在线营销服务（Online Marketing）","en":"Online Marketing Services","v":[42456,49116,49351,57011,48722,55703,53348,60011,49940,57640,59820]},{"id":"rev_ts","cat":"segment","major":true,"unit":"usd","zh":"交易服务收入（Transaction Services）","en":"Transaction Services","v":[44356,47944,50003,53599,46950,48282,54929,63902,56290,54720,48520]},{"id":"cash_st","cat":"balance","major":true,"unit":"usd","zh":"现金及短期投资（期末）","en":"Cash & Short-Term Inv.","v":[242132,284927,308462,331560,364501,387100,423800,422310,436100,456400,455380]},{"id":"cash_all","cat":"balance","major":true,"unit":"usd","zh":"广义现金+长短期投资（含长期定存）","en":"Total Cash & Investments","v":[298587,352746,382436,414967,440727,472071,514269,527018,531279,552783,571127]},{"id":"total_assets","cat":"balance","major":false,"unit":"usd","zh":"期末总资产（Total Assets）","en":"Total Assets","v":[377826,432744,466794,505034,530513,567156,613724,630044,637704,663407,687968]},{"id":"lt_debt","cat":"balance","major":false,"unit":"usd","zh":"有息负债 / 可转债（期末）","en":"Convertible Bonds / Debt","v":[5315,5264,5176,5310,5290,5250,5248,0,0,0,0]},{"id":"equity","cat":"balance","major":false,"unit":"usd","zh":"股东权益合计（Shareholders' Equity）","en":"Shareholders' Equity","v":[218706,253978,278505,313313,329701,361864,391403,414907,423427,447787,475661]},{"id":"ocf","cat":"cash","major":true,"unit":"usd","zh":"单季经营现金流（Operating Cash Flow）","en":"Operating Cash Flow","v":[21067,43793,27522,29547,15517,21640,45660,24120,16400,25700,43000]},{"id":"capex","cat":"cash","major":false,"unit":"usd","zh":"单季资本开支（仅年报披露）","en":"CapEx (Annual Only)","v":[null,null,null,null,null,null,null,null,null,null,null]},{"id":"fcf","cat":"cash","major":false,"unit":"usd","zh":"单季自由现金流（仅年报披露）","en":"Free Cash Flow (Annual Only)","v":[null,null,null,null,null,null,null,null,null,null,null]}],"BIZ_CATALOG":[{"id":"all","group":"all","color":"#E02E24","basis":"sec_all","shortZh":"全部合并","shortEn":"Consolidated","zh":"拼多多 PDD Holdings 全部合并","en":"PDD Holdings Consolidated"},{"id":"pdd_main","group":"hw","color":"#E02E24","basis":"sec_seg","shortZh":"拼多多中国主站","shortEn":"PDD Main App","zh":"拼多多中国主站核心商城","en":"PDD China Main App"},{"id":"temu_global","group":"hw","color":"#EA580C","basis":"sec_seg","shortZh":"Temu 全球跨境","shortEn":"Temu Global","zh":"Temu 全球跨境电商平台","en":"Temu Global Marketplace"},{"id":"duoduo_grocery","group":"hw","color":"#16A34A","basis":"reg_split","shortZh":"多多买菜","shortEn":"DuoDuo Grocery","zh":"多多买菜社区团购","en":"DuoDuo Grocery"},{"id":"ad_algo","group":"hw","color":"#2563EB","basis":"sec_seg","shortZh":"在线营销广告","shortEn":"Online Marketing","zh":"在线营销服务与全站推算法","en":"Online Marketing & Ad Algo"},{"id":"txn_fulfill","group":"eco","color":"#7C3AED","basis":"sec_seg","shortZh":"交易服务与履约","shortEn":"Transaction Svc","zh":"交易服务与跨境履约网络","en":"Transaction & Fulfillment"},{"id":"agri_c2m","group":"eco","color":"#059669","basis":"eco_attr","shortZh":"农货与新拼姆 1P","shortEn":"Agri & 1P C2M","zh":"农货上行与新拼姆 1P 供应链","en":"Agri-Tech & 1P Supply Chain"},{"id":"merchant_eco","group":"eco","color":"#D97706","basis":"eco_attr","shortZh":"千亿扶持治理","shortEn":"Merchant Eco","zh":"千亿扶持与商家生态治理","en":"Merchant Support & Governance"},{"id":"cash_fortress","group":"eco","color":"#0071E3","basis":"eco_attr","shortZh":"¥5,711 亿现金堡垒","shortEn":"Cash Fortress","zh":"零负债现金堡垒与资本配置","en":"Zero-Debt Cash Fortress"}],"APPLE_BIZ_ANALYSIS":{"pdd_main":{"zh":{"title":"拼多多中国主站 — 9 亿买家的现金牛底座","what":"汇聚 9 亿+ 年活买家、日均 1.2 亿+ 订单与 1,680 万活跃商家，百亿补贴 2025 618 峰值日单超 376 万，电商西进订单同比 +40%。","pricing":"「百亿补贴心智 + 全站推竞价」：不向中小商家收取高额固定年费，通过精准 ROI 广告与技术服务费实现高毛利变现。","customers":"下沉市场高频刚需家庭、一二线理性消费群体及追求品牌正品低价的百亿补贴用户。","peers":"<strong>vs 淘天 (BABA)：</strong>淘天仍具品牌旗舰厚度，但拼多多在日用标品与白牌性价比心智占据绝对优势；<strong>vs 京东 (JD)：</strong>拼多多轻资产平台模式盈利效率数倍于自营重资产。"},"en":{"title":"PDD China Main App — 900M+ Buyer Cash-Cow Engine","what":"Serves 900M+ annual active buyers, 120M+ daily orders, and 16.8M active merchants; 2025 618 Billion-Subsidy peaked >3.76M daily orders.","pricing":"Zero heavy upfront store fees; monetizes via full-site ad bidding (OMS) and transaction fees.","customers":"Value-driven households across Tier 1–5 cities seeking everyday staples and subsidized branded goods.","peers":"Significantly higher operating margin (23.6% TTM) than Alibaba (5.1%) and JD.com (0.6%)."}},"temu_global":{"zh":{"title":"Temu 全球跨境 — 50+ 国扩张与半托管转轨","what":"2025E 全球 GMV 达 $925 亿 (+72.2%) 超越速卖通 ($765 亿) 与 Shein ($718 亿)，覆盖 4.403 亿买家、31.8 亿年订单（AOV $29.06）。","pricing":"欧盟市场跃居第一 (~43% GMV，1.24 亿 MAU)；应对美欧取消小额免税，正从全托管直邮加速转向 80% 海外仓半托管（佣金 8%–15%，美国净利率 ~4%）。","customers":"欧美及拉美通胀周期下对极致性价比有强需求的日常百货消费者。","peers":"<strong>vs Amazon：</strong>通过中国产业带直连大幅削减中间溢价；但面临美国 T86 终结、欧盟 €3+€2 征税及 DSA €2 亿罚单的严峻合规挑战。"},"en":{"title":"Temu Global — 50+ Countries & Semi-Managed Pivot","what":"2025E GMV reached $92.5B (+72.2%) across 440.3M buyers and 3.18B orders, overtaking AliExpress and Shein.","pricing":"Europe is #1 (~43% GMV, 124M EU MAUs); pivoting toward 80% local-warehouse semi-managed fulfillment (8%–15% take rate) after US/EU de minimis repeals.","customers":"Price-sensitive global consumers across Europe, the US, and emerging markets.","peers":"Undercuts Amazon on factory-direct goods but faces severe US/EU tariff and DSA regulatory headwinds."}},"duoduo_grocery":{"zh":{"title":"多多买菜 — 社区团购终局唯一全国赢家","what":"在淘菜菜 (2025 初) 与美团优选 (2025 底) 相继退出后，以 ~62% 份额成为全网唯一全国性玩家，2025 GMV ~¥3,000 亿 → 2026E ~¥4,000 亿。","pricing":"200 万+ 提货点覆盖 70% 行政村、2,600+ 县级网格仓与日均 4,000 万+ 生鲜订单，2026E 有望贡献超 ¥100 亿净利润。","customers":"每日高频买菜的家庭主妇与县域乡镇居民，为拼多多主站提供极低获客成本的日活入口。","peers":"终局格局彻底出清，已从烧钱补贴期进入高周转规模盈利期。"},"en":{"title":"DuoDuo Grocery — Sole National Community Group-Buy Winner","what":"Commands ~62% share after Taocaicai and Meituan Select exited in 2025; scaling from ~RMB 300B (2025) to ~RMB 400B GMV and >RMB 10B profit in 2026E.","pricing":"2M+ pickup stations (70% admin villages) and 2,600+ county grid warehouses powering 40M+ daily fresh orders.","customers":"High-frequency daily grocery shoppers reinforcing main-app DAU retention.","peers":"Clear category winner with zero remaining nationwide rivals."}},"ad_algo":{"zh":{"title":"在线营销服务 (OMS) — 穿越周期的高毛利广告引擎","what":"FY25 收入 ¥2,177.8 亿 (+10.0%)，占总营收 50.4%；Q3 2026 单季仍录得 ¥598.2 亿 (+12.1% YoY)，显著强于交易服务。","pricing":"全站推算法以 ROI 确定性为核心，自动匹配付费与自然流量，吸引 1,680 万商家持续竞价投放。","customers":"中国产业带工厂、品牌旗舰店及农产品直供商家。","peers":"在宏观消费承压期仍保持双位数广告增长，印证主站流量效率与转化率居行业第一梯队。"},"en":{"title":"Online Marketing Services — Resilient High-Margin Ad Engine","what":"Generated RMB 217.8B (+10.0%) in FY25 (50.4% of revenue) and grew +12.1% YoY to RMB 59.8B in Q3 2026.","pricing":"ROI-guaranteed full-site promotion algorithms maximize merchant ad efficiency.","customers":"16.8M active domestic merchants competing on SKU-level value.","peers":"Outperforms domestic e-commerce peers in ad monetization resilience."}},"txn_fulfill":{"zh":{"title":"交易服务 (TS) — Temu 履约与关税敏感度晴雨表","what":"FY25 收入 ¥2,140.7 亿 (+9.3%)，占总营收 49.6%；受欧美取消小额免税及半托管净额法切换影响，Q3 2026 单季同比回落 -11.7% 至 ¥485.2 亿。","pricing":"涵盖国内支付通道费、多多买菜佣金及 Temu 跨境履约与佣金收入；单商家平均交易服务费约 ¥12,742。","customers":"跨境全托管/半托管供货商、中通/圆通/极兔等通达系快递与 Atlas Air 国际包机伙伴。","peers":"半托管占比提升虽压低表观收入增速，但显著降低跨境头程干线重履约风险。"},"en":{"title":"Transaction Services — Temu Fulfillment & Tariff Barometer","what":"Reached RMB 214.1B (+9.3%) in FY25 (49.6% of revenue), before declining -11.7% YoY in Q3 2026 amid US/EU tariff shocks and semi-managed accounting shifts.","pricing":"Combines payment processing, DuoDuo Grocery commissions, and Temu fulfillment/marketplace fees.","customers":"Cross-border suppliers, Chinese express networks, and global logistics carriers.","peers":"Semi-managed transition lowers gross revenue recognition while improving tariff resilience."}},"agri_c2m":{"zh":{"title":"农货上行与“新拼姆”1P 供应链 — 下一个三年千亿押注","what":"直连 10 万+ 农产基地，2026 年 4 月联席董事长赵佳臻宣布未来 3 年投入 ¥1,000 亿切入 1P 自营供应链（“新拼姆”模式）。","pricing":"通过产地直采与 C2M 定制压缩中间流通环节，同时提升生鲜品控与高客单品质心智。","customers":"全国生鲜消费者、中产家庭及产地农合作社。","peers":"切入自营供应链将检验拼多多轻资产高毛利基因与重供应链品控能力的兼容度。"},"en":{"title":"Agri-Tech & RMB 100B 1P Supply Chain ('New Pinduoduo')","what":"Connects 100k+ farm bases; in April 2026 Co-Chairman Jiazhen Zhao announced a 3-year RMB 100B push into 1P supply chain.","pricing":"Eliminates wholesale intermediaries while upgrading quality control and private-label economics.","customers":"Domestic fresh-produce buyers and quality-upgrading households.","peers":"Strategic pivot toward quality supply chain introduces near-term margin investment."}},"merchant_eco":{"zh":{"title":"千亿扶持与商家治理 — 从极致偏向买家转向双边平衡","what":"2025 年 4 月正式废除备受争议的强制“仅退款”，同步推进“百亿减免”与“千亿扶持”计划，FY25 活跃商家逆势净增 100 万至 1,680 万。","pricing":"通过下调技术服务费、退还推广软件服务费及西部物流中转费减免，换取优质产业带品牌长期留存。","customers":"1,680 万平台活跃商家及偏远地区（电商西进）消费者。","peers":"以短期毛利率从 60.9% 回落至 56.3% 为代价，换取生态长期健康与政策合规安全。"},"en":{"title":"RMB 100B Merchant Support & Ecosystem Rebalancing","what":"Abolished forced 'refund-only' in April 2025 and rolled out fee waivers; active merchants grew +1M to 16.8M in FY25.","pricing":"Traded ~4.6pp of gross margin (60.9% to 56.3%) for merchant retention and Western China logistics expansion (+40% orders).","customers":"Domestic SME factories, brands, and Western China consumers.","peers":"Directly addresses prior merchant backlash and regulatory scrutiny."}},"cash_fortress":{"zh":{"title":"¥5,711 亿零负债现金堡垒 — 终极安全垫与资本配置悬念","what":"Q3 2026 末非受限现金及短期投资 ¥4,553.8 亿 + 长期存款/债权投资 ¥1,157.5 亿 = ¥5,711.3 亿 ($852 亿)，占总市值 69%，有息负债清零。","pricing":"FY25 仅利息与投资收益即贡献 ¥256 亿；但至今坚持 $0 分红、$0 回购，管理层表态“未来数年不打算派息或回购”。","customers":"全球机构股东、段永平 (H&H $21.8 亿)、李录 (喜马拉雅 $9.17 亿) 及高瓴 ($3.46 亿)。","peers":"相比阿里派息+回购及京东 2025 年 $44 亿股东回报，拼多多一旦启动回购或分红将触发剧烈的估值重估。"},"en":{"title":"RMB 571.1B Zero-Debt Cash Fortress — Valuation Catalyst","what":"Holds RMB 455.4B cash & ST inv plus RMB 115.8B LT deposits ($85.2B total, ~69% of market cap) with zero debt after Q4'25 CB repayment.","pricing":"Earned RMB 25.6B FY25 interest income, yet maintains $0 dividends and $0 buybacks.","customers":"Institutional holders including H&H ($2.18B), Himalaya Capital ($917M), and Hillhouse.","peers":"Capital-return initiation remains the single biggest potential re-rating catalyst versus BABA and JD."}}}};
 
 (function () {
   'use strict';
@@ -6146,14 +6290,14 @@ html[data-theme="dark"] .cust-lockin-meter {
 
   const BUFFETT_ITEMS = [
       { id:1, g:'model', q:'这门生意是否易于理解？', h:'能力圈检验 · 极致性价比 + 产业带直供双边网络', pass:true, flag:false, note:'“微信社交裂变获客 + 产业带工厂直供 + 全站推算法竞价 + Temu 全球复制”商业飞轮高度清晰。' },
-      { id:2, g:'model', q:'你知道这家公司是如何赚钱的吗？', h:'变现双轮 · 在线营销 (50.4%) + 交易服务 (49.6%)', pass:true, flag:false, note:'TTM 总营收 ¥4,508.4 亿（OMS ¥2,274 亿、TS ¥2,234 亿），综合毛利率 56.7%，经营现金流 ¥1,092.5 亿。' },
+      { id:2, g:'model', q:'你知道这家公司是如何赚钱的吗？', h:'变现双轮 · 在线营销 (50.4%) + 交易服务 (49.6%)', pass:true, flag:false, note:'TTM 总营收 ¥4,508.4 亿（OMS ¥2,274 亿、TS ¥2,234 亿），综合毛利率 56.7%，经营现金流 ¥1,092.2 亿。' },
       { id:3, g:'model', q:'这家公司是否有持续一致的经营历史？', h:'十年复利 · 营收从 ¥17.4 亿跃升至 ¥4,508 亿', pass:true, flag:false, note:'2015 年创立至今 10 年实现 258 倍营收增长，FY21 扭亏后连续 5 年高速创造千亿级自由现金流。' },
       { id:4, g:'model', q:'这家公司是否具有良好的长期前景？', h:'需求本质 · 全球消费者对极致性价比的永恒追求', pass:true, flag:false, note:'国内 9 亿+ 买家心智稳固、多多买菜终局独赢；海外 Temu 虽受关税扰动但正通过海外仓半托管重塑长期供给。' },
       { id:5, g:'model', q:'这家公司是否有宽阔的“护城河”？', h:'双边网络 · 1,680 万商家与 9 亿买家的低价飞轮', pass:true, flag:false, note:'单品爆款聚合 + 2.55 万人极简运营成本，使竞争对手难以在不亏损的前提下匹配其全站性价比。' },
       { id:6, g:'model', q:'这是不是一门依靠算法与体系运转的生意？', h:'去中心化 · 全站推 ROI 引擎与赛马执行文化', pass:true, flag:false, note:'弱化店铺权重、强化 SKU 级性价比竞价，算法自动化程度远高于传统货架电商。' },
       { id:7, g:'model', q:'主业是否具备极低的资本密集度？', h:'轻资产平台 · CapEx 仅占营收 ~0.3%', pass:true, flag:false, note:'FY25 资本开支仅 ¥11.5 亿，FCF 转化率高达 106%；但需跟踪 2026 年“新拼姆”1P 供应链对轻资产属性的影响。' },
       { id:8, g:'model', q:'跨境与国内增速是否免受外部政策冲击？', h:'【重点警示】美欧取消小额免税 + Q3 增速 +0.06%', pass:false, flag:true, note:'【重点警示项】美国 T86 免税终结与欧盟 €3 关税+€2 处理费+DSA €2 亿罚单导致 Q3 2026 交易服务同比 -11.7%，总营收增速骤降至 +0.06%。' },
-      { id:9, g:'model', q:'你是否阅读了主要竞争对手的年报？', h:'交叉验证 · 横向对比阿里巴巴 (BABA) 与京东 (JD)', pass:true, flag:false, note:'已系统对照 BABA（TTM 营收 ¥1.07 万亿 / OM 5.1% / FCF -¥851 亿）与 JD（¥1.32 万亿 / OM 0.6% / P/E 15.65×）。' },
+      { id:9, g:'model', q:'你是否阅读了主要竞争对手的年报？', h:'交叉验证 · 横向对比阿里巴巴 (BABA) 与京东 (JD)', pass:true, flag:false, note:'已系统对照 BABA（TTM 营收 ¥1.07 万亿 / OM 5.1% / FCF -¥851 亿）与 JD（¥1.32 万亿 / OM 0.6% / P/E 15.70×）。' },
       { id:10, g:'mgmt', q:'核心管理层是否具备极强的执行力？', h:'战功晋升 · 陈磊 × 赵佳臻双联席董事长架构', pass:true, flag:false, note:'2025 年 12 月提拔多多买菜功臣赵佳臻为联席董事长，与陈磊分管国内供应链与全球化，执行纪律行业顶尖。' },
       { id:11, g:'mgmt', q:'管理层对股东沟通是否充分透明？', h:'【重点警示】无业绩指引、不拆分 Temu、未设正式 CFO', pass:false, flag:true, note:'【重点警示项】财报拒绝披露 GMV、买家数与 Temu 独立盈亏，且财报会多次发表极度保守的利润警告，引发外资沟通折价。' },
       { id:12, g:'mgmt', q:'管理层是否能抵制“机构从众心理”？', h:'独立思考 · 不盲目跟风重资产 AI 军备竞赛', pass:true, flag:false, note:'相比同行大举烧钱投入云算力 CapEx 导致 FCF 转负，拼多多死守电商供应链主航道，现金储备稳步增至 ¥5,711 亿。' },
@@ -6161,13 +6305,13 @@ html[data-theme="dark"] .cust-lockin-meter {
       { id:14, g:'mgmt', q:'核心创始人退出后接班是否平稳？', h:'平稳交棒 · 黄峥 2021 退位后营收增长近 5 倍', pass:true, flag:false, note:'黄峥辞任董事长并放弃超级投票权后，陈磊与赵佳臻团队独立打赢多多买菜与 Temu 两大战役，接班经受住检验。' },
       { id:15, g:'mgmt', q:'研发投入是否持续加码核心壁垒？', h:'技术投入 · FY25 R&D ¥165 亿 (+30.3%)', pass:true, flag:false, note:'研发人员突破 10,351 人，TTM 研发费用升至 ¥190.4 亿，聚焦推荐算法、农研科技与跨境物流路由优化。' },
       { id:16, g:'mgmt', q:'股权结构是否避免超级投票权滥用？', h:'同股同权 · 黄峥持股 24.8% 但持有 0 股 B 类股', pass:true, flag:false, note:'黄峥已放弃 1:10 超级投票权，且 PDD Partnership 因合伙人不足 5 人未激活提名权；腾讯持股 13.8% 形成制衡。' },
-      { id:17, g:'mgmt', q:'资本配置是否积极回馈公众股东？', h:'【重点警示】坐拥 $852 亿现金却坚持 $0 分红 $0 回购', pass:false, flag:true, note:'【重点警示项】管理层明确表示未来数年不打算派息或回购，在 9.18× 低估值下拒绝回购注销是市场最大扣分项。' },
+      { id:17, g:'mgmt', q:'资本配置是否积极回馈公众股东？', h:'【重点警示】坐拥 $852 亿现金却坚持 $0 分红 $0 回购', pass:false, flag:true, note:'【重点警示项】管理层明确表示未来数年不打算派息或回购，在 9.21× 低估值下拒绝回购注销是市场最大扣分项。' },
       { id:18, g:'mgmt', q:'跨国合规与审计治理是否已完全消除隐患？', h:'【重点警示】EU DSA €2 亿罚单 + 2025 更换审计师', pass:false, flag:true, note:'【重点警示项】2025.07 审计师变更为安永香港，2026.05 遭欧盟 DSA 罚款 €2 亿，欧美数据与商品合规压力仍高。' },
       { id:19, g:'fin', q:'净资产收益率（ROE）是否处于卓越水平？', h:'复利机器 · FY25 平均 ROE 27.3% (TTM 19.7%)', pass:true, flag:false, note:'即便账面沉淀 ¥5,711 亿低息现金拉低分母，TTM ROE 仍接近 20%，显著高于阿里 (9.9%) 与京东 (7.1%)。' },
-      { id:20, g:'fin', q:'自由现金流（FCF）是否持续覆盖净利润？', h:'现金印钞机 · TTM OCF ¥1,092.5 亿 / FCF ¥1,079 亿', pass:true, flag:false, note:'得益于负营运资金与极低 CapEx，FCF 长期高于 GAAP 净利润（转化率 >105%），盈利含金量极高。' },
+      { id:20, g:'fin', q:'自由现金流（FCF）是否持续覆盖净利润？', h:'现金印钞机 · TTM OCF ¥1,092.2 亿 / FCF ¥1,079 亿', pass:true, flag:false, note:'得益于负营运资金与极低 CapEx，FCF 长期高于 GAAP 净利润（转化率 >105%），盈利含金量极高。' },
       { id:21, g:'fin', q:'营业利润率与净利率是否大幅领先同业？', h:'盈利碾压 · TTM OM 23.6% / NM 20.8%', pass:true, flag:false, note:'营业利润率是阿里的 4.6 倍、京东的 39 倍；虽因“千亿扶持”较 FY24 峰值回落，但仍稳居全球电商顶级水平。' },
       { id:22, g:'fin', q:'资产负债表是否固若金汤、无偿债风险？', h:'终极堡垒 · ¥5,711 亿现金 + 零有息负债', pass:true, flag:false, note:'2025 Q4 清偿全部可转债后实现零有息负债，广义现金高达 $852 亿，仅利息收入 FY25 即达 ¥256 亿。' },
-      { id:23, g:'fin', q:'当前估值是否具备极厚的巴菲特安全边际？', h:'深度折价 · 股价 $86.25 = 9.18× P/E (净现金占 69%)', pass:true, flag:false, note:'市值 $1,227.7 亿扣除 $852 亿净现金后，年赚近千亿的主业隐含 EV/NOPAT 不足 4×；段永平与李录重仓锚定。' },
+      { id:23, g:'fin', q:'当前估值是否具备极厚的巴菲特安全边际？', h:'深度折价 · 股价 $86.48 = 9.21× P/E (净现金占 69%)', pass:true, flag:false, note:'市值 $1,231.0 亿扣除 $852 亿净现金后，年赚近千亿的主业隐含 EV/NOPAT 不足 4×；段永平与李录重仓锚定。' },
       { id:24, g:'fin', q:'股东现金回报率是否优于同行？', h:'【重点警示】股息率 0.00%，落后阿里与京东', pass:false, flag:true, note:'【重点警示项】京东 2025 年回报股东 $44 亿、阿里派息加回购，而拼多多现金回报率仍为 0%，亟待资本配置转向。' }
     ];
 
@@ -6346,8 +6490,8 @@ html[data-theme="dark"] .cust-lockin-meter {
     ad_algo:        { nameZh: '在线营销',   nameEn: 'Online Mktg',   secRowId: 'rev_oms', qBase: 'rev_oms', gm: [72.0,80.0,81.0,78.0,79.0,81.0,80.0,79.0,77.5,78.0], nm: [-15.0,-40.0,-15.0,-5.0,15.0,32.0,38.0,41.0,38.5,39.0], rdPct: [7.4,8.5,12.8,11.6,9.6,8.0,4.4,3.2,3.8,4.2], fcfConv: 1.12 },
     txn_fulfill:    { nameZh: '交易服务',   nameEn: 'Transaction',   secRowId: 'rev_ts',  qBase: 'rev_ts',  gm: [45.0,52.0,54.0,48.0,46.0,55.0,40.0,42.5,35.0,35.2], nm: [-10.0,-20.0,-12.0,-8.0,2.0,10.0,12.0,16.0,10.5,9.8], rdPct: [4.0,4.5,6.0,5.5,5.0,4.5,4.4,3.2,3.8,4.2], fcfConv: 1.04 },
     agri_c2m:       { nameZh: '农货 1P',    nameEn: 'Agri & 1P',     annualRevM: [320,2100,5400,11800,19200,26800,38000,48500,54000,58000], qBase: 'rev_oms', gm: [42.0,48.0,50.0,46.0,45.0,49.0,47.0,46.0,42.0,41.0], nm: [-12.0,-18.0,-10.0,-5.0,5.0,12.0,15.0,16.0,12.0,10.5], rdPct: [5.0,6.0,8.0,7.0,6.5,6.0,5.0,4.5,5.0,5.5], fcfConv: 0.95 },
-    merchant_eco:   { nameZh: '千亿扶持',   nameEn: 'Merchant Eco',  annualRevM: [1744,13120,30142,59492,93950,130558,247639,393836,431850,450840], qBase: 'rev', gm: [58.6,77.9,79.0,67.6,66.2,75.9,63.0,60.9,56.3,56.7], nm: [-28.6,-78.5,-23.1,-12.1,8.3,24.2,24.2,28.5,23.0,20.8], rdPct: [7.4,8.5,12.8,11.6,9.6,8.0,4.4,3.2,3.8,4.2], fcfConv: 1.06 },
-    cash_fortress:  { nameZh: '现金堡垒',   nameEn: 'Cash Fortress', secRowId: 'cash_all', qBase: 'ocf', gm: [100,100,100,100,100,100,100,100,100,100], nm: [100,100,100,100,100,100,100,100,100,100], rdPct: [0,0,0,0,0,0,0,0,0,0], fcfConv: 1.00 }
+    merchant_eco:   { nameZh: '千亿扶持',   nameEn: 'Merchant Eco',  annualRevM: [1744,13120,30142,59492,93950,130558,247639,393836,431846,450846], qBase: 'rev', gm: [58.6,77.9,79.0,67.6,66.2,75.9,63.0,60.9,56.3,56.7], nm: [-28.6,-78.5,-23.1,-12.1,8.3,24.2,24.2,28.5,23.0,20.8], rdPct: [7.4,8.5,12.8,11.6,9.6,8.0,4.4,3.2,3.8,4.2], fcfConv: 1.06 },
+    cash_fortress:  { nameZh: '现金堡垒',   nameEn: 'Cash Fortress', annualRevM: [80,520,1480,2460,3180,4890,10238,20553,25584,28500], qBase: 'ocf', gm: [98.0,98.0,98.0,98.0,98.0,98.0,98.0,98.0,98.0,98.0], nm: [85.0,85.0,85.0,85.0,85.0,85.0,85.0,85.0,85.0,85.0], rdPct: [0,0,0,0,0,0,0,0,0,0], fcfConv: 1.00 }
   };
 
   const bizDatasetCache = {};
@@ -6498,6 +6642,46 @@ html[data-theme="dark"] .cust-lockin-meter {
     };
   }
 
+  function getBizRoe(bizId, period) {
+    const p = period === 'quarterly' ? 'quarterly' : 'annual';
+    const baseRows = p === 'annual' ? APP_DATA.A_RAW_ROWS : APP_DATA.Q_RAW_ROWS;
+    const revRow = baseRows.find(r => r.id === 'rev');
+    const niRow = baseRows.find(r => r.id === 'ni');
+    const eqRow = baseRows.find(r => r.id === 'equity');
+    const eq = eqRow ? getLatestNonNull(eqRow.v) : null;
+    if (!eq || eq <= 0 || !revRow || !niRow) return null;
+
+    let consRev = null, consNi = null;
+    if (p === 'quarterly') {
+      const validRev = revRow.v.filter(v => v !== null && v !== undefined && !Number.isNaN(v));
+      const validNi = niRow.v.filter(v => v !== null && v !== undefined && !Number.isNaN(v));
+      consRev = validRev.slice(-4).reduce((a, b) => a + b, 0);
+      consNi = validNi.slice(-4).reduce((a, b) => a + b, 0);
+    } else {
+      consRev = getLatestNonNull(revRow.v);
+      consNi = getLatestNonNull(niRow.v);
+    }
+    if (!consRev || consRev <= 0 || consNi === null) return null;
+
+    const consRoe = (consNi / eq) * 100;
+    if (!bizId || bizId === 'all') return consRoe;
+
+    const { nm } = getBizShareAndMargin(bizId, p);
+    const consNm = (consNi / consRev) * 100;
+    if (nm === null || nm === undefined || Number.isNaN(nm) || !consNm) return null;
+    return consRoe * (nm / consNm);
+  }
+
+  function renderProdRoeHtml(bizId, period) {
+    const roe = getBizRoe(bizId, period);
+    if (roe === null || roe === undefined || Number.isNaN(roe)) return '';
+    const isCons = !bizId || bizId === 'all';
+    const tip = isCons
+      ? (state.lang === 'en' ? 'Consolidated ROE (Net Income / Shareholders Equity)' : '合并净资产收益率 (净利润 / 股东权益)')
+      : (state.lang === 'en' ? 'Imputed Segment ROE (DuPont equity-allocation basis)' : '分部估算 ROE (按合并资本结构杜邦折算)');
+    return `<span class="prod-hero-roe" title="${tip}"><span class="prod-hero-roe-k">ROE</span>${roe.toFixed(1)}%</span>`;
+  }
+
   function renderProdMetricsHtml(bizId, period) {
     const { share, nm } = getBizShareAndMargin(bizId, period);
     const fmtPct = v => (v === null || v === undefined || Number.isNaN(v)) ? '—' : `${Number(v).toFixed(1)}%`;
@@ -6561,7 +6745,7 @@ html[data-theme="dark"] .cust-lockin-meter {
     const navGlyph = '<svg class="kpi-nav-glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 11.2L20.5 3.5 12.8 21l-1.9-7.9L3 11.2z"/></svg>';
     const extractHeroMetric = (p) => {
       const srcTxt = p.revBadge || '';
-      const m = srcTxt.match(/([¥\$][0-9,.]+[BMK]?|[¥\$]?[0-9,.]+\s*亿|~?[0-9,.]+%|[0-9,.]+\+?\s*[万家国])/i);
+      const m = srcTxt.match(/([¥\$][0-9,.]+(?:\s*亿|\s*万亿|[BMK])?|~?[0-9,.]+%|[0-9,.]+\+?\s*[万家国])/i);
       return m ? m[0] : (srcTxt.split('·')[0].trim() || 'Core');
     };
 
@@ -6577,12 +6761,12 @@ html[data-theme="dark"] .cust-lockin-meter {
             </div>
             <div class="prod-body">
               <div class="prod-title">${state.lang === 'en' ? 'Consolidated · PDD Holdings' : '全部合并 · 拼多多 PDD Holdings'}</div>
-              <div class="prod-hero-num">$478.83B</div>
+              <div class="prod-hero-num"><span class="prod-hero-val">${it.val}</span>${renderProdRoeHtml(it.id, state.period)}</div>
             </div>
             ${renderProdMetricsHtml(it.id, state.period)}
             <div class="prod-foot">
-              <div class="prod-foot-status">+15.06% YoY</div>
-              <div class="prod-foot-sub">SEC 合并口径 · 20年财报全貌</div>
+              <div class="prod-foot-status">+4.40% TTM vs FY25</div>
+              <div class="prod-foot-sub">SEC 合并口径 · 10年财报全貌</div>
             </div>
           </button>`;
       }
@@ -6597,7 +6781,7 @@ html[data-theme="dark"] .cust-lockin-meter {
           </div>
           <div class="prod-body">
             <div class="prod-title">${state.lang === 'en' ? (p.enName || p.name) : p.name}</div>
-            <div class="prod-hero-num">${heroNum}</div>
+            <div class="prod-hero-num"><span class="prod-hero-val">${heroNum}</span>${renderProdRoeHtml(it.id, state.period)}</div>
           </div>
           ${renderProdMetricsHtml(it.id, state.period)}
           <div class="prod-foot">
@@ -7447,7 +7631,7 @@ html[data-theme="dark"] .cust-lockin-meter {
     const navGlyph = '<svg class="kpi-nav-glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 11.2L20.5 3.5 12.8 21l-1.9-7.9L3 11.2z"/></svg>';
     const extractHeroMetric = (p) => {
       const srcTxt = p.revBadge || '';
-      const m = srcTxt.match(/([¥\$][0-9,.]+[BMK]?|[¥\$]?[0-9,.]+\s*亿|~?[0-9,.]+%|[0-9,.]+\+?\s*[万家国])/i);
+      const m = srcTxt.match(/([¥\$][0-9,.]+(?:\s*亿|\s*万亿|[BMK])?|~?[0-9,.]+%|[0-9,.]+\+?\s*[万家国])/i);
       return m ? m[0] : (srcTxt.split('·')[0].trim() || 'Core');
     };
     const grid = document.getElementById('prod-grid');
@@ -7463,7 +7647,7 @@ html[data-theme="dark"] .cust-lockin-meter {
         </div>
         <div class="prod-body">
           <div class="prod-title">${state.lang === 'en' ? (p.enName || p.name) : p.name}</div>
-          <div class="prod-hero-num">${heroNum}</div>
+          <div class="prod-hero-num"><span class="prod-hero-val">${heroNum}</span>${renderProdRoeHtml(p.id, 'annual')}</div>
         </div>
         ${renderProdMetricsHtml(p.id, 'annual')}
         <div class="prod-foot">
@@ -8437,7 +8621,7 @@ html[data-theme="dark"] .cust-lockin-meter {
 
   const CUST_LOCKIN_MOATS = [
     { ico: 'PC', tone: 'blue',   scoreVal: 95, score: '心智壁垒 9.5 / 10', cohortId: 'lower-tier',    title: '全网极致性价比与单品比价流',   desc: '以单品瀑布流取代传统店铺货架，白牌标品价格较传统平台低 30%–40%，牢牢占领 9 亿+ 买家的日常省钱心智。', footL: '主力覆盖：下沉与全站刚需', footR: '1.2 亿+ 日均订单' },
-    { ico: 'AD', tone: 'purple', scoreVal: 93, score: '算法壁垒 9.3 / 10', cohortId: 'lower-tier',    title: '全站推广 AI 自动化竞价引擎',   desc: '10,351 名研发人员（占全司 40.6%）打磨 ROI 自动投放算法，Q3 2026 在线营销逆势加速至 +12.1% YoY（¥598 亿）。', footL: '主力覆盖：1,680 万商家', footR: 'FY25 研发 ¥165B' },
+    { ico: 'AD', tone: 'purple', scoreVal: 93, score: '算法壁垒 9.3 / 10', cohortId: 'lower-tier',    title: '全站推广 AI 自动化竞价引擎',   desc: '10,351 名研发人员（占全司 40.6%）打磨 ROI 自动投放算法，Q3 2026 在线营销逆势加速至 +12.1% YoY（¥598 亿）。', footL: '主力覆盖：1,680 万商家', footR: 'FY25 研发 ¥16.5B' },
     { ico: 'DG', tone: 'green',  scoreVal: 92, score: '网络壁垒 9.2 / 10', cohortId: 'grocery-fresh', title: '多多买菜 200 万村社自提独占网', desc: '美团优选 2025.12 退场后成唯一全国社区团购平台，覆盖 70% 行政村与 2,600+ 县市，2026E 利润剑指超 ¥100 亿。', footL: '主力覆盖：家庭高频买菜', footR: '市占率 ~62%' },
     { ico: 'TM', tone: 'amber',  scoreVal: 86, score: '全球壁垒 8.6 / 10', cohortId: 'temu-global',   title: 'Temu 50+ 国多极市场与海外仓',  desc: '2025E GMV $92.5B 超越速卖通与 Shein，欧洲已占 43% 分散美国风险，加速切换至 80% 海外仓本地履约模式。', footL: '主力覆盖：欧美拉美 4.4 亿人', footR: '欧洲占比 43%' },
     { ico: 'AG', tone: 'green',  scoreVal: 90, score: '供给壁垒 9.0 / 10', cohortId: 'sme-merchants', title: '10 万农产基地与千亿「新拼姆」', desc: '农业起家叠加 2026.04 启动的 3 年 ¥1,000 亿 1P 供应链重投，直接掌控源头好货与原产地冷链上行通道。', footL: '主力覆盖：农货与产业带', footR: '3 年 ¥1,000 亿' },
@@ -8555,7 +8739,7 @@ html[data-theme="dark"] .cust-lockin-meter {
     if (verdictHost) {
       const tag = isAll ? '全集团 TTM ¥450.8B 基准' : c.name;
       const msg = omPct >= 22.0
-        ? `<strong>盈利韧性结论（${tag}）：</strong>在 <strong>${takeRate.toFixed(1)}%</strong> 变现率与 <strong>${smPct.toFixed(1)}%</strong> 营销费率下，模拟营业利润率仍达 <strong>${omPct.toFixed(1)}%</strong>（年化营业利润 ¥${simOpB.toFixed(1)}B），远高于阿里（5.1%）与京东（0.6%），验证 9.18× P/E 下的极高安全边际。`
+        ? `<strong>盈利韧性结论（${tag}）：</strong>在 <strong>${takeRate.toFixed(1)}%</strong> 变现率与 <strong>${smPct.toFixed(1)}%</strong> 营销费率下，模拟营业利润率仍达 <strong>${omPct.toFixed(1)}%</strong>（年化营业利润 ¥${simOpB.toFixed(1)}B），远高于阿里（5.1%）与京东（0.6%），验证 9.21× P/E 下的极高安全边际。`
         : `<strong>重投压力情景（${tag}）：</strong>当履约关税升至 <strong>${cogsPct.toFixed(1)}%</strong> 且千亿补贴推高营销费率至 <strong>${smPct.toFixed(1)}%</strong> 时，营业利润率阶段性承压于 ${omPct.toFixed(1)}%，但 ¥5,711 亿零负债现金池仍提供坚实托底。`;
       verdictHost.innerHTML = msg;
     }
@@ -8598,11 +8782,28 @@ html[data-theme="dark"] .cust-lockin-meter {
       custSelectedId = visibleCohorts[0].id;
     }
     const active = CUST_COHORTS.find(c => c.id === custSelectedId) || CUST_COHORTS[0];
-    const cohortNavGlyph = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.85 2.15a.6.6 0 0 0-.62-.13l-11 4.2a.6.6 0 0 0 .02 1.13l4.66 1.56 1.56 4.66a.6.6 0 0 0 .56.41h.01a.6.6 0 0 0 .56-.39l4.2-11a.6.6 0 0 0 .05-.44z"/></svg>';
+    const cohortNavGlyph = '<svg class="kpi-nav-glyph" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.85 2.15a.6.6 0 0 0-.62-.13l-11 4.2a.6.6 0 0 0 .02 1.13l4.66 1.56 1.56 4.66a.6.6 0 0 0 .56.41h.01a.6.6 0 0 0 .56-.39l4.2-11a.6.6 0 0 0 .05-.44z"/></svg>';
     const prodCirc = 2 * Math.PI * 12;
     const prodRingOffset = pct => {
       const clamped = Math.max(4, Math.min(100, Number(pct) || 0));
       return (prodCirc * (1 - clamped / 100)).toFixed(2);
+    };
+
+    const getCohortRoe = c => {
+      const consRoe = getBizRoe('all', 'annual');
+      if (consRoe === null || consRoe === undefined || Number.isNaN(consRoe)) return null;
+      const contrib = Math.max(5, 100 - (c.cogsPct || 35) - (c.smPct || 28));
+      const avgContrib = CUST_COHORTS.reduce((s, x) => s + Math.max(5, 100 - (x.cogsPct || 35) - (x.smPct || 28)), 0) / CUST_COHORTS.length;
+      if (!avgContrib) return consRoe;
+      return consRoe * (contrib / avgContrib);
+    };
+    const renderCohortRoeHtml = c => {
+      const roe = getCohortRoe(c);
+      if (roe === null || roe === undefined || Number.isNaN(roe)) return '';
+      const tip = state.lang === 'en'
+        ? 'Imputed Cohort ROE (contribution-margin DuPont basis)'
+        : '客群估算 ROE (按扣减成本与营销后边际贡献率杜邦折算)';
+      return `<span class="prod-hero-roe" title="${tip}"><span class="prod-hero-roe-k">ROE</span>${roe.toFixed(1)}%</span>`;
     };
 
     cohortRail.innerHTML = visibleCohorts.map(c => {
@@ -8617,7 +8818,7 @@ html[data-theme="dark"] .cust-lockin-meter {
           </div>
           <div class="prod-body">
             <div class="prod-title">${c.name}</div>
-            <div class="prod-hero-num">${c.bigVal}</div>
+            <div class="prod-hero-num"><span class="prod-hero-val">${c.bigVal}</span>${renderCohortRoeHtml(c)}</div>
           </div>
           <div class="prod-metrics-row">
             ${c.donuts.map((d, idx) => {
@@ -8831,47 +9032,47 @@ html[data-theme="dark"] .cust-lockin-meter {
   // VIEW 3: EXECUTIVES & BOARD
   // =========================================================================
   const EXEC_BUFFETT_META = {
-    chen:     { short: '陈磊',   cat: 'capital', x: 392, y: 76,  kpiLabel: '双联席掌舵 · 算法与全球化', kpiVal: 'TTM ¥450.8B · 研发 ¥165B', kpiPct: 93,
+    chen_lei:     { short: '陈磊',   cat: 'capital', x: 392, y: 76,  kpiLabel: '双联席掌舵 · 算法与全球化', kpiVal: 'TTM ¥450.8B · 研发 ¥16.5B', kpiPct: 93,
       bigVal: '¥450.8B', bigSub: 'TTM 集团总营收 · 10年增长259倍',
       donuts: [{ k: '研发占比', v: '40.6%', pct: 86.0, c: 'blue' }, { k: '营业利润率', v: '23.6%', pct: 92.0, c: 'green' }],
       footL: '联席董事长兼 CEO', footR: '持股 0.5% · 极简治企' },
-    zhao:     { short: '赵佳臻', cat: 'moat',    x: 138, y: 82,  kpiLabel: '2025.12 晋升联席董事长',   kpiVal: '多多买菜 62% · 千亿新拼姆', kpiPct: 95,
+    zhao_jiazhen:     { short: '赵佳臻', cat: 'moat',    x: 138, y: 82,  kpiLabel: '2025.12 晋升联席董事长',   kpiVal: '多多买菜 62% · 千亿新拼姆', kpiPct: 95,
       bigVal: '62.0%', bigSub: '多多买菜全国市占率 · 唯一剩存',
       donuts: [{ k: '市场份额', v: '62.0%', pct: 92.0, c: 'green' }, { k: '1P 重投', v: '¥1,000亿', pct: 88.0, c: 'blue' }],
       footL: '2025.12 晋升联席董事长', footR: '供应链与农业灵魂' },
-    huang:    { short: '黄峥',   cat: 'capital', x: 446, y: 112, kpiLabel: '创始人 · 本分哲学源头',     kpiVal: '24.8% 实益 + 6.5% 合伙人GP', kpiPct: 94,
+    huang_zheng:    { short: '黄峥',   cat: 'capital', x: 446, y: 112, kpiLabel: '创始人 · 本分哲学源头',     kpiVal: '24.8% 实益 + 6.5% 合伙人GP', kpiPct: 94,
       bigVal: '24.8%', bigSub: '第一大股东 · 0 超级投票权',
       donuts: [{ k: '实益持股', v: '24.8%', pct: 74.0, c: 'blue' }, { k: '合伙人GP', v: '6.5%', pct: 65.0, c: 'purple' }],
       footL: '单层股本同股同权', footR: '利益高度绑定' },
-    liu:      { short: '刘珺',   cat: 'ops',     x: 336, y: 184, kpiLabel: '现金堡垒与零负债执掌',     kpiVal: '¥571.1B 现金投资 · 0 负债', kpiPct: 92,
+    liu_jun:      { short: '刘珺',   cat: 'ops',     x: 336, y: 184, kpiLabel: '现金堡垒与零负债执掌',     kpiVal: '¥571.1B 现金投资 · 0 负债', kpiPct: 92,
       bigVal: '¥571.1B', bigSub: '自有现金+长短期投资 ($85.2B)',
       donuts: [{ k: '有息负债', v: '0.0%', pct: 100.0, c: 'green' }, { k: '利息净入', v: '¥25.6B', pct: 85.0, c: 'blue' }],
       footL: 'VP of Finance', footR: '2025.07 换聘安永香港' },
-    xiao:     { short: 'J.Xiao', cat: 'ops',     x: 274, y: 214, kpiLabel: '千万级商家运营中枢',       kpiVal: '1,680 万活跃商家 · 极简人效', kpiPct: 89,
+    xiao_junyun:     { short: 'J.Xiao', cat: 'ops',     x: 274, y: 214, kpiLabel: '千万级商家运营中枢',       kpiVal: '1,680 万活跃商家 · 极简人效', kpiPct: 89,
       bigVal: '1,680万', bigSub: 'FY25 活跃商家 (+100万 YoY)',
       donuts: [{ k: '人均创收', v: '¥16.95M', pct: 95.0, c: 'blue' }, { k: '商家留存', v: '高粘性', pct: 86.0, c: 'green' }],
       footL: '创始元老 SVP', footR: '2025.04 纠偏仅退款' },
-    zheng:    { short: 'Z.Zheng',cat: 'moat',    x: 112, y: 146, kpiLabel: '单品瀑布流与社交产品架构', kpiVal: '9 亿+ 买家 · 1.2 亿+ 日单', kpiPct: 91,
+    zheng_zhenwei:    { short: 'Z.Zheng',cat: 'moat',    x: 112, y: 146, kpiLabel: '单品瀑布流与社交产品架构', kpiVal: '9 亿+ 买家 · 1.2 亿+ 日单', kpiPct: 91,
       bigVal: '9 亿+', bigSub: '国内年度活跃买家规模',
       donuts: [{ k: '复购心智', v: '极强', pct: 94.0, c: 'purple' }, { k: '获客成本', v: '极低', pct: 90.0, c: 'green' }],
       footL: '创始元老 SVP', footR: '浙大计算机硕士' },
-    wang:     { short: 'M.Wang', cat: 'moat',    x: 184, y: 162, kpiLabel: '2025.12 晋升工程 SVP',     kpiVal: '10,351 研发人员 · 研发 +30%', kpiPct: 88,
+    wang_mi:     { short: 'M.Wang', cat: 'moat',    x: 184, y: 162, kpiLabel: '2025.12 晋升工程 SVP',     kpiVal: '10,351 研发人员 · 研发 +30%', kpiPct: 88,
       bigVal: '10,351', bigSub: 'FY25 研发团队人数 (占 40.6%)',
       donuts: [{ k: '研发增速', v: '+30.3%', pct: 88.0, c: 'blue' }, { k: '系统并发', v: '亿级', pct: 92.0, c: 'green' }],
       footL: '前腾讯 / Oracle', footR: '新生代技术接班' },
-    li:       { short: 'J.Li',   cat: 'ops',     x: 312, y: 248, kpiLabel: '2025.12 新任财务总监',     kpiVal: '33岁 CPA · 前毕马威咨询', kpiPct: 80,
+    li_jiong:       { short: 'J.Li',   cat: 'ops',     x: 312, y: 248, kpiLabel: '2025.12 新任财务总监',     kpiVal: '33岁 CPA · 前毕马威咨询', kpiPct: 80,
       bigVal: '33 岁', bigSub: '高管梯队年轻化代表',
       donuts: [{ k: '跨境合规', v: '多法域', pct: 82.0, c: 'blue' }, { k: '审计衔接', v: 'EY HK', pct: 84.0, c: 'green' }],
       footL: 'Financial Director', footR: '都柏林总部协同' },
-    leung:    { short: '梁锦屏', cat: 'capital', x: 438, y: 188, kpiLabel: '审计与薪酬委员会主席',     kpiVal: '前汇丰中国副CEO/CFO · CFA', kpiPct: 90,
+    leung_anthony:    { short: '梁锦屏', cat: 'capital', x: 438, y: 188, kpiLabel: '审计与薪酬委员会主席',     kpiVal: '前汇丰中国副CEO/CFO · CFA', kpiPct: 90,
       bigVal: 'Audit', bigSub: '独立董事 · 把关 ¥571B 资金',
       donuts: [{ k: '独立性', v: '100%', pct: 96.0, c: 'green' }, { k: '银行内控', v: '资深', pct: 92.0, c: 'blue' }],
       footL: '非香港梁锦松', footR: '华侨银行(中国)独董' },
-    lin:      { short: '林海峰', cat: 'capital', x: 356, y: 118, kpiLabel: '腾讯 13.8% 战略席位',      kpiVal: '腾讯金融科技负责人 · 未减持', kpiPct: 91,
+    lin_haifeng:      { short: '林海峰', cat: 'capital', x: 356, y: 118, kpiLabel: '腾讯 13.8% 战略席位',      kpiVal: '腾讯金融科技负责人 · 未减持', kpiPct: 91,
       bigVal: '13.8%', bigSub: '腾讯稳固持股 7.83 亿股',
       donuts: [{ k: '微信协同', v: '核心锚', pct: 94.0, c: 'green' }, { k: '持股稳定', v: '零减持', pct: 95.0, c: 'blue' }],
       footL: '腾讯非执行董事', footR: '微信支付战略续约' },
-    yeo:      { short: '杨荣文', cat: 'capital', x: 452, y: 248, kpiLabel: '提名治理主席 · 国际外交锚', kpiVal: '前新加坡外长/贸工部长', kpiPct: 89,
+    yeo_george:      { short: '杨荣文', cat: 'capital', x: 452, y: 248, kpiLabel: '提名治理主席 · 国际外交锚', kpiVal: '前新加坡外长/贸工部长', kpiPct: 89,
       bigVal: 'Gov', bigSub: '地缘合规与全球化顾问锚',
       donuts: [{ k: '国际视野', v: '顶级', pct: 95.0, c: 'blue' }, { k: '合规制衡', v: '独立', pct: 90.0, c: 'green' }],
       footL: 'AIA / 丰益独董', footR: '护航 Temu 全球化' },
@@ -8881,21 +9082,21 @@ html[data-theme="dark"] .cust-lockin-meter {
       footL: '2025.12 大学荣休', footR: '2026 董事会精简' }
   };
   const EXEC_BULLET_META = {
-    chen:     { label: '集团 TTM 营业利润率 vs 中概电商同行均值 (~3%)', val: '23.6% (TTM ¥106.2B)', pct: 94, benchPct: 35, benchText: 'BABA 5.1% / JD 0.6%', rightText: '研发团队 10,351 人' },
-    zhao:     { label: '多多买菜全国市占率 vs 2024 年基准', val: '62.0% (2026E 利润 >¥10B)', pct: 92, benchPct: 44, benchText: '2024 年份额 ~44%', rightText: '2026.04 启千亿 1P' },
-    huang:    { label: '实益持股比例与单层股本治理对齐度', val: '24.8% (0 超级投票权)', pct: 86, benchPct: 60, benchText: '双层股行业常态', rightText: '合伙人 GP 另持 6.5%' },
-    liu:      { label: '现金及长短期投资覆盖总市值比例', val: '¥571.1B ($85.2B · 占市值 69%)', pct: 96, benchPct: 35, benchText: '健康现金垫 30%', rightText: '有息负债 ¥0.00' },
-    xiao:     { label: '人均年创收与全站 1,680 万商家承载效率', val: '¥16.95M ($2.42M / 员工)', pct: 95, benchPct: 45, benchText: '传统电商均值', rightText: '人均净利 ¥3.84M' },
-    zheng:    { label: '国内活跃买家规模与高频复购留存', val: '9 亿+ 年活 · 1.2 亿+ 日单', pct: 93, benchPct: 65, benchText: '国内电商渗透基线', rightText: '极简瀑布流架构' },
-    wang:     { label: 'FY2025 研发投入增速与技术人才密度', val: '¥16.50B (+30.3% YoY)', pct: 88, benchPct: 55, benchText: '营收增速 +9.7%', rightText: '研发占员工 40.6%' },
-    li:       { label: '全球多法域财税合规与审计衔接效率', val: 'EY Hong Kong (2025.07 起)', pct: 82, benchPct: 70, benchText: 'SEC 20-F 标准', rightText: '33岁 CPA 新锐' },
-    leung:    { label: '独立审计委员会对现金资产托管的监督强度', val: '3 席独董 · 资深汇丰 CFO', pct: 90, benchPct: 75, benchText: '纳斯达克标准', rightText: '零保留审计意见' },
-    lin:      { label: '腾讯战略股权稳定性与微信生态协同', val: '13.8% (7.83 亿股零减持)', pct: 94, benchPct: 60, benchText: '普通财务投资', rightText: '微信支付长期续约' },
-    yeo:      { label: '美欧地缘合规与欧盟 DSA 风险缓释需求', val: '€2 亿 DSA 罚单 + €3 关税', pct: 48, benchPct: 75, benchText: '低合规风险基线', rightText: '核心追踪风险项' },
+    chen_lei:     { label: '集团 TTM 营业利润率 vs 中概电商同行均值 (~3%)', val: '23.6% (TTM ¥106.2B)', pct: 94, benchPct: 35, benchText: 'BABA 5.1% / JD 0.6%', rightText: '研发团队 10,351 人' },
+    zhao_jiazhen:     { label: '多多买菜全国市占率 vs 2024 年基准', val: '62.0% (2026E 利润 >¥10B)', pct: 92, benchPct: 44, benchText: '2024 年份额 ~44%', rightText: '2026.04 启千亿 1P' },
+    huang_zheng:    { label: '实益持股比例与单层股本治理对齐度', val: '24.8% (0 超级投票权)', pct: 86, benchPct: 60, benchText: '双层股行业常态', rightText: '合伙人 GP 另持 6.5%' },
+    liu_jun:      { label: '现金及长短期投资覆盖总市值比例', val: '¥571.1B ($85.2B · 占市值 69%)', pct: 96, benchPct: 35, benchText: '健康现金垫 30%', rightText: '有息负债 ¥0.00' },
+    xiao_junyun:     { label: '人均年创收与全站 1,680 万商家承载效率', val: '¥16.95M ($2.42M / 员工)', pct: 95, benchPct: 45, benchText: '传统电商均值', rightText: '人均净利 ¥3.84M' },
+    zheng_zhenwei:    { label: '国内活跃买家规模与高频复购留存', val: '9 亿+ 年活 · 1.2 亿+ 日单', pct: 93, benchPct: 65, benchText: '国内电商渗透基线', rightText: '极简瀑布流架构' },
+    wang_mi:     { label: 'FY2025 研发投入增速与技术人才密度', val: '¥16.50B (+30.3% YoY)', pct: 88, benchPct: 55, benchText: '营收增速 +9.7%', rightText: '研发占员工 40.6%' },
+    li_jiong:       { label: '全球多法域财税合规与审计衔接效率', val: 'EY Hong Kong (2025.07 起)', pct: 82, benchPct: 70, benchText: 'SEC 20-F 标准', rightText: '33岁 CPA 新锐' },
+    leung_anthony:    { label: '独立审计委员会对现金资产托管的监督强度', val: '3 席独董 · 资深汇丰 CFO', pct: 90, benchPct: 75, benchText: '纳斯达克标准', rightText: '零保留审计意见' },
+    lin_haifeng:      { label: '腾讯战略股权稳定性与微信生态协同', val: '13.8% (7.83 亿股零减持)', pct: 94, benchPct: 60, benchText: '普通财务投资', rightText: '微信支付长期续约' },
+    yeo_george:      { label: '美欧地缘合规与欧盟 DSA 风险缓释需求', val: '€2 亿 DSA 罚单 + €3 关税', pct: 48, benchPct: 75, benchText: '低合规风险基线', rightText: '核心追踪风险项' },
     rietjens: { label: '董事会精简后食安与 ESG 专业席位延续性', val: '2026.12 AGM 精简至 5 席', pct: 64, benchPct: 75, benchText: '常规独立董事规模', rightText: '关注后续增补' }
   };
   let execActivePod = 'all';
-  let execSelectedId = 'chen';
+  let execSelectedId = 'chen_lei';
   let execGradeFilter = 'all';
   let execWbBound = false;
 
@@ -9352,7 +9553,7 @@ html[data-theme="dark"] .cust-lockin-meter {
       sub: 'SEC 6-K 披露口径 · 直观呈现 Q3 2026 美欧关税冲击下交易收入 -11.7% 与国内广告 +12.1% 的对冲轨迹',
       labels: ['24Q1','24Q2','24Q3','24Q4','25Q1','25Q2','25Q3','25Q4','26Q1','26Q2','26Q3'],
       sales:  [86.81, 97.06, 99.35, 110.61, 95.67, 103.98, 108.28, 123.91, 106.23, 112.36, 108.34],
-      margin: [62.3, 65.3, 60.0, 56.8, 57.2, 55.9, 56.7, 55.5, 55.9, 57.3, 58.2],
+      margin: [62.3, 65.3, 60.0, 56.8, 57.2, 55.9, 56.7, 55.5, 55.9, 57.3, 58.3],
       growth: [131.0, 86.0, 44.0, 24.0, 10.0, 7.0, 9.0, 12.0, 11.0, 8.0, 0.1],
       maxSales: 140
     },
@@ -9371,7 +9572,7 @@ html[data-theme="dark"] .cust-lockin-meter {
     { num: '01', grade: 'A', cat: '现金堡垒', sub: '现金短投 + 长期定存 (0 负债)', main: '¥571.1B', delta: '$85.2B · 占市值 69%', tone: 'pos' },
     { num: '02', grade: 'A', cat: '盈利质量', sub: 'TTM 营业利润率 vs 阿里 5.1%', main: '23.6%', delta: '毛利率 56.7% · 净利 ¥93.8B', tone: 'pos' },
     { num: '03', grade: 'A', cat: '人效巅峰', sub: '25,474 员工人均创收与净利', main: '¥16.95M', delta: '人均净利 ¥3.84M ($550k)', tone: 'pos' },
-    { num: '04', grade: 'A', cat: '估值赔率', sub: 'TTM P/E 与段永平/李录重仓', main: '9.18×', delta: 'H&H 2,799万 / 李录 1,176万', tone: 'pos' },
+    { num: '04', grade: 'A', cat: '估值赔率', sub: 'TTM P/E 与段永平/李录重仓', main: '9.21×', delta: 'H&H 2,799万 / 李录 1,176万', tone: 'pos' },
     { num: '05', grade: 'A', cat: '生鲜独大', sub: '多多买菜全国市占率与盈利', main: '62.0%', delta: '美团退场 · 2026E >¥10B利', tone: 'pos' },
     { num: '06', grade: 'B', cat: '国内广告', sub: 'Q3’26 在线营销逆势加速', main: '+12.1%', delta: 'Q3 ¥59.8B · 占比 55.2%', tone: 'pos' },
     { num: '07', grade: 'C', cat: '关税冲击', sub: '美取消免税 + 欧 €3/€2 税费', main: '-11.7%', delta: 'Q3 交易收入首降 · 转海外仓', tone: 'warn' },
@@ -9471,9 +9672,9 @@ html[data-theme="dark"] .cust-lockin-meter {
         grid.innerHTML = `
           <div class="glass-card" style="padding:18px 20px">
             <div class="ledger-head"><h3 class="ledger-title">GAAP 利润表拆解</h3><span class="ledger-sub">FY17–FY25 + TTM’26</span></div>
-            <div class="ledger-row"><span class="ledger-lbl">TTM 总营收 (Rev)</span><span class="ledger-val-grp"><span class="ledger-val">¥450.84B</span><span class="badge pos">$67.24B</span></span></div>
-            <div class="ledger-row"><span class="ledger-lbl">TTM 毛利额 (GP)</span><span class="ledger-val-grp"><span class="ledger-val">¥255.53B</span><span class="badge blue">GM 56.7%</span></span></div>
-            <div class="ledger-row"><span class="ledger-lbl">FY25 营销费用 (S&amp;M)</span><span class="ledger-val-grp"><span class="ledger-val">¥125.29B</span><span class="badge amber">占比 29.0%</span></span></div>
+            <div class="ledger-row"><span class="ledger-lbl">TTM 总营收 (Rev)</span><span class="ledger-val-grp"><span class="ledger-val">¥450.85B</span><span class="badge pos">$67.24B</span></span></div>
+            <div class="ledger-row"><span class="ledger-lbl">TTM 毛利额 (GP)</span><span class="ledger-val-grp"><span class="ledger-val">¥255.60B</span><span class="badge blue">GM 56.7%</span></span></div>
+            <div class="ledger-row"><span class="ledger-lbl">FY25 营销费用 (S&amp;M)</span><span class="ledger-val-grp"><span class="ledger-val">¥123.17B</span><span class="badge amber">占比 29.0%</span></span></div>
             <div class="ledger-row"><span class="ledger-lbl">FY25 研发费用 (R&amp;D)</span><span class="ledger-val-grp"><span class="ledger-val">¥16.50B</span><span class="badge pos">▲+30.3%</span></span></div>
             <div class="ledger-row"><span class="ledger-lbl">TTM 营业利润 (OP)</span><span class="ledger-val-grp"><span class="ledger-val">¥106.21B</span><span class="badge pos">OM 23.6%</span></span></div>
             <div class="ledger-row"><span class="ledger-lbl">TTM 归母净利润</span><span class="ledger-val-grp"><span class="ledger-val">¥93.81B</span><span class="badge blue">NM 20.8%</span></span></div>
@@ -9494,7 +9695,7 @@ html[data-theme="dark"] .cust-lockin-meter {
             <div class="ledger-row"><span class="ledger-lbl">总资产 (Total Assets)</span><span class="ledger-val-grp"><span class="ledger-val">¥687.97B</span><span class="badge blue">流动比 2.45×</span></span></div>
             <div class="ledger-row"><span class="ledger-lbl">总有息负债 (Debt)</span><span class="ledger-val-grp"><span class="ledger-val">¥0.00</span><span class="badge pos">25Q4 清零</span></span></div>
             <div class="ledger-row"><span class="ledger-lbl">股东权益 (Equity)</span><span class="ledger-val-grp"><span class="ledger-val">¥475.66B</span><span class="badge pos">FY25 ROE 27.3%</span></span></div>
-            <div class="ledger-row"><span class="ledger-lbl">TTM 经营现金流</span><span class="ledger-val-grp"><span class="ledger-val">¥109.25B</span><span class="badge pos">FY25 FCF ¥105.8B</span></span></div>
+            <div class="ledger-row"><span class="ledger-lbl">TTM 经营现金流</span><span class="ledger-val-grp"><span class="ledger-val">¥109.22B</span><span class="badge pos">FY25 FCF ¥105.8B</span></span></div>
           </div>
           <div class="glass-card" style="padding:18px 20px">
             <div class="ledger-head"><h3 class="ledger-title">人效、股权与估值锚</h3><span class="ledger-sub">截至 2026.12.31</span></div>
@@ -9503,8 +9704,8 @@ html[data-theme="dark"] .cust-lockin-meter {
             <div class="ledger-row"><span class="ledger-lbl">黄峥 / 腾讯持股</span><span class="ledger-val-grp"><span class="ledger-val">24.8% / 13.8%</span><span class="badge blue">合伙人 6.5%</span></span></div>
             <div class="ledger-row"><span class="ledger-lbl">段永平 (H&amp;H) 持仓</span><span class="ledger-val-grp"><span class="ledger-val">2,799 万 ADS</span><span class="badge pos">~$2.18B (Q3’26)</span></span></div>
             <div class="ledger-row"><span class="ledger-lbl">李录 (喜马拉雅) 持仓</span><span class="ledger-val-grp"><span class="ledger-val">1,176 万 ADS</span><span class="badge pos">占 13F 24.2%</span></span></div>
-            <div class="ledger-row"><span class="ledger-lbl">股价 / 总市值</span><span class="ledger-val-grp"><span class="ledger-val">$86.25</span><span class="badge blue">$122.77B</span></span></div>
-            <div class="ledger-row"><span class="ledger-lbl">P/E (TTM) / 股息</span><span class="ledger-val-grp"><span class="ledger-val">9.18×</span><span class="badge amber">0% 分红回购</span></span></div>
+            <div class="ledger-row"><span class="ledger-lbl">股价 / 总市值</span><span class="ledger-val-grp"><span class="ledger-val">$86.48</span><span class="badge blue">$123.10B</span></span></div>
+            <div class="ledger-row"><span class="ledger-lbl">P/E (TTM) / 股息</span><span class="ledger-val-grp"><span class="ledger-val">9.21×</span><span class="badge amber">0% 分红回购</span></span></div>
           </div>
         `;
         return;
@@ -10300,15 +10501,15 @@ html[data-theme="dark"] .cust-lockin-meter {
 
       ctx.fillStyle = T.ink2;
       ctx.font = '500 19px -apple-system, "PingFang SC", "SF Pro Display", Inter, sans-serif';
-      ctx.fillText('SEC 10 期年报 + 11 季财报 · TTM 营收 ¥450.8B · P/E 9.18×', 48, 164);
+      ctx.fillText('SEC 10 期年报 + 11 季财报 · TTM 营收 ¥450.8B · P/E 9.21×', 48, 164);
 
       const kpis = [
         { label: 'TTM 总营收', val: '¥450.8B', yoy: '$67.2B' },
         { label: 'TTM 营业利润', val: '¥106.2B', yoy: 'OM 23.6%' },
-        { label: '动态 P/E (TTM)', val: '9.18×', yoy: '股价 $86.25' },
+        { label: '动态 P/E (TTM)', val: '9.21×', yoy: '股价 $86.48' },
         { label: '现金及长短期投资', val: '¥571.1B', yoy: '0 负债' }
       ];
-      const kpiSubs = ['10年增长 259 倍', 'GAAP 净利 ¥93.8B', '市值 $122.8B · 0% 息', '占市值 ~69% · $85.2B'];
+      const kpiSubs = ['10年增长 259 倍', 'GAAP 净利 ¥93.8B', '市值 $123.1B · 0% 息', '占市值 ~69% · $85.2B'];
       kpis.forEach((k, i) => {
         const col = i % 2, row = Math.floor(i / 2);
         const bx = 48 + col * 340, by = 196 + row * 138;
@@ -10335,7 +10536,7 @@ html[data-theme="dark"] .cust-lockin-meter {
       ctx.fillText('10 年营收跃迁曲线 (FY17 – TTM’26)', 76, 522);
       ctx.fillStyle = T.ink2;
       ctx.font = '600 16px -apple-system, "PingFang SC", "SF Pro Display", Inter, sans-serif';
-      ctx.fillText('¥1.74B → ¥450.84B · 增长 259 倍', 418, 522);
+      ctx.fillText('¥1.74B → ¥450.85B · 增长 259 倍', 418, 522);
 
       const rev10 = [1.74, 13.12, 30.14, 59.49, 93.95, 130.56, 247.64, 393.84, 431.85, 450.84];
       const minR = 0, maxR = Math.max(...rev10) * 1.06;
@@ -11429,6 +11630,81 @@ html[data-theme="dark"] .cust-lockin-meter {
       opts[opts.length - 1].focus();
     }
   });
+
+  // Interactive hover & bar <-> legend cross-highlight for .buffett-flow-panel
+  (function initBuffettFlowHover() {
+    const clearPanel = panel => {
+      if (!panel) return;
+      panel.classList.remove('has-seg-hover');
+      panel.querySelectorAll('.buffett-dollar-seg.is-hl, .buffett-leg-item.is-hl')
+        .forEach(el => el.classList.remove('is-hl'));
+      const tip = panel.querySelector('.buffett-seg-tip');
+      if (tip) tip.classList.remove('is-show');
+    };
+
+    const activate = (panel, idx) => {
+      if (!panel || idx < 0) return;
+      const bar = panel.querySelector('.buffett-dollar-bar');
+      if (!bar) return;
+      const segs = Array.from(bar.querySelectorAll('.buffett-dollar-seg'));
+      const legs = Array.from(panel.querySelectorAll('.buffett-leg-item'));
+      const seg = segs[idx];
+      if (!seg) return;
+
+      panel.classList.add('has-seg-hover');
+      segs.forEach((s, i) => s.classList.toggle('is-hl', i === idx));
+      legs.forEach((l, i) => l.classList.toggle('is-hl', i === idx));
+
+      if (seg.hasAttribute('title')) {
+        seg.dataset.tip = seg.getAttribute('title');
+        seg.removeAttribute('title');
+      }
+      const labelText = seg.dataset.tip || seg.textContent.trim();
+      const pctMatch = (seg.getAttribute('style') || '').match(/width\s*:\s*([\d.]+)%/);
+      const pctText = pctMatch ? `${parseFloat(pctMatch[1]).toFixed(1)}%` : '';
+      const dotEl = legs[idx] && legs[idx].querySelector('.buffett-leg-dot');
+      const dotBg = (dotEl && dotEl.style.background) || seg.style.background || '#0071E3';
+
+      let tip = bar.querySelector('.buffett-seg-tip');
+      if (!tip) {
+        tip = document.createElement('span');
+        tip.className = 'buffett-seg-tip';
+        tip.setAttribute('aria-hidden', 'true');
+        bar.appendChild(tip);
+      }
+      tip.innerHTML = `<i class="buffett-seg-tip-dot" style="background:${dotBg};"></i><span>${labelText}</span>${pctText && !labelText.includes('%') ? `<span class="buffett-seg-tip-pct">· ${pctText}</span>` : ''}`;
+
+      const barRect = bar.getBoundingClientRect();
+      const segRect = seg.getBoundingClientRect();
+      const tipW = tip.offsetWidth || 120;
+      const rawLeft = (segRect.left - barRect.left) + segRect.width / 2;
+      const minLeft = Math.min(barRect.width / 2, tipW / 2 + 4);
+      const maxLeft = Math.max(barRect.width / 2, barRect.width - tipW / 2 - 4);
+      const clampedLeft = Math.max(minLeft, Math.min(maxLeft, rawLeft));
+      tip.style.left = `${clampedLeft.toFixed(1)}px`;
+      tip.classList.add('is-show');
+    };
+
+    document.addEventListener('pointerover', e => {
+      const target = e.target.closest('.buffett-dollar-seg');
+      if (!target) return;
+      const panel = target.closest('.buffett-flow-panel');
+      if (!panel) return;
+      const list = Array.from(panel.querySelectorAll('.buffett-dollar-seg'));
+      const idx = list.indexOf(target);
+      activate(panel, idx);
+    });
+
+    document.addEventListener('pointerout', e => {
+      const fromTarget = e.target.closest('.buffett-dollar-seg');
+      if (!fromTarget) return;
+      const panel = fromTarget.closest('.buffett-flow-panel');
+      if (!panel) return;
+      const toTarget = e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('.buffett-dollar-seg');
+      if (toTarget && toTarget.closest('.buffett-flow-panel') === panel) return;
+      clearPanel(panel);
+    });
+  })();
 
   // Initial render
   renderBizStrip();
