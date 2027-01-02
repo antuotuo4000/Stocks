@@ -6,21 +6,22 @@
   <title>Apple Inc. (AAPL) · 1976–2026 Liquid Glass Atlas · 墨线全景编年史</title>
   <style>
     :root {
-      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
       --font-mono: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
-      --ink-primary: #0f172a;
-      --ink-secondary: #475569;
-      --ink-muted: #64748b;
-      --glass-blur: 8px;
-      --glass-sat: 175%;
-      --glass-bg: rgba(255, 255, 255, 0.16);
-      --glass-bg-active: rgba(255, 255, 255, 0.30);
+      --ink-primary: #1D1D1F;
+      --ink-secondary: #515154;
+      --ink-muted: #86868B;
+      --glass-blur: 5px;
+      --glass-sat: 205%;
+      --glass-bright: 1.03;
+      --glass-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 55%, rgba(255, 255, 255, 0.16) 100%);
+      --glass-bg-active: rgba(255, 255, 255, 0.36);
       --glass-bg-hover: rgba(255, 255, 255, 0.24);
-      --glass-bg-strong: rgba(255, 255, 255, 0.26);
-      --glass-border: rgba(255, 255, 255, 0.84);
-      --glass-inner: inset 0 1.5px 2px rgba(255, 255, 255, 0.95), inset 0 -1.5px 2px rgba(255, 255, 255, 0.38);
-      --glass-shadow: 0 10px 26px -12px rgba(15, 23, 42, 0.12);
-      --accent-blue: #2563eb;
+      --glass-bg-strong: rgba(255, 255, 255, 0.22);
+      --glass-border: rgba(255, 255, 255, 0.68);
+      --glass-inner: inset 0 1.5px 1px rgba(255, 255, 255, 0.94), inset 0 -1.5px 2px rgba(255, 255, 255, 0.52), inset 1px 0 1.5px rgba(255, 255, 255, 0.50), inset -1px 0 1.5px rgba(255, 255, 255, 0.44);
+      --glass-shadow: 0 18px 42px -18px rgba(15, 23, 42, 0.14), 0 2px 10px -2px rgba(15, 23, 42, 0.05);
+      --accent-blue: #0071E3;
       --accent-teal: #0891b2;
       --accent-violet: #7c3aed;
       --accent-rose: #db2777;
@@ -29,25 +30,34 @@
       --radius-md: 16px;
     }
 
-    /* Liquid Glass Material Modes: Clear (default, ultra-transparent refractive), Hybrid, Frosted */
+    /* Liquid Glass Material Modes (Exact Apple Liquid Glass Atlas Spec) */
     body[data-glass="clear"] {
-      --glass-blur: 8px;
-      --glass-bg: rgba(255, 255, 255, 0.15);
-      --glass-bg-active: rgba(255, 255, 255, 0.28);
-      --glass-bg-strong: rgba(255, 255, 255, 0.24);
-    }
-
-    body[data-glass="hybrid"] {
-      --glass-blur: 16px;
-      --glass-bg: rgba(255, 255, 255, 0.30);
-      --glass-bg-active: rgba(255, 255, 255, 0.52);
-      --glass-bg-strong: rgba(255, 255, 255, 0.44);
+      --glass-blur: 5px;
+      --glass-sat: 205%;
+      --glass-bright: 1.03;
+      --glass-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 55%, rgba(255, 255, 255, 0.16) 100%);
+      --glass-bg-active: rgba(255, 255, 255, 0.36);
+      --glass-bg-hover: rgba(255, 255, 255, 0.24);
+      --glass-bg-strong: rgba(255, 255, 255, 0.22);
     }
 
     body[data-glass="frosted"] {
-      --glass-blur: 28px;
-      --glass-bg: rgba(255, 255, 255, 0.56);
+      --glass-blur: 26px;
+      --glass-sat: 235%;
+      --glass-bright: 1.02;
+      --glass-bg: rgba(255, 255, 255, 0.46);
       --glass-bg-active: rgba(255, 255, 255, 0.78);
+      --glass-bg-hover: rgba(255, 255, 255, 0.62);
+      --glass-bg-strong: rgba(255, 255, 255, 0.56);
+    }
+
+    body[data-glass="hybrid"] {
+      --glass-blur: 32px;
+      --glass-sat: 210%;
+      --glass-bright: 1.01;
+      --glass-bg: rgba(255, 255, 255, 0.66);
+      --glass-bg-active: rgba(255, 255, 255, 0.88);
+      --glass-bg-hover: rgba(255, 255, 255, 0.76);
       --glass-bg-strong: rgba(255, 255, 255, 0.72);
     }
 
@@ -65,19 +75,81 @@
       -webkit-font-smoothing: antialiased;
       font-variant-numeric: tabular-nums;
       overflow-x: hidden;
-      /* Iconic Apple Liquid Glass Pastel Iridescent Mesh Backdrop */
-      background-color: #eef5fb;
-      background-image:
-        radial-gradient(at 8% 10%, rgba(187, 247, 208, 0.72) 0px, transparent 46%),
-        radial-gradient(at 48% 6%, rgba(191, 219, 254, 0.76) 0px, transparent 50%),
-        radial-gradient(at 92% 14%, rgba(254, 215, 170, 0.68) 0px, transparent 48%),
-        radial-gradient(at 14% 72%, rgba(253, 186, 116, 0.34) 0px, transparent 50%),
-        radial-gradient(at 64% 68%, rgba(221, 214, 254, 0.62) 0px, transparent 52%),
-        radial-gradient(at 90% 88%, rgba(186, 230, 253, 0.62) 0px, transparent 50%);
-      background-attachment: fixed;
+      background: #F5F5F7;
+    }
+
+    /* Luminous Apple Ambient Mesh Backdrop (Exact Port from Atlas Reference) */
+    @keyframes orbDriftA {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(4%, 3%, 0) scale(1.06); }
+    }
+    @keyframes orbDriftB {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-4%, -3%, 0) scale(1.07); }
+    }
+
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: linear-gradient(155deg, #EAEFF8 0%, #F4F6FB 45%, #EEF4F8 100%);
+    }
+    body[data-theme="dark"] .ambient-bg {
+      background: radial-gradient(circle at 50% 0%, #11131C 0%, #07080D 58%, #040508 100%);
+    }
+    .orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(56px);
+      opacity: 0.44;
+      will-change: transform;
+    }
+    body[data-theme="dark"] .orb {
+      filter: blur(50px);
+      opacity: 0.62;
+    }
+    .orb-1 {
+      width: 42vw; height: 26vw; max-width: 540px; max-height: 320px; min-width: 220px; min-height: 150px;
+      top: 4%; left: -6%;
+      background: linear-gradient(135deg, #22C55E 0%, #10B981 65%, #34D399 100%);
+      animation: orbDriftA 18s ease-in-out infinite;
+    }
+    .orb-2 {
+      width: 38vw; height: 24vw; max-width: 500px; max-height: 300px; min-width: 200px; min-height: 140px;
+      top: 6%; right: -4%;
+      background: linear-gradient(135deg, #FACC15 0%, #F59E0B 70%, #FB923C 100%);
+      animation: orbDriftB 21s ease-in-out infinite;
+    }
+    .orb-3 {
+      width: 34vw; height: 24vw; max-width: 460px; max-height: 300px; min-width: 190px; min-height: 140px;
+      top: 38%; left: 12%;
+      background: linear-gradient(135deg, #FF3B6B 0%, #F43F5E 65%, #FB7185 100%);
+      animation: orbDriftB 24s ease-in-out infinite reverse;
+    }
+    .orb-4 {
+      width: 38vw; height: 25vw; max-width: 500px; max-height: 310px; min-width: 210px; min-height: 145px;
+      top: 42%; right: -6%;
+      background: linear-gradient(135deg, #A855F7 0%, #8B5CF6 65%, #C084FC 100%);
+      animation: orbDriftA 22s ease-in-out infinite reverse;
+    }
+    .orb-5 {
+      width: 36vw; height: 24vw; max-width: 480px; max-height: 300px; min-width: 200px; min-height: 140px;
+      bottom: 4%; left: -4%;
+      background: linear-gradient(135deg, #FB923C 0%, #F97316 65%, #FBBF24 100%);
+      animation: orbDriftA 26s ease-in-out infinite;
+    }
+    .orb-6 {
+      width: 40vw; height: 26vw; max-width: 520px; max-height: 320px; min-width: 210px; min-height: 150px;
+      bottom: 2%; right: 8%;
+      background: linear-gradient(135deg, #0A84FF 0%, #38BDF8 65%, #2DD4BF 100%);
+      animation: orbDriftB 25s ease-in-out infinite;
     }
 
     .shell {
+      position: relative;
+      z-index: 1;
       max-width: 1180px;
       margin: 0 auto;
       padding: 0 20px 108px;
@@ -86,29 +158,19 @@
     /* Liquid Glass Surface Mixin */
     .lg-glass {
       background: var(--glass-bg);
-      backdrop-filter: blur(var(--glass-blur)) saturate(185%);
-      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(185%);
+      backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
       border: 1.5px solid var(--glass-border);
       box-shadow: var(--glass-shadow), var(--glass-inner);
     }
 
     /* Apple Liquid Glass Dark Mode (Synced with System prefers-color-scheme: dark) */
     body[data-theme="dark"] {
-      --ink-primary: #f1f5f9;
-      --ink-secondary: #94a3b8;
-      --ink-muted: #64748b;
-      --glass-bg: rgba(20, 28, 46, 0.62);
-      --glass-bg-strong: rgba(24, 34, 56, 0.78);
-      --glass-border: rgba(255, 255, 255, 0.16);
-      --glass-inner: inset 0 1px 1px rgba(255, 255, 255, 0.18), inset 0 -1px 1px rgba(0, 0, 0, 0.25);
-      --accent-blue: #60a5fa;
-      background-color: #0b1120;
-      background-image:
-        radial-gradient(at 10% 10%, rgba(16, 185, 129, 0.18) 0px, transparent 48%),
-        radial-gradient(at 50% 6%, rgba(59, 130, 246, 0.22) 0px, transparent 52%),
-        radial-gradient(at 92% 14%, rgba(139, 92, 246, 0.22) 0px, transparent 48%),
-        radial-gradient(at 14% 76%, rgba(14, 116, 144, 0.18) 0px, transparent 50%),
-        radial-gradient(at 72% 72%, rgba(99, 102, 241, 0.18) 0px, transparent 52%);
+      --ink-primary: #F5F5F7;
+      --ink-secondary: #A1A1A6;
+      --ink-muted: #86868B;
+      --accent-blue: #2997FF;
+      background: #000000;
     }
 
     body[data-theme="dark"] .brand-pill {
@@ -1094,14 +1156,15 @@
       z-index: 40;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 6px 8px;
-      border-radius: 999px;
+      height: 64px;
+      gap: 2px;
+      padding: 5px;
+      border-radius: 9999px;
       background: rgba(255, 255, 255, 0.56);
       backdrop-filter: blur(28px) saturate(200%);
       -webkit-backdrop-filter: blur(28px) saturate(200%);
-      border: 1.5px solid rgba(255, 255, 255, 0.88);
-      box-shadow: 0 18px 42px -12px rgba(15, 23, 42, 0.24), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 18px 42px -12px rgba(15, 23, 42, 0.22), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.96);
     }
 
     .dock-btn {
@@ -1109,52 +1172,44 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
-      min-width: 58px;
-      padding: 6px 11px;
-      border-radius: 999px;
+      gap: 3px;
+      height: 54px;
+      min-width: 84px;
+      padding: 0 18px;
+      border-radius: 9999px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--ink-secondary);
       font-family: var(--font-sans);
       font-size: 11px;
       font-weight: 600;
+      line-height: 1;
       text-decoration: none;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .dock-btn:hover {
       color: var(--ink-primary);
-      background: rgba(255, 255, 255, 0.42);
+      background: rgba(255, 255, 255, 0.32);
     }
 
     .dock-btn.is-on {
-      background: rgba(255, 255, 255, 0.84);
       color: var(--accent-blue);
-      border-color: rgba(255, 255, 255, 0.96);
-      box-shadow: 0 4px 14px -4px rgba(37, 99, 235, 0.26), inset 0 1px 1px #fff;
     }
 
     .dock-icon {
-      width: 17px;
-      height: 17px;
+      width: 20px;
+      height: 20px;
       stroke: currentColor;
       fill: none;
-      stroke-width: 1.85;
+      stroke-width: 2;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
 
-    /* Unified Crystal-Clear Refractive Liquid Glass across ALL Menus, Dock & Controls */
-    .brand-pill {
-      background: linear-gradient(135deg, rgba(187, 247, 208, 0.34), var(--glass-bg));
-      backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
-      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
-      border-color: var(--glass-border);
-      box-shadow: var(--glass-shadow), var(--glass-inner);
-    }
-
+    /* Unified Crystal-Clear Optical Liquid Glass across ALL Menus, Dock & Controls */
+    .brand-pill,
     .era-nav,
     .glass-pill-btn,
     .carousel-hint,
@@ -1163,10 +1218,33 @@
     .stage-arrow,
     .carousel-arrow {
       background: var(--glass-bg);
-      backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
-      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
-      border: 1.5px solid var(--glass-border);
+      backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
+      border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow), var(--glass-inner);
+    }
+
+    body[data-glass="clear"] .floating-dock,
+    body[data-glass="clear"] .era-nav,
+    body[data-glass="clear"] .brand-pill,
+    body[data-glass="clear"] .glass-pill-btn {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 52%, rgba(255, 255, 255, 0.16) 100%);
+      -webkit-backdrop-filter: blur(3px) saturate(195%) brightness(1.05);
+      backdrop-filter: url(#lg-pill-refract) blur(2.2px) saturate(195%) brightness(1.05);
+      box-shadow:
+        0 20px 44px -14px rgba(15, 23, 42, 0.22),
+        0 4px 12px -4px rgba(15, 23, 42, 0.09),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+        inset 0 -1.5px 2px rgba(255, 255, 255, 0.62),
+        inset 1.5px 0 2px rgba(255, 255, 255, 0.56),
+        inset -1.5px 0 2px rgba(255, 255, 255, 0.50),
+        0 0 0 0.75px rgba(255, 255, 255, 0.68);
+    }
+
+    .milestone-card {
+      backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
+      box-shadow: var(--glass-inner), 0 0 0 0.75px var(--glass-border);
     }
 
     .glass-pill-btn:hover,
@@ -1182,9 +1260,29 @@
 
     .era-tab.is-active,
     .dock-btn.is-on {
-      background: var(--glass-bg-active);
-      border-color: var(--glass-border);
-      box-shadow: inset 0 1.5px 2px rgba(255, 255, 255, 0.92), inset 0 -1px 1.5px rgba(255, 255, 255, 0.35);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(247, 250, 255, 0.80) 100%);
+      border-color: rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 8px 20px -8px rgba(15, 23, 42, 0.16),
+        0 2px 6px -2px rgba(15, 23, 42, 0.06),
+        inset 0 1.5px 1px rgba(255, 255, 255, 1),
+        inset 0 -1.5px 2px rgba(255, 255, 255, 0.72),
+        inset 1.5px 0 2px rgba(255, 255, 255, 0.58),
+        inset -1.5px 0 2px rgba(255, 255, 255, 0.52);
+    }
+    body[data-glass="clear"] .era-tab.is-active,
+    body[data-glass="clear"] .dock-btn.is-on {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.74) 0%, rgba(255, 255, 255, 0.42) 52%, rgba(255, 255, 255, 0.60) 100%);
+      -webkit-backdrop-filter: blur(4px) saturate(210%) brightness(1.06);
+      backdrop-filter: blur(4px) saturate(210%) brightness(1.06);
+      border-color: rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 8px 20px -8px rgba(15, 23, 42, 0.15),
+        0 2px 6px -2px rgba(15, 23, 42, 0.06),
+        inset 0 1.5px 1px rgba(255, 255, 255, 1),
+        inset 0 -1.5px 2px rgba(255, 255, 255, 0.68),
+        inset 1.5px 0 2px rgba(255, 255, 255, 0.56),
+        inset -1.5px 0 2px rgba(255, 255, 255, 0.50);
     }
 
     .year-chip,
@@ -1204,16 +1302,49 @@
     }
 
     body[data-theme="dark"] {
-      --glass-blur: 9px;
-      --glass-bg: rgba(15, 23, 42, 0.24);
-      --glass-bg-active: rgba(255, 255, 255, 0.14);
-      --glass-bg-hover: rgba(255, 255, 255, 0.08);
-      --glass-bg-strong: rgba(15, 23, 42, 0.36);
-      --glass-border: rgba(255, 255, 255, 0.26);
-      --glass-inner: inset 0 1.5px 2px rgba(255, 255, 255, 0.22), inset 0 -1px 2px rgba(0, 0, 0, 0.28);
+      --glass-blur: 5px;
+      --glass-sat: 215%;
+      --glass-bright: 1.08;
+      --glass-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(16, 20, 30, 0.14) 55%, rgba(255, 255, 255, 0.06) 100%);
+      --glass-bg-active: rgba(255, 255, 255, 0.16);
+      --glass-bg-hover: rgba(255, 255, 255, 0.10);
+      --glass-bg-strong: rgba(18, 22, 34, 0.28);
+      --glass-border: rgba(255, 255, 255, 0.20);
+      --glass-inner: inset 0 1.5px 1px rgba(255, 255, 255, 0.36), inset 0 -1.5px 2px rgba(255, 255, 255, 0.14), inset 1px 0 1px rgba(255, 255, 255, 0.18), inset -1px 0 1px rgba(255, 255, 255, 0.14);
+      --glass-shadow: 0 20px 46px -14px rgba(0, 0, 0, 0.62);
+    }
+    body[data-theme="dark"][data-glass="frosted"] {
+      --glass-blur: 26px;
+      --glass-sat: 245%;
+      --glass-bright: 1.04;
+      --glass-bg: rgba(20, 22, 30, 0.38);
+      --glass-bg-strong: rgba(34, 36, 44, 0.58);
+    }
+    body[data-theme="dark"][data-glass="hybrid"] {
+      --glass-blur: 32px;
+      --glass-sat: 215%;
+      --glass-bright: 1.02;
+      --glass-bg: rgba(28, 30, 38, 0.56);
+      --glass-bg-strong: rgba(40, 42, 52, 0.68);
+    }
+    body[data-theme="dark"][data-glass="clear"] .floating-dock,
+    body[data-theme="dark"][data-glass="clear"] .era-nav,
+    body[data-theme="dark"][data-glass="clear"] .brand-pill,
+    body[data-theme="dark"][data-glass="clear"] .glass-pill-btn {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(16, 20, 30, 0.14) 52%, rgba(255, 255, 255, 0.08) 100%);
+      -webkit-backdrop-filter: blur(3px) saturate(210%) brightness(1.08);
+      backdrop-filter: url(#lg-pill-refract) blur(2.2px) saturate(210%) brightness(1.08);
+      box-shadow:
+        0 22px 48px -12px rgba(0, 0, 0, 0.72),
+        0 4px 14px -4px rgba(0, 0, 0, 0.44),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.44),
+        inset 0 -1.5px 2px rgba(255, 255, 255, 0.18),
+        inset 1px 0 1.5px rgba(255, 255, 255, 0.22),
+        inset -1px 0 1.5px rgba(255, 255, 255, 0.18),
+        0 0 0 0.75px rgba(255, 255, 255, 0.22);
     }
     body[data-theme="dark"] .brand-pill {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), var(--glass-bg));
+      background: var(--glass-bg);
     }
     body[data-theme="dark"] .era-nav,
     body[data-theme="dark"] .glass-pill-btn,
@@ -1226,9 +1357,16 @@
       border-color: var(--glass-border);
     }
     body[data-theme="dark"] .era-tab.is-active,
-    body[data-theme="dark"] .dock-btn.is-on {
-      background: var(--glass-bg-active);
+    body[data-theme="dark"] .dock-btn.is-on,
+    body[data-theme="dark"][data-glass="clear"] .era-tab.is-active,
+    body[data-theme="dark"][data-glass="clear"] .dock-btn.is-on {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.10) 100%);
       border-color: rgba(255, 255, 255, 0.34);
+      box-shadow:
+        0 10px 24px -8px rgba(0, 0, 0, 0.62),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.38),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+        0 0 0 1px rgba(255, 255, 255, 0.22);
     }
 
     /* Footer Research Disclaimer & Copyright (Anan Research Liquid Glass Style) */
@@ -1306,12 +1444,32 @@
       .milestone-grid { padding: 8px 12px 16px; scroll-padding-inline: 12px; }
       .milestone-card { flex: 0 0 264px; width: 264px; }
       .stage-arrow, .carousel-arrow { width: 34px; height: 34px; font-size: 16px; }
-      .floating-dock { max-width: calc(100vw - 16px); gap: 2px; padding: 5px 6px; }
+      .floating-dock { max-width: calc(100vw - 16px); height: 58px; gap: 2px; padding: 4px; }
+      .dock-btn { height: 50px; min-width: 62px; padding: 0 10px; }
       .dock-btn { min-width: 46px; padding: 6px 6px; font-size: 10px; }
     }
   </style>
 </head>
 <body data-glass="clear">
+  <!-- Optical Liquid Glass Convex Bevel Displacement Filter (Chromium/Blink) -->
+  <svg id="lg-optical-svg" aria-hidden="true" style="position:fixed;width:0;height:0;pointer-events:none;overflow:hidden">
+    <defs>
+      <filter id="lg-pill-refract" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+        <feImage id="lg-pill-disp-img" result="dispMap" preserveAspectRatio="none" x="0" y="0" width="100%" height="100%"/>
+        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="18" xChannelSelector="R" yChannelSelector="G" result="refracted"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Luminous Apple Ambient Mesh Backdrop -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+    <div class="orb orb-5"></div>
+    <div class="orb orb-6"></div>
+  </div>
   <div class="shell">
     <div class="stage-wrap">
       <header class="topbar">
@@ -1451,7 +1609,7 @@
 
   <!-- Floating Bottom Liquid Glass Dock -->
   <nav class="floating-dock" aria-label="长卷控制浮岛">
-    <a class="dock-btn" id="btnHome" href="../../index.html" aria-label="返回首页">
+    <a class="dock-btn" id="btnHome" href="../../../index.html" aria-label="返回首页">
       <svg class="dock-icon" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg>
       <span>首页</span>
     </a>
@@ -1470,10 +1628,6 @@
     <button type="button" class="dock-btn" id="btnAutoCycle">
       <svg class="dock-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2"/></svg>
       <span id="themeDockLabel">白天</span>
-    </button>
-    <button type="button" class="dock-btn" id="btnInspector">
-      <svg class="dock-icon" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
-      <span>透视</span>
     </button>
   </nav>
 
@@ -3100,8 +3254,7 @@
       const btnAutoCruise = document.getElementById('btnAutoCruise');
       const btnOverview = document.getElementById('btnOverview');
       const overviewLabel = document.getElementById('overviewLabel');
-      const btnInspector = document.getElementById('btnInspector');
-      const inspectorBar = document.getElementById('inspectorBar');
+
       const btnPrevEra = document.getElementById('btnPrevEra');
       const btnNextEra = document.getElementById('btnNextEra');
       const btnGlassMode = document.getElementById('btnGlassMode');
@@ -3379,22 +3532,224 @@
         syncEraFromCamera();
       });
 
+      // Era-Adaptive Apple Keynote Ambient Music Engine (Controlled Directly by Play/Pause)
+      const AmbientMusic = (() => {
+        let ctx = null;
+        let master = null;
+        let delayL = null;
+        let delayR = null;
+        let timer = null;
+        let enabled = true;   // Auto-play synced with animation unless user mutes
+        let playing = false;
+        let step = 0;
+
+        // Warm nostalgic Cmaj9 -> Am9 -> Fmaj9 -> G6 progression (Hz)
+        const CHORDS = [
+          { bass: 130.81, pad: [261.63, 329.63, 392.00, 493.88], arp: [523.25, 587.33, 659.25, 783.99, 987.77] },
+          { bass: 110.00, pad: [220.00, 261.63, 329.63, 493.88], arp: [440.00, 523.25, 587.33, 659.25, 880.00] },
+          { bass: 87.31,  pad: [174.61, 261.63, 329.63, 392.00], arp: [349.23, 440.00, 523.25, 659.25, 783.99] },
+          { bass: 98.00,  pad: [196.00, 293.66, 329.63, 440.00], arp: [392.00, 440.00, 493.88, 587.33, 783.99] }
+        ];
+
+        function init() {
+          if (ctx) return;
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          ctx = new AudioCtx();
+
+          master = ctx.createGain();
+          master.gain.value = 0.0001;
+
+          const masterLP = ctx.createBiquadFilter();
+          masterLP.type = 'lowpass';
+          masterLP.frequency.value = 3200;
+
+          delayL = ctx.createDelay(1.0);
+          delayR = ctx.createDelay(1.0);
+          delayL.delayTime.value = 0.34;
+          delayR.delayTime.value = 0.51;
+
+          const fbL = ctx.createGain(); fbL.gain.value = 0.28;
+          const fbR = ctx.createGain(); fbR.gain.value = 0.26;
+          const wet = ctx.createGain(); wet.gain.value = 0.28;
+          const wetLP = ctx.createBiquadFilter(); wetLP.type = 'lowpass'; wetLP.frequency.value = 1750;
+
+          masterLP.connect(master);
+          masterLP.connect(delayL);
+          delayL.connect(fbL); fbL.connect(delayR);
+          delayR.connect(fbR); fbR.connect(delayL);
+          delayL.connect(wetLP); delayR.connect(wetLP);
+          wetLP.connect(wet); wet.connect(master);
+
+          master.connect(ctx.destination);
+          AmbientMusic._in = masterLP;
+        }
+
+        function playTone(freq, start, dur, peak, type, cutoff) {
+          if (!ctx || !AmbientMusic._in) return;
+          const osc = ctx.createOscillator();
+          const filt = ctx.createBiquadFilter();
+          const gain = ctx.createGain();
+
+          osc.type = type || 'sine';
+          osc.frequency.setValueAtTime(freq, start);
+
+          filt.type = 'lowpass';
+          filt.frequency.setValueAtTime(cutoff || 2200, start);
+
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.linearRampToValueAtTime(peak, start + Math.min(0.06, dur * 0.2));
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+
+          osc.connect(filt);
+          filt.connect(gain);
+          gain.connect(AmbientMusic._in);
+
+          osc.start(start);
+          osc.stop(start + dur + 0.05);
+        }
+
+        function playPad(freqs, start, dur, era) {
+          const type = era === 0 ? 'triangle' : (era >= 3 ? 'sine' : 'triangle');
+          const cutoff = era === 0 ? 900 : (era >= 3 ? 1600 : 1200);
+          freqs.forEach((f, idx) => {
+            const osc = ctx.createOscillator();
+            const filt = ctx.createBiquadFilter();
+            const gain = ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(f * (1 + (idx % 2 === 0 ? 0.0018 : -0.0018)), start);
+            filt.type = 'lowpass';
+            filt.frequency.setValueAtTime(cutoff, start);
+            gain.gain.setValueAtTime(0.0001, start);
+            gain.gain.linearRampToValueAtTime(0.026, start + 1.1);
+            gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+            osc.connect(filt); filt.connect(gain); gain.connect(AmbientMusic._in);
+            osc.start(start); osc.stop(start + dur + 0.1);
+          });
+        }
+
+        function tick() {
+          if (!playing || !ctx || ctx.state !== 'running') return;
+          const now = ctx.currentTime + 0.04;
+          const era = state.activeEra || 0;
+          const bar = Math.floor(step / 8) % CHORDS.length;
+          const beat = step % 8;
+          const ch = CHORDS[bar];
+
+          if (beat === 0) {
+            playTone(ch.bass, now, 3.6, 0.085, 'sine', 420);
+            playPad(ch.pad, now, 3.9, era);
+          }
+
+          const pattern = [0, 2, 4, 2, 1, 3, 4, 2];
+          if (beat === 0 || beat === 2 || beat === 3 || beat === 5 || beat === 6) {
+            const noteFreq = ch.arp[pattern[beat] % ch.arp.length];
+            const wave = era <= 1 ? 'triangle' : 'sine';
+            const bright = era >= 2 ? 2800 : 1700;
+            playTone(noteFreq, now, 1.35, 0.055, wave, bright);
+            if (era >= 2 && (beat === 0 || beat === 5)) {
+              playTone(noteFreq * 2, now + 0.015, 0.9, 0.018, 'sine', 3400);
+            }
+          }
+          step += 1;
+        }
+
+        function updateUI() {
+          // Playback & audio state are jointly controlled by btnPlayPause
+        }
+
+        function kickLoopIfRunning() {
+          if (!ctx || !enabled || state.paused || ctx.state !== 'running') return;
+          const now = ctx.currentTime;
+          master.gain.cancelScheduledValues(now);
+          master.gain.setValueAtTime(Math.max(0.0001, master.gain.value), now);
+          master.gain.linearRampToValueAtTime(0.32, now + 0.4);
+          if (!playing) {
+            playing = true;
+            tick();
+            if (timer) clearInterval(timer);
+            timer = setInterval(tick, 460);
+          }
+          updateUI();
+        }
+
+        function startEngine() {
+          init();
+          if (!ctx) return;
+          if (!ctx._boundState) {
+            ctx._boundState = true;
+            ctx.addEventListener('statechange', () => {
+              if (ctx.state === 'running' && enabled && !state.paused) {
+                kickLoopIfRunning();
+              }
+            });
+          }
+          if (ctx.state === 'suspended') {
+            ctx.resume().then(() => {
+              kickLoopIfRunning();
+            }).catch(() => {});
+          } else {
+            kickLoopIfRunning();
+          }
+        }
+
+        function stopEngine() {
+          playing = false;
+          if (timer) { clearInterval(timer); timer = null; }
+          if (!ctx || !master) return;
+          const now = ctx.currentTime;
+          master.gain.cancelScheduledValues(now);
+          master.gain.setValueAtTime(Math.max(0.0001, master.gain.value), now);
+          master.gain.linearRampToValueAtTime(0.0001, now + 0.28);
+        }
+
+        return {
+          isRunning() {
+            return !!(ctx && ctx.state === 'running');
+          },
+          sync() {
+            if (enabled && !state.paused) startEngine();
+            else stopEngine();
+            updateUI();
+          },
+          toggle() {
+            enabled = !enabled;
+            this.sync();
+            return enabled;
+          }
+        };
+      })();
+
       btnPlayPause.addEventListener('click', () => {
         state.paused = !state.paused;
         playLabel.textContent = state.paused ? '继续' : '暂停';
         btnPlayPause.classList.toggle('is-on', state.paused);
+        AmbientMusic.sync();
       });
+
+      // Auto-play cleanly without triggering Chrome's AudioContext console warning:
+      // only create/start AudioContext immediately if the browser already has user activation,
+      // otherwise initialize lazily on the very first user gesture (tap/click/keypress).
+      const hasUserActivation = !!(navigator.userActivation && navigator.userActivation.hasBeenActive);
+      if (hasUserActivation) {
+        AmbientMusic.sync();
+      }
+      const unlockEvents = ['pointerdown', 'touchstart', 'click', 'keydown'];
+      const unlockAudio = () => {
+        if (!state.paused) AmbientMusic.sync();
+        if (AmbientMusic.isRunning() || state.paused) {
+          unlockEvents.forEach(ev => window.removeEventListener(ev, unlockAudio));
+        }
+      };
+      if (!hasUserActivation || !AmbientMusic.isRunning()) {
+        unlockEvents.forEach(ev => window.addEventListener(ev, unlockAudio, { passive: true }));
+      }
 
       btnAutoCycle.addEventListener('click', () => {
         applyDayNightMode(!state.isNight, false);
       });
 
-      btnInspector.addEventListener('click', () => {
-        state.showInspector = !state.showInspector;
-        btnInspector.classList.toggle('is-on', state.showInspector);
-        inspectorBar.classList.toggle('is-visible', state.showInspector);
-        renderScene();
-      });
+
 
       btnPrevEra.addEventListener('click', () => jumpToEra(state.activeEra - 1));
       btnNextEra.addEventListener('click', () => jumpToEra(state.activeEra + 1));
@@ -3886,6 +4241,48 @@
         crisesGrid.classList.remove('is-dragging');
         setTimeout(() => { crisesDragMoved = false; }, 30);
       });
+
+      // Generate procedural convex-pill optical displacement map for true Liquid Glass rim refraction
+      (function initLiquidGlassRefractionMap() {
+        const imgEl = document.getElementById('lg-pill-disp-img');
+        if (!imgEl) return;
+        const W = 440, H = 64, R = H / 2, bevel = 14;
+        const c = document.createElement('canvas');
+        c.width = W; c.height = H;
+        const g = c.getContext('2d');
+        if (!g) return;
+        const img = g.createImageData(W, H);
+        const d = img.data;
+        const halfW = W / 2, halfH = H / 2;
+        const innerHalfW = halfW - R;
+        for (let y = 0; y < H; y++) {
+          for (let x = 0; x < W; x++) {
+            const px = x - halfW;
+            const py = y - halfH;
+            const qx = Math.max(Math.abs(px) - innerHalfW, 0);
+            const distFromSpine = Math.hypot(qx, py);
+            const distToEdge = R - distFromSpine;
+            let dx = 0, dy = 0;
+            if (distToEdge > 0 && distToEdge < bevel) {
+              const t = 1 - (distToEdge / bevel);
+              const mag = Math.pow(t, 2.2);
+              const nx = distFromSpine > 0.001 ? ((px >= 0 ? qx : -qx) / distFromSpine) : 0;
+              const ny = distFromSpine > 0.001 ? (py / distFromSpine) : 0;
+              dx = -nx * mag;
+              dy = -ny * mag;
+            }
+            const idx = (y * W + x) * 4;
+            d[idx] = Math.max(0, Math.min(255, Math.round(128 + dx * 127)));
+            d[idx + 1] = Math.max(0, Math.min(255, Math.round(128 + dy * 127)));
+            d[idx + 2] = 128;
+            d[idx + 3] = 255;
+          }
+        }
+        g.putImageData(img, 0, 0);
+        const url = c.toDataURL('image/png');
+        imgEl.setAttribute('href', url);
+        imgEl.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', url);
+      })();
 
       // Boot (Sync Day/Night with OS prefers-color-scheme)
       renderEraNav();

@@ -2797,7 +2797,7 @@ html[data-theme="dark"] .share-sheet {
   bottom: calc(20px + env(safe-area-inset-bottom, 0px));
   z-index: 160;
   display: grid;
-  grid-template-columns: repeat(5, minmax(62px, 86px));
+  grid-template-columns: repeat(6, minmax(58px, 82px));
   align-items: center;
   height: 64px;
   padding: 5px;
@@ -2947,6 +2947,7 @@ html[data-surface="clear"] .lg-tab-lens {
   border: 0;
   border-radius: 9999px;
   background: transparent;
+  text-decoration: none;
   color: var(--ink-2);
   display: flex;
   flex-direction: column;
@@ -2999,8 +3000,8 @@ html[data-surface="clear"] .lg-tab-lens {
     height: 60px;
     padding: 4px;
     width: calc(100vw - 24px);
-    max-width: 396px;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    max-width: 440px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
   .lg-tab-lens { top: 4px; height: 52px; }
   .lg-tab-item { height: 52px; padding: 0 2px; }
@@ -7074,6 +7075,10 @@ html[data-theme="dark"] .cust-lockin-meter {
 <nav id="lg-tab-bar" class="lg-tab-bar" role="tablist" aria-label="主视图切换">
   <span class="lg-tab-glow" aria-hidden="true"></span>
   <span class="lg-tab-lens" id="lg-tab-lens" aria-hidden="true"></span>
+  <a id="lg-tab-home" class="lg-tab-item" href="../../index.html" aria-label="首页">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+    <span data-i18n="tab_home">首页</span>
+  </a>
   <button type="button" class="lg-tab-item is-active" role="tab" data-view="business" aria-selected="true" aria-pressed="true" tabindex="0">
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>
     <span data-i18n="tab_business">业务</span>
@@ -13170,6 +13175,12 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
       if (!cancelled) {
         const directBtn = (!st.dragging && e && e.target && e.target.closest) ? e.target.closest('.lg-tab-item') : null;
         const chosenBtn = directBtn || st.hoverBtn;
+        if (chosenBtn && chosenBtn.tagName === 'A' && chosenBtn.getAttribute('href')) {
+          if (st.dragging) {
+            window.location.href = chosenBtn.getAttribute('href');
+          }
+          return;
+        }
         const targetView = chosenBtn ? chosenBtn.getAttribute('data-view') : null;
         if (targetView && targetView !== state.view) {
           lastTabPointerSwitch = performance.now();
@@ -13207,7 +13218,8 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
       if (next !== -1) {
         e.preventDefault();
         btns[next].focus();
-        setView(btns[next].getAttribute('data-view'), false);
+        const nextView = btns[next].getAttribute('data-view');
+        if (nextView) setView(nextView, false);
       }
     });
   }
