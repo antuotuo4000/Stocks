@@ -462,7 +462,7 @@ html[data-theme="dark"] .util-menu-badge {
 html[data-theme="dark"] .util-menu-sep {
   background: rgba(255, 255, 255, 0.12);
 }
-@media (max-width: 640px) {
+@media (max-width: 720px) {
   .util-menu-trigger { width: 42px; height: 42px; }
   .util-dropdown-menu { width: 214px; }
 }
@@ -1170,8 +1170,8 @@ html[data-theme="dark"] .prod-rail-nav {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 12px;
-  min-height: 232px;
+  gap: 11px;
+  min-height: 268px;
   padding: 14px 16px 16px !important;
   text-align: left;
   --prod-accent: var(--accent);
@@ -1337,11 +1337,22 @@ html[data-theme="dark"] .prod-hero-num {
   flex-direction: column;
   gap: 2px;
 }
+.prod-foot-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
 .prod-foot-status {
   font-size: 12.5px;
   font-weight: 600;
   color: var(--prod-accent);
   line-height: 1.32;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 html[data-theme="dark"] .prod-foot-status {
   filter: brightness(1.22);
@@ -1384,11 +1395,23 @@ html[data-theme="dark"] .prod-ring-bg {
 .prod-ring-item.is-margin .prod-ring-fg {
   stroke: #059669;
 }
+.prod-ring-item.is-mktshare .prod-ring-fg {
+  stroke: #D97706;
+}
+.prod-ring-item.is-roe .prod-ring-fg {
+  stroke: #7C3AED;
+}
 html[data-theme="dark"] .prod-ring-item.is-share .prod-ring-fg {
   filter: brightness(1.18);
 }
 html[data-theme="dark"] .prod-ring-item.is-margin .prod-ring-fg {
   stroke: #34D399;
+}
+html[data-theme="dark"] .prod-ring-item.is-mktshare .prod-ring-fg {
+  stroke: #FBBF24;
+}
+html[data-theme="dark"] .prod-ring-item.is-roe .prod-ring-fg {
+  stroke: #A78BFA;
 }
 .prod-ring-txt {
   display: flex;
@@ -1427,6 +1450,18 @@ html[data-theme="dark"] .prod-ring-item.is-share .prod-metric-v {
 html[data-theme="dark"] .prod-ring-item.is-margin .prod-metric-v {
   color: #34D399;
 }
+.prod-ring-item.is-mktshare .prod-metric-v {
+  color: #D97706;
+}
+html[data-theme="dark"] .prod-ring-item.is-mktshare .prod-metric-v {
+  color: #FBBF24;
+}
+.prod-ring-item.is-roe .prod-metric-v {
+  color: #7C3AED;
+}
+html[data-theme="dark"] .prod-ring-item.is-roe .prod-metric-v {
+  color: #A78BFA;
+}
 .prod-foot-sub {
   font-size: 11.5px;
   color: var(--ink-2);
@@ -1445,9 +1480,9 @@ html[data-theme="dark"] .prod-ring-item.is-margin .prod-metric-v {
   .prod-card {
     flex: 0 0 178px;
     width: 178px;
-    min-height: 200px;
+    min-height: 232px;
     padding: 10px 11px 12px !important;
-    gap: 9px;
+    gap: 8px;
     border-radius: 22px;
   }
   .prod-logo-stage {
@@ -1475,6 +1510,7 @@ html[data-theme="dark"] .prod-ring-item.is-margin .prod-metric-v {
   .prod-ring-svg { width: 22px; height: 22px; }
   .prod-metric-k { font-size: 9px; }
   .prod-metric-v { font-size: 11px; }
+  .prod-foot-status-row { gap: 4px; }
   .prod-foot-status { font-size: 11.5px; }
   .prod-foot-sub { font-size: 10.5px; }
 }
@@ -2978,11 +3014,13 @@ html[data-surface="clear"] .lg-tab-lens {
   display: grid;
   grid-template-columns: 1.24fr 1fr;
   gap: 20px;
-  align-items: start;
+  align-items: stretch;
 }
+.td-left-col,
 .td-right-col {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 .td-supplier-card {
   display: flex;
@@ -3443,10 +3481,11 @@ html[data-theme="dark"] .buffett-verdict-card.is-risk {
 }
 .buffett-quad-card {
   padding: 18px 18px 16px;
-  height: 100%;
+  height: auto;
+  flex: 0 0 auto;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  gap: 8px;
   box-sizing: border-box;
 }
 .buffett-quad-head {
@@ -4692,6 +4731,885 @@ html[data-surface="clear"][data-theme="light"] .cust-ring-pill {
   .cust-stage-grid {
     grid-template-columns: 1fr;
     gap: 12px;
+  }
+}
+/* Market Share Top-5 Chart Panel — Sculpted Apple Liquid Glass UI (Shipments + Net Profit Share) */
+.cust-mktshare-panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px !important;
+  padding: 20px 22px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  flex: 1;
+  background:
+    linear-gradient(150deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.28) 46%, rgba(255, 255, 255, 0.48) 100%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(220%) brightness(1.04) !important;
+  backdrop-filter: blur(26px) saturate(220%) brightness(1.04) !important;
+  box-shadow:
+    0 18px 42px -18px rgba(15, 23, 42, 0.16),
+    0 3px 10px -2px rgba(15, 23, 42, 0.06),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    inset 1px 0 0 rgba(255, 255, 255, 0.68),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.36),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.56) !important;
+  transition: box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1), background 0.32s ease;
+}
+.cust-mktshare-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(240px 200px at 18% 58%, rgba(56, 189, 248, 0.16), transparent 72%),
+    radial-gradient(220px 180px at 88% 16%, rgba(16, 185, 129, 0.12), transparent 72%),
+    radial-gradient(240px 180px at var(--lg-mx, 30%) var(--lg-my, 20%), rgba(255, 255, 255, 0.52), transparent 64%);
+  pointer-events: none;
+  z-index: 0;
+}
+.cust-mktshare-panel::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border-radius: 25px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.44) 0%, transparent 28%, transparent 74%, rgba(255, 255, 255, 0.24) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+.cust-mktshare-panel > * {
+  position: relative;
+  z-index: 1;
+}
+html[data-surface="clear"][data-theme="light"] .cust-mktshare-panel {
+  background:
+    linear-gradient(150deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.14) 50%, rgba(255, 255, 255, 0.28) 100%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(215%) brightness(1.05) !important;
+  backdrop-filter: blur(12px) saturate(215%) brightness(1.05) !important;
+}
+html[data-surface="hybrid"][data-theme="light"] .cust-mktshare-panel {
+  background:
+    linear-gradient(150deg, rgba(255, 255, 255, 0.80) 0%, rgba(255, 255, 255, 0.50) 54%, rgba(255, 255, 255, 0.64) 100%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(205%) !important;
+  backdrop-filter: blur(30px) saturate(205%) !important;
+}
+html[data-theme="dark"] .cust-mktshare-panel {
+  background:
+    linear-gradient(150deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 50%, rgba(255, 255, 255, 0.07) 100%) !important;
+  box-shadow:
+    0 22px 44px -18px rgba(0, 0, 0, 0.70),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.26),
+    inset 1px 0 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.15) !important;
+}
+html[data-theme="dark"] .cust-mktshare-panel::before {
+  background:
+    radial-gradient(240px 200px at 18% 58%, rgba(56, 189, 248, 0.18), transparent 72%),
+    radial-gradient(220px 180px at 88% 16%, rgba(52, 211, 153, 0.14), transparent 72%),
+    radial-gradient(240px 180px at var(--lg-mx, 30%) var(--lg-my, 20%), rgba(255, 255, 255, 0.12), transparent 64%);
+}
+html[data-theme="dark"] .cust-mktshare-panel::after {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, transparent 32%, transparent 74%, rgba(255, 255, 255, 0.06) 100%);
+}
+.cust-mktshare-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.cust-mktshare-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.cust-mktshare-title-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cust-mktshare-biz-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, rgba(255, 255, 255, 0.72));
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  white-space: nowrap;
+}
+html[data-theme="dark"] .cust-mktshare-biz-pill {
+  color: #38BDF8;
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.30);
+  box-shadow: none;
+}
+.cust-mktshare-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+.cust-mktshare-sub {
+  font-size: 11.5px;
+  color: var(--ink-2);
+  opacity: 0.84;
+  font-variant-numeric: tabular-nums;
+}
+.cust-mktshare-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cust-mktshare-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.24) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(190%);
+  backdrop-filter: blur(18px) saturate(190%);
+  box-shadow:
+    inset 0 1px 2px rgba(15, 23, 42, 0.08),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.72),
+    0 1px 0 rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.62);
+}
+html[data-theme="dark"] .cust-mktshare-tabs {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.cust-mktshare-tab {
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5.5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  white-space: nowrap;
+}
+.cust-mktshare-tab:hover {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.35);
+}
+html[data-theme="dark"] .cust-mktshare-tab:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+.cust-mktshare-tab.is-active {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.76) 100%);
+  color: var(--accent);
+  box-shadow:
+    0 4px 12px -4px rgba(0, 113, 227, 0.24),
+    0 1px 3px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 #ffffff,
+    inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+}
+html[data-theme="dark"] .cust-mktshare-tab.is-active {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.12) 100%);
+  color: #38BDF8;
+  box-shadow:
+    0 4px 12px -4px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+.cust-mktshare-tab.is-profit-tab.is-active {
+  color: #059669;
+  box-shadow:
+    0 4px 12px -4px rgba(5, 150, 105, 0.28),
+    0 1px 3px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 #ffffff,
+    inset 0 0 0 1px rgba(16, 185, 129, 0.28);
+}
+html[data-theme="dark"] .cust-mktshare-tab.is-profit-tab.is-active {
+  color: #34D399;
+  box-shadow:
+    0 4px 12px -4px rgba(16, 185, 129, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 0 0 0 1px rgba(52, 211, 153, 0.28);
+}
+.cust-mktshare-body {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 2px 0;
+}
+.cust-mktshare-donut-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+}
+/* Sculpted Optical Glass Dual-Ring Donut Well */
+.cust-mktshare-donut-wrap {
+  position: relative;
+  width: 248px;
+  height: 248px;
+  margin: 0 auto;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 36% 26%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.26) 58%, rgba(255, 255, 255, 0.44) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(200%);
+  backdrop-filter: blur(18px) saturate(200%);
+  box-shadow:
+    0 18px 36px -18px rgba(15, 23, 42, 0.18),
+    inset 0 2px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -2px 4px rgba(15, 23, 42, 0.05),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.68);
+}
+html[data-theme="dark"] .cust-mktshare-donut-wrap {
+  background: radial-gradient(circle at 36% 26%, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 62%, rgba(255, 255, 255, 0.07) 100%);
+  box-shadow:
+    0 20px 40px -18px rgba(0, 0, 0, 0.65),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.24),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+.cust-mktshare-donut-svg {
+  width: 240px;
+  height: 240px;
+  transform: rotate(-90deg);
+  overflow: visible;
+  filter: drop-shadow(0 6px 14px rgba(15, 23, 42, 0.10));
+}
+html[data-theme="dark"] .cust-mktshare-donut-svg {
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+}
+.cust-mktshare-seg {
+  fill: none;
+  stroke-width: 19;
+  transition: stroke-width 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, filter 0.22s ease;
+  cursor: pointer;
+}
+.cust-mktshare-seg.is-inner {
+  stroke-width: 10;
+}
+.cust-mktshare-seg.is-dim {
+  opacity: 0.26;
+}
+.cust-mktshare-seg.is-focus {
+  stroke-width: 23;
+  filter: drop-shadow(0 0 8px rgba(0, 113, 227, 0.32));
+}
+.cust-mktshare-seg.is-inner.is-focus {
+  stroke-width: 13;
+  filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.36));
+}
+.cust-mktshare-ring-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: rgba(255, 255, 255, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.74);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  white-space: nowrap;
+}
+html[data-theme="dark"] .cust-mktshare-ring-legend {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: none;
+}
+.cust-mktshare-ring-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+.cust-mktshare-ring-dot.is-ship {
+  background: linear-gradient(135deg, #0071E3, #38BDF8);
+}
+.cust-mktshare-ring-dot.is-profit {
+  background: linear-gradient(135deg, #059669, #34D399);
+}
+/* Floating Optical Glass Center Lens */
+.cust-mktshare-center {
+  position: absolute;
+  width: 126px;
+  height: 126px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+  padding: 0 8px;
+  background: radial-gradient(circle at 32% 22%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.56) 62%, rgba(255, 255, 255, 0.72) 100%);
+  -webkit-backdrop-filter: blur(20px) saturate(210%);
+  backdrop-filter: blur(20px) saturate(210%);
+  box-shadow:
+    0 12px 24px -10px rgba(15, 23, 42, 0.18),
+    inset 0 2px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 2px rgba(15, 23, 42, 0.06),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.78);
+}
+html[data-theme="dark"] .cust-mktshare-center {
+  background: radial-gradient(circle at 32% 22%, rgba(30, 41, 59, 0.88) 0%, rgba(15, 23, 42, 0.72) 70%, rgba(30, 41, 59, 0.78) 100%);
+  box-shadow:
+    0 14px 28px -10px rgba(0, 0, 0, 0.72),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.24),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+.cust-mktshare-center-k {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  opacity: 0.88;
+  line-height: 1.15;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cust-mktshare-profit-accent {
+  color: #059669 !important;
+}
+html[data-theme="dark"] .cust-mktshare-profit-accent {
+  color: #34D399 !important;
+}
+.cust-mktshare-center-v {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.08;
+  margin: 2px 0 3px;
+}
+.cust-mktshare-center-sub {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent);
+  padding: 1.5px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 11%, rgba(255, 255, 255, 0.55));
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+  line-height: 1.25;
+  white-space: nowrap;
+}
+html[data-theme="dark"] .cust-mktshare-center-sub {
+  color: #38BDF8;
+  background: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.28);
+}
+.cust-mktshare-center-sub.is-profit-mode {
+  color: #059669;
+  background: rgba(16, 185, 129, 0.13);
+  border-color: rgba(16, 185, 129, 0.26);
+}
+html[data-theme="dark"] .cust-mktshare-center-sub.is-profit-mode {
+  color: #34D399;
+  background: rgba(52, 211, 153, 0.16);
+  border-color: rgba(52, 211, 153, 0.30);
+}
+.cust-mktshare-center-alt {
+  margin-top: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #059669;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+html[data-theme="dark"] .cust-mktshare-center-alt {
+  color: #34D399;
+}
+.cust-mktshare-center-alt.is-ship-alt {
+  color: var(--ink-2);
+  opacity: 0.86;
+}
+/* Sculpted Liquid Glass Proportional Treemap (面积占比图) */
+.cust-mktshare-treemap-stage {
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cust-mktshare-treemap {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 360px;
+}
+.cust-mktshare-tm-col {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+.cust-mktshare-tm-tile {
+  position: relative;
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 76px;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--tm-bg, linear-gradient(145deg, rgba(224, 242, 254, 0.72), rgba(240, 249, 255, 0.48)));
+  border: 1px solid var(--tm-border, rgba(56, 189, 248, 0.34));
+  box-shadow:
+    0 6px 18px -12px rgba(15, 23, 42, 0.14),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.92);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.22s ease,
+              opacity 0.22s ease,
+              border-color 0.22s ease;
+}
+html[data-theme="dark"] .cust-mktshare-tm-tile {
+  background: var(--tm-bg-dark, linear-gradient(145deg, rgba(56, 189, 248, 0.18), rgba(15, 23, 42, 0.56)));
+  border-color: var(--tm-border-dark, rgba(56, 189, 248, 0.32));
+  box-shadow:
+    0 8px 20px -12px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+.cust-mktshare-tm-tile:hover,
+.cust-mktshare-tm-tile.is-focus {
+  transform: translateY(-2px);
+  box-shadow:
+    0 14px 28px -14px rgba(15, 23, 42, 0.22),
+    inset 0 1.5px 0 #ffffff,
+    0 0 0 1.5px var(--tm-accent, var(--accent));
+}
+html[data-theme="dark"] .cust-mktshare-tm-tile:hover,
+html[data-theme="dark"] .cust-mktshare-tm-tile.is-focus {
+  box-shadow:
+    0 14px 28px -12px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 0 0 1.5px var(--tm-accent-dark, #38BDF8);
+}
+.cust-mktshare-tm-tile.is-dim {
+  opacity: 0.42;
+}
+.cust-mktshare-tm-tile.is-compact {
+  flex-direction: row;
+  align-items: center;
+  padding: 9px 13px;
+  min-height: 46px;
+}
+.cust-mktshare-tm-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+.cust-mktshare-tm-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cust-mktshare-tm-tile.is-hero .cust-mktshare-tm-title {
+  font-size: 15px;
+}
+.cust-mktshare-tm-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.cust-mktshare-tm-tile.is-compact .cust-mktshare-tm-foot {
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+}
+.cust-mktshare-tm-val {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--tm-accent, var(--ink));
+}
+.cust-mktshare-tm-tile.is-hero .cust-mktshare-tm-val {
+  font-size: 32px;
+}
+.cust-mktshare-tm-tile.is-compact .cust-mktshare-tm-val {
+  font-size: 15px;
+}
+html[data-theme="dark"] .cust-mktshare-tm-val {
+  color: var(--tm-accent-dark, #F8FAFC);
+}
+.cust-mktshare-tm-alt {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-2);
+  opacity: 0.84;
+  white-space: nowrap;
+}
+@media (max-width: 560px) {
+  .cust-mktshare-treemap {
+    flex-direction: column;
+    min-height: 0;
+  }
+}
+.biz-mktshare-panel {
+  flex: 1 1 auto;
+}
+.biz-mktshare-panel .cust-mktshare-treemap {
+  min-height: 290px;
+}
+
+/* Right Top-5 Frosted Liquid Glass Pill Lenses */
+.cust-mktshare-bars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+  width: 100%;
+  min-width: 0;
+}
+.cust-mktshare-row {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 17px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.66) 0%, rgba(255, 255, 255, 0.30) 56%, rgba(255, 255, 255, 0.48) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(195%);
+  backdrop-filter: blur(18px) saturate(195%);
+  box-shadow:
+    0 6px 16px -10px rgba(15, 23, 42, 0.12),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.94),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.62);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              background 0.22s ease;
+  cursor: pointer;
+}
+.cust-mktshare-row:hover,
+.cust-mktshare-row.is-focus {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.54) 56%, rgba(255, 255, 255, 0.72) 100%);
+  transform: translateY(-1.5px) translateX(2px);
+  box-shadow:
+    0 12px 24px -12px rgba(15, 23, 42, 0.18),
+    inset 0 1.5px 0 #ffffff,
+    inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+}
+.cust-mktshare-row.is-apple {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 13%, rgba(255, 255, 255, 0.82)) 0%, color-mix(in srgb, var(--accent) 6%, rgba(255, 255, 255, 0.46)) 60%, rgba(255, 255, 255, 0.66) 100%);
+  box-shadow:
+    0 12px 26px -14px rgba(0, 113, 227, 0.34),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    inset 0 0 0 1.2px color-mix(in srgb, var(--accent) 36%, rgba(255, 255, 255, 0.8));
+}
+.cust-mktshare-row.is-apple:hover,
+.cust-mktshare-row.is-apple.is-focus {
+  box-shadow:
+    0 16px 32px -14px rgba(0, 113, 227, 0.42),
+    inset 0 1.5px 0 #ffffff,
+    inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 48%, rgba(255, 255, 255, 0.9));
+}
+html[data-theme="dark"] .cust-mktshare-row {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.03) 60%, rgba(255, 255, 255, 0.05) 100%);
+  box-shadow:
+    0 8px 18px -10px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.10);
+}
+html[data-theme="dark"] .cust-mktshare-row:hover,
+html[data-theme="dark"] .cust-mktshare-row.is-focus {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.07) 60%, rgba(255, 255, 255, 0.10) 100%);
+  box-shadow:
+    0 14px 26px -12px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+html[data-theme="dark"] .cust-mktshare-row.is-apple {
+  background: linear-gradient(145deg, rgba(0, 113, 227, 0.24) 0%, rgba(56, 189, 248, 0.10) 60%, rgba(255, 255, 255, 0.06) 100%);
+  box-shadow:
+    0 12px 26px -12px rgba(0, 113, 227, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 0 0 1.2px rgba(56, 189, 248, 0.42);
+}
+.cust-mktshare-row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.cust-mktshare-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.cust-mktshare-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cust-mktshare-row-sub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 1px;
+  font-variant-numeric: tabular-nums;
+}
+.cust-mktshare-rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #475569;
+  background: rgba(15, 23, 42, 0.065);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+html[data-theme="dark"] .cust-mktshare-rank {
+  color: #CBD5E1;
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+.cust-mktshare-row.is-apple .cust-mktshare-rank {
+  color: #fff;
+  background: linear-gradient(135deg, #0071E3, #38BDF8);
+  border-color: transparent;
+  box-shadow:
+    0 4px 10px -3px rgba(0, 113, 227, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+.cust-mktshare-apple-tag {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, rgba(255, 255, 255, 0.72));
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+html[data-theme="dark"] .cust-mktshare-apple-tag {
+  color: #38BDF8;
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.34);
+  box-shadow: none;
+}
+.cust-mktshare-val-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+.cust-mktshare-units {
+  font-size: 11.5px;
+  color: var(--ink-2);
+  opacity: 0.76;
+}
+.cust-mktshare-profit-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  color: #047857;
+  background: rgba(16, 185, 129, 0.11);
+  border: 1px solid rgba(16, 185, 129, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+.cust-mktshare-row.is-apple .cust-mktshare-profit-pill {
+  color: #047857;
+  background: rgba(16, 185, 129, 0.18);
+  border-color: rgba(5, 150, 105, 0.38);
+}
+html[data-theme="dark"] .cust-mktshare-profit-pill {
+  color: #34D399;
+  background: rgba(52, 211, 153, 0.14);
+  border-color: rgba(52, 211, 153, 0.26);
+  box-shadow: none;
+}
+html[data-theme="dark"] .cust-mktshare-row.is-apple .cust-mktshare-profit-pill {
+  color: #6EE7B7;
+  background: rgba(16, 185, 129, 0.24);
+  border-color: rgba(52, 211, 153, 0.42);
+}
+.cust-mktshare-profit-pill.is-ship-ref {
+  color: var(--ink-2);
+  background: rgba(15, 23, 42, 0.055);
+  border-color: rgba(15, 23, 42, 0.10);
+}
+html[data-theme="dark"] .cust-mktshare-profit-pill.is-ship-ref {
+  color: #CBD5E1;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+.cust-mktshare-pct {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+  min-width: 44px;
+  text-align: right;
+}
+.cust-mktshare-tracks {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5px;
+}
+.cust-mktshare-track {
+  height: 7.5px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.07);
+  box-shadow:
+    inset 0 1px 2px rgba(15, 23, 42, 0.10),
+    0 1px 0 rgba(255, 255, 255, 0.65);
+  overflow: hidden;
+}
+.cust-mktshare-track.is-secondary {
+  height: 4.5px;
+  background: rgba(15, 23, 42, 0.048);
+  box-shadow: inset 0 1px 1px rgba(15, 23, 42, 0.07);
+}
+html[data-theme="dark"] .cust-mktshare-track {
+  background: rgba(255, 255, 255, 0.10);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+html[data-theme="dark"] .cust-mktshare-track.is-secondary {
+  background: rgba(255, 255, 255, 0.06);
+}
+.cust-mktshare-fill {
+  height: 100%;
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cust-mktshare-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.52);
+  font-size: 11px;
+  color: var(--ink-2);
+  opacity: 0.88;
+}
+html[data-theme="dark"] .cust-mktshare-foot {
+  border-top-color: rgba(255, 255, 255, 0.10);
+}
+.cust-mktshare-foot-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.cust-mktshare-foot-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.50);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  font-variant-numeric: tabular-nums;
+}
+.cust-mktshare-foot-pill.is-profit {
+  color: #047857;
+  background: rgba(16, 185, 129, 0.10);
+  border-color: rgba(16, 185, 129, 0.24);
+}
+html[data-theme="dark"] .cust-mktshare-foot-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: none;
+}
+html[data-theme="dark"] .cust-mktshare-foot-pill.is-profit {
+  color: #34D399;
+  background: rgba(52, 211, 153, 0.13);
+  border-color: rgba(52, 211, 153, 0.26);
+}
+@media (max-width: 480px) {
+  .cust-mktshare-bars {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .cust-mktshare-body {
+    gap: 14px;
+  }
+  .cust-mktshare-donut-wrap {
+    width: 212px;
+    height: 212px;
+  }
+  .cust-mktshare-donut-svg {
+    width: 204px;
+    height: 204px;
+  }
+  .cust-mktshare-center {
+    width: 112px;
+    height: 112px;
+  }
+  .cust-mktshare-center-v {
+    font-size: 24px;
+  }
+  .cust-mktshare-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .cust-mktshare-tabs {
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .cust-mktshare-units {
+    display: none;
   }
 }
 /* Liquid Glass UI Sculpted Stage Lens */
@@ -6749,6 +7667,34 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
     return `<span class="prod-hero-roe" title="${tip}"><span class="prod-hero-roe-k">ROE</span>${roe.toFixed(1)}%</span>`;
   }
 
+  const BIZ_MARKET_SHARE = {
+    all:      { v: 18.3, zh: 'IDC Q3 2026 全球个人计算设备市占率', en: 'IDC Q3 2026 global personal computing device share' },
+    iphone:   { v: 21.0, zh: 'Counterpoint Q3 2026 全球智能手机出货市占率', en: 'Counterpoint Q3 2026 global smartphone shipment share' },
+    mac:      { v: 20.0, zh: 'Counterpoint Q3 2026 全球笔记本出货市占率', en: 'Counterpoint Q3 2026 global laptop shipment share' },
+    ipad:     { v: 37.0, zh: 'Counterpoint Q3 2026 全球平板电脑出货市占率', en: 'Counterpoint Q3 2026 global tablet shipment share' },
+    vision:   { v: 1.1,  zh: 'IDC 估算全球 VR/MR 头显出货市占率', en: 'IDC est. global VR/MR headset shipment share' },
+    watch:    { v: 23.0, zh: 'Counterpoint Q3 2026 全球智能手表出货市占率', en: 'Counterpoint Q3 2026 global smartwatch shipment share' },
+    airpods:  { v: 20.0, zh: 'Counterpoint Q3 2026 全球 TWS 耳机出货市占率', en: 'Counterpoint Q3 2026 global TWS earbuds shipment share' },
+    silicon:  { v: 18.5, zh: 'Mercury Research 2026 全球笔电处理器市占率', en: 'Mercury Research 2026 global laptop CPU share' },
+    ai:       { v: 27.6, zh: 'StatCounter 2026.10 全球移动端 iOS 生态触达份额', en: 'StatCounter Oct 2026 global mobile iOS ecosystem share' },
+    services: { v: 27.6, zh: 'StatCounter 2026.10 全球移动端 iOS 服务生态份额', en: 'StatCounter Oct 2026 global mobile iOS ecosystem share' },
+    retail:   { v: 40.0, zh: 'Apple FY2026 10-K 直营零售与官网渠道占总营收份额', en: 'Apple FY2026 10-K direct retail & online share of net sales' }
+  };
+
+  function getBizMarketShare(bizId) {
+    const key = (!bizId || !BIZ_MARKET_SHARE[bizId]) ? 'all' : bizId;
+    return BIZ_MARKET_SHARE[key] || { v: null, zh: '', en: '' };
+  }
+
+  function renderProdMktShareHtml(bizId) {
+    const mktInfo = getBizMarketShare(bizId);
+    const mktShare = mktInfo && mktInfo.v;
+    if (mktShare === null || mktShare === undefined || Number.isNaN(mktShare)) return '';
+    const label = state.lang === 'en' ? 'Share' : '市占率';
+    const tip = state.lang === 'en' ? (mktInfo.en || '') : (mktInfo.zh || '');
+    return `<span class="prod-hero-roe" title="${tip}"><span class="prod-hero-roe-k">${label}</span>${Number(mktShare).toFixed(1)}%</span>`;
+  }
+
   function renderProdMetricsHtml(bizId, period) {
     const { share, nm } = getBizShareAndMargin(bizId, period);
     const fmtPct = v => (v === null || v === undefined || Number.isNaN(v)) ? '—' : `${Number(v).toFixed(1)}%`;
@@ -6834,7 +7780,7 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
             </div>
             ${renderProdMetricsHtml(it.id, state.period)}
             <div class="prod-foot">
-              <div class="prod-foot-status">+15.06% YoY</div>
+              <div class="prod-foot-status-row"><div class="prod-foot-status">+15.06% YoY</div>${renderProdMktShareHtml(it.id)}</div>
               <div class="prod-foot-sub">SEC 合并口径 · 20年财报全貌</div>
             </div>
           </button>`;
@@ -6854,7 +7800,7 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
           </div>
           ${renderProdMetricsHtml(it.id, state.period)}
           <div class="prod-foot">
-            <div class="prod-foot-status">${statusLine}</div>
+            <div class="prod-foot-status-row"><div class="prod-foot-status">${statusLine}</div>${renderProdMktShareHtml(it.id)}</div>
             <div class="prod-foot-sub">${subLine}</div>
           </div>
         </button>`;
@@ -7758,6 +8704,471 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
     tooltip.classList.remove('show');
   });
 
+
+  // =========================================================================
+  // SHARED MARKET SHARE & NET PROFIT TREEMAP (BUSINESS + CUSTOMERS VIEWS)
+  // =========================================================================
+  const CUST_MARKET_SHARE_TOP5 = {
+    smartphone: {
+      label: '手机',
+      enLabel: 'Phone',
+      primaryMetricLabel: '出货占比',
+      enPrimaryMetricLabel: 'Shipments',
+      primaryShort: '出货',
+      enPrimaryShort: 'Ship',
+      source: 'IDC Q3 2026 全球智能手机出货量 (258.1M 台) · Counterpoint 利润池趋势',
+      enSource: 'IDC Q3 2026 Global Smartphone Shipments (258.1M) · Counterpoint Trend',
+      profitSource: 'Counterpoint 2022–2026 全球智能手机行业净利润占比趋势估算',
+      enProfitSource: 'Counterpoint 2022–2026 Global Smartphone Industry Net Profit Share Trend',
+      top5Sum: 66.2,
+      others: 33.8,
+      profitTop5Sum: 97.7,
+      profitOthers: 2.3,
+      companies: [
+        { name: 'Samsung',  share: 22.4, profitShare: 12.2, shipTrend: [21.6, 20.1, 19.4, 20.8, 22.4], profitTrend: [15.8, 14.5, 13.6, 12.8, 12.2], units: '57.8M', color: '#5B6B82', color2: '#7E8FA6', grad: 'linear-gradient(90deg,#5B6B82,#8899B0)', profitColor: '#64748B', profitColor2: '#94A3B8', profitGrad: 'linear-gradient(90deg,#64748B,#94A3B8)' },
+        { name: 'Apple',    share: 22.2, profitShare: 82.0, shipTrend: [18.8, 20.1, 19.8, 20.9, 22.2], profitTrend: [76.5, 78.2, 80.1, 81.2, 82.0], units: '57.4M', color: '#0071E3', color2: '#38BDF8', grad: 'linear-gradient(90deg,#0071E3,#38BDF8)', profitColor: '#059669', profitColor2: '#34D399', profitGrad: 'linear-gradient(90deg,#059669,#34D399)', isApple: true },
+        { name: 'Xiaomi',   share: 11.9, profitShare: 2.1,  shipTrend: [12.7, 12.5, 13.6, 13.0, 11.9], profitTrend: [2.4, 2.3, 2.2, 2.1, 2.1],     units: '30.7M', color: '#5B9A8B', color2: '#84B8AA', grad: 'linear-gradient(90deg,#5B9A8B,#86B9AC)', profitColor: '#4D8B7E', profitColor2: '#7BB3A7', profitGrad: 'linear-gradient(90deg,#4D8B7E,#7BB3A7)' },
+        { name: 'OPPO',     share: 9.7,  profitShare: 1.4,  shipTrend: [9.8, 9.4, 9.2, 9.5, 9.7],     profitTrend: [2.0, 1.8, 1.6, 1.5, 1.4],     units: '25.0M', color: '#7D8FA8', color2: '#A3B3C7', grad: 'linear-gradient(90deg,#7D8FA8,#A7B6CA)', profitColor: '#7D8FA8', profitColor2: '#A3B3C7', profitGrad: 'linear-gradient(90deg,#7D8FA8,#A7B6CA)' }
+      ]
+    },
+    services: {
+      label: '服务',
+      enLabel: 'Services',
+      primaryMetricLabel: '流水占比',
+      enPrimaryMetricLabel: 'Spend Share',
+      primaryShort: '流水',
+      enPrimaryShort: 'Spend',
+      source: 'Sensor Tower 2022–2026 全球移动应用商店消费流水占比趋势',
+      enSource: 'Sensor Tower 2022–2026 Global Mobile App Store Spend Share Trend',
+      profitSource: 'Sensor Tower & 财报口径 · 2022–2026 全球移动数字服务净利润占比趋势',
+      enProfitSource: 'Sensor Tower & Filings · 2022–2026 Global Digital Services Profit Share Trend',
+      top5Sum: 95.3,
+      others: 4.7,
+      profitTop5Sum: 97.3,
+      profitOthers: 2.7,
+      companies: [
+        { name: 'Apple App Store', share: 58.2, profitShare: 68.5, shipTrend: [54.5, 55.6, 56.8, 57.5, 58.2], profitTrend: [64.0, 65.4, 66.8, 67.6, 68.5], units: '$117.6B', color: '#0071E3', color2: '#38BDF8', grad: 'linear-gradient(90deg,#0071E3,#38BDF8)', profitColor: '#059669', profitColor2: '#34D399', profitGrad: 'linear-gradient(90deg,#059669,#34D399)', isApple: true },
+        { name: 'Google Play',     share: 24.4, profitShare: 21.0, shipTrend: [27.0, 26.2, 25.5, 24.9, 24.4], profitTrend: [24.2, 23.5, 22.6, 21.8, 21.0], units: '$49.2B',  color: '#5B6B82', color2: '#7E8FA6', grad: 'linear-gradient(90deg,#5B6B82,#8899B0)', profitColor: '#64748B', profitColor2: '#94A3B8', profitGrad: 'linear-gradient(90deg,#64748B,#94A3B8)' },
+        { name: 'China Android',   share: 8.6,  profitShare: 5.2,  shipTrend: [10.2, 9.8, 9.3, 8.9, 8.6],     profitTrend: [6.8, 6.2, 5.8, 5.5, 5.2],      units: '$17.4B',  color: '#5B9A8B', color2: '#84B8AA', grad: 'linear-gradient(90deg,#5B9A8B,#86B9AC)', profitColor: '#4D8B7E', profitColor2: '#7BB3A7', profitGrad: 'linear-gradient(90deg,#4D8B7E,#7BB3A7)' },
+        { name: 'Huawei Store',    share: 4.1,  profitShare: 2.6,  shipTrend: [3.5, 3.7, 3.9, 4.0, 4.1],      profitTrend: [2.4, 2.5, 2.5, 2.6, 2.6],      units: '$8.3B',   color: '#7D8FA8', color2: '#A3B3C7', grad: 'linear-gradient(90deg,#7D8FA8,#A7B6CA)', profitColor: '#7D8FA8', profitColor2: '#A3B3C7', profitGrad: 'linear-gradient(90deg,#7D8FA8,#A7B6CA)' }
+      ]
+    },
+    pc: {
+      label: 'PC',
+      enLabel: 'PC',
+      primaryMetricLabel: '出货占比',
+      enPrimaryMetricLabel: 'Shipments',
+      primaryShort: '出货',
+      enPrimaryShort: 'Ship',
+      source: 'IDC 2022–2026 全球 PC 出货量占比与厂商财报利润池趋势',
+      enSource: 'IDC 2022–2026 Global PC Shipments & Profit Pool Trend',
+      profitSource: 'IDC / 厂商财报口径 · 2022–2026 全球 PC 行业净利润占比趋势估算',
+      enProfitSource: 'IDC & OEM Filings · 2022–2026 Global PC Net Profit Share Trend Est.',
+      top5Sum: 61.9,
+      others: 38.1,
+      profitTop5Sum: 92.3,
+      profitOthers: 7.7,
+      companies: [
+        { name: 'Lenovo',   share: 23.8, profitShare: 10.5, shipTrend: [23.1, 22.7, 23.5, 23.6, 23.8], profitTrend: [13.2, 12.4, 11.6, 11.0, 10.5], units: '14.9M', color: '#5B6B82', color2: '#7E8FA6', grad: 'linear-gradient(90deg,#5B6B82,#8899B0)', profitColor: '#64748B', profitColor2: '#94A3B8', profitGrad: 'linear-gradient(90deg,#64748B,#94A3B8)' },
+        { name: 'HP Inc.',  share: 16.5, profitShare: 9.2,  shipTrend: [18.9, 20.4, 19.6, 17.8, 16.5], profitTrend: [11.5, 10.8, 10.1, 9.6, 9.2],   units: '10.3M', color: '#6E829C', color2: '#92A6BF', grad: 'linear-gradient(90deg,#6E829C,#96A9C1)', profitColor: '#6E829C', profitColor2: '#92A6BF', profitGrad: 'linear-gradient(90deg,#6E829C,#96A9C1)' },
+        { name: 'Dell',     share: 12.1, profitShare: 8.6,  shipTrend: [17.0, 15.4, 14.2, 13.0, 12.1], profitTrend: [10.8, 10.1, 9.5, 9.0, 8.6],    units: '7.6M',  color: '#5B9A8B', color2: '#84B8AA', grad: 'linear-gradient(90deg,#5B9A8B,#86B9AC)', profitColor: '#4D8B7E', profitColor2: '#7BB3A7', profitGrad: 'linear-gradient(90deg,#4D8B7E,#7BB3A7)' },
+        { name: 'Apple',    share: 9.5,  profitShare: 64.0, shipTrend: [8.9, 8.2, 8.8, 9.2, 9.5],      profitTrend: [54.0, 57.2, 60.5, 62.4, 64.0], units: '5.9M',  color: '#0071E3', color2: '#38BDF8', grad: 'linear-gradient(90deg,#0071E3,#38BDF8)', profitColor: '#059669', profitColor2: '#34D399', profitGrad: 'linear-gradient(90deg,#059669,#34D399)', isApple: true }
+      ]
+    },
+    tablet: {
+      label: '平板',
+      enLabel: 'Tablet',
+      primaryMetricLabel: '出货占比',
+      enPrimaryMetricLabel: 'Shipments',
+      primaryShort: '出货',
+      enPrimaryShort: 'Ship',
+      source: 'IDC 2022–2026 全球平板电脑出货占比与行业利润池趋势',
+      enSource: 'IDC 2022–2026 Global Tablet Shipments & Profit Pool Trend',
+      profitSource: 'IDC / Counterpoint 口径 · 2022–2026 全球平板行业净利润占比趋势',
+      enProfitSource: 'IDC & Counterpoint · 2022–2026 Global Tablet Net Profit Share Trend',
+      top5Sum: 68.0,
+      others: 32.0,
+      profitTop5Sum: 92.7,
+      profitOthers: 7.3,
+      companies: [
+        { name: 'Apple',    share: 33.1, profitShare: 75.0, shipTrend: [37.2, 35.8, 34.5, 33.6, 33.1], profitTrend: [71.0, 72.2, 73.5, 74.2, 75.0], units: '12.7M', color: '#0071E3', color2: '#38BDF8', grad: 'linear-gradient(90deg,#0071E3,#38BDF8)', profitColor: '#059669', profitColor2: '#34D399', profitGrad: 'linear-gradient(90deg,#059669,#34D399)', isApple: true },
+        { name: 'Samsung',  share: 18.7, profitShare: 12.4, shipTrend: [18.6, 19.2, 19.0, 18.8, 18.7], profitTrend: [14.2, 13.8, 13.2, 12.8, 12.4], units: '7.2M',  color: '#5B6B82', color2: '#7E8FA6', grad: 'linear-gradient(90deg,#5B6B82,#8899B0)', profitColor: '#64748B', profitColor2: '#94A3B8', profitGrad: 'linear-gradient(90deg,#64748B,#94A3B8)' },
+        { name: 'Lenovo',   share: 8.2,  profitShare: 3.8,  shipTrend: [7.2, 7.5, 7.8, 8.0, 8.2],      profitTrend: [4.4, 4.2, 4.0, 3.9, 3.8],      units: '3.1M',  color: '#5B9A8B', color2: '#84B8AA', grad: 'linear-gradient(90deg,#5B9A8B,#86B9AC)', profitColor: '#4D8B7E', profitColor2: '#7BB3A7', profitGrad: 'linear-gradient(90deg,#4D8B7E,#7BB3A7)' },
+        { name: 'Amazon',   share: 8.0,  profitShare: 1.5,  shipTrend: [9.8, 9.1, 8.6, 8.2, 8.0],      profitTrend: [2.2, 2.0, 1.8, 1.6, 1.5],      units: '3.1M',  color: '#7D8FA8', color2: '#A3B3C7', grad: 'linear-gradient(90deg,#7D8FA8,#A7B6CA)', profitColor: '#7D8FA8', profitColor2: '#A3B3C7', profitGrad: 'linear-gradient(90deg,#7D8FA8,#A7B6CA)' }
+      ]
+    },
+    watch: {
+      label: '手表',
+      enLabel: 'Watch',
+      primaryMetricLabel: '出货占比',
+      enPrimaryMetricLabel: 'Shipments',
+      primaryShort: '出货',
+      enPrimaryShort: 'Ship',
+      source: 'Counterpoint 2022–2026 全球智能手表出货份额与利润池趋势',
+      enSource: 'Counterpoint 2022–2026 Global Smartwatch Share & Profit Pool Trend',
+      profitSource: 'Counterpoint 口径 · 2022–2026 全球智能手表行业净利润占比趋势',
+      enProfitSource: 'Counterpoint · 2022–2026 Global Smartwatch Net Profit Share Trend',
+      top5Sum: 56.0,
+      others: 44.0,
+      profitTop5Sum: 91.5,
+      profitOthers: 8.5,
+      companies: [
+        { name: 'Apple',    share: 23.0, profitShare: 68.0, shipTrend: [29.5, 26.8, 24.6, 23.5, 23.0], profitTrend: [64.5, 65.8, 66.5, 67.3, 68.0], units: '#1', color: '#0071E3', color2: '#38BDF8', grad: 'linear-gradient(90deg,#0071E3,#38BDF8)', profitColor: '#059669', profitColor2: '#34D399', profitGrad: 'linear-gradient(90deg,#059669,#34D399)', isApple: true },
+        { name: 'Huawei',   share: 17.0, profitShare: 13.5, shipTrend: [9.2, 11.4, 13.8, 15.6, 17.0],  profitTrend: [9.8, 10.6, 11.8, 12.7, 13.5],  units: '#2', color: '#5B6B82', color2: '#7E8FA6', grad: 'linear-gradient(90deg,#5B6B82,#8899B0)', profitColor: '#64748B', profitColor2: '#94A3B8', profitGrad: 'linear-gradient(90deg,#64748B,#94A3B8)' },
+        { name: 'Xiaomi',   share: 9.0,  profitShare: 3.5,  shipTrend: [6.5, 7.2, 8.0, 8.6, 9.0],      profitTrend: [4.0, 3.8, 3.7, 3.6, 3.5],      units: '#3', color: '#5B9A8B', color2: '#84B8AA', grad: 'linear-gradient(90deg,#5B9A8B,#86B9AC)', profitColor: '#4D8B7E', profitColor2: '#7BB3A7', profitGrad: 'linear-gradient(90deg,#4D8B7E,#7BB3A7)' },
+        { name: 'Samsung',  share: 7.0,  profitShare: 6.5,  shipTrend: [9.4, 8.6, 7.9, 7.4, 7.0],      profitTrend: [8.2, 7.8, 7.2, 6.8, 6.5],      units: '#4', color: '#7D8FA8', color2: '#A3B3C7', grad: 'linear-gradient(90deg,#7D8FA8,#A7B6CA)', profitColor: '#7D8FA8', profitColor2: '#A3B3C7', profitGrad: 'linear-gradient(90deg,#7D8FA8,#A7B6CA)' }
+      ]
+    },
+    emerging: {
+      label: '新兴',
+      enLabel: 'EM',
+      primaryMetricLabel: '出货占比',
+      enPrimaryMetricLabel: 'Shipments',
+      primaryShort: '出货',
+      enPrimaryShort: 'Ship',
+      source: 'IDC / Counterpoint 2022–2026 新兴市场 (印度/东南亚/拉美) 手机趋势',
+      enSource: 'IDC & Counterpoint 2022–2026 Emerging Markets Smartphone Trend',
+      profitSource: 'Counterpoint 口径 · 2022–2026 新兴市场智能手机行业净利润占比趋势',
+      enProfitSource: 'Counterpoint · 2022–2026 Emerging Markets Net Profit Share Trend',
+      top5Sum: 59.4,
+      others: 40.6,
+      profitTop5Sum: 85.7,
+      profitOthers: 14.3,
+      companies: [
+        { name: 'Samsung',   share: 19.6, profitShare: 21.5, shipTrend: [21.2, 20.8, 20.4, 20.0, 19.6], profitTrend: [26.2, 25.0, 23.8, 22.5, 21.5], units: '#1', color: '#5B6B82', color2: '#7E8FA6', grad: 'linear-gradient(90deg,#5B6B82,#8899B0)', profitColor: '#64748B', profitColor2: '#94A3B8', profitGrad: 'linear-gradient(90deg,#64748B,#94A3B8)' },
+        { name: 'Xiaomi',    share: 15.8, profitShare: 8.8,  shipTrend: [17.5, 17.0, 16.6, 16.2, 15.8], profitTrend: [11.2, 10.5, 9.8, 9.2, 8.8],    units: '#2', color: '#5B9A8B', color2: '#84B8AA', grad: 'linear-gradient(90deg,#5B9A8B,#86B9AC)', profitColor: '#4D8B7E', profitColor2: '#7BB3A7', profitGrad: 'linear-gradient(90deg,#4D8B7E,#7BB3A7)' },
+        { name: 'Transsion', share: 14.2, profitShare: 7.4,  shipTrend: [9.8, 11.5, 12.8, 13.6, 14.2],  profitTrend: [6.2, 6.6, 7.0, 7.2, 7.4],      units: '#3', color: '#7D8FA8', color2: '#A3B3C7', grad: 'linear-gradient(90deg,#7D8FA8,#A7B6CA)', profitColor: '#7D8FA8', profitColor2: '#A3B3C7', profitGrad: 'linear-gradient(90deg,#7D8FA8,#A7B6CA)' },
+        { name: 'Apple',     share: 9.8,  profitShare: 48.0, shipTrend: [5.8, 6.9, 7.9, 8.9, 9.8],      profitTrend: [36.0, 39.5, 42.8, 45.6, 48.0], units: '#4', color: '#0071E3', color2: '#38BDF8', grad: 'linear-gradient(90deg,#0071E3,#38BDF8)', profitColor: '#059669', profitColor2: '#34D399', profitGrad: 'linear-gradient(90deg,#059669,#34D399)', isApple: true }
+      ]
+    },
+    airpods: {
+      label: '声学穿戴',
+      enLabel: 'Audio / TWS',
+      primaryMetricLabel: '出货占比',
+      enPrimaryMetricLabel: 'Shipments',
+      primaryShort: '出货',
+      enPrimaryShort: 'Ship',
+      source: 'Canalys / Counterpoint 2026 全球 TWS 无线耳机出货占比',
+      enSource: 'Canalys / Counterpoint 2026 Global TWS Shipments',
+      profitSource: 'Counterpoint 口径 · 2026 全球 TWS 声学穿戴行业净利润占比估算',
+      enProfitSource: 'Counterpoint Est. · 2026 Global TWS Net Profit Pool',
+      top5Sum: 48.2,
+      others: 51.8,
+      profitTop5Sum: 84.6,
+      profitOthers: 15.4,
+      companies: [
+        { name: 'Apple',   share: 21.5, profitShare: 62.0, units: '#1', color: '#0071E3', color2: '#38BDF8', grad: 'linear-gradient(90deg,#0071E3,#38BDF8)', profitColor: '#059669', profitColor2: '#34D399', profitGrad: 'linear-gradient(90deg,#059669,#34D399)', isApple: true },
+        { name: 'Samsung', share: 8.4,  profitShare: 11.8, units: '#3', color: '#7D8FA8', color2: '#A3B3C7', grad: 'linear-gradient(90deg,#7D8FA8,#A7B6CA)', profitColor: '#7D8FA8', profitColor2: '#A3B3C7', profitGrad: 'linear-gradient(90deg,#7D8FA8,#A7B6CA)' },
+        { name: 'Xiaomi',  share: 11.2, profitShare: 6.4,  units: '#2', color: '#5B9A8B', color2: '#84B8AA', grad: 'linear-gradient(90deg,#5B9A8B,#86B9AC)', profitColor: '#4D8B7E', profitColor2: '#7BB3A7', profitGrad: 'linear-gradient(90deg,#4D8B7E,#7BB3A7)' },
+        { name: 'boAt',    share: 7.1,  profitShare: 4.4,  units: '#4', color: '#94A3B8', color2: '#CBD5E1', grad: 'linear-gradient(90deg,#94A3B8,#CBD5E1)', profitColor: '#94A3B8', profitColor2: '#CBD5E1', profitGrad: 'linear-gradient(90deg,#94A3B8,#CBD5E1)' }
+      ]
+    },
+    vision: {
+      label: '空间计算',
+      enLabel: 'Spatial / XR',
+      primaryMetricLabel: '出货占比',
+      enPrimaryMetricLabel: 'Shipments',
+      primaryShort: '出货',
+      enPrimaryShort: 'Ship',
+      source: 'IDC / Counterpoint 2026 全球 XR 空间计算头显出货占比',
+      enSource: 'IDC / Counterpoint 2026 Global XR Headset Shipments',
+      profitSource: 'Counterpoint 口径 · 2026 全球高端 XR 行业毛利/利润池占比估算',
+      enProfitSource: 'Counterpoint Est. · 2026 Global XR Value & Profit Pool',
+      top5Sum: 86.4,
+      others: 13.6,
+      profitTop5Sum: 91.2,
+      profitOthers: 8.8,
+      companies: [
+        { name: 'Apple', share: 6.8,  profitShare: 41.5, units: '#3', color: '#0071E3', color2: '#38BDF8', grad: 'linear-gradient(90deg,#0071E3,#38BDF8)', profitColor: '#059669', profitColor2: '#34D399', profitGrad: 'linear-gradient(90deg,#059669,#34D399)', isApple: true },
+        { name: 'Meta',  share: 64.2, profitShare: 32.0, units: '#1', color: '#7D8FA8', color2: '#A3B3C7', grad: 'linear-gradient(90deg,#7D8FA8,#A7B6CA)', profitColor: '#7D8FA8', profitColor2: '#A3B3C7', profitGrad: 'linear-gradient(90deg,#7D8FA8,#A7B6CA)' },
+        { name: 'Sony',  share: 11.5, profitShare: 12.2, units: '#2', color: '#5B9A8B', color2: '#84B8AA', grad: 'linear-gradient(90deg,#5B9A8B,#86B9AC)', profitColor: '#4D8B7E', profitColor2: '#7BB3A7', profitGrad: 'linear-gradient(90deg,#4D8B7E,#7BB3A7)' },
+        { name: 'Pico',  share: 3.9,  profitShare: 5.5,  units: '#4', color: '#94A3B8', color2: '#CBD5E1', grad: 'linear-gradient(90deg,#94A3B8,#CBD5E1)', profitColor: '#94A3B8', profitColor2: '#CBD5E1', profitGrad: 'linear-gradient(90deg,#94A3B8,#CBD5E1)' }
+      ]
+    },
+    silicon: {
+      label: '自研芯片',
+      enLabel: '2nm/3nm Silicon',
+      primaryMetricLabel: '产能占比',
+      enPrimaryMetricLabel: 'Wafer Share',
+      primaryShort: '产能',
+      enPrimaryShort: 'Wafer',
+      source: 'TrendForce 2026 台积电 2nm/3nm 先进制程客户产能占比估算',
+      enSource: 'TrendForce 2026 TSMC 2nm/3nm Leading-Node Wafer Share',
+      profitSource: '行业测算 · 2026 端侧先进制程芯片价值与利润池占比估算',
+      enProfitSource: 'Industry Est. · 2026 Edge Leading-Node Silicon Value Pool',
+      top5Sum: 82.5,
+      others: 17.5,
+      profitTop5Sum: 88.4,
+      profitOthers: 11.6,
+      companies: [
+        { name: 'Apple',    share: 36.0, profitShare: 46.2, units: '#1', color: '#0071E3', color2: '#38BDF8', grad: 'linear-gradient(90deg,#0071E3,#38BDF8)', profitColor: '#059669', profitColor2: '#34D399', profitGrad: 'linear-gradient(90deg,#059669,#34D399)', isApple: true },
+        { name: 'NVIDIA',   share: 24.5, profitShare: 26.8, units: '#2', color: '#5B9A8B', color2: '#84B8AA', grad: 'linear-gradient(90deg,#5B9A8B,#86B9AC)', profitColor: '#4D8B7E', profitColor2: '#7BB3A7', profitGrad: 'linear-gradient(90deg,#4D8B7E,#7BB3A7)' },
+        { name: 'Qualcomm', share: 12.8, profitShare: 9.4,  units: '#3', color: '#7D8FA8', color2: '#A3B3C7', grad: 'linear-gradient(90deg,#7D8FA8,#A7B6CA)', profitColor: '#7D8FA8', profitColor2: '#A3B3C7', profitGrad: 'linear-gradient(90deg,#7D8FA8,#A7B6CA)' },
+        { name: 'MediaTek', share: 9.2,  profitShare: 6.0,  units: '#4', color: '#94A3B8', color2: '#CBD5E1', grad: 'linear-gradient(90deg,#94A3B8,#CBD5E1)', profitColor: '#94A3B8', profitColor2: '#CBD5E1', profitGrad: 'linear-gradient(90deg,#94A3B8,#CBD5E1)' }
+      ]
+    },
+    ai: {
+      label: '端侧 AI',
+      enLabel: 'On-Device AI',
+      primaryMetricLabel: '终端占比',
+      enPrimaryMetricLabel: 'Device Share',
+      primaryShort: '终端',
+      enPrimaryShort: 'Devices',
+      source: 'Counterpoint 2026 全球 GenAI 端侧活跃终端占比估算',
+      enSource: 'Counterpoint 2026 Global GenAI On-Device Installed Base',
+      profitSource: '行业测算 · 2026 消费级端侧 AI 生态变现利润池占比估算',
+      enProfitSource: 'Industry Est. · 2026 Consumer Edge AI Monetization Pool',
+      top5Sum: 76.4,
+      others: 23.6,
+      profitTop5Sum: 86.8,
+      profitOthers: 13.2,
+      companies: [
+        { name: 'Apple',   share: 34.8, profitShare: 44.5, units: '#1', color: '#0071E3', color2: '#38BDF8', grad: 'linear-gradient(90deg,#0071E3,#38BDF8)', profitColor: '#059669', profitColor2: '#34D399', profitGrad: 'linear-gradient(90deg,#059669,#34D399)', isApple: true },
+        { name: 'Google',  share: 11.4, profitShare: 23.6, units: '#3', color: '#5B9A8B', color2: '#84B8AA', grad: 'linear-gradient(90deg,#5B9A8B,#86B9AC)', profitColor: '#4D8B7E', profitColor2: '#7BB3A7', profitGrad: 'linear-gradient(90deg,#4D8B7E,#7BB3A7)' },
+        { name: 'Samsung', share: 21.2, profitShare: 12.5, units: '#2', color: '#7D8FA8', color2: '#A3B3C7', grad: 'linear-gradient(90deg,#7D8FA8,#A7B6CA)', profitColor: '#7D8FA8', profitColor2: '#A3B3C7', profitGrad: 'linear-gradient(90deg,#7D8FA8,#A7B6CA)' },
+        { name: 'Xiaomi',  share: 9.0,  profitShare: 6.2,  units: '#4', color: '#94A3B8', color2: '#CBD5E1', grad: 'linear-gradient(90deg,#94A3B8,#CBD5E1)', profitColor: '#94A3B8', profitColor2: '#CBD5E1', profitGrad: 'linear-gradient(90deg,#94A3B8,#CBD5E1)' }
+      ]
+    },
+    retail: {
+      label: '直营零售',
+      enLabel: 'Direct Retail',
+      primaryMetricLabel: '营收占比',
+      enPrimaryMetricLabel: 'Revenue Share',
+      primaryShort: '营收',
+      enPrimaryShort: 'Rev',
+      source: '行业财报口径 · 2026 全球高端科技品牌直营门店营收占比',
+      enSource: 'Company Filings Est. · 2026 Global Flagship Tech Retail Revenue',
+      profitSource: '行业测算 · 2026 全球高端科技直营门店净利润池占比估算',
+      enProfitSource: 'Industry Est. · 2026 Global Direct Tech Retail Net Profit Pool',
+      top5Sum: 78.5,
+      others: 21.5,
+      profitTop5Sum: 91.4,
+      profitOthers: 8.6,
+      companies: [
+        { name: 'Apple Store',        share: 52.4, profitShare: 72.0, units: '#1', color: '#0071E3', color2: '#38BDF8', grad: 'linear-gradient(90deg,#0071E3,#38BDF8)', profitColor: '#059669', profitColor2: '#34D399', profitGrad: 'linear-gradient(90deg,#059669,#34D399)', isApple: true },
+        { name: 'Huawei Flagship',    share: 8.6,  profitShare: 8.4,  units: '#3', color: '#5B9A8B', color2: '#84B8AA', grad: 'linear-gradient(90deg,#5B9A8B,#86B9AC)', profitColor: '#4D8B7E', profitColor2: '#7BB3A7', profitGrad: 'linear-gradient(90deg,#4D8B7E,#7BB3A7)' },
+        { name: 'Samsung Experience', share: 11.2, profitShare: 6.8,  units: '#2', color: '#7D8FA8', color2: '#A3B3C7', grad: 'linear-gradient(90deg,#7D8FA8,#A7B6CA)', profitColor: '#7D8FA8', profitColor2: '#A3B3C7', profitGrad: 'linear-gradient(90deg,#7D8FA8,#A7B6CA)' },
+        { name: 'Xiaomi Home',        share: 6.3,  profitShare: 4.2,  units: '#4', color: '#94A3B8', color2: '#CBD5E1', grad: 'linear-gradient(90deg,#94A3B8,#CBD5E1)', profitColor: '#94A3B8', profitColor2: '#CBD5E1', profitGrad: 'linear-gradient(90deg,#94A3B8,#CBD5E1)' }
+      ]
+    }
+  };
+
+  const PROD_TO_MKTSHARE_CAT = {
+    iphone: 'smartphone',
+    mac: 'pc',
+    ipad: 'tablet',
+    watch: 'watch',
+    airpods: 'airpods',
+    vision: 'vision',
+    services: 'services',
+    ai: 'ai',
+    silicon: 'silicon',
+    retail: 'retail'
+  };
+
+  function renderMarketShareTreemapPanel(panel, opts) {
+    if (!panel) return;
+    const prefix = opts.stateKeyPrefix || '_custMktShare';
+    const mappedCat = opts.mappedCat || 'smartphone';
+    const lastKey = prefix + 'LastLinked';
+    const catKeyName = prefix + 'Cat';
+    const metricKeyName = prefix + 'Metric';
+
+    window[lastKey] = opts.linkedId;
+    window[catKeyName] = CUST_MARKET_SHARE_TOP5[mappedCat] ? mappedCat : 'smartphone';
+    window[metricKeyName] = 'profit';
+    let focusedVendorIdx = null;
+
+    const paint = () => {
+      const catKey = window[catKeyName];
+      const metric = window[metricKeyName];
+      const isProfit = metric === 'profit';
+      const ds = CUST_MARKET_SHARE_TOP5[catKey];
+      const isEn = state.lang === 'en';
+      const pMetricLabel = isEn ? (ds.enPrimaryMetricLabel || 'Shipments') : (ds.primaryMetricLabel || '出货占比');
+      const pShort = isEn ? (ds.enPrimaryShort || 'Ship') : (ds.primaryShort || '出货');
+      const isSynced = catKey === mappedCat;
+      const bizPillTxt = isSynced
+        ? (isEn ? `Linked · ${opts.linkedName}` : `联动 · ${opts.linkedName}`)
+        : (isEn ? `Segment · ${ds.enLabel}` : `业务视角 · ${ds.label}`);
+
+      const orderedCompanies = ds.companies
+        .map((c, origIdx) => ({ ...c, origIdx }))
+        .sort((a, b) => (isProfit ? b.profitShare - a.profitShare : b.share - a.share));
+
+      const tmPalettes = {
+        appleProfit: {
+          bg: 'linear-gradient(145deg, rgba(209, 250, 229, 0.78) 0%, rgba(236, 253, 245, 0.56) 100%)',
+          border: 'rgba(16, 185, 129, 0.38)',
+          accent: '#059669',
+          bgDark: 'linear-gradient(145deg, rgba(16, 185, 129, 0.24) 0%, rgba(6, 78, 59, 0.36) 100%)',
+          borderDark: 'rgba(52, 211, 153, 0.42)',
+          accentDark: '#34D399'
+        },
+        appleShip: {
+          bg: 'linear-gradient(145deg, rgba(219, 234, 254, 0.82) 0%, rgba(239, 246, 255, 0.56) 100%)',
+          border: 'rgba(0, 113, 227, 0.36)',
+          accent: '#0071E3',
+          bgDark: 'linear-gradient(145deg, rgba(0, 113, 227, 0.26) 0%, rgba(15, 23, 42, 0.52) 100%)',
+          borderDark: 'rgba(56, 189, 248, 0.42)',
+          accentDark: '#38BDF8'
+        },
+        peer0: {
+          bg: 'linear-gradient(145deg, rgba(224, 242, 254, 0.72) 0%, rgba(240, 249, 255, 0.48) 100%)',
+          border: 'rgba(56, 189, 248, 0.30)',
+          accent: '#0284C7',
+          bgDark: 'linear-gradient(145deg, rgba(56, 189, 248, 0.14) 0%, rgba(15, 23, 42, 0.52) 100%)',
+          borderDark: 'rgba(56, 189, 248, 0.26)',
+          accentDark: '#7DD3FC'
+        },
+        peer1: {
+          bg: 'linear-gradient(145deg, rgba(237, 233, 254, 0.72) 0%, rgba(245, 243, 255, 0.48) 100%)',
+          border: 'rgba(139, 92, 246, 0.26)',
+          accent: '#6D28D9',
+          bgDark: 'linear-gradient(145deg, rgba(139, 92, 246, 0.16) 0%, rgba(15, 23, 42, 0.52) 100%)',
+          borderDark: 'rgba(167, 139, 250, 0.28)',
+          accentDark: '#C4B5FD'
+        },
+        peer2: {
+          bg: 'linear-gradient(145deg, rgba(207, 250, 254, 0.70) 0%, rgba(236, 254, 255, 0.46) 100%)',
+          border: 'rgba(6, 182, 212, 0.28)',
+          accent: '#0E7490',
+          bgDark: 'linear-gradient(145deg, rgba(6, 182, 212, 0.15) 0%, rgba(15, 23, 42, 0.52) 100%)',
+          borderDark: 'rgba(34, 211, 238, 0.26)',
+          accentDark: '#67E8F9'
+        },
+        others: {
+          bg: 'linear-gradient(145deg, rgba(241, 245, 249, 0.74) 0%, rgba(248, 250, 252, 0.50) 100%)',
+          border: 'rgba(148, 163, 184, 0.30)',
+          accent: '#475569',
+          bgDark: 'linear-gradient(145deg, rgba(148, 163, 184, 0.12) 0%, rgba(15, 23, 42, 0.48) 100%)',
+          borderDark: 'rgba(148, 163, 184, 0.22)',
+          accentDark: '#94A3B8'
+        }
+      };
+
+      let peerPalIdx = 0;
+      const tmItems = [
+        ...orderedCompanies.map((c, idx) => {
+          const val = isProfit ? c.profitShare : c.share;
+          const altVal = isProfit ? c.share : c.profitShare;
+          const pal = c.isApple
+            ? (isProfit ? tmPalettes.appleProfit : tmPalettes.appleShip)
+            : tmPalettes[`peer${(peerPalIdx++) % 3}`];
+          return {
+            idx,
+            name: c.name,
+            isApple: !!c.isApple,
+            isOthers: false,
+            val,
+            altTxt: isProfit ? `${pShort} ${altVal.toFixed(1)}%` : (isEn ? `Profit ${altVal.toFixed(1)}%` : `净利 ${altVal.toFixed(1)}%`),
+            weight: Math.max(val, 9),
+            pal
+          };
+        }),
+        {
+          idx: orderedCompanies.length,
+          name: isEn ? 'Others' : '其他厂商',
+          isApple: false,
+          isOthers: true,
+          val: isProfit ? ds.profitOthers : ds.others,
+          altTxt: isProfit ? `${pShort} ${ds.others.toFixed(1)}%` : (isEn ? `Profit ${ds.profitOthers.toFixed(1)}%` : `净利 ${ds.profitOthers.toFixed(1)}%`),
+          weight: Math.max(isProfit ? ds.profitOthers : ds.others, 9),
+          pal: tmPalettes.others
+        }
+      ];
+
+      const isDominant = tmItems[0].val >= 42;
+      const leftItems = isDominant ? tmItems.slice(0, 1) : tmItems.slice(0, 2);
+      const rightItems = isDominant ? tmItems.slice(1) : tmItems.slice(2);
+      const leftSum = leftItems.reduce((s, x) => s + x.weight, 0);
+      const rightSum = rightItems.reduce((s, x) => s + x.weight, 0);
+      const leftFlex = Math.max(0.46, Math.min(0.64, leftSum / Math.max(1, leftSum + rightSum)));
+      const rightFlex = 1 - leftFlex;
+
+      const renderTmTile = (it, isLeftCol) => {
+        const isHero = isDominant && isLeftCol;
+        const isFoc = focusedVendorIdx === it.idx;
+        const isDim = focusedVendorIdx !== null && focusedVendorIdx !== it.idx;
+        const stVars = `--tm-bg:${it.pal.bg};--tm-border:${it.pal.border};--tm-accent:${it.pal.accent};--tm-bg-dark:${it.pal.bgDark};--tm-border-dark:${it.pal.borderDark};--tm-accent-dark:${it.pal.accentDark};flex:${it.weight.toFixed(1)} 1 0%;`;
+        return `
+          <div class="cust-mktshare-tm-tile ${isHero ? 'is-hero' : ''} ${isFoc ? 'is-focus' : ''} ${isDim ? 'is-dim' : ''}" data-mkt-idx="${it.idx}" style="${stVars}">
+            <div class="cust-mktshare-tm-head">
+              <span class="cust-mktshare-tm-title">
+                <span>${it.name}</span>
+                ${it.isApple ? `<span class="cust-mktshare-apple-tag">${isEn ? 'Focus' : '本司'}</span>` : ''}
+              </span>
+            </div>
+            <div class="cust-mktshare-tm-foot">
+              <span class="cust-mktshare-tm-val">${it.val.toFixed(1)}%</span>
+              <span class="cust-mktshare-tm-alt">${it.altTxt}</span>
+            </div>
+          </div>`;
+      };
+
+      panel.innerHTML = `
+        <div class="cust-mktshare-head">
+          <div class="cust-mktshare-title-wrap">
+            <div class="cust-mktshare-title-row">
+              <div class="cust-mktshare-title">${opts.customTitle || (isEn ? 'Global Market Share & Net Profit Pool · Top 4' : '全球市场占有率与净利润占比 · 核心四强格局')}</div>
+              <span class="cust-mktshare-biz-pill">${bizPillTxt}</span>
+            </div>
+            <div class="cust-mktshare-sub">${isProfit ? (isEn ? ds.enProfitSource : ds.profitSource) : (isEn ? ds.enSource : ds.source)}</div>
+          </div>
+        </div>
+
+        <div class="cust-mktshare-body">
+          <div class="cust-mktshare-treemap-stage">
+            <div class="cust-mktshare-treemap" role="img" aria-label="${isEn ? 'Top 4 Proportional Treemap' : '核心四强面积占比热力图'}">
+              <div class="cust-mktshare-tm-col" style="flex:${leftFlex.toFixed(3)} 1 0%;">
+                ${leftItems.map(it => renderTmTile(it, true)).join('')}
+              </div>
+              <div class="cust-mktshare-tm-col" style="flex:${rightFlex.toFixed(3)} 1 0%;">
+                ${rightItems.map(it => renderTmTile(it, false)).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cust-mktshare-foot">
+          <div class="cust-mktshare-foot-pills">
+            <span class="cust-mktshare-foot-pill">${isEn ? `Top 4 ${pShort} ${ds.top5Sum.toFixed(1)}% · Others ${ds.others.toFixed(1)}%` : `前四${pShort} ${ds.top5Sum.toFixed(1)}% · 其他 ${ds.others.toFixed(1)}%`}</span>
+            <span class="cust-mktshare-foot-pill is-profit">${isEn ? `Top 4 Net Profit ${ds.profitTop5Sum.toFixed(1)}% · Others ${ds.profitOthers.toFixed(1)}%` : `前四净利 ${ds.profitTop5Sum.toFixed(1)}% · 其他 ${ds.profitOthers.toFixed(1)}%`}</span>
+          </div>
+          <span>${isEn ? (opts.footerHintEn || 'Switches automatically · hover or click tiles') : (opts.footerHintZh || '随上方业务自动联动 · 悬停或点击面积块查看焦点')}</span>
+        </div>
+      `;
+      const applyFocusState = (idx) => {
+        focusedVendorIdx = idx;
+        panel.querySelectorAll('.cust-mktshare-tm-tile').forEach(tile => {
+          const si = Number(tile.dataset.mktIdx);
+          tile.classList.toggle('is-focus', idx === si);
+          tile.classList.toggle('is-dim', idx !== null && idx !== si);
+        });
+      };
+
+      panel.querySelectorAll('[data-mkt-idx]').forEach(el => {
+        el.addEventListener('mouseenter', () => applyFocusState(Number(el.dataset.mktIdx)));
+        el.addEventListener('click', () => {
+          const idx = Number(el.dataset.mktIdx);
+          applyFocusState(focusedVendorIdx === idx ? null : idx);
+        });
+      });
+      panel.onmouseleave = () => applyFocusState(null);
+      if (!panel.dataset.lgSpecularBound) {
+        panel.dataset.lgSpecularBound = '1';
+        panel.addEventListener('pointermove', ev => {
+          const r = panel.getBoundingClientRect();
+          if (r.width > 0 && r.height > 0) {
+            panel.style.setProperty('--lg-mx', (((ev.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
+            panel.style.setProperty('--lg-my', (((ev.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
+          }
+        });
+      }
+    };
+    paint();
+  }
+
   // =========================================================================
   // VIEW 1: BUSINESS MATRIX & HARDWARE TEARDOWN
   // =========================================================================
@@ -7796,7 +9207,7 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
         </div>
         ${renderProdMetricsHtml(p.id, 'annual')}
         <div class="prod-foot">
-          <div class="prod-foot-status">${statusLine}</div>
+          <div class="prod-foot-status-row"><div class="prod-foot-status">${statusLine}</div>${renderProdMktShareHtml(p.id)}</div>
           <div class="prod-foot-sub">${subLine}</div>
         </div>
       </button>`;
@@ -7928,8 +9339,9 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
       </div>
 
       <div class="td-studio-grid">
-        <!-- LEFT COLUMN: 2D Teardown Studio -->
-        <div class="glass-card td-poster-card">
+        <!-- LEFT COLUMN: 2D Teardown Studio + Linked Market Share Treemap -->
+        <div class="stack-lg td-left-col">
+          <div class="glass-card td-poster-card">
           <div class="td-poster-inner">
             <div class="td-poster-meta">
               <div>
@@ -7976,6 +9388,8 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
               `).join('')}
             </div>
           </div>
+          </div>
+          <div class="cust-lens cust-mktshare-panel biz-mktshare-panel" id="biz-mktshare-panel"></div>
         </div>
 
         <!-- RIGHT: Buffett Visual Dollar-Flow & Profit Pool Scorecard (Option 1) -->
@@ -8214,6 +9628,19 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
         </div>`;
       })()}
     `;
+    const bizMktPanel = document.getElementById('biz-mktshare-panel');
+    if (bizMktPanel) {
+      const bizProdTitle = state.lang === 'en' ? (p.enName || p.name) : p.name;
+      renderMarketShareTreemapPanel(bizMktPanel, {
+        stateKeyPrefix: '_bizMktShare',
+        linkedId: p.id,
+        linkedName: bizProdTitle,
+        customTitle: state.lang === 'en' ? `${bizProdTitle} · Global Market Share & Net Profit Pool` : `${bizProdTitle} · 全球市占率与净利润占比`,
+        mappedCat: PROD_TO_MKTSHARE_CAT[p.id] || 'smartphone',
+        footerHintZh: '随上方全业务矩阵卡片自动切换 · 悬停或点击面积块查看焦点',
+        footerHintEn: 'Switches automatically with Product Atlas selection · hover or click tiles'
+      });
+    }
     const bizSupRail = document.getElementById('biz-sup-cards-rail');
     if (bizSupRail) {
       bizSupRail.addEventListener('scroll', updateBizSupRailArrows, { passive: true });
@@ -9209,84 +10636,24 @@ const APP_DATA = {"APPLE_TEARDOWN_PRODUCTS":[{"id":"iphone","entityId":"biz-ipho
         </div>
       </div>
 
-      <div class="cust-stage-grid">
-        ${active.stages.map((s, i) => {
-          const pal = stagePalette[i] || stagePalette[0];
-          const pctNum = Math.max(0, Math.min(100, Number(s.pct) || 0));
-          const dashOffset = +(ringCirc * (1 - pctNum / 100)).toFixed(2);
-          const gradId = `custStageRingGrad_${i}`;
-          return `
-          <div class="cust-lens cust-stage-card" style="--stage-accent:${stageGradients[i] || s.color};--stage-color:${s.color};--stage-soft:${pal.soft};--stage-border:${pal.border};--stage-glow:${pal.glow};--stage-glow-dark:${pal.glowDark};--stage-shadow:${pal.shadow};">
-            <div class="cust-stage-head">
-              <div class="cust-stage-title-group">
-                <div class="cust-stage-step-row">
-                  <span class="cust-stage-step">STAGE 0${i + 1}</span>
-                  <span class="cust-stage-flow-cue">${pal.flow}</span>
-                </div>
-                <span class="cust-stage-k">${stageShortTitles[i] || s.title}</span>
-              </div>
-              <div class="cust-stage-ring" role="img" aria-label="阶段强度指数 ${pctNum}%">
-                <svg viewBox="0 0 78 78" aria-hidden="true">
-                  <defs>
-                    <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stop-color="${pal.c1}"/>
-                      <stop offset="100%" stop-color="${pal.c2}"/>
-                    </linearGradient>
-                  </defs>
-                  <circle class="cust-stage-ring-track" cx="39" cy="39" r="${ringRadius}"/>
-                  <circle class="cust-stage-ring-arc" cx="39" cy="39" r="${ringRadius}" stroke="url(#${gradId})" stroke-dasharray="${ringCirc}" stroke-dashoffset="${dashOffset}"/>
-                </svg>
-                <div class="cust-stage-ring-core">
-                  <span class="cust-stage-ring-val">${pctNum}<small>%</small></span>
-                </div>
-              </div>
-            </div>
-            <div class="cust-stage-metric-row">
-              <span class="cust-stage-big" style="color:${s.color};">${stageBigVals[i] || s.val}</span>
-              <span class="cust-stage-meta">${stageSubMetas[i] || ''}</span>
-            </div>
-            <div class="cust-stage-desc">${s.note}</div>
-          </div>`;
-        }).join('')}
-      </div>
-
-      <div class="buffett-verdict-duo">
-        <div class="buffett-verdict-card is-durable">
-          <div class="buffett-verdict-head">
-            <span class="buffett-verdict-title">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-              生态粘性与复利定位
-            </span>
-            <span class="buffett-verdict-pill buffett-moat-wide">${active.ret >= 95 ? '极强锁定' : (active.ret >= 92 ? '稳健转化' : '增量入口')}</span>
-          </div>
-          <div class="buffett-verdict-body">${active.desc}</div>
-        </div>
-
-        <div class="buffett-verdict-card is-risk">
-          <div class="buffett-verdict-head">
-            <span class="buffett-verdict-title">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
-              ${active.watchTitle || '核心跟踪变量'}
-            </span>
-            <span class="buffett-verdict-pill buffett-moat-risk">核心跟踪项</span>
-          </div>
-          <div class="buffett-verdict-body">${active.watchNote || ''}</div>
-        </div>
-      </div>
+      <div class="cust-lens cust-mktshare-panel" id="cust-mktshare-panel"></div>
     `;
 
-    if (!flywheelBody.dataset.lgSpecularBound) {
-      flywheelBody.dataset.lgSpecularBound = '1';
-      flywheelBody.addEventListener('pointermove', ev => {
-        const card = ev.target && ev.target.closest ? ev.target.closest('.cust-stage-card') : null;
-        if (!card) return;
-        const r = card.getBoundingClientRect();
-        if (r.width > 0 && r.height > 0) {
-          card.style.setProperty('--lg-mx', (((ev.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
-          card.style.setProperty('--lg-my', (((ev.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
-        }
-      });
-    }
+    const COHORT_TO_MKTSHARE_CAT = {
+      'family-core': 'watch',
+      'svc-whale': 'services',
+      'iphone-base': 'smartphone',
+      'genz-edu': 'pc',
+      'em-switcher': 'emerging'
+    };
+    renderMarketShareTreemapPanel(document.getElementById('cust-mktshare-panel'), {
+      stateKeyPrefix: '_custMktShare',
+      linkedId: active.id,
+      linkedName: active.name,
+      mappedCat: COHORT_TO_MKTSHARE_CAT[active.id] || 'smartphone',
+      footerHintZh: '随上方客群业务自动联动 · 悬停或点击面积块查看焦点',
+      footerHintEn: 'Switches automatically with selected cohort · hover or click tiles'
+    });
 
     lockinRail.innerHTML = CUST_LOCKIN_MOATS.map(m => {
       const c = custColorOf(m.tone);
