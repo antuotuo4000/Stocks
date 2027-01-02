@@ -1,0 +1,3441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Apple Inc. (AAPL) · 1976–2026 Liquid Glass Atlas · 墨线全景编年史</title>
+  <style>
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+      --font-mono: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+      --ink-primary: #0f172a;
+      --ink-secondary: #475569;
+      --ink-muted: #64748b;
+      --glass-blur: 8px;
+      --glass-sat: 175%;
+      --glass-bg: rgba(255, 255, 255, 0.16);
+      --glass-bg-active: rgba(255, 255, 255, 0.30);
+      --glass-bg-hover: rgba(255, 255, 255, 0.24);
+      --glass-bg-strong: rgba(255, 255, 255, 0.26);
+      --glass-border: rgba(255, 255, 255, 0.84);
+      --glass-inner: inset 0 1.5px 2px rgba(255, 255, 255, 0.95), inset 0 -1.5px 2px rgba(255, 255, 255, 0.38);
+      --glass-shadow: 0 10px 26px -12px rgba(15, 23, 42, 0.12);
+      --accent-blue: #2563eb;
+      --accent-teal: #0891b2;
+      --accent-violet: #7c3aed;
+      --accent-rose: #db2777;
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+    }
+
+    /* Liquid Glass Material Modes: Clear (default, ultra-transparent refractive), Hybrid, Frosted */
+    body[data-glass="clear"] {
+      --glass-blur: 8px;
+      --glass-bg: rgba(255, 255, 255, 0.15);
+      --glass-bg-active: rgba(255, 255, 255, 0.28);
+      --glass-bg-strong: rgba(255, 255, 255, 0.24);
+    }
+
+    body[data-glass="hybrid"] {
+      --glass-blur: 16px;
+      --glass-bg: rgba(255, 255, 255, 0.30);
+      --glass-bg-active: rgba(255, 255, 255, 0.52);
+      --glass-bg-strong: rgba(255, 255, 255, 0.44);
+    }
+
+    body[data-glass="frosted"] {
+      --glass-blur: 28px;
+      --glass-bg: rgba(255, 255, 255, 0.56);
+      --glass-bg-active: rgba(255, 255, 255, 0.78);
+      --glass-bg-strong: rgba(255, 255, 255, 0.72);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      color: var(--ink-primary);
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+      overflow-x: hidden;
+      /* Iconic Apple Liquid Glass Pastel Iridescent Mesh Backdrop */
+      background-color: #eef5fb;
+      background-image:
+        radial-gradient(at 8% 10%, rgba(187, 247, 208, 0.72) 0px, transparent 46%),
+        radial-gradient(at 48% 6%, rgba(191, 219, 254, 0.76) 0px, transparent 50%),
+        radial-gradient(at 92% 14%, rgba(254, 215, 170, 0.68) 0px, transparent 48%),
+        radial-gradient(at 14% 72%, rgba(253, 186, 116, 0.34) 0px, transparent 50%),
+        radial-gradient(at 64% 68%, rgba(221, 214, 254, 0.62) 0px, transparent 52%),
+        radial-gradient(at 90% 88%, rgba(186, 230, 253, 0.62) 0px, transparent 50%);
+      background-attachment: fixed;
+    }
+
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 20px 108px;
+    }
+
+    /* Liquid Glass Surface Mixin */
+    .lg-glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(var(--glass-blur)) saturate(185%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(185%);
+      border: 1.5px solid var(--glass-border);
+      box-shadow: var(--glass-shadow), var(--glass-inner);
+    }
+
+    /* Apple Liquid Glass Dark Mode (Synced with System prefers-color-scheme: dark) */
+    body[data-theme="dark"] {
+      --ink-primary: #f1f5f9;
+      --ink-secondary: #94a3b8;
+      --ink-muted: #64748b;
+      --glass-bg: rgba(20, 28, 46, 0.62);
+      --glass-bg-strong: rgba(24, 34, 56, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-inner: inset 0 1px 1px rgba(255, 255, 255, 0.18), inset 0 -1px 1px rgba(0, 0, 0, 0.25);
+      --accent-blue: #60a5fa;
+      background-color: #0b1120;
+      background-image:
+        radial-gradient(at 10% 10%, rgba(16, 185, 129, 0.18) 0px, transparent 48%),
+        radial-gradient(at 50% 6%, rgba(59, 130, 246, 0.22) 0px, transparent 52%),
+        radial-gradient(at 92% 14%, rgba(139, 92, 246, 0.22) 0px, transparent 48%),
+        radial-gradient(at 14% 76%, rgba(14, 116, 144, 0.18) 0px, transparent 50%),
+        radial-gradient(at 72% 72%, rgba(99, 102, 241, 0.18) 0px, transparent 52%);
+    }
+
+    body[data-theme="dark"] .brand-pill {
+      background: linear-gradient(135deg, rgba(20, 48, 44, 0.72), rgba(20, 28, 46, 0.72));
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    body[data-theme="dark"] .era-nav,
+    body[data-theme="dark"] .glass-pill-btn,
+    body[data-theme="dark"] .carousel-hint,
+    body[data-theme="dark"] .floating-dock,
+    body[data-theme="dark"] .inspector-bar {
+      background: rgba(18, 26, 44, 0.68);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    body[data-theme="dark"] .era-tab.is-active,
+    body[data-theme="dark"] .dock-btn.is-on {
+      background: rgba(255, 255, 255, 0.14);
+      color: #93c5fd;
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.22);
+    }
+
+    body[data-theme="dark"] .stage-card {
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    body[data-theme="dark"] .stage-arrow,
+    body[data-theme="dark"] .carousel-arrow {
+      background: rgba(20, 30, 50, 0.76);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #f1f5f9;
+    }
+
+    body[data-theme="dark"] .year-chip,
+    body[data-theme="dark"] .ms-pill,
+    body[data-theme="dark"] .ms-era-tag,
+    body[data-theme="dark"] .ms-corner-badge {
+      background: rgba(15, 23, 42, 0.68);
+      border-color: rgba(255, 255, 255, 0.18);
+      color: #93c5fd;
+    }
+
+    body[data-theme="dark"] .ms-preview-box {
+      background: rgba(15, 23, 42, 0.34);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    body[data-theme="dark"] .milestone-card {
+      border-color: rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.16);
+    }
+    body[data-theme="dark"] .milestone-card,
+    body[data-theme="dark"] .milestone-card.is-crisis {
+      background: var(--glass-bg);
+    }
+    body[data-theme="dark"] .milestone-card[data-theme="0"] { --card-accent: #93c5fd; }
+    body[data-theme="dark"] .milestone-card[data-theme="1"] { --card-accent: #7dd3fc; }
+    body[data-theme="dark"] .milestone-card[data-theme="2"] { --card-accent: #c4b5fd; }
+    body[data-theme="dark"] .milestone-card[data-theme="3"] { --card-accent: #f9a8d4; }
+    body[data-theme="dark"] .milestone-card.is-crisis { --card-accent: #fda4af; }
+    body[data-theme="dark"] .ms-footer-row {
+      border-top-color: rgba(255, 255, 255, 0.14);
+    }
+
+    /* Floating Top Liquid Glass Navigation Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .brand-pill { order: 1; flex-shrink: 0; }
+    .era-nav { order: 2; }
+    #btnGlassMode { order: 3; margin-left: auto; flex-shrink: 0; }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(220, 252, 231, 0.72), rgba(255, 255, 255, 0.64));
+      backdrop-filter: blur(var(--glass-blur)) saturate(190%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(190%);
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 10px 26px -12px rgba(15, 23, 42, 0.16), var(--glass-inner);
+    }
+
+    .brand-apple-icon {
+      width: 15px;
+      height: 17px;
+      fill: var(--ink-primary);
+      display: block;
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink-primary);
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 14px;
+      background: rgba(15, 23, 42, 0.18);
+    }
+
+    .brand-ticker {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      letter-spacing: 0.04em;
+    }
+
+    .era-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.36);
+      backdrop-filter: blur(20px) saturate(170%);
+      -webkit-backdrop-filter: blur(20px) saturate(170%);
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
+      box-shadow: var(--glass-inner);
+    }
+
+    .era-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .era-tab {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .era-tab:hover {
+      color: var(--ink-primary);
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .era-tab.is-active {
+      background: rgba(255, 255, 255, 0.86);
+      color: var(--accent-blue);
+      border-color: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 14px -4px rgba(37, 99, 235, 0.22), inset 0 1px 1px #fff;
+    }
+
+    .era-tab-year {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      opacity: 0.72;
+    }
+
+    .era-tab.is-active .era-tab-year {
+      color: var(--accent-blue);
+      opacity: 1;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .glass-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.54);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 6px 18px -8px rgba(15, 23, 42, 0.14), var(--glass-inner);
+      transition: all 0.18s ease;
+    }
+
+    .glass-pill-btn:hover {
+      background: rgba(255, 255, 255, 0.82);
+      transform: translateY(-1px);
+    }
+
+    /* Hero Panoramic Stage: Full-Bleed Edge-to-Edge with Sharp Zero-Radius Borders */
+    .stage-wrap {
+      position: relative;
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      margin-bottom: 16px;
+    }
+
+    .stage-card {
+      position: relative;
+      border-radius: 0;
+      overflow: hidden;
+      border-top: 1px solid rgba(255, 255, 255, 0.78);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.78);
+      border-left: none;
+      border-right: none;
+      box-shadow: none;
+      background: var(--paper, #f7fbff);
+      color: var(--ink, #1e293b);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .stage-svg {
+      display: block;
+      width: 100%;
+      height: clamp(440px, 68vh, 760px);
+      touch-action: pan-y;
+      cursor: grab;
+    }
+
+    .stage-svg.is-dragging {
+      cursor: grabbing;
+    }
+
+    /* Circular Floating Left/Right Liquid Glass Arrow Buttons (matching screenshot) */
+    .stage-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 6;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      box-shadow: 0 8px 22px -6px rgba(15, 23, 42, 0.2), inset 0 1px 1px #fff;
+      color: var(--ink-primary);
+      font-size: 17px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .stage-arrow:hover {
+      background: rgba(255, 255, 255, 0.94);
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .stage-arrow.prev { left: 12px; }
+    .stage-arrow.next { right: 12px; }
+
+    /* Line-art-animation CSS contract: ink is currentColor, paper is .pp */
+    .stage-svg .pp { fill: var(--paper, #f8fbff); }
+    .stage-svg .sky-bg { fill: var(--sky, #eef6ff); }
+    .stage-svg .ink { stroke: currentColor; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .stage-svg .ink-fill { fill: currentColor; stroke: none; }
+    .stage-svg .accent-fill { fill: var(--accent, #2563eb); }
+    .stage-svg .accent2-fill { fill: var(--accent2, #0891b2); }
+    .stage-svg .solid-dark { fill: var(--solid-dark, #1e293b); }
+    .stage-svg .glow-fill { fill: var(--glow, #ffd67a); opacity: var(--glow-op, 0.14); }
+    .stage-svg .hit-target { cursor: pointer; }
+
+    .stage-svg .monument-title {
+      fill: currentColor;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      pointer-events: none;
+    }
+
+    .stage-svg .monument-sub {
+      fill: currentColor;
+      opacity: 0.62;
+      font-family: var(--font-mono);
+      letter-spacing: 0.05em;
+      pointer-events: none;
+    }
+
+    .stage-svg .hint-text {
+      fill: currentColor;
+      opacity: 0.48;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      letter-spacing: 0.03em;
+      pointer-events: none;
+    }
+
+    .stage-svg .era-stamp {
+      fill: currentColor;
+      opacity: 0.34;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      pointer-events: none;
+    }
+
+    .stage-svg .milepost-text {
+      fill: currentColor;
+      opacity: 0.56;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      pointer-events: none;
+    }
+
+    /* Liquid Glass Control & Timeline Strip */
+    .control-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .glass-bar {
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .track-slider-wrap {
+      flex: 1 1 220px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 4px 0 2px;
+    }
+
+    /* iOS 26 Liquid Glass Capsule Slider (Exact Reference Parity) */
+    .cam-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(
+        to right,
+        #007AFF 0%,
+        #0A84FF var(--pct, 0%),
+        rgba(15, 23, 42, 0.12) var(--pct, 0%),
+        rgba(15, 23, 42, 0.12) 100%
+      );
+      outline: none;
+      cursor: pointer;
+      margin: 6px 0;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    body[data-theme="dark"] .cam-slider {
+      background: linear-gradient(
+        to right,
+        #0A84FF 0%,
+        #38BDF8 var(--pct, 0%),
+        rgba(255, 255, 255, 0.16) var(--pct, 0%),
+        rgba(255, 255, 255, 0.16) 100%
+      );
+    }
+
+    .cam-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 38px;
+      height: 22px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.42) 55%, rgba(226, 232, 240, 0.56) 100%);
+      backdrop-filter: blur(6px) saturate(180%);
+      -webkit-backdrop-filter: blur(6px) saturate(180%);
+      border: 1.5px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.18), inset 0 1.5px 2px #ffffff, inset 0 -1px 2px rgba(37, 99, 235, 0.14);
+      cursor: grab;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .cam-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.06);
+      box-shadow: 0 4px 14px rgba(0, 122, 255, 0.24), inset 0 1.5px 2px #ffffff;
+    }
+
+    .cam-slider:active::-webkit-slider-thumb {
+      cursor: grabbing;
+      transform: scale(1.08);
+    }
+
+    .cam-slider::-moz-range-thumb {
+      width: 38px;
+      height: 22px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.42) 55%, rgba(226, 232, 240, 0.56) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.18), inset 0 1.5px 2px #ffffff;
+      cursor: grab;
+    }
+
+    body[data-theme="dark"] .cam-slider::-webkit-slider-thumb,
+    body[data-theme="dark"] .cam-slider::-moz-range-thumb {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.14) 60%, rgba(148, 163, 184, 0.24) 100%);
+      border-color: rgba(255, 255, 255, 0.65);
+    }
+
+    .track-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-muted);
+    }
+
+    .year-chip {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-blue);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .time-presets {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.05);
+      padding: 3px;
+      border-radius: 999px;
+      gap: 2px;
+    }
+
+    .preset-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .preset-btn.is-active {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--accent-blue);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .tau-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+    }
+
+    /* Engine Inspector Glass Telemetry */
+    .inspector-bar {
+      display: none;
+      margin-bottom: 16px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #e2e8f0;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .inspector-bar.is-visible { display: flex; }
+    .insp-label { color: #94a3b8; margin-right: 4px; }
+    .insp-val { color: #93c5fd; font-weight: 600; }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 10px 4px 14px;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-blue);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      margin: 4px 0 0;
+      font-size: clamp(20px, 2.4vw, 26px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+
+    .section-lead {
+      margin: 6px 0 0;
+      max-width: 720px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+    }
+
+    .section-head-people,
+    .section-head-crises {
+      margin-top: 28px;
+    }
+
+    .section-head-crises .section-kicker {
+      color: #dc2626;
+    }
+
+    .milestone-card.is-crisis { background: var(--glass-bg); }
+    .milestone-card.is-crisis[data-theme="0"] { --card-accent: #dc2626; --card-accent2: #ea580c; }
+    .milestone-card.is-crisis[data-theme="1"] { --card-accent: #b45309; --card-accent2: #dc2626; }
+    .milestone-card.is-crisis[data-theme="2"] { --card-accent: #be123c; --card-accent2: #7c3aed; }
+    .milestone-card.is-crisis[data-theme="3"] { --card-accent: #c2410c; --card-accent2: #475569; }
+
+    .carousel-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      align-self: flex-end;
+    }
+
+    /* Horizontal Left-to-Right Sliding Liquid Glass Product / Milestone Carousel (Full-Bleed Edge-to-Edge) */
+    .milestone-carousel-wrap {
+      position: relative;
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+    }
+
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 12;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      box-shadow: inset 0 1px 1px #fff;
+      color: var(--ink-primary);
+      font-size: 20px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease, opacity 0.2s ease;
+    }
+
+    .carousel-arrow:hover:not(:disabled) {
+      transform: translateY(-50%) scale(1.08);
+      background: rgba(255, 255, 255, 0.95);
+    }
+
+    .carousel-arrow:disabled {
+      opacity: 0.32;
+      cursor: default;
+    }
+
+    .carousel-arrow.prev { left: 12px; }
+    .carousel-arrow.next { right: 12px; }
+
+    .milestone-grid {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      gap: 14px;
+      overflow-x: auto;
+      overflow-y: visible;
+      scroll-snap-type: x proximity;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 8px max(20px, calc((100vw - 1140px) / 2)) 16px;
+      scroll-padding-inline: max(20px, calc((100vw - 1140px) / 2));
+      cursor: grab;
+    }
+
+    .milestone-grid::-webkit-scrollbar { display: none; }
+
+    .milestone-grid.is-dragging {
+      cursor: grabbing;
+      scroll-snap-type: none;
+      scroll-behavior: auto;
+      user-select: none;
+    }
+
+    .milestone-card {
+      position: relative;
+      flex: 0 0 288px;
+      width: 288px;
+      scroll-snap-align: start;
+      border-radius: 26px;
+      padding: 14px;
+      border: 1.5px solid rgba(255, 255, 255, 0.86);
+      box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(var(--glass-blur)) saturate(185%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(185%);
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+      font-family: inherit;
+      overflow: hidden;
+    }
+
+    .ms-era-tag {
+      position: absolute;
+      top: 9px;
+      left: 9px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      letter-spacing: 0.02em;
+    }
+
+    /* Pure Colorless Crystal-Clear Liquid Glass Cards (Zero Background Tint) */
+    .milestone-card {
+      background: var(--glass-bg);
+    }
+    .milestone-card[data-theme="0"] { --card-accent: #2563eb; --card-accent2: #16a34a; }
+    .milestone-card[data-theme="1"] { --card-accent: #0e7490; --card-accent2: #0284c7; }
+    .milestone-card[data-theme="2"] { --card-accent: #7c3aed; --card-accent2: #2563eb; }
+    .milestone-card[data-theme="3"] { --card-accent: #db2777; --card-accent2: #7c3aed; }
+
+    .milestone-card:hover {
+      transform: translateY(-3px);
+      box-shadow: inset 0 1.5px 1px #fff;
+      border-color: #fff;
+    }
+
+    .milestone-card.is-selected {
+      border-color: var(--card-accent);
+      box-shadow: 0 0 0 2px var(--card-accent), inset 0 1.5px 1px #fff;
+      transform: translateY(-2px);
+    }
+
+    /* Inner Glass Wireframe Preview Box (Exact Screenshot Match!) */
+    .ms-preview-box {
+      position: relative;
+      height: 108px;
+      border-radius: 18px;
+      border: 1.25px solid rgba(255, 255, 255, 0.76);
+      background: rgba(255, 255, 255, 0.26);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ms-corner-badge {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: var(--ink-secondary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .ms-card-title {
+      margin: 2px 0 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+
+    .ms-headline-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ms-big-metric {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink-primary);
+      line-height: 1.1;
+    }
+
+    .ms-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.66);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--card-accent);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    }
+
+    .ms-desc {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      flex: 1;
+    }
+
+    .ms-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.55);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--card-accent);
+    }
+
+    /* Floating Bottom Liquid Glass Dock (Exact Screenshot Parity!) */
+    .floating-dock {
+      position: fixed;
+      left: 50%;
+      bottom: max(16px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 40;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.56);
+      backdrop-filter: blur(28px) saturate(200%);
+      -webkit-backdrop-filter: blur(28px) saturate(200%);
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 18px 42px -12px rgba(15, 23, 42, 0.24), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.96);
+    }
+
+    .dock-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-width: 62px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .dock-btn:hover {
+      color: var(--ink-primary);
+      background: rgba(255, 255, 255, 0.42);
+    }
+
+    .dock-btn.is-on {
+      background: rgba(255, 255, 255, 0.84);
+      color: var(--accent-blue);
+      border-color: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 4px 14px -4px rgba(37, 99, 235, 0.26), inset 0 1px 1px #fff;
+    }
+
+    .dock-icon {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Unified Crystal-Clear Refractive Liquid Glass across ALL Menus, Dock & Controls */
+    .brand-pill {
+      background: linear-gradient(135deg, rgba(187, 247, 208, 0.34), var(--glass-bg));
+      backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+      border-color: var(--glass-border);
+      box-shadow: var(--glass-shadow), var(--glass-inner);
+    }
+
+    .era-nav,
+    .glass-pill-btn,
+    .carousel-hint,
+    .floating-dock,
+    .inspector-bar,
+    .stage-arrow,
+    .carousel-arrow {
+      background: var(--glass-bg);
+      backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+      border: 1.5px solid var(--glass-border);
+      box-shadow: var(--glass-shadow), var(--glass-inner);
+    }
+
+    .glass-pill-btn:hover,
+    .stage-arrow:hover,
+    .carousel-arrow:hover:not(:disabled) {
+      background: var(--glass-bg-active);
+    }
+
+    .era-tab:hover,
+    .dock-btn:hover {
+      background: var(--glass-bg-hover);
+    }
+
+    .era-tab.is-active,
+    .dock-btn.is-on {
+      background: var(--glass-bg-active);
+      border-color: var(--glass-border);
+      box-shadow: inset 0 1.5px 2px rgba(255, 255, 255, 0.92), inset 0 -1px 1.5px rgba(255, 255, 255, 0.35);
+    }
+
+    .year-chip,
+    .ms-pill,
+    .ms-era-tag,
+    .ms-corner-badge {
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(6px) saturate(160%);
+      -webkit-backdrop-filter: blur(6px) saturate(160%);
+      border-color: var(--glass-border);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.85);
+    }
+
+    .ms-preview-box {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.72);
+    }
+
+    body[data-theme="dark"] {
+      --glass-blur: 9px;
+      --glass-bg: rgba(15, 23, 42, 0.24);
+      --glass-bg-active: rgba(255, 255, 255, 0.14);
+      --glass-bg-hover: rgba(255, 255, 255, 0.08);
+      --glass-bg-strong: rgba(15, 23, 42, 0.36);
+      --glass-border: rgba(255, 255, 255, 0.26);
+      --glass-inner: inset 0 1.5px 2px rgba(255, 255, 255, 0.22), inset 0 -1px 2px rgba(0, 0, 0, 0.28);
+    }
+    body[data-theme="dark"] .brand-pill {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), var(--glass-bg));
+    }
+    body[data-theme="dark"] .era-nav,
+    body[data-theme="dark"] .glass-pill-btn,
+    body[data-theme="dark"] .carousel-hint,
+    body[data-theme="dark"] .floating-dock,
+    body[data-theme="dark"] .inspector-bar,
+    body[data-theme="dark"] .stage-arrow,
+    body[data-theme="dark"] .carousel-arrow {
+      background: var(--glass-bg);
+      border-color: var(--glass-border);
+    }
+    body[data-theme="dark"] .era-tab.is-active,
+    body[data-theme="dark"] .dock-btn.is-on {
+      background: var(--glass-bg-active);
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+
+    /* Footer Research Disclaimer & Copyright (Anan Research Liquid Glass Style) */
+    .site-footer {
+      margin-top: 40px;
+      padding-bottom: 16px;
+    }
+
+    .disclaimer-card {
+      border-radius: 22px;
+      padding: 20px 26px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+      border: 1.5px solid var(--glass-border);
+      box-shadow: var(--glass-shadow), var(--glass-inner);
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--ink-secondary);
+    }
+
+    .disclaimer-card strong {
+      color: var(--ink-primary);
+      font-weight: 700;
+    }
+
+    .footer-copy {
+      margin: 18px 0 0;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      letter-spacing: 0.01em;
+    }
+
+    body[data-theme="dark"] .disclaimer-card {
+      background: var(--glass-bg);
+      border-color: var(--glass-border);
+      box-shadow: var(--glass-inner);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1080px) {
+      .brand-pill { order: 1; }
+      #btnGlassMode { order: 2; margin-left: auto; }
+      .era-nav { order: 3; flex: 1 0 100%; max-width: 100%; }
+    }
+
+    @media (max-width: 1024px) {
+      .control-strip { grid-template-columns: 1fr; }
+      .carousel-arrow.prev { left: 10px; }
+      .carousel-arrow.next { right: 10px; }
+    }
+
+    @media (max-width: 768px) {
+      .stage-svg { height: clamp(300px, 42vh, 380px); }
+    }
+
+    @media (max-width: 640px) {
+      .shell { padding: 14px 12px 98px; }
+      .stage-wrap { width: 100vw; margin-left: calc(50% - 50vw); margin-bottom: 12px; }
+      .stage-svg { height: clamp(230px, 34vh, 290px); }
+      .milestone-grid { padding: 8px 12px 16px; scroll-padding-inline: 12px; }
+      .milestone-card { flex: 0 0 264px; width: 264px; }
+      .stage-arrow, .carousel-arrow { width: 34px; height: 34px; font-size: 16px; }
+      .dock-btn { min-width: 52px; padding: 6px 8px; font-size: 10.5px; }
+    }
+  </style>
+</head>
+<body data-glass="clear">
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand-pill">
+        <svg class="brand-apple-icon" viewBox="0 0 17 20" aria-hidden="true">
+          <path d="M13.6 10.5c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.2.8-.7 0-1.7-.7-2.8-.7-1.4 0-2.7.8-3.5 2.1-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.6 2.2 2.7 2.1 1.1 0 1.5-.7 2.8-.7 1.3 0 1.7.7 2.8.7 1.2 0 1.9-1 2.6-2 .8-1.2 1.2-2.4 1.2-2.4-.1 0-2.5-1-2.5-3.6zM11.4 4.1c.6-.7 1-1.7.9-2.7-.9 0-2 .6-2.6 1.3-.6.6-1 1.6-.9 2.6 1 .1 2-.5 2.6-1.2z"/>
+        </svg>
+        <span class="brand-name">Apple</span>
+        <span class="brand-divider"></span>
+        <span class="brand-ticker">1976–2026</span>
+      </div>
+      <nav class="era-nav" id="eraNav" aria-label="苹果历史时期切换"></nav>
+      <button type="button" class="glass-pill-btn" id="btnGlassMode">材质: Clear</button>
+    </header>
+
+    <div class="stage-wrap">
+      <button type="button" class="stage-arrow prev" id="btnPrevEra" aria-label="上一时代">‹</button>
+      <button type="button" class="stage-arrow next" id="btnNextEra" aria-label="下一时代">›</button>
+      <section class="stage-card" id="stageCard" aria-label="手绘墨线全景动画长卷">
+        <svg id="sceneSvg" class="stage-svg" viewBox="0 0 1320 540" preserveAspectRatio="xMidYMid slice" role="img" aria-label="苹果发展史连贯全景墨线场景与蓝图产品大徽标"></svg>
+      </section>
+    </div>
+
+    <div class="control-strip">
+      <div class="glass-bar lg-glass">
+        <span class="year-chip" id="camYearBadge">1976</span>
+        <div class="track-slider-wrap">
+          <input type="range" id="camSlider" class="cam-slider" min="0" max="2640" step="1" value="0" aria-label="长卷镜头进度" />
+          <div class="track-ticks">
+            <span>1976 车库</span>
+            <span>1984 Mac</span>
+            <span>2007 iPhone</span>
+            <span>2020 M1</span>
+            <span>2026 Duo</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="inspector-bar" id="inspectorBar">
+      <span><span class="insp-label">camera.x:</span><span class="insp-val" id="inspCam">0 / 2640</span></span>
+      <span><span class="insp-label">daynight.τ:</span><span class="insp-val" id="inspTau">0.28</span></span>
+      <span><span class="insp-label">motion.wind:</span><span class="insp-val" id="inspWind">0.00</span></span>
+      <span><span class="insp-label">gait.phase:</span><span class="insp-val" id="inspGait">0.00</span></span>
+      <span><span class="insp-label">gait.speed:</span><span class="insp-val" id="inspSpeed">44.0 u/s</span></span>
+      <span><span class="insp-label">reactions:</span><span class="insp-val" id="inspClicks">0</span></span>
+    </div>
+
+    <section class="section-head">
+      <div>
+        <div class="section-kicker" id="eraBadge">CHAPTER 01 · 1976–1983</div>
+        <h1 class="section-title" id="eraTitle">车库起点：个人电脑的黎明</h1>
+        <p class="section-lead" id="eraLead"></p>
+      </div>
+      <span class="carousel-hint">← 左右滑动浏览 1976–2026 全部 20 项里程碑 →</span>
+    </section>
+
+    <div class="milestone-carousel-wrap">
+      <button type="button" class="carousel-arrow prev" id="btnCardsPrev" aria-label="向左滑动卡片">‹</button>
+      <main class="milestone-grid" id="milestoneGrid" aria-label="1976至2026苹果核心产品与里程碑横向滑动卡片"></main>
+      <button type="button" class="carousel-arrow next" id="btnCardsNext" aria-label="向右滑动卡片">›</button>
+    </div>
+
+    <section class="section-head section-head-people">
+      <div>
+        <div class="section-kicker">KEY FIGURES · 1976–2026</div>
+        <h2 class="section-title">关键人物与核心高管</h2>
+        <p class="section-lead">从车库三位创始人到 50 周年新任掌舵者，点击任意人物卡片即可在上方钢笔长卷中定位其主导的关键事件与代表作。</p>
+      </div>
+      <span class="carousel-hint">← 左右滑动浏览 9 位核心人物 →</span>
+    </section>
+
+    <div class="milestone-carousel-wrap">
+      <button type="button" class="carousel-arrow prev" id="btnPeoplePrev" aria-label="向左滑动人物卡片">‹</button>
+      <section class="milestone-grid" id="peopleGrid" aria-label="1976至2026苹果关键人物与核心高管横向滑动卡片"></section>
+      <button type="button" class="carousel-arrow next" id="btnPeopleNext" aria-label="向右滑动人物卡片">›</button>
+    </div>
+
+    <section class="section-head section-head-crises">
+      <div>
+        <div class="section-kicker">CRISES &amp; CONTROVERSIES · 1985–2024</div>
+        <h2 class="section-title">丑闻、重大事故与公司危机</h2>
+        <p class="section-lead">辉煌背后同样伴随阵痛：从董事会政变与产品设计翻车，到 5 亿美元「降速门」、百亿造车折戟与美欧反垄断风暴。</p>
+      </div>
+      <span class="carousel-hint">← 左右滑动浏览 8 起重大危机事件 →</span>
+    </section>
+
+    <div class="milestone-carousel-wrap">
+      <button type="button" class="carousel-arrow prev" id="btnCrisesPrev" aria-label="向左滑动危机事件卡片">‹</button>
+      <section class="milestone-grid" id="crisesGrid" aria-label="苹果历史丑闻、重大事故与公司危机横向滑动卡片"></section>
+      <button type="button" class="carousel-arrow next" id="btnCrisesNext" aria-label="向右滑动危机事件卡片">›</button>
+    </div>
+
+    <footer class="site-footer" aria-label="研究免责声明与版权信息">
+      <div class="disclaimer-card">
+        <strong>研究免责声明：</strong>本站刊载的所有公司分析、高管档案、企业文化研究及估值讨论均为作者个人公开资料整理与独立思考笔记，仅用于学术交流与投资复盘，不构成任何形式的证券买卖建议。
+      </div>
+      <p class="footer-copy">© 2026 王安安数据中心 · Anan Research. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <!-- Floating Bottom Liquid Glass Dock -->
+  <nav class="floating-dock" aria-label="长卷控制浮岛">
+    <button type="button" class="dock-btn is-on" id="btnAutoCruise">
+      <svg class="dock-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      <span>巡航</span>
+    </button>
+    <button type="button" class="dock-btn" id="btnOverview">
+      <svg class="dock-icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 5v14M16 5v14"/></svg>
+      <span id="overviewLabel">全景</span>
+    </button>
+    <button type="button" class="dock-btn" id="btnPlayPause">
+      <svg class="dock-icon" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+      <span id="playLabel">暂停</span>
+    </button>
+    <button type="button" class="dock-btn" id="btnAutoCycle">
+      <svg class="dock-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2"/></svg>
+      <span id="themeDockLabel">白天</span>
+    </button>
+    <button type="button" class="dock-btn" id="btnInspector">
+      <svg class="dock-icon" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+      <span>透视</span>
+    </button>
+  </nav>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         MODULE 1: ink (ported from JDhruv14/line-art-animation lib/ink.ts)
+         ====================================================================== */
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+
+      const Ink = {
+        el(tag, attrs, parent) {
+          const node = document.createElementNS(SVG_NS, tag);
+          if (attrs) {
+            for (const [k, v] of Object.entries(attrs)) {
+              if (v !== undefined && v !== null) node.setAttribute(k, String(v));
+            }
+          }
+          if (parent) parent.appendChild(node);
+          return node;
+        },
+
+        bowD(x1, y1, x2, y2, k = 0.06) {
+          const mx = (x1 + x2) * 0.5;
+          const my = (y1 + y2) * 0.5;
+          const dx = x2 - x1;
+          const dy = y2 - y1;
+          const cx = mx - dy * k;
+          const cy = my + dx * k;
+          return `M${x1.toFixed(1)},${y1.toFixed(1)} Q${cx.toFixed(1)},${cy.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`;
+        },
+
+        bow(parent, x1, y1, x2, y2, opts = {}) {
+          return this.el('path', {
+            d: this.bowD(x1, y1, x2, y2, opts.k !== undefined ? opts.k : 0.05),
+            class: opts.cls || 'ink',
+            'stroke-width': opts.sw || 1.7,
+            'stroke-dasharray': opts.dash,
+            opacity: opts.op
+          }, parent);
+        },
+
+        limb(parent, x1, y1, x2, y2, w1 = 4.6, w2 = 3.2, opts = {}) {
+          const g = this.el('g', opts.cls ? { class: opts.cls } : null, parent);
+          const dx = x2 - x1;
+          const dy = y2 - y1;
+          const len = Math.hypot(dx, dy) || 1;
+          const nx = -dy / len;
+          const ny = dx / len;
+          const ux = dx / len;
+          const uy = dy / len;
+          const bow = opts.bow !== undefined ? opts.bow : 0.05;
+          const trim = opts.trim !== undefined ? opts.trim : 1.8;
+
+          const ax1 = x1 + nx * w1, ay1 = y1 + ny * w1;
+          const ax2 = x2 + nx * w2 - ux * trim, ay2 = y2 + ny * w2 - uy * trim;
+          const bx1 = x1 - nx * w1, by1 = y1 - ny * w1;
+          const bx2 = x2 - nx * w2 - ux * (trim * 0.6), by2 = y2 - ny * w2 - uy * (trim * 0.6);
+
+          const cmx1 = (ax1 + ax2) * 0.5 + nx * len * bow;
+          const cmy1 = (ay1 + ay2) * 0.5 + ny * len * bow;
+          const cmx2 = (bx1 + bx2) * 0.5 - nx * len * (bow * 0.4);
+          const cmy2 = (by1 + by2) * 0.5 - ny * len * (bow * 0.4);
+
+          const fillD =
+            `M${ax1.toFixed(1)},${ay1.toFixed(1)} ` +
+            `Q${cmx1.toFixed(1)},${cmy1.toFixed(1)} ${ax2.toFixed(1)},${ay2.toFixed(1)} ` +
+            `L${bx2.toFixed(1)},${by2.toFixed(1)} ` +
+            `Q${cmx2.toFixed(1)},${cmy2.toFixed(1)} ${bx1.toFixed(1)},${by1.toFixed(1)} Z`;
+
+          this.el('path', { d: fillD, class: opts.solid ? opts.solid : 'pp', stroke: 'none' }, g);
+
+          const sw = opts.sw || 1.65;
+          this.el('path', { d: `M${ax1.toFixed(1)},${ay1.toFixed(1)} Q${cmx1.toFixed(1)},${cmy1.toFixed(1)} ${ax2.toFixed(1)},${ay2.toFixed(1)}`, class: 'ink', 'stroke-width': sw }, g);
+          this.el('path', { d: `M${bx1.toFixed(1)},${by1.toFixed(1)} Q${cmx2.toFixed(1)},${cmy2.toFixed(1)} ${bx2.toFixed(1)},${by2.toFixed(1)}`, class: 'ink', 'stroke-width': sw }, g);
+          return g;
+        },
+
+        solid(cls) { return cls || 'solid-dark'; },
+
+        place(g, x, y, dir = 1, scale = 1) {
+          g.setAttribute('transform', `translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${(dir * scale).toFixed(3)}, ${scale.toFixed(3)}) translate(-40, -120)`);
+        },
+
+        softRect(parent, x, y, w, h, r = 6, opts = {}) {
+          const b = opts.bow !== undefined ? opts.bow : 0.7;
+          const d =
+            `M${(x + r).toFixed(1)},${y.toFixed(1)} ` +
+            `Q${(x + w * 0.5).toFixed(1)},${(y - b).toFixed(1)} ${(x + w - r).toFixed(1)},${y.toFixed(1)} ` +
+            `Q${(x + w).toFixed(1)},${y.toFixed(1)} ${(x + w).toFixed(1)},${(y + r).toFixed(1)} ` +
+            `Q${(x + w + b).toFixed(1)},${(y + h * 0.5).toFixed(1)} ${(x + w).toFixed(1)},${(y + h - r).toFixed(1)} ` +
+            `Q${(x + w).toFixed(1)},${(y + h).toFixed(1)} ${(x + w - r).toFixed(1)},${(y + h).toFixed(1)} ` +
+            `Q${(x + w * 0.5).toFixed(1)},${(y + h + b).toFixed(1)} ${(x + r).toFixed(1)},${(y + h).toFixed(1)} ` +
+            `Q${x.toFixed(1)},${(y + h).toFixed(1)} ${x.toFixed(1)},${(y + h - r).toFixed(1)} ` +
+            `Q${(x - b).toFixed(1)},${(y + h * 0.5).toFixed(1)} ${x.toFixed(1)},${(y + r).toFixed(1)} ` +
+            `Q${x.toFixed(1)},${y.toFixed(1)} ${(x + r).toFixed(1)},${y.toFixed(1)} Z`;
+          return this.el('path', { d, class: opts.cls || 'pp ink', 'stroke-width': opts.sw || 1.7, opacity: opts.op }, parent);
+        }
+      };
+
+      /* ======================================================================
+         MODULE 2: gait (ported from JDhruv14/line-art-animation lib/gait.ts)
+         ====================================================================== */
+      const Gait = {
+        presets: {
+          stroll: { speed: 34, stride: 26, lift: 7.5, freq: 34 / (26 * 2), lean: 0.04, armSwing: 10 },
+          walk:   { speed: 44, stride: 31, lift: 9.5, freq: 44 / (31 * 2), lean: 0.07, armSwing: 13 },
+          jog:    { speed: 78, stride: 42, lift: 15.5, freq: 78 / (42 * 2), lean: 0.14, armSwing: 18 }
+        },
+
+        solveFoot(phase, preset) {
+          const p = ((phase % 1) + 1) % 1;
+          const stanceFrac = 0.56;
+          const halfS = preset.stride * 0.5;
+          if (p < stanceFrac) {
+            const u = p / stanceFrac;
+            return { x: halfS - u * preset.stride, y: 120, planted: true };
+          } else {
+            const u = (p - stanceFrac) / (1 - stanceFrac);
+            const ease = u * u * (3 - 2 * u);
+            return { x: -halfS + ease * preset.stride, y: 120 - Math.sin(u * Math.PI) * preset.lift, planted: false };
+          }
+        },
+
+        solveKnee(hipX, hipY, footX, footY, thigh = 22, shin = 22) {
+          const dx = footX - hipX;
+          const dy = footY - hipY;
+          const dist = Math.min(Math.hypot(dx, dy), thigh + shin - 0.8);
+          const a = Math.atan2(dy, dx);
+          const cosB = Math.max(-1, Math.min(1, (thigh * thigh + dist * dist - shin * shin) / (2 * thigh * dist)));
+          const ka = a - Math.acos(cosB);
+          return { x: hipX + Math.cos(ka) * thigh, y: hipY + Math.sin(ka) * thigh };
+        },
+
+        solve(phase, presetName = 'walk', idle = false) {
+          const pr = this.presets[presetName] || this.presets.walk;
+          if (idle) {
+            return {
+              preset: pr,
+              hip: { x: 40, y: 78 },
+              shoulder: { x: 40.5, y: 49 },
+              head: { x: 41, y: 36 },
+              legs: [
+                { knee: { x: 37.5, y: 99 }, foot: { x: 35.5, y: 120 } },
+                { knee: { x: 43.5, y: 99 }, foot: { x: 45, y: 120 } }
+              ],
+              arms: [
+                { elbow: { x: 37, y: 65 }, hand: { x: 38, y: 80 } },
+                { elbow: { x: 44, y: 65 }, hand: { x: 45, y: 80 } }
+              ]
+            };
+          }
+          const f1 = this.solveFoot(phase, pr);
+          const f2 = this.solveFoot(phase + 0.5, pr);
+          const stanceDip = Math.min(Math.abs(f1.x), Math.abs(f2.x)) * 0.14;
+          const hipX = 40, hipY = 77.5 + stanceDip;
+          const shoulderX = hipX + pr.lean * 26, shoulderY = hipY - 29;
+          const sw1 = Math.sin((phase + 0.5) * Math.PI * 2) * pr.armSwing;
+          const sw2 = -sw1;
+          return {
+            preset: pr,
+            hip: { x: hipX, y: hipY },
+            shoulder: { x: shoulderX, y: shoulderY },
+            head: { x: shoulderX + pr.lean * 10, y: shoulderY - 13.5 },
+            legs: [
+              { foot: { x: 40 + f1.x, y: f1.y }, knee: this.solveKnee(hipX, hipY, 40 + f1.x, f1.y) },
+              { foot: { x: 40 + f2.x, y: f2.y }, knee: this.solveKnee(hipX, hipY, 40 + f2.x, f2.y) }
+            ],
+            arms: [
+              { elbow: { x: shoulderX + sw1 * 0.45 - 1.5, y: shoulderY + 15.5 }, hand: { x: shoulderX + sw1, y: shoulderY + 28 - Math.abs(sw1) * 0.15 } },
+              { elbow: { x: shoulderX + sw2 * 0.45 + 1.5, y: shoulderY + 15.5 }, hand: { x: shoulderX + sw2, y: shoulderY + 28 - Math.abs(sw2) * 0.15 } }
+            ]
+          };
+        }
+      };
+
+      /* ======================================================================
+         MODULE 3: motion (ported from JDhruv14/line-art-animation lib/motion.ts)
+         ====================================================================== */
+      class Spring {
+        constructor(value = 0, stiffness = 140, damping = 12) {
+          this.x = value; this.v = 0; this.target = value; this.k = stiffness; this.d = damping;
+        }
+        impulse(dv) { this.v += dv; }
+        step(dt) {
+          const a = -this.k * (this.x - this.target) - this.d * this.v;
+          this.v += a * dt; this.x += this.v * dt; return this.x;
+        }
+      }
+
+      class Pendulum {
+        constructor(angle = 0, length = 42, damping = 0.72) {
+          this.angle = angle; this.vel = 0; this.length = length; this.damping = damping;
+        }
+        kick(dv) { this.vel += dv; }
+        step(dt, windForce = 0) {
+          const acc = -(240 / this.length) * Math.sin(this.angle) + windForce * 0.09 - this.damping * this.vel;
+          this.vel += acc * dt; this.angle = Math.max(-0.95, Math.min(0.95, this.angle + this.vel * dt));
+          return this.angle;
+        }
+      }
+
+      const Motion = { curve(u) { return (u <= 0 || u >= 1) ? 0 : Math.sin(u * Math.PI); } };
+
+      /* ======================================================================
+         MODULE 4: daynight (harmonized for Liquid Glass luminous day & indigo night)
+         ====================================================================== */
+      const DayNight = {
+        stops: [
+          { tau: 0.00, name: '深夜', sky: [15, 23, 46],   paper: [24, 34, 62],   ink: [224, 234, 252], accent: [96, 165, 250],  accent2: [56, 189, 248],  solidDark: [44, 58, 92],   glow: [255, 214, 122], glowOp: 0.88, starOp: 0.85 },
+          { tau: 0.12, name: '晨曦', sky: [238, 242, 255],paper: [250, 249, 255],ink: [30, 41, 59],    accent: [37, 99, 235],   accent2: [14, 116, 144],  solidDark: [30, 41, 59],   glow: [255, 212, 138], glowOp: 0.34, starOp: 0.12 },
+          { tau: 0.30, name: '白昼', sky: [241, 247, 254],paper: [252, 253, 255],ink: [22, 30, 46],    accent: [37, 99, 235],   accent2: [8, 145, 178],   solidDark: [30, 41, 59],   glow: [255, 224, 150], glowOp: 0.10, starOp: 0.00 },
+          { tau: 0.52, name: '午后', sky: [246, 246, 252],paper: [253, 252, 255],ink: [26, 32, 48],    accent: [37, 99, 235],   accent2: [8, 145, 178],   solidDark: [30, 41, 59],   glow: [255, 214, 130], glowOp: 0.14, starOp: 0.00 },
+          { tau: 0.68, name: '黄昏', sky: [245, 226, 218],paper: [252, 241, 235],ink: [40, 30, 44],    accent: [219, 39, 119],  accent2: [124, 58, 237],  solidDark: [44, 34, 52],   glow: [255, 192, 96],  glowOp: 0.56, starOp: 0.22 },
+          { tau: 0.84, name: '入夜', sky: [20, 30, 58],   paper: [30, 42, 74],   ink: [218, 228, 250], accent: [96, 165, 250],  accent2: [192, 132, 252], solidDark: [46, 60, 94],   glow: [255, 212, 118], glowOp: 0.84, starOp: 0.78 },
+          { tau: 1.00, name: '深夜', sky: [15, 23, 46],   paper: [24, 34, 62],   ink: [224, 234, 252], accent: [96, 165, 250],  accent2: [56, 189, 248],  solidDark: [44, 58, 92],   glow: [255, 214, 122], glowOp: 0.88, starOp: 0.85 }
+        ],
+        lerp(a, b, t) { return a + (b - a) * t; },
+        rgb(c1, c2, t) { return `rgb(${Math.round(this.lerp(c1[0], c2[0], t))}, ${Math.round(this.lerp(c1[1], c2[1], t))}, ${Math.round(this.lerp(c1[2], c2[2], t))})`; },
+        palette(tau) {
+          const t = ((tau % 1) + 1) % 1;
+          let s0 = this.stops[0], s1 = this.stops[this.stops.length - 1];
+          for (let i = 0; i < this.stops.length - 1; i++) {
+            if (t >= this.stops[i].tau && t <= this.stops[i + 1].tau) { s0 = this.stops[i]; s1 = this.stops[i + 1]; break; }
+          }
+          const u = (t - s0.tau) / Math.max(0.0001, s1.tau - s0.tau);
+          const smooth = u * u * (3 - 2 * u);
+          return {
+            label: u < 0.5 ? s0.name : s1.name,
+            sky: this.rgb(s0.sky, s1.sky, smooth),
+            paper: this.rgb(s0.paper, s1.paper, smooth),
+            ink: this.rgb(s0.ink, s1.ink, smooth),
+            accent: this.rgb(s0.accent, s1.accent, smooth),
+            accent2: this.rgb(s0.accent2, s1.accent2, smooth),
+            solidDark: this.rgb(s0.solidDark, s1.solidDark, smooth),
+            glow: this.rgb(s0.glow, s1.glow, smooth),
+            glowOp: this.lerp(s0.glowOp, s1.glowOp, smooth),
+            starOp: this.lerp(s0.starOp, s1.starOp, smooth)
+          };
+        },
+        applyPalette(cardEl, pal) {
+          cardEl.style.setProperty('--sky', pal.sky);
+          cardEl.style.setProperty('--paper', pal.paper);
+          cardEl.style.setProperty('--ink', pal.ink);
+          cardEl.style.setProperty('--accent', pal.accent);
+          cardEl.style.setProperty('--accent2', pal.accent2);
+          cardEl.style.setProperty('--solid-dark', pal.solidDark);
+          cardEl.style.setProperty('--glow', pal.glow);
+          cardEl.style.setProperty('--glow-op', pal.glowOp.toFixed(3));
+        }
+      };
+
+      /* ======================================================================
+         GROUNDED APPLE HISTORY DATA (1976 – 2026)
+         ====================================================================== */
+      const WORLD_W = 3600;
+      const VIEW_H = 540;
+      let VIEW_W = 1320;
+      let MAX_CAM = WORLD_W - VIEW_W;
+      const GROUND_Y = 472;
+
+      const ERAS = [
+        {
+          id: 0, camFocus: 0, centerX: 380, shortYear: '1976', shortName: '车库起点',
+          badge: 'CHAPTER 01 · 1976–1983',
+          title: '车库起点：个人电脑的黎明',
+          lead: '1976 年 4 月 1 日，Steve Jobs、Steve Wozniak 与 Ronald Wayne 在洛斯阿尔托斯车库创立 Apple Computer，从 Apple I 到 Apple II 开启个人电脑纪元。',
+          stamp: '1976 · LOS ALTOS GARAGE · APPLE I & II',
+          milestones: [
+            { date: '1976.04.01', big: '1976', pill: '车库建厂', kind: 'rainbowApple', c1: '#dc2626', c2: '#16a34a', title: 'Apple Computer 创立', desc: 'Jobs、Wozniak 与 Wayne 在洛斯阿尔托斯车库创立公司（11 天后 Wayne 退出）。', foot: '洛斯阿尔托斯 · 创业起点' },
+            { date: '1976.07.01', big: '$666.66', pill: '单板主板', kind: 'appleBoard', c1: '#2563eb', c2: '#16a34a', title: 'Apple I 正式问世', desc: '由 Wozniak 手工设计并组装的完整电路主板，成为苹果首款公开发售产品。', foot: 'Wozniak 手工工程杰作' },
+            { date: '1977.04.16', big: '$1,298', pill: '彩色图形', kind: 'appleBoard', c1: '#0e7490', c2: '#2563eb', title: 'Apple II 定义家用 PC', desc: '在西海岸计算机展亮相，配备 1MHz 处理器、彩色图形与 8 个扩展槽。', foot: '奠定早期商业基石' },
+            { date: '1980.12.12', big: '$22 / 股', pill: 'IPO 募资 $1亿+', kind: 'ipoBadge', c1: '#d97706', c2: '#2563eb', title: '苹果公司挂牌上市', desc: '上市募资超 1 亿美元；随后于 1983 年推出定价 $9,995 的首款鼠标窗口电脑 Lisa。', foot: '迈向公众科技巨头' }
+          ]
+        },
+        {
+          id: 1, camFocus: 680, centerX: 1140, shortYear: '1984', shortName: '图形革命',
+          badge: 'CHAPTER 02 · 1984–1998',
+          title: '图形界面与王者归来',
+          lead: '1984 年 Macintosh 将鼠标与图形界面普及到大众；1997 年收购 NeXT 迎回 Jobs，并以半透明多彩设计的 iMac G3 开启全面复兴。',
+          stamp: '1984–1998 · MACINTOSH & iMAC G3 STUDIO',
+          milestones: [
+            { date: '1984.01.24', big: 'GUI 纪元', pill: '鼠标与窗口', kind: 'happyMac', c1: '#0284c7', c2: '#0d9488', title: 'Macintosh 正式发布', desc: '以亲切的一体机造型、鼠标与图形用户界面重塑个人计算交互范式。', foot: '现代个人电脑原型' },
+            { date: '1991', big: 'PowerBook', pill: '100/140/170', kind: 'm1Chip', c1: '#0e7490', c2: '#2563eb', title: '确立现代笔记本形态', desc: '由索尼代工的 PowerBook 系列确立掌托与前置键盘布局，成为笔电工业模板。', foot: '移动计算设计标准' },
+            { date: '1997', big: 'NeXT', pill: 'Jobs 回归', kind: 'nextCube', c1: '#4f46e5', c2: '#0891b2', title: '收购 NeXT 迎回乔布斯', desc: '引入现代化操作系统内核架构，Steve Jobs 接替 Gil Amelio 重新担任 CEO。', foot: 'Mac OS X 架构基石' },
+            { date: '1998', big: 'iMac G3', pill: '56kb 上网', kind: 'imacG3', c1: '#0891b2', c2: '#2563eb', title: '半透明一体机引领复兴', desc: '亲民定价与内置 56kb 调制解调器，让苹果重新成为家喻户晓的消费品牌。', foot: '邦迪蓝工业设计传奇' }
+          ]
+        },
+        {
+          id: 2, camFocus: 1410, centerX: 1890, shortYear: '2001', shortName: '触控时代',
+          badge: 'CHAPTER 03 · 2001–2010',
+          title: '口袋音乐与多点触控革命',
+          lead: '十年间连续推出 iPod、初代 iPhone、App Store 与搭载首款自研芯片 A4 的 iPad，彻底重塑音乐、手机与移动软件生态。',
+          stamp: '2001–2010 · FIFTH AVE CUBE · iPOD & iPHONE',
+          milestones: [
+            { date: '2001.10', big: '5GB / 千首', pill: 'iTunes 99¢', kind: 'ipodWheel', c1: '#0284c7', c2: '#7c3aed', title: '初代 iPod 重塑音乐', desc: '可装约 1,000 首歌曲；2003 年上线 iTunes Music Store（每首 99 美分）与 Safari。', foot: '便携音乐市占一度 76%' },
+            { date: '2007.06.29', big: 'iPhone', pill: '多点触控', kind: 'iphone07', c1: '#2563eb', c2: '#16a34a', title: '初代 iPhone 发售', desc: '全触控大屏融合通信、计算与影音，同年公司正式更名为 Apple Inc.。', foot: '开启智能手机新时代' },
+            { date: '2008', big: 'App Store', pill: '应用生态', kind: 'appStore', c1: '#2563eb', c2: '#0891b2', title: 'App Store 正式上线', desc: '向全球第三方开发者开放移动应用商店，催生万亿级移动互联网经济。', foot: '全球软件分发范式' },
+            { date: '2010.04.03', big: '9.7" · A4', pill: '首款自研芯', kind: 'ipadA4', c1: '#7c3aed', c2: '#2563eb', title: '初代 iPad 开创平板', desc: '搭载 LED 背光多点触控屏与苹果首款自研 A4 芯片，打通移动应用生态。', foot: '自研芯片路线起点' }
+          ]
+        },
+        {
+          id: 3, camFocus: 2120, centerX: 2600, shortYear: '2015', shortName: '生态与芯片',
+          badge: 'CHAPTER 04 · 2011–2023',
+          title: '穿戴生态与 Apple Silicon 时代',
+          lead: 'Tim Cook 执掌下，Apple Watch、AirPods 与服务生态全面开花，苹果率先跨越 1 万亿至 3 万亿美元市值，并以 M1 芯片重塑 Mac。',
+          stamp: '2011–2023 · APPLE PARK · WATCH & M1 SILICON',
+          milestones: [
+            { date: '2011.10.05', big: 'Tim Cook', pill: 'iCloud · Siri', kind: 'rainbowApple', c1: '#2563eb', c2: '#0891b2', title: 'Tim Cook 接任 CEO', desc: 'Jobs 逝世后由 Tim Cook 掌舵，同年 iCloud 与随 iPhone 4S 登场的 Siri 陆续上线。', foot: '全球化运营与生态扩张' },
+            { date: '2015.04.24', big: 'Watch', pill: '2016 AirPods', kind: 'appleWatch', c1: '#db2777', c2: '#16a34a', title: 'Apple Watch 与 AirPods', desc: '2015 年推出 Apple Watch 与 Apple Music，2016 年 AirPods 引爆真无线耳机浪潮。', foot: '个人健康与穿戴生态' },
+            { date: '2018.08.02', big: '$1T → $3T', pill: '全球首家', kind: 'trillion', c1: '#059669', c2: '#2563eb', title: '市值跨越万亿里程碑', desc: '2018 年首破 1 万亿美元，2020 年突破 2 万亿，2022 年突破 3 万亿美元。', foot: '资本市场历史性跨越' },
+            { date: '2020.11', big: 'M1 芯片', pill: 'Apple Silicon', kind: 'm1Chip', c1: '#0e7490', c2: '#4f46e5', title: 'Mac 迈入自研芯片纪元', desc: '首批搭载 M1 芯片的 Mac 发售，能效与性能实现跨越式领先，开启全系自研时代。', foot: '软硬一体架构巅峰' }
+          ]
+        },
+        {
+          id: 4, camFocus: 2640, centerX: 3250, shortYear: '2024–26', shortName: '空间与 50 周年',
+          badge: 'CHAPTER 05 · 2024–2026',
+          title: '空间计算、AI 与苹果 50 周年',
+          lead: 'Vision Pro、Apple Intelligence、iOS 26 Liquid Glass 与 M5 接力登场；2026 年 50 周年之际迎来新任 CEO John Ternus 与折叠屏 iPhone Duo。',
+          stamp: '2024–2026 · APPLE AT 50 · VISION PRO & iPHONE DUO',
+          milestones: [
+            { date: '2024', big: 'Vision Pro', pill: 'Apple AI · M4', kind: 'visionPro', c1: '#db2777', c2: '#7c3aed', title: '空间计算与 Apple Intelligence', desc: 'Vision Pro 正式发售；6 月 10 日发布 Apple Intelligence（10 月 28 日首批推送），iPad Pro 首发 M4。', foot: 'visionOS 空间计算前瞻' },
+            { date: '2025.10.28', big: '$4 万亿', pill: 'Liquid Glass · M5', kind: 'appleAI', c1: '#7c3aed', c2: '#db2777', title: 'Liquid Glass、M5 与 4 万亿市值', desc: 'iOS 26 推出 Liquid Glass 界面语言；10 月 M5 登陆 MacBook/iPad/Vision Pro；市值破 4 万亿。', foot: '端侧 AI 与玻璃视觉革新' },
+            { date: '2026.09.01', big: '50 周年', pill: 'John Ternus CEO', kind: 'rainbowApple', c1: '#2563eb', c2: '#16a34a', title: '50 周年庆典与掌门交棒', desc: '苹果庆祝创立 50 周年；执掌近 15 年的 Tim Cook 转任执行董事长，John Ternus 接任 CEO。', foot: '半世纪创新薪火相传' },
+            { date: '2026.10.23', big: '$1,999', pill: '7.6" / 5.4" 双屏', kind: 'iphoneDuo', c1: '#2563eb', c2: '#16a34a', title: '首款折叠屏 iPhone Duo', desc: '配备 7.6 英寸内屏与 5.4 英寸外屏，成为近二十年来 iPhone 形态最大突破。', foot: '折叠形态全新篇章' }
+          ]
+        }
+      ];
+
+      const MONUMENTS = [
+        { id: 'm_apple76',  era: 0, ms: 0, x: 165,  y: 94, kind: 'rainbowApple', c1: '#dc2626', c2: '#16a34a', year: '1976',        title: 'Apple Computer',  sub: 'LOS ALTOS GARAGE' },
+        { id: 'm_apple12',  era: 0, ms: 2, x: 425,  y: 92, kind: 'appleBoard',   c1: '#2563eb', c2: '#16a34a', year: '1976–77',     title: 'Apple I & II',    sub: '$666.66 · COLOR PC' },
+        { id: 'm_ipo80',    era: 0, ms: 3, x: 645,  y: 92, kind: 'ipoBadge',     c1: '#d97706', c2: '#2563eb', year: '1980 IPO',    title: '$22 / SHARE',     sub: '$100M+ RAISED' },
+        { id: 'm_mac84',    era: 1, ms: 0, x: 965,  y: 92, kind: 'happyMac',     c1: '#0284c7', c2: '#0d9488', year: '1984',        title: 'Macintosh',       sub: 'GUI & MOUSE ERA' },
+        { id: 'm_next97',   era: 1, ms: 2, x: 1185, y: 92, kind: 'nextCube',     c1: '#4f46e5', c2: '#0891b2', year: '1997',        title: 'NeXT 回归',       sub: 'JOBS RETURNS' },
+        { id: 'm_imac98',   era: 1, ms: 3, x: 1390, y: 92, kind: 'imacG3',       c1: '#0891b2', c2: '#2563eb', year: '1998',        title: 'iMac G3',         sub: 'BONDI BLUE · 56KB' },
+        { id: 'm_ipod01',   era: 2, ms: 0, x: 1665, y: 92, kind: 'ipodWheel',    c1: '#0284c7', c2: '#7c3aed', year: '2001',        title: 'iPod',            sub: '5GB · 1,000 SONGS' },
+        { id: 'm_iphone07', era: 2, ms: 1, x: 1895, y: 92, kind: 'iphone07',     c1: '#2563eb', c2: '#16a34a', year: '2007',        title: 'iPhone',          sub: 'MULTI-TOUCH' },
+        { id: 'm_appstore', era: 2, ms: 2, x: 2070, y: 92, kind: 'appStore',     c1: '#2563eb', c2: '#0891b2', year: '2008',        title: 'App Store',       sub: 'ECOSYSTEM' },
+        { id: 'm_ipad10',   era: 2, ms: 3, x: 2230, y: 92, kind: 'ipadA4',       c1: '#7c3aed', c2: '#2563eb', year: '2010',        title: 'iPad · A4',       sub: '9.7" TABLET' },
+        { id: 'm_watch15',  era: 3, ms: 1, x: 2450, y: 92, kind: 'appleWatch',   c1: '#db2777', c2: '#16a34a', year: '2015–16',     title: 'Watch & AirPods', sub: 'WEARABLES' },
+        { id: 'm_trillion', era: 3, ms: 2, x: 2665, y: 92, kind: 'trillion',     c1: '#059669', c2: '#2563eb', year: '2018–22',     title: '$1T → $3T',       sub: 'MARKET CAP' },
+        { id: 'm_m1',       era: 3, ms: 3, x: 2875, y: 92, kind: 'm1Chip',       c1: '#0e7490', c2: '#4f46e5', year: '2020',        title: 'Apple Silicon',   sub: 'M1 ARCHITECTURE' },
+        { id: 'm_vision24', era: 4, ms: 0, x: 3085, y: 92, kind: 'visionPro',    c1: '#db2777', c2: '#7c3aed', year: '2024',        title: 'Vision Pro',      sub: 'SPATIAL COMPUTING' },
+        { id: 'm_ai25',     era: 4, ms: 1, x: 3290, y: 92, kind: 'appleAI',      c1: '#7c3aed', c2: '#db2777', year: '2024–25',     title: 'Apple AI · $4T',  sub: 'LIQUID GLASS · M5' },
+        { id: 'm_duo26',    era: 4, ms: 3, x: 3495, y: 92, kind: 'iphoneDuo',    c1: '#2563eb', c2: '#16a34a', year: '2026 · 50th', title: 'iPhone Duo',      sub: '7.6" FOLDABLE' }
+      ];
+
+      /* ======================================================================
+         REUSABLE DUAL-TONE BLUEPRINT WIREFRAME PRODUCT ICON RENDERER
+         Used both in the sky monuments AND inside the Liquid Glass milestone cards!
+         ====================================================================== */
+      function drawBlueprintIcon(g, kind, c1, c2, isNight = false, t = 0) {
+        const wfOuter = (tag, attrs) => Ink.el(tag, Object.assign({
+          fill: c1, 'fill-opacity': isNight ? 0.13 : 0.075, stroke: c1,
+          'stroke-width': 1.75, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'
+        }, attrs), g);
+
+        const wfDash = (tag, attrs) => Ink.el(tag, Object.assign({
+          fill: 'none', stroke: c2, 'stroke-width': 1.2,
+          'stroke-dasharray': '2.8 2.4', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0.9
+        }, attrs), g);
+
+        const wfLine = (tag, attrs) => Ink.el(tag, Object.assign({
+          fill: 'none', stroke: c1, 'stroke-width': 1.35, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'
+        }, attrs), g);
+
+        if (kind === 'rainbowApple') {
+          const appleD = 'M-3,-22 C-15,-25 -26,-16 -26,-2 C-26,14 -16,27 -6,27 C-2,27 0,24 3,24 C6,24 8,27 12,27 C20,27 27,18 29,9 C21,6 19,-4 27,-9 C23,-18 14,-23 8,-21 C4,-20 2,-18 0,-18 C-2,-18 -1,-20 -3,-22 Z';
+          wfOuter('path', { d: appleD });
+          wfDash('path', { d: 'M-17,-9 L16,-9 M-20,-1 L16,-1 M-19,7 L21,7 M-15,15 L17,15' });
+          Ink.el('path', { d: 'M1,-24 Q6,-35 15,-34 Q13,-24 1,-24 Z', fill: c2, 'fill-opacity': 0.16, stroke: c2, 'stroke-width': 1.5, 'stroke-linejoin': 'round' }, g);
+        } else if (kind === 'appleBoard') {
+          wfOuter('rect', { x: -30, y: -28, width: 60, height: 38, rx: 6 });
+          wfDash('rect', { x: -24, y: -22, width: 48, height: 26, rx: 3 });
+          wfOuter('path', { d: 'M-36,12 L36,12 L32,22 L-32,22 Z' });
+          wfDash('path', { d: 'M-24,17 L24,17' });
+          for (let i = 0; i < 4; i++) wfLine('rect', { x: -16 + i * 9, y: -13, width: 6, height: 8, rx: 1 });
+        } else if (kind === 'ipoBadge') {
+          wfOuter('circle', { cx: 0, cy: -3, r: 28 });
+          wfDash('circle', { cx: 0, cy: -3, r: 21 });
+          wfLine('path', { d: 'M-14,8 L-5,0 L2,4 L14,-11', 'stroke-width': 2.0 });
+          wfLine('path', { d: 'M8,-11 L14,-11 L14,-5', 'stroke-width': 1.8 });
+        } else if (kind === 'happyMac') {
+          wfOuter('rect', { x: -24, y: -32, width: 48, height: 58, rx: 6 });
+          wfDash('rect', { x: -18, y: -25, width: 36, height: 26, rx: 3 });
+          Ink.el('circle', { cx: -6, cy: -15, r: 1.7, fill: c1 }, g);
+          Ink.el('circle', { cx: 6, cy: -15, r: 1.7, fill: c1 }, g);
+          wfLine('path', { d: 'M0,-17 L0,-11 L-2.5,-11' });
+          wfLine('path', { d: 'M-7,-7 Q0,-1 7,-7' });
+          wfLine('path', { d: 'M2,13 L15,13', 'stroke-width': 1.8 });
+          wfDash('rect', { x: -16, y: 9, width: 12, height: 7, rx: 1.5 });
+        } else if (kind === 'nextCube') {
+          wfOuter('path', { d: 'M0,-31 L26,-16 L26,12 L0,27 L-26,12 L-26,-16 Z' });
+          wfLine('path', { d: 'M-26,-16 L0,-1 L26,-16 M0,-1 L0,27' });
+          wfDash('path', { d: 'M0,-31 L0,-3 M0,-3 L-26,12 M0,-3 L26,12' });
+        } else if (kind === 'imacG3') {
+          wfOuter('path', { d: 'M-32,22 Q-35,-27 0,-32 Q35,-27 32,22 Z' });
+          wfLine('rect', { x: -21, y: -19, width: 42, height: 30, rx: 7 });
+          wfDash('rect', { x: -16, y: -14, width: 32, height: 20, rx: 3 });
+          wfDash('path', { d: 'M-12,16 L12,16' });
+        } else if (kind === 'ipodWheel') {
+          wfOuter('rect', { x: -19, y: -33, width: 38, height: 60, rx: 7 });
+          wfDash('rect', { x: -14, y: -27, width: 28, height: 18, rx: 2.5 });
+          wfLine('circle', { cx: 0, cy: 9, r: 12.5, 'stroke-width': 1.6 });
+          wfDash('circle', { cx: 0, cy: 9, r: 5.5 });
+        } else if (kind === 'iphone07') {
+          wfOuter('rect', { x: -19, y: -34, width: 38, height: 62, rx: 8 });
+          wfLine('rect', { x: -15, y: -28, width: 30, height: 50, rx: 5, 'stroke-width': 1.1, opacity: 0.55 });
+          wfLine('line', { x1: -4, y1: -30.5, x2: 4, y2: -30.5, 'stroke-width': 1.3 });
+          wfLine('circle', { cx: -5.5, cy: -18, r: 3.0 });
+          wfLine('circle', { cx: 5.5, cy: -18, r: 3.0 });
+          wfLine('circle', { cx: 0, cy: -10, r: 3.0 });
+          wfDash('rect', { x: -10.5, y: -2, width: 21, height: 20, rx: 3 });
+          wfLine('circle', { cx: 0, cy: 23.5, r: 2.4 });
+        } else if (kind === 'appStore') {
+          wfOuter('rect', { x: -26, y: -29, width: 52, height: 52, rx: 13 });
+          wfDash('circle', { cx: 0, cy: -3, r: 20 });
+          wfLine('path', { d: 'M0,-16 L-12,10 M0,-16 L12,10 M-14,3 L14,3', 'stroke-width': 2.1 });
+        } else if (kind === 'ipadA4') {
+          wfOuter('rect', { x: -28, y: -29, width: 56, height: 52, rx: 8 });
+          wfDash('rect', { x: -23, y: -24, width: 46, height: 42, rx: 4 });
+          Ink.el('circle', { cx: 0, cy: -26.5, r: 1.4, fill: c1 }, g);
+          const tx = Ink.el('text', { x: 0, y: 1, 'text-anchor': 'middle', fill: c1, 'font-size': 12, 'font-family': 'SF Mono, monospace', 'font-weight': 700, opacity: 0.85 }, g);
+          tx.textContent = 'A4';
+        } else if (kind === 'appleWatch') {
+          wfLine('path', { d: 'M-11,-34 L11,-34 L13,-24 L-13,-24 Z', opacity: 0.7 });
+          wfLine('path', { d: 'M-13,18 L13,18 L11,28 L-11,28 Z', opacity: 0.7 });
+          wfOuter('rect', { x: -20, y: -24, width: 40, height: 42, rx: 11 });
+          wfLine('rect', { x: 20, y: -11, width: 4, height: 10, rx: 1.8 });
+          wfDash('circle', { cx: 0, cy: -3, r: 13 });
+          wfDash('circle', { cx: 0, cy: -3, r: 8 });
+          const ang = t * 0.8;
+          wfLine('line', { x1: 0, y1: -3, x2: (Math.sin(ang) * 9).toFixed(1), y2: (-3 - Math.cos(ang) * 9).toFixed(1), 'stroke-width': 1.6 });
+        } else if (kind === 'trillion') {
+          wfOuter('rect', { x: -34, y: -26, width: 68, height: 48, rx: 8 });
+          wfLine('rect', { x: -24, y: 4, width: 12, height: 12, rx: 2 });
+          wfLine('rect', { x: -6, y: -4, width: 12, height: 20, rx: 2 });
+          wfOuter('rect', { x: 12, y: -15, width: 12, height: 31, rx: 2 });
+          wfDash('path', { d: 'M-18,1 L0,-7 L18,-18' });
+        } else if (kind === 'm1Chip') {
+          wfOuter('rect', { x: -27, y: -29, width: 54, height: 36, rx: 4.5 });
+          wfDash('rect', { x: -22, y: -24, width: 44, height: 26, rx: 2 });
+          wfOuter('path', { d: 'M-35,10 L35,10 L31,17 L-31,17 Z' });
+          wfLine('line', { x1: -8, y1: 13, x2: 8, y2: 13, 'stroke-width': 1.2 });
+          const tx = Ink.el('text', { x: 0, y: -7, 'text-anchor': 'middle', fill: c1, 'font-size': 12.5, 'font-family': 'SF Mono, monospace', 'font-weight': 700 }, g);
+          tx.textContent = 'M1';
+        } else if (kind === 'visionPro') {
+          wfOuter('path', { d: 'M-34,-12 Q0,-26 34,-12 Q39,2 30,14 Q16,20 5,11 Q0,7 -5,11 Q-16,20 -30,14 Q-39,2 -34,-12 Z' });
+          wfDash('path', { d: 'M-27,-7 Q0,-18 27,-7 Q31,1 24,9 Q14,13 5,6 Q0,3 -5,6 Q-14,13 -24,9 Q-31,1 -27,-7 Z' });
+        } else if (kind === 'appleAI') {
+          wfDash('circle', { cx: 0, cy: -3, r: 27 });
+          wfOuter('path', { d: 'M0,-26 Q4,-7 23,-3 Q4,1 0,20 Q-4,1 -23,-3 Q-4,-7 0,-26 Z' });
+          wfLine('circle', { cx: 18, cy: -18, r: 4 });
+        } else if (kind === 'iphoneDuo') {
+          wfOuter('rect', { x: -30, y: -30, width: 60, height: 54, rx: 8 });
+          wfDash('rect', { x: -24, y: -24, width: 48, height: 42, rx: 4 });
+          wfLine('line', { x1: 0, y1: -30, x2: 0, y2: 24, 'stroke-width': 1.3, 'stroke-dasharray': '3 2', opacity: 0.7 });
+          wfLine('circle', { cx: 10, cy: -14, r: 2.6 });
+          wfLine('circle', { cx: 17, cy: -14, r: 2.6 });
+          wfLine('circle', { cx: 13.5, cy: -8, r: 2.6 });
+          const tx = Ink.el('text', { x: -12, y: 2, 'text-anchor': 'middle', fill: c1, 'font-size': 13, 'font-family': 'SF Pro Display, sans-serif', 'font-weight': 700 }, g);
+          tx.textContent = '50';
+        }
+      }
+
+      function drawMonumentLogo(parent, m, pal, popScale) {
+        const bob = Math.sin(state.t * 1.45 + m.x * 0.01) * 2.6;
+        const scale = 1 + popScale * 0.14;
+        const isNight = pal.starOp > 0.35;
+        const c1 = isNight ? (m.c1 === '#2563eb' ? '#60a5fa' : m.c1 === '#7c3aed' ? '#c084fc' : m.c1 === '#db2777' ? '#f472b6' : m.c1 === '#0e7490' || m.c1 === '#0891b2' || m.c1 === '#0284c7' ? '#38bdf8' : m.c1 === '#059669' ? '#34d399' : m.c1 === '#4f46e5' ? '#818cf8' : m.c1 === '#d97706' ? '#fbbf24' : '#f87171') : m.c1;
+        const c2 = isNight ? (m.c2 === '#16a34a' ? '#4ade80' : m.c2 === '#2563eb' ? '#60a5fa' : m.c2 === '#7c3aed' ? '#c084fc' : m.c2 === '#db2777' ? '#f472b6' : m.c2 === '#0891b2' || m.c2 === '#0d9488' ? '#2dd4bf' : '#a5b4fc') : m.c2;
+
+        const g = Ink.el('g', {
+          class: 'hit-target',
+          'data-monument': m.id,
+          transform: `translate(${m.x.toFixed(1)}, ${(m.y + bob).toFixed(1)}) scale(${scale.toFixed(3)})`
+        }, parent);
+
+        Ink.bow(parent, m.x, m.y + bob + 74, m.x, m.y + 104, { sw: 1.0, k: 0, dash: '2.5 4', op: 0.24 });
+
+        // Frosted Liquid Glass Blueprint Frame
+        Ink.el('rect', {
+          x: -56, y: -42, width: 112, height: 78, rx: 16,
+          fill: isNight ? c1 : '#ffffff',
+          'fill-opacity': isNight ? 0.14 : 0.62,
+          stroke: isNight ? c1 : '#ffffff',
+          'stroke-opacity': isNight ? 0.45 : 0.92,
+          'stroke-width': 1.4
+        }, g);
+        Ink.el('rect', {
+          x: -56, y: -42, width: 112, height: 78, rx: 16,
+          fill: c1, 'fill-opacity': isNight ? 0.04 : 0.055,
+          stroke: c1, 'stroke-opacity': isNight ? 0.35 : 0.22, 'stroke-width': 1.0
+        }, g);
+
+        drawBlueprintIcon(g, m.kind, c1, c2, isNight, state.t);
+
+        const ty = Ink.el('text', { x: 0, y: 49, 'text-anchor': 'middle', fill: c1, 'font-family': 'SF Mono, monospace', 'font-weight': 700, 'font-size': 10.2, 'letter-spacing': '0.06em' }, g);
+        ty.textContent = m.year;
+        const tt = Ink.el('text', { x: 0, y: 63, 'text-anchor': 'middle', class: 'monument-title', 'font-size': 13 }, g);
+        tt.textContent = m.title;
+        const ts = Ink.el('text', { x: 0, y: 74, 'text-anchor': 'middle', class: 'monument-sub', 'font-size': 8.2 }, g);
+        ts.textContent = m.sub;
+      }
+
+      /* ======================================================================
+         CHARACTER RENDERER
+         ====================================================================== */
+      function drawFigure(parent, pose, opts = {}) {
+        const g = Ink.el('g', opts.cls ? { class: opts.cls } : null, parent);
+        const [legBack, legFront] = pose.legs;
+        const [armBack, armFront] = pose.arms;
+        const hip = pose.hip, sh = pose.shoulder, hd = pose.head;
+
+        Ink.limb(g, sh.x - 1, sh.y + 2, armBack.elbow.x, armBack.elbow.y, 3.6, 3.0, { solid: opts.sleeveSolid, bow: -0.04 });
+        Ink.limb(g, armBack.elbow.x, armBack.elbow.y, armBack.hand.x, armBack.hand.y, 3.0, 2.3, { solid: opts.sleeveSolid, bow: -0.04 });
+        Ink.limb(g, hip.x - 1, hip.y, legBack.knee.x, legBack.knee.y, 4.8, 3.7, { solid: opts.pantSolid, bow: 0.04 });
+        Ink.limb(g, legBack.knee.x, legBack.knee.y, legBack.foot.x, legBack.foot.y - 2, 3.7, 2.6, { solid: opts.pantSolid, bow: 0.03 });
+        Ink.el('path', { d: `M${(legBack.foot.x - 3).toFixed(1)},${(legBack.foot.y - 1.5).toFixed(1)} Q${(legBack.foot.x + 3).toFixed(1)},${(legBack.foot.y - 2.5).toFixed(1)} ${(legBack.foot.x + 7.5).toFixed(1)},${legBack.foot.y.toFixed(1)} L${(legBack.foot.x - 3.5).toFixed(1)},${legBack.foot.y.toFixed(1)} Z`, class: 'ink-fill' }, g);
+
+        Ink.limb(g, hip.x + 1, hip.y, legFront.knee.x, legFront.knee.y, 5.0, 3.8, { solid: opts.pantSolid, bow: 0.05 });
+        Ink.limb(g, legFront.knee.x, legFront.knee.y, legFront.foot.x, legFront.foot.y - 2, 3.8, 2.7, { solid: opts.pantSolid, bow: 0.04 });
+        Ink.el('path', { d: `M${(legFront.foot.x - 3).toFixed(1)},${(legFront.foot.y - 1.5).toFixed(1)} Q${(legFront.foot.x + 3.5).toFixed(1)},${(legFront.foot.y - 2.5).toFixed(1)} ${(legFront.foot.x + 8).toFixed(1)},${legFront.foot.y.toFixed(1)} L${(legFront.foot.x - 3.5).toFixed(1)},${legFront.foot.y.toFixed(1)} Z`, class: 'ink-fill' }, g);
+
+        const coatLen = opts.coatLen || 0;
+        const torsoBottomY = hip.y + 4 + coatLen;
+        const hemLeft = coatLen > 4 ? Math.min(legBack.knee.x, legFront.knee.x) - 5 : hip.x - 7.5;
+        const hemRight = coatLen > 4 ? Math.max(legBack.knee.x, legFront.knee.x) + 5 : hip.x + 7.5;
+
+        Ink.el('path', {
+          d: `M${(sh.x - 7.2).toFixed(1)},${(sh.y - 1).toFixed(1)} Q${(sh.x - 9.2).toFixed(1)},${((sh.y + torsoBottomY) * 0.5).toFixed(1)} ${hemLeft.toFixed(1)},${torsoBottomY.toFixed(1)} Q${hip.x.toFixed(1)},${(torsoBottomY + 2.2).toFixed(1)} ${hemRight.toFixed(1)},${torsoBottomY.toFixed(1)} Q${(sh.x + 9.2).toFixed(1)},${((sh.y + torsoBottomY) * 0.5).toFixed(1)} ${(sh.x + 7.2).toFixed(1)},${(sh.y - 1).toFixed(1)} Q${sh.x.toFixed(1)},${(sh.y - 3.2).toFixed(1)} ${(sh.x - 7.2).toFixed(1)},${(sh.y - 1).toFixed(1)} Z`,
+          class: opts.torsoSolid ? `${opts.torsoSolid} ink` : 'pp ink', 'stroke-width': 1.75
+        }, g);
+
+        if (opts.scarf !== undefined) {
+          const sx = sh.x - 2, sy = sh.y + 1, tailX = sx - 12 - opts.scarf * 8, tailY = sy + 13 + Math.abs(opts.scarf) * 3;
+          Ink.el('path', { d: `M${(sx - 5).toFixed(1)},${sy.toFixed(1)} Q${(sx - 10).toFixed(1)},${(sy + 7).toFixed(1)} ${tailX.toFixed(1)},${tailY.toFixed(1)} L${(tailX + 4.5).toFixed(1)},${(tailY + 1.5).toFixed(1)} Q${(sx - 5).toFixed(1)},${(sy + 7).toFixed(1)} ${(sx + 3).toFixed(1)},${(sy + 2).toFixed(1)} Z`, class: 'accent-fill ink', 'stroke-width': 1.3 }, g);
+        }
+
+        Ink.el('ellipse', { cx: hd.x.toFixed(1), cy: hd.y.toFixed(1), rx: 6.4, ry: 7.4, class: 'pp ink', 'stroke-width': 1.75 }, g);
+        if (opts.hair === 'long70s') {
+          Ink.el('path', { d: `M${(hd.x - 6.5).toFixed(1)},${(hd.y - 1).toFixed(1)} Q${(hd.x - 7.5).toFixed(1)},${(hd.y - 9).toFixed(1)} ${(hd.x + 2).toFixed(1)},${(hd.y - 7.5).toFixed(1)} Q${(hd.x + 6.5).toFixed(1)},${(hd.y - 6).toFixed(1)} ${(hd.x + 5.5).toFixed(1)},${(hd.y - 2).toFixed(1)} Q${(hd.x - 1).toFixed(1)},${(hd.y - 4.5).toFixed(1)} ${(hd.x - 4.5).toFixed(1)},${(hd.y + 5.5).toFixed(1)} Q${(hd.x - 8).toFixed(1)},${(hd.y + 4).toFixed(1)} ${(hd.x - 6.5).toFixed(1)},${(hd.y - 1).toFixed(1)} Z`, class: 'ink-fill' }, g);
+        } else if (opts.hair === 'beard') {
+          Ink.el('path', { d: `M${(hd.x - 6).toFixed(1)},${(hd.y - 2).toFixed(1)} Q${(hd.x - 4).toFixed(1)},${(hd.y - 9).toFixed(1)} ${(hd.x + 5).toFixed(1)},${(hd.y - 6.5).toFixed(1)} Q${(hd.x + 2).toFixed(1)},${(hd.y - 4.5).toFixed(1)} ${(hd.x - 5.5).toFixed(1)},${(hd.y - 1).toFixed(1)} Z`, class: 'ink-fill' }, g);
+          Ink.el('path', { d: `M${(hd.x + 2).toFixed(1)},${(hd.y + 3).toFixed(1)} Q${(hd.x + 6.5).toFixed(1)},${(hd.y + 5.5).toFixed(1)} ${(hd.x + 3.5).toFixed(1)},${(hd.y + 9).toFixed(1)} Q${(hd.x - 1).toFixed(1)},${(hd.y + 8.5).toFixed(1)} ${(hd.x - 2).toFixed(1)},${(hd.y + 5.5).toFixed(1)} Z`, class: 'ink-fill' }, g);
+        } else if (opts.hair === 'short') {
+          Ink.el('path', { d: `M${(hd.x - 6).toFixed(1)},${(hd.y - 2).toFixed(1)} Q${(hd.x - 2).toFixed(1)},${(hd.y - 9).toFixed(1)} ${(hd.x + 5.5).toFixed(1)},${(hd.y - 5.5).toFixed(1)} Q${(hd.x + 1).toFixed(1)},${(hd.y - 5).toFixed(1)} ${(hd.x - 5).toFixed(1)},${(hd.y - 1).toFixed(1)} Z`, class: 'ink-fill' }, g);
+        }
+        if (opts.glasses) {
+          Ink.el('circle', { cx: (hd.x + 4.4).toFixed(1), cy: (hd.y - 0.8).toFixed(1), r: 2.3, class: 'pp ink', 'stroke-width': 1.2 }, g);
+          Ink.bow(g, hd.x - 2.5, hd.y - 1.2, hd.x + 2.1, hd.y - 0.8, { sw: 1.1, k: 0 });
+        }
+        if (opts.visionPro) {
+          Ink.softRect(g, hd.x + 1.2, hd.y - 3.6, 7.6, 5.2, 2.4, { cls: 'solid-dark ink', sw: 1.3, bow: 0.2 });
+          Ink.el('rect', { x: (hd.x + 2.4).toFixed(1), y: (hd.y - 2.5).toFixed(1), width: 5.2, height: 2.9, rx: 1.3, class: 'glow-fill' }, g);
+          Ink.bow(g, hd.x - 6.5, hd.y - 1.0, hd.x + 1.2, hd.y - 1.0, { sw: 2.0, k: -0.05 });
+        }
+
+        Ink.limb(g, sh.x + 1, sh.y + 2, armFront.elbow.x, armFront.elbow.y, 3.8, 3.1, { solid: opts.sleeveSolid, bow: 0.05 });
+        Ink.limb(g, armFront.elbow.x, armFront.elbow.y, armFront.hand.x, armFront.hand.y, 3.1, 2.4, { solid: opts.sleeveSolid, bow: 0.05 });
+        return { g, handFront: armFront.hand, handBack: armBack.hand, head: hd, shoulder: sh };
+      }
+
+      /* ======================================================================
+         CONTINUOUS WORLD STATE
+         ====================================================================== */
+      const GLASS_MODES = ['clear', 'hybrid', 'frosted'];
+      const state = {
+        activeEra: 0,
+        glassIdx: 0,
+        tau: 0.30,
+        isNight: false,
+        autoCycle: false,
+        autoCruise: true,
+        overviewMode: false,
+        paused: false,
+        showInspector: false,
+        selectedMilestone: null,
+        reactions: 0,
+        t: 0,
+        camX: 0,
+        camTarget: 0,
+        camDir: 1,
+        dragging: false,
+        dragStartX: 0,
+        dragStartCam: 0,
+        dragMoved: false,
+        wind: 0,
+        windTarget: 0,
+        lastPtrX: null,
+        monumentPop: {},
+        walkers: {
+          jobs76:   { x: 310,  min: 230,  max: 420,  dir: 1,  phase: 0.0, preset: 'stroll', gesture: 0 },
+          eng84:    { x: 960,  min: 840,  max: 1410, dir: 1,  phase: 0.2, preset: 'walk',   gesture: 0 },
+          speaker:  { x: 1890, min: 1830, max: 2040, dir: 1,  phase: 0.4, preset: 'stroll', gesture: 0 },
+          ipodWalk: { x: 2120, min: 1960, max: 2210, dir: -1, phase: 0.7, preset: 'walk',   gesture: 0 },
+          jogger:   { x: 2420, min: 2330, max: 2820, dir: 1,  phase: 0.1, preset: 'jog',    gesture: 0 },
+          duoWalk:  { x: 3440, min: 3340, max: 3530, dir: -1, phase: 0.5, preset: 'stroll', gesture: 0 },
+          traveler: { x: 180,  min: 60,   max: 3540, dir: 1,  phase: 0.3, preset: 'walk',   gesture: 0 }
+        },
+        pendulum: new Pendulum(0.06, 48, 0.72),
+        studioLamp: new Pendulum(-0.05, 54, 0.74),
+        chimePendulum: new Pendulum(0.04, 36, 0.65),
+        scarfSpring: new Spring(0, 95, 9),
+        appleDrop: { active: false, y: 0, v: 0, timer: 0 },
+        catStretch: 0,
+        macSmile: 0,
+        wozGesture: 0,
+        chipPulse: 0,
+        holoSpring: new Spring(0, 120, 8),
+        duoFoldTarget: 0,
+        duoFoldSpring: new Spring(0, 110, 10),
+        bulbBoost: 0,
+        birds: [
+          { x: 1685, y: 180, vx: 0, vy: 0, perched: true, homeX: 1685, homeY: 180, flap: 0 },
+          { x: 1714, y: 176, vx: 0, vy: 0, perched: true, homeX: 1714, homeY: 176, flap: 1.4 },
+          { x: 1742, y: 182, vx: 0, vy: 0, perched: true, homeX: 1742, homeY: 182, flap: 2.7 }
+        ],
+        leaves: []
+      };
+
+      MONUMENTS.forEach((m) => { state.monumentPop[m.id] = 0; });
+
+      const STARS = Array.from({ length: 42 }, (_, i) => ({
+        x: ((i * 173.5) % 1400) + 18, y: ((i * 61.3) % 175) + 14, r: (i % 3 === 0) ? 1.5 : 1.0, twinkle: i * 0.85
+      }));
+
+      function spawnLeaves(originX, originY, count = 8) {
+        for (let i = 0; i < count; i++) {
+          state.leaves.push({
+            x: originX + (Math.random() - 0.5) * 60, y: originY + (Math.random() - 0.5) * 24,
+            vx: (Math.random() - 0.3) * 24, vy: 14 + Math.random() * 18, rot: Math.random() * Math.PI * 2, life: 1
+          });
+        }
+      }
+
+      function drawTree(parent, x, baseY, scale = 1, wind = 0, interactiveId = null) {
+        const g = Ink.el('g', interactiveId ? { class: 'hit-target', 'data-hit': interactiveId, 'data-x': x } : null, parent);
+        const sway = wind * 14 * scale;
+        Ink.limb(g, x, baseY, x + sway * 0.2, baseY - 76 * scale, 7 * scale, 4 * scale, { bow: 0.06, sw: 1.7 });
+        Ink.bow(g, x + sway * 0.12, baseY - 46 * scale, x - 26 * scale + sway * 0.5, baseY - 70 * scale, { sw: 1.5, k: -0.1 });
+        Ink.bow(g, x + sway * 0.14, baseY - 54 * scale, x + 28 * scale + sway * 0.55, baseY - 76 * scale, { sw: 1.5, k: 0.1 });
+        const cx = x + sway * 0.7, cy = baseY - 92 * scale;
+        Ink.el('path', {
+          d: `M${(cx - 46 * scale).toFixed(1)},${(cy + 14 * scale).toFixed(1)} Q${(cx - 56 * scale).toFixed(1)},${(cy - 18 * scale).toFixed(1)} ${(cx - 20 * scale).toFixed(1)},${(cy - 26 * scale).toFixed(1)} Q${(cx + 2 * scale).toFixed(1)},${(cy - 44 * scale).toFixed(1)} ${(cx + 28 * scale).toFixed(1)},${(cy - 22 * scale).toFixed(1)} Q${(cx + 58 * scale).toFixed(1)},${(cy - 14 * scale).toFixed(1)} ${(cx + 44 * scale).toFixed(1)},${(cy + 16 * scale).toFixed(1)} Q${(cx + 12 * scale).toFixed(1)},${(cy + 26 * scale).toFixed(1)} ${(cx - 18 * scale).toFixed(1)},${(cy + 22 * scale).toFixed(1)} Q${(cx - 38 * scale).toFixed(1)},${(cy + 24 * scale).toFixed(1)} ${(cx - 46 * scale).toFixed(1)},${(cy + 14 * scale).toFixed(1)} Z`,
+          class: 'pp ink', 'stroke-width': 1.75
+        }, g);
+        return { g, cx, cy };
+      }
+
+      function drawMilepost(parent, x, groundY, yearText) {
+        Ink.limb(parent, x, groundY, x, groundY - 26, 2.2, 1.8, { sw: 1.3 });
+        Ink.softRect(parent, x - 20, groundY - 44, 40, 18, 4, { cls: 'pp ink', sw: 1.25, bow: 0.3 });
+        const t = Ink.el('text', { x: x.toFixed(1), y: (groundY - 32).toFixed(1), 'text-anchor': 'middle', class: 'milepost-text' }, parent);
+        t.textContent = yearText;
+      }
+
+      // Live character nameplate floating cleanly above each key figure in the animation
+      function drawCharLabel(parent, x, y, name, role, isNight) {
+        const g = Ink.el('g', null, parent);
+        const text = role ? `${name} · ${role}` : name;
+        const w = Math.max(48, Array.from(text).reduce((acc, ch) => acc + (ch.charCodeAt(0) > 255 ? 8.6 : 4.9), 0) + 14);
+        const h = 17;
+        Ink.el('line', {
+          x1: x.toFixed(1), y1: (y + h * 0.5).toFixed(1),
+          x2: x.toFixed(1), y2: (y + h * 0.5 + 8).toFixed(1),
+          stroke: isNight ? '#93c5fd' : '#2563eb', 'stroke-width': 1.1, 'stroke-dasharray': '2 2', opacity: 0.72
+        }, g);
+        Ink.el('rect', {
+          x: (x - w * 0.5).toFixed(1), y: (y - h * 0.5).toFixed(1),
+          width: w.toFixed(1), height: h, rx: 8.5,
+          fill: isNight ? '#1e293b' : '#ffffff', 'fill-opacity': isNight ? 0.88 : 0.90,
+          stroke: isNight ? '#60a5fa' : '#2563eb', 'stroke-width': 1.05
+        }, g);
+        const lbl = Ink.el('text', {
+          x: x.toFixed(1), y: (y + 3.2).toFixed(1), 'text-anchor': 'middle',
+          fill: isNight ? '#e2e8f0' : '#0f172a',
+          'font-size': 8.5, 'font-weight': 700, 'font-family': 'var(--font-sans)'
+        }, g);
+        lbl.textContent = text;
+      }
+
+      // Compact inline event / crisis callout badge embedded directly in the animated scene
+      function drawEventCallout(parent, x, y, label, isCrisis, isNight) {
+        const g = Ink.el('g', null, parent);
+        const w = Math.max(48, Array.from(label).reduce((acc, ch) => acc + (ch.charCodeAt(0) > 255 ? 8.4 : 4.8), 0) + 14);
+        const h = 16;
+        const strokeCol = isCrisis ? (isNight ? '#fb7185' : '#dc2626') : (isNight ? '#38bdf8' : '#0284c7');
+        const textCol = isCrisis ? (isNight ? '#fecdd3' : '#b91c1c') : (isNight ? '#bae6fd' : '#0369a1');
+        Ink.el('rect', {
+          x: (x - w * 0.5).toFixed(1), y: (y - h * 0.5).toFixed(1),
+          width: w.toFixed(1), height: h, rx: 8,
+          fill: isNight ? '#0f172a' : '#ffffff', 'fill-opacity': 0.88,
+          stroke: strokeCol, 'stroke-width': 1.05,
+          'stroke-dasharray': isCrisis ? '3 2' : 'none'
+        }, g);
+        const t = Ink.el('text', {
+          x: x.toFixed(1), y: (y + 3.0).toFixed(1), 'text-anchor': 'middle',
+          fill: textCol, 'font-size': 8.2, 'font-weight': 700, 'font-family': 'var(--font-mono)'
+        }, g);
+        t.textContent = label;
+      }
+
+      /* ======================================================================
+         UNIFIED 3600x460 CONTINUOUS PANORAMA RENDERER
+         ====================================================================== */
+      function renderContinuousWorld(svg, pal) {
+        const groundY = GROUND_Y, yOff = 136;
+        const isOverview = state.overviewMode;
+        const viewX = isOverview ? 0 : state.camX;
+        const viewW = isOverview ? WORLD_W : VIEW_W;
+        svg.setAttribute('preserveAspectRatio', isOverview ? 'xMidYMid meet' : 'xMidYMid slice');
+        svg.setAttribute('viewBox', `${viewX.toFixed(1)} 0 ${viewW} ${VIEW_H}`);
+
+        // Subtle Liquid Glass Iridescent Sky Backdrop inside SVG
+        const defs = Ink.el('defs', null, svg);
+        const lg = Ink.el('linearGradient', { id: 'lgSkyGrad', x1: '0%', y1: '0%', x2: '100%', y2: '100%' }, defs);
+        if (pal.starOp < 0.35) {
+          Ink.el('stop', { offset: '0%', 'stop-color': '#eefcf4' }, lg);
+          Ink.el('stop', { offset: '35%', 'stop-color': '#edf6ff' }, lg);
+          Ink.el('stop', { offset: '70%', 'stop-color': '#f5f0ff' }, lg);
+          Ink.el('stop', { offset: '100%', 'stop-color': '#fff4eb' }, lg);
+          Ink.el('rect', { x: 0, y: 0, width: WORLD_W, height: VIEW_H, fill: 'url(#lgSkyGrad)' }, svg);
+        } else {
+          Ink.el('rect', { x: 0, y: 0, width: WORLD_W, height: VIEW_H, class: 'sky-bg' }, svg);
+        }
+
+        // Stars / Moon
+        const skyOffset = isOverview ? 0 : state.camX * 0.85;
+        const skyG = Ink.el('g', { transform: `translate(${skyOffset.toFixed(1)}, 0)` }, svg);
+        if (pal.starOp > 0.04) {
+          const sg = Ink.el('g', { opacity: pal.starOp.toFixed(2) }, skyG);
+          const starSpan = isOverview ? WORLD_W : 960;
+          for (const s of STARS) {
+            const tw = 0.55 + 0.45 * Math.sin(state.t * 2.2 + s.twinkle);
+            Ink.el('circle', { cx: (s.x % starSpan).toFixed(1), cy: s.y.toFixed(1), r: (s.r * tw).toFixed(2), class: 'ink-fill' }, sg);
+          }
+          const mx = isOverview ? 3380 : 890, my = 48;
+          Ink.el('path', { d: `M${mx},${my - 12} A12,12 0 1,0 ${mx + 10},${my + 7} A9.5,9.5 0 1,1 ${mx},${my - 12} Z`, class: 'glow-fill', opacity: (pal.starOp * 0.9).toFixed(2) }, sg);
+        }
+
+        // Drifting hand-drawn ink clouds in upper sky
+        const cloudG = Ink.el('g', { opacity: pal.starOp > 0.45 ? 0.14 : 0.28 }, svg);
+        for (let ci = 0; ci < 9; ci++) {
+          const cx0 = ((ci * 420 + state.t * (6 + (ci % 3) * 2.5) + state.wind * 26) % (WORLD_W + 220)) - 110;
+          const cy0 = 164 + (ci % 3) * 26;
+          Ink.el('path', {
+            d: `M${(cx0 - 34).toFixed(1)},${cy0} Q${(cx0 - 28).toFixed(1)},${cy0 - 16} ${(cx0 - 10).toFixed(1)},${cy0 - 13} Q${(cx0 + 4).toFixed(1)},${cy0 - 24} ${(cx0 + 20).toFixed(1)},${cy0 - 11} Q${(cx0 + 36).toFixed(1)},${cy0 - 10} ${(cx0 + 34).toFixed(1)},${cy0} Z`,
+            class: 'pp ink', 'stroke-width': 1.2
+          }, cloudG);
+        }
+
+        // Parallax distant hills + subtle skyline silhouettes (Cupertino, SF, Fifth Ave)
+        const hillShift = isOverview ? 0 : state.camX * 0.28;
+        const hillsG = Ink.el('g', { transform: `translate(${hillShift.toFixed(1)}, ${yOff})`, opacity: 0.18 }, svg);
+        Ink.el('path', { d: 'M-200,336 Q180,234 560,302 T1320,278 T2080,298 T2840,264 T3680,304 L3680,336 Z', class: 'ink', 'stroke-width': 1.4 }, hillsG);
+        // Subtle distant skyline spires & office silhouettes
+        Ink.el('path', { d: 'M1380,296 L1380,248 L1412,248 L1412,296 M1428,296 L1428,224 L1456,224 L1456,296 M1472,296 L1472,258 L1510,258 L1510,296', class: 'ink', 'stroke-width': 1.2 }, hillsG);
+        Ink.el('path', { d: 'M1980,302 L1980,238 L2016,238 L2016,302 M2032,302 L2032,208 L2062,208 L2062,302 M2076,302 L2076,246 L2110,246 L2110,302', class: 'ink', 'stroke-width': 1.2 }, hillsG);
+
+        // 16 Blueprint Wireframe Product Monuments in Upper Sky Gallery
+        const monumentsG = Ink.el('g', null, svg);
+        for (const m of MONUMENTS) {
+          drawMonumentLogo(monumentsG, m, pal, Motion.curve(state.monumentPop[m.id] || 0));
+        }
+
+        // Continuous Ground Plane
+        Ink.el('rect', { x: 0, y: groundY, width: WORLD_W, height: VIEW_H - groundY, class: 'pp' }, svg);
+        Ink.bow(svg, 12, groundY, WORLD_W - 12, groundY, { sw: 1.8, k: -0.001 });
+        for (let gx = 70; gx < WORLD_W - 100; gx += 290) {
+          Ink.bow(svg, gx, groundY + 14 + (gx % 7), gx + 125, groundY + 15 + (gx % 5), { sw: 1.0, k: 0.015, op: 0.2 });
+        }
+
+        // Living Street Layer
+        const streetG = Ink.el('g', { transform: `translate(0, ${yOff})` }, svg);
+        const sGround = 336;
+
+        // ZONE 0: 1976 GARAGE
+        // Retro 1970s VW Bus parked outside the Los Altos garage (Jobs sold his bus to fund Apple I!)
+        const busG = Ink.el('g', null, streetG);
+        Ink.softRect(busG, 12, 266, 98, 56, 12, { cls: 'pp ink', sw: 1.5 });
+        Ink.bow(busG, 14, 294, 108, 294, { sw: 1.2, k: 0 });
+        Ink.softRect(busG, 22, 274, 24, 16, 3, { cls: 'sky-bg ink', sw: 1.1 });
+        Ink.softRect(busG, 52, 274, 24, 16, 3, { cls: 'sky-bg ink', sw: 1.1 });
+        Ink.softRect(busG, 82, 274, 20, 16, 3, { cls: 'sky-bg ink', sw: 1.1 });
+        Ink.el('circle', { cx: 34, cy: 324, r: 10, class: 'pp ink', 'stroke-width': 1.5 }, busG);
+        Ink.el('circle', { cx: 34, cy: 324, r: 4, class: 'ink', 'stroke-width': 1.1 }, busG);
+        Ink.el('circle', { cx: 88, cy: 324, r: 10, class: 'pp ink', 'stroke-width': 1.5 }, busG);
+        Ink.el('circle', { cx: 88, cy: 324, r: 4, class: 'ink', 'stroke-width': 1.1 }, busG);
+        const tree0 = drawTree(streetG, 150, sGround, 0.96, state.wind, 'tree');
+        const ax = tree0.cx + 20, ay = state.appleDrop.active ? (tree0.cy + 16 + state.appleDrop.y) : (tree0.cy + 16);
+        const ag = Ink.el('g', { class: 'hit-target', 'data-hit': 'apple' }, streetG);
+        Ink.el('circle', { cx: ax.toFixed(1), cy: ay.toFixed(1), r: 6.2, fill: '#ef4444', class: 'ink', 'stroke-width': 1.4 }, ag);
+        Ink.bow(ag, ax, ay - 6.2, ax + 2, ay - 11, { sw: 1.2, k: 0.15 });
+
+        Ink.softRect(streetG, 210, 146, 465, sGround - 146, 4, { cls: 'pp ink', sw: 1.75, bow: 0.9 });
+        Ink.el('path', { d: 'M190,150 Q442,96 695,150 L676,150 Q442,108 208,150 Z', class: 'pp ink', 'stroke-width': 1.75 }, streetG);
+        Ink.softRect(streetG, 248, 180, 112, 68, 4, { cls: 'sky-bg ink', sw: 1.5, bow: 0.5 });
+        Ink.el('rect', { x: 250, y: 182, width: 108, height: 64, rx: 3, class: 'glow-fill' }, streetG);
+        Ink.bow(streetG, 304, 180, 304, 248, { sw: 1.3, k: 0.02 });
+        Ink.bow(streetG, 248, 214, 360, 214, { sw: 1.3, k: 0.02 });
+
+        const bAx = 468, bAy = 146, bLen = 50, bAngle = state.pendulum.angle;
+        const bx = bAx + Math.sin(bAngle) * bLen, by = bAy + Math.cos(bAngle) * bLen;
+        const bulbG = Ink.el('g', { class: 'hit-target', 'data-hit': 'bulb' }, streetG);
+        Ink.el('circle', { cx: bx.toFixed(1), cy: (by + 10).toFixed(1), r: (34 + state.bulbBoost * 24).toFixed(1), class: 'glow-fill', opacity: Math.min(0.95, pal.glowOp + state.bulbBoost * 0.55).toFixed(2) }, bulbG);
+        Ink.bow(bulbG, bAx, bAy, bx, by, { sw: 1.4, k: bAngle * 0.25 });
+        Ink.el('path', { d: `M${(bx - 15).toFixed(1)},${(by + 6).toFixed(1)} Q${bx.toFixed(1)},${(by - 4).toFixed(1)} ${(bx + 15).toFixed(1)},${(by + 6).toFixed(1)} Z`, class: 'pp ink', 'stroke-width': 1.6 }, bulbG);
+        Ink.el('circle', { cx: bx.toFixed(1), cy: (by + 10).toFixed(1), r: 4.2, class: 'pp ink', 'stroke-width': 1.4 }, bulbG);
+
+        Ink.softRect(streetG, 415, 268, 228, 11, 3, { cls: 'pp ink', sw: 1.7 });
+        Ink.limb(streetG, 432, 279, 430, sGround, 3.6, 3.0, { sw: 1.5 });
+        Ink.limb(streetG, 626, 279, 628, sGround, 3.6, 3.0, { sw: 1.5 });
+        Ink.softRect(streetG, 558, 218, 58, 50, 6, { cls: 'pp ink', sw: 1.7 });
+        Ink.softRect(streetG, 566, 226, 42, 30, 3, { cls: 'solid-dark ink', sw: 1.2 });
+        Ink.el('rect', { x: 568, y: 228, width: 38, height: 26, rx: 2, class: 'glow-fill' }, streetG);
+        if (Math.sin(state.t * 5) > 0) Ink.el('rect', { x: 574, y: 234, width: 5, height: 7, class: 'pp' }, streetG);
+
+        const boardLift = Motion.curve(state.wozGesture) * 26;
+        Ink.softRect(streetG, 456, 254 - boardLift, 84, 14, 2, { cls: 'pp ink', sw: 1.5 });
+        for (let i = 0; i < 6; i++) Ink.el('rect', { x: 464 + i * 12, y: 257 - boardLift, width: 7, height: 5, class: 'accent2-fill', opacity: 0.78 }, streetG);
+        Ink.softRect(streetG, 616, 184, 48, 22, 3, { cls: 'pp ink', sw: 1.2 });
+        const pt = Ink.el('text', { x: 640, y: 199, 'text-anchor': 'middle', class: 'ink-fill', 'font-size': 9.5, 'font-family': 'monospace' }, streetG);
+        pt.textContent = '$666.66';
+        // Garage shelf with live oscilloscope sine wave
+        Ink.bow(streetG, 382, 198, 460, 198, { sw: 1.4, k: 0 });
+        Ink.softRect(streetG, 392, 168, 46, 30, 4, { cls: 'pp ink', sw: 1.3 });
+        Ink.softRect(streetG, 397, 173, 28, 18, 2, { cls: 'solid-dark ink', sw: 1.0 });
+        const oscPts = Array.from({ length: 8 }, (_, k) => `${(399 + k * 3.4).toFixed(1)},${(182 + Math.sin(state.t * 5 + k * 1.1) * 5).toFixed(1)}`).join(' L ');
+        Ink.el('path', { d: 'M ' + oscPts, stroke: '#22c55e', 'stroke-width': 1.2, fill: 'none' }, streetG);
+
+        const isNight = pal.starOp > 0.35;
+
+        // Ronald Wayne (Co-founder, 1976.04) holding founding contract scroll near garage entrance
+        const waynePose = Gait.solve(0, 'stroll', true);
+        waynePose.arms[1].elbow = { x: 48, y: 63 };
+        waynePose.arms[1].hand = { x: 57, y: 61 + Math.sin(state.t * 2.2) * 1.5 };
+        const wayneG = Ink.el('g', { class: 'hit-target', 'data-hit': 'woz' }, streetG);
+        const wayneFig = drawFigure(wayneG, waynePose, { hair: 'short', glasses: true, coatLen: 11 });
+        Ink.softRect(wayneG, wayneFig.handFront.x - 1, wayneFig.handFront.y - 10, 9, 13, 1.5, { cls: 'pp ink', sw: 1.25 });
+        Ink.place(wayneG, 266, sGround, 1, 0.99);
+        drawCharLabel(streetG, 266, sGround - 114, 'R. Wayne', '11天合伙人', isNight);
+
+        const wozPose = Gait.solve(0, 'stroll', true);
+        const wozLift = Motion.curve(state.wozGesture);
+        wozPose.arms[1].elbow = { x: 50, y: 60 - wozLift * 14 };
+        wozPose.arms[1].hand = { x: 60, y: 64 - wozLift * 24 };
+        const wozG = Ink.el('g', { class: 'hit-target', 'data-hit': 'woz' }, streetG);
+        drawFigure(wozG, wozPose, { hair: 'beard', glasses: true, coatLen: 6 });
+        Ink.place(wozG, 434, sGround, 1, 1.02);
+        drawCharLabel(streetG, 434, sGround - 116, 'Wozniak', '工程师', isNight);
+
+        const jw = state.walkers.jobs76;
+        const jobsPose = Gait.solve(jw.phase, jw.preset, jw.gesture > 0.01);
+        const jWave = Motion.curve(jw.gesture);
+        if (jWave > 0.01) { jobsPose.arms[1].elbow = { x: 49, y: 54 - jWave * 12 }; jobsPose.arms[1].hand = { x: 56 + Math.sin(state.t * 14) * 3, y: 40 - jWave * 14 }; }
+        const jobsG = Ink.el('g', { class: 'hit-target', 'data-hit': 'jobs76' }, streetG);
+        drawFigure(jobsG, jobsPose, { hair: 'long70s', glasses: true, coatLen: 10, scarf: state.scarfSpring.x });
+        Ink.place(jobsG, jw.x, sGround, jw.dir, 1.03);
+        drawCharLabel(streetG, jw.x, sGround - 134, 'Steve Jobs', '创始人', isNight);
+
+        // 1980 IPO Rising Ticker Sign beside Garage
+        const ipoBounce = Math.sin(state.t * 2.6) * 2.2;
+        Ink.limb(streetG, 708, sGround, 708, 224, 2.2, 1.8, { sw: 1.3 });
+        Ink.softRect(streetG, 678, 184, 60, 40, 5, { cls: 'pp ink', sw: 1.4 });
+        Ink.el('path', { d: `M686,214 L698,205 L708,209 L728,${(193 + ipoBounce).toFixed(1)}`, stroke: '#16a34a', 'stroke-width': 2.0, fill: 'none', 'stroke-linecap': 'round' }, streetG);
+        drawEventCallout(streetG, 708, 173, '1980 IPO $22', false, isNight);
+
+        for (let fx = 696; fx <= 776; fx += 20) Ink.bow(streetG, fx, sGround, fx, sGround - 34, { sw: 1.3, k: 0.04 });
+        Ink.bow(streetG, 692, sGround - 24, 782, sGround - 24, { sw: 1.2, k: 0.01 });
+        drawMilepost(streetG, 756, sGround, '1984');
+
+        // ZONE 1: 1984 STUDIO
+        Ink.softRect(streetG, 815, 134, 224, 118, 6, { cls: 'sky-bg ink', sw: 1.7 });
+        Ink.el('rect', { x: 818, y: 137, width: 218, height: 112, rx: 4, class: 'glow-fill' }, streetG);
+        Ink.bow(streetG, 927, 134, 927, 252, { sw: 1.4, k: 0.01 });
+        Ink.bow(streetG, 815, 193, 1039, 193, { sw: 1.4, k: 0.01 });
+        Ink.softRect(streetG, 804, 249, 246, 11, 3, { cls: 'pp ink', sw: 1.7 });
+
+        const catG = Ink.el('g', { class: 'hit-target', 'data-hit': 'cat' }, streetG);
+        const st = Motion.curve(state.catStretch);
+        const cx = 888, cy = 249, archY = cy - 16 - st * 15;
+        Ink.el('path', { d: `M${cx - 22},${cy} Q${cx - 20},${archY} ${cx},${archY + 2} Q${cx + 20},${archY} ${cx + 22},${cy} Z`, class: 'pp ink', 'stroke-width': 1.7 }, catG);
+        const chx = cx + 22 + st * 4, chy = cy - 11 - st * 6;
+        Ink.el('circle', { cx: chx.toFixed(1), cy: chy.toFixed(1), r: 8, class: 'pp ink', 'stroke-width': 1.65 }, catG);
+        Ink.el('path', { d: `M${chx - 5},${chy - 6} L${chx - 7},${chy - 14} L${chx - 1},${chy - 8}`, class: 'pp ink', 'stroke-width': 1.5 }, catG);
+        Ink.el('path', { d: `M${chx + 1},${chy - 8} L${chx + 6},${chy - 14} L${chx + 6},${chy - 6}`, class: 'pp ink', 'stroke-width': 1.5 }, catG);
+        const tailSway = Math.sin(state.t * 2.1) * 5 + state.wind * 12;
+        Ink.el('path', { d: `M${cx - 20},${cy - 4} Q${(cx - 34 + tailSway * 0.5).toFixed(1)},${(cy - 18 - st * 10).toFixed(1)} ${(cx - 26 + tailSway).toFixed(1)},${(cy - 28 - st * 12).toFixed(1)}`, class: 'ink', 'stroke-width': 2.0 }, catG);
+
+        const lAx = 1265, lAy = 114, lLen = 58, la = state.studioLamp.angle;
+        const lx = lAx + Math.sin(la) * lLen, ly = lAy + Math.cos(la) * lLen;
+        const lampG = Ink.el('g', { class: 'hit-target', 'data-hit': 'studioLamp' }, streetG);
+        Ink.el('circle', { cx: lx.toFixed(1), cy: (ly + 20).toFixed(1), r: (42 + state.bulbBoost * 22).toFixed(1), class: 'glow-fill', opacity: Math.min(0.9, pal.glowOp + state.bulbBoost * 0.5).toFixed(2) }, lampG);
+        Ink.bow(lampG, lAx, lAy, lx, ly, { sw: 1.5, k: la * 0.2 });
+        Ink.el('path', { d: `M${(lx - 24).toFixed(1)},${(ly + 12).toFixed(1)} Q${lx.toFixed(1)},${(ly - 6).toFixed(1)} ${(lx + 24).toFixed(1)},${(ly + 12).toFixed(1)} Z`, class: 'pp ink', 'stroke-width': 1.75 }, lampG);
+
+        Ink.softRect(streetG, 1086, 268, 386, 12, 3, { cls: 'pp ink', sw: 1.75 });
+        Ink.limb(streetG, 1106, 280, 1102, sGround, 4.0, 3.0);
+        Ink.limb(streetG, 1450, 280, 1454, sGround, 4.0, 3.0);
+
+        // 1984 Super Bowl "1984" framed studio poster on wall
+        Ink.softRect(streetG, 1068, 140, 48, 62, 4, { cls: 'pp ink', sw: 1.35 });
+        Ink.el('circle', { cx: 1092, cy: 164, r: 12, class: 'glow-fill', opacity: 0.45 }, streetG);
+        const p1984 = Ink.el('text', { x: 1092, y: 192, 'text-anchor': 'middle', class: 'ink-fill', 'font-size': 9, 'font-weight': 700, 'font-family': 'monospace' }, streetG);
+        p1984.textContent = '1984';
+
+        // 1991 PowerBook open laptop on studio desk
+        Ink.el('path', { d: 'M1218,268 L1254,268 L1258,264 L1222,264 Z', class: 'pp ink', 'stroke-width': 1.3 }, streetG);
+        Ink.el('path', { d: 'M1224,264 L1220,240 L1250,240 L1254,264 Z', class: 'pp ink', 'stroke-width': 1.3 }, streetG);
+        Ink.el('rect', { x: 1225, y: 244, width: 22, height: 15, rx: 1.5, class: 'glow-fill', opacity: 0.55 }, streetG);
+
+        const macG = Ink.el('g', { class: 'hit-target', 'data-hit': 'mac' }, streetG);
+        Ink.softRect(macG, 1136, 180, 74, 88, 6, { cls: 'pp ink', sw: 1.8 });
+        Ink.softRect(macG, 1147, 192, 52, 38, 4, { cls: 'pp ink', sw: 1.4 });
+        Ink.el('rect', { x: 1149, y: 194, width: 48, height: 34, rx: 3, class: 'glow-fill', opacity: Math.min(0.95, pal.glowOp + 0.22 + Motion.curve(state.macSmile) * 0.6).toFixed(2) }, macG);
+        const sm = Motion.curve(state.macSmile);
+        Ink.el('circle', { cx: 1166, cy: 207, r: 1.6, class: 'ink-fill' }, macG);
+        Ink.el('circle', { cx: 1180, cy: 207, r: 1.6, class: 'ink-fill' }, macG);
+        Ink.el('path', { d: `M1165,${(215 - sm * 1.5).toFixed(1)} Q1173,${(221 + sm * 4).toFixed(1)} 1181,${(215 - sm * 1.5).toFixed(1)}`, class: 'ink', 'stroke-width': 1.5 }, macG);
+        Ink.bow(macG, 1171, 246, 1199, 246, { sw: 1.6, k: 0 });
+        Ink.softRect(macG, 1234, 256, 20, 12, 5, { cls: 'pp ink', sw: 1.4 });
+        Ink.el('path', { d: `M1210,262 Q1222,${(269 + state.wind * 5).toFixed(1)} 1234,262`, class: 'ink', 'stroke-width': 1.25 }, macG);
+
+        // John Sculley + 1985 Boardroom Ouster Vignette (standing beside departing briefcase)
+        const sculleyPose = Gait.solve(0, 'stroll', true);
+        sculleyPose.arms[1].elbow = { x: 48, y: 62 };
+        sculleyPose.arms[1].hand = { x: 58, y: 58 };
+        const sculleyG = Ink.el('g', { class: 'hit-target', 'data-hit': 'mac' }, streetG);
+        drawFigure(sculleyG, sculleyPose, { hair: 'short', coatLen: 14, torsoSolid: Ink.solid('solid-dark') });
+        Ink.place(sculleyG, 982, sGround, 1, 1.01);
+        drawCharLabel(streetG, 982, sGround - 116, 'John Sculley', '前CEO', isNight);
+
+        // 1985 Boardroom Ouster Briefcase & Crisis Callout
+        const oustSway = Math.sin(state.t * 2.1) * 1.6;
+        Ink.softRect(streetG, 1028, 308, 28, 20, 3, { cls: 'pp ink', sw: 1.4 });
+        Ink.bow(streetG, 1037, 308, 1047, 302, { sw: 1.3, k: -0.25 });
+        Ink.el('path', { d: `M1042,${(294 + oustSway).toFixed(1)} L1038,284 M1042,${(294 + oustSway).toFixed(1)} L1046,284`, stroke: '#dc2626', 'stroke-width': 1.4, fill: 'none' }, streetG);
+        drawEventCallout(streetG, 1042, 274, '1985 乔布斯出局', true, isNight);
+
+        // 1997 NeXT Cube Return on Studio Desk between Mac & iMac G3
+        Ink.softRect(streetG, 1272, 232, 34, 36, 3, { cls: 'solid-dark ink', sw: 1.5 });
+        Ink.el('rect', { x: 1279, y: 239, width: 20, height: 14, rx: 1.5, class: 'glow-fill', opacity: 0.72 }, streetG);
+        drawEventCallout(streetG, 1289, 218, '1997 NeXT 回归', false, isNight);
+
+        const imacG = Ink.el('g', { class: 'hit-target', 'data-hit': 'mac' }, streetG);
+        Ink.el('path', { d: 'M1332,268 Q1328,194 1386,186 Q1442,194 1438,268 Z', class: 'accent2-fill ink', 'stroke-width': 1.7, opacity: 0.82 }, imacG);
+        Ink.softRect(imacG, 1346, 204, 76, 50, 10, { cls: 'pp ink', sw: 1.6 });
+        Ink.softRect(imacG, 1356, 212, 56, 34, 4, { cls: 'pp ink', sw: 1.3 });
+        Ink.el('rect', { x: 1358, y: 214, width: 52, height: 30, rx: 3, class: 'glow-fill' }, imacG);
+
+        const ew = state.walkers.eng84;
+        const engPose = Gait.solve(ew.phase, ew.preset, ew.gesture > 0.01);
+        const eWave = Motion.curve(ew.gesture);
+        engPose.arms[1].elbow = { x: 48, y: 61 - eWave * 10 };
+        engPose.arms[1].hand = { x: 56, y: 60 - eWave * 16 };
+        const engG = Ink.el('g', { class: 'hit-target', 'data-hit': 'eng84' }, streetG);
+        const eFig = drawFigure(engG, engPose, { hair: 'short', coatLen: 14 });
+        const hx = eFig.handFront.x, hy = eFig.handFront.y;
+        Ink.softRect(engG, hx - 1, hy - 8, 9, 10, 2, { cls: 'pp ink', sw: 1.3 });
+        const stShift = state.wind * 10 + Math.sin(state.t * 3.5) * 3;
+        Ink.el('path', { d: `M${(hx + 3).toFixed(1)},${(hy - 10).toFixed(1)} Q${(hx + 1 + stShift * 0.5).toFixed(1)},${(hy - 18).toFixed(1)} ${(hx + 4 + stShift).toFixed(1)},${(hy - 25).toFixed(1)}`, class: 'ink', 'stroke-width': 1.1, opacity: 0.55 }, engG);
+        Ink.place(engG, ew.x, sGround, ew.dir, 1.02);
+        drawCharLabel(streetG, ew.x, sGround - 134, 'Jony Ive', '首席设计官', isNight);
+
+        Ink.limb(streetG, 1528, sGround, 1528, 162, 3.4, 2.2, { sw: 1.5 });
+        Ink.bow(streetG, 1528, 162, 1560, 168, { sw: 1.5, k: 0.2 });
+        Ink.el('circle', { cx: 1560, cy: 177, r: 30, class: 'glow-fill' }, streetG);
+        Ink.el('circle', { cx: 1560, cy: 174, r: 5.5, class: 'pp ink', 'stroke-width': 1.4 }, streetG);
+        drawMilepost(streetG, 1510, sGround, '2001');
+
+        // ZONE 2: GLASS CUBE & iPHONE
+        // Keynote spotlight beam & floating App Store tiles + 2010 iPad pedestal
+        Ink.el('path', { d: 'M1920,104 L1845,336 L2010,336 Z', class: 'glow-fill', opacity: (pal.starOp > 0.3 ? 0.16 : 0.08).toFixed(2) }, streetG);
+        for (let ai = 0; ai < 4; ai++) {
+          const axTile = 1858 + ai * 26, ayTile = 192 + Math.sin(state.t * 2.2 + ai * 1.1) * 5;
+          Ink.softRect(streetG, axTile, ayTile, 18, 18, 4.5, { cls: 'pp ink', sw: 1.2 });
+          Ink.el('circle', { cx: axTile + 9, cy: ayTile + 9, r: 4, class: ai % 2 === 0 ? 'accent-fill' : 'accent2-fill', opacity: 0.72 }, streetG);
+        }
+        // 2010 iPad Display Pedestal
+        Ink.softRect(streetG, 2064, 272, 34, 64, 4, { cls: 'pp ink', sw: 1.4 });
+        Ink.softRect(streetG, 2068, 240, 26, 32, 3, { cls: 'pp ink', sw: 1.5 });
+        Ink.el('rect', { x: 2071, y: 243, width: 20, height: 26, rx: 1.5, class: 'glow-fill', opacity: 0.7 }, streetG);
+        drawEventCallout(streetG, 2081, 228, '2010 iPad', false, isNight);
+
+        const cubeG = Ink.el('g', null, streetG);
+        Ink.el('rect', { x: 1602, y: 152, width: 220, height: sGround - 152, class: 'glow-fill' }, cubeG);
+        Ink.softRect(cubeG, 1600, 150, 224, sGround - 150, 3, { cls: 'ink', sw: 1.9, bow: 0.6 });
+        Ink.bow(cubeG, 1674, 150, 1674, sGround, { sw: 1.1, k: 0.01, op: 0.45 });
+        Ink.bow(cubeG, 1750, 150, 1750, sGround, { sw: 1.1, k: 0.01, op: 0.45 });
+        Ink.bow(cubeG, 1600, 212, 1824, 212, { sw: 1.1, k: 0.01, op: 0.45 });
+        Ink.bow(cubeG, 1600, 274, 1824, 274, { sw: 1.1, k: 0.01, op: 0.45 });
+        Ink.el('circle', { cx: 1712, cy: 214, r: 16, class: 'pp ink', 'stroke-width': 1.7 }, cubeG);
+        Ink.el('circle', { cx: 1726, cy: 211, r: 6.2, class: 'sky-bg' }, cubeG);
+        Ink.el('path', { d: 'M1712,197 Q1716,187 1722,188 Q1719,196 1712,197 Z', class: 'ink-fill' }, cubeG);
+
+        for (const b of state.birds) {
+          const bg = Ink.el('g', { class: 'hit-target', 'data-hit': 'birds' }, svg);
+          if (b.perched) {
+            Ink.el('ellipse', { cx: b.x.toFixed(1), cy: b.y.toFixed(1), rx: 7, ry: 4.5, class: 'pp ink', 'stroke-width': 1.5 }, bg);
+            Ink.el('circle', { cx: (b.x + 6).toFixed(1), cy: (b.y - 3.5).toFixed(1), r: 3.2, class: 'pp ink', 'stroke-width': 1.4 }, bg);
+            Ink.bow(bg, b.x - 1, b.y + 4, b.x - 1, b.y + 8, { sw: 1.2, k: 0 });
+            Ink.bow(bg, b.x + 2, b.y + 4, b.x + 2, b.y + 8, { sw: 1.2, k: 0 });
+          } else {
+            const wing = Math.sin(state.t * 18 + b.flap) * 7;
+            Ink.el('path', { d: `M${(b.x - 10).toFixed(1)},${(b.y - wing).toFixed(1)} Q${(b.x - 3).toFixed(1)},${(b.y - 4).toFixed(1)} ${b.x.toFixed(1)},${b.y.toFixed(1)} Q${(b.x + 3).toFixed(1)},${(b.y - 4).toFixed(1)} ${(b.x + 10).toFixed(1)},${(b.y - wing).toFixed(1)}`, class: 'ink', 'stroke-width': 1.7 }, bg);
+          }
+        }
+
+        const sw = state.walkers.speaker;
+        const spPose = Gait.solve(sw.phase, sw.preset, sw.gesture > 0.01);
+        const lift = Motion.curve(sw.gesture);
+        if (lift > 0.01) { spPose.arms[1].elbow = { x: 48, y: 55 - lift * 10 }; spPose.arms[1].hand = { x: 58, y: 46 - lift * 18 }; }
+        const spG = Ink.el('g', { class: 'hit-target', 'data-hit': 'speaker' }, streetG);
+        const spFig = drawFigure(spG, spPose, { torsoSolid: Ink.solid('solid-dark'), sleeveSolid: Ink.solid('solid-dark'), glasses: true, hair: 'short' });
+        const ix = spFig.handFront.x, iy = spFig.handFront.y;
+        Ink.softRect(spG, ix - 2, iy - 12, 8.5, 14, 2, { cls: 'solid-dark ink', sw: 1.2 });
+        Ink.el('rect', { x: (ix - 0.8).toFixed(1), y: (iy - 10).toFixed(1), width: 6.1, height: 10, rx: 1, class: 'glow-fill', opacity: Math.min(1, pal.glowOp + 0.4 + lift * 0.5).toFixed(2) }, spG);
+        Ink.place(spG, sw.x, sGround, sw.dir, 1.05);
+        drawCharLabel(streetG, sw.x, sGround - 126, 'Steve Jobs', '2007 iPhone', isNight);
+
+        const iw = state.walkers.ipodWalk;
+        const lPose = Gait.solve(iw.phase, iw.preset, iw.gesture > 0.01);
+        const lWave = Motion.curve(iw.gesture);
+        lPose.arms[1].elbow = { x: 47, y: 63 - lWave * 8 };
+        lPose.arms[1].hand = { x: 54, y: 66 - lWave * 14 };
+        const lG = Ink.el('g', { class: 'hit-target', 'data-hit': 'ipodWalk' }, streetG);
+        const lFig = drawFigure(lG, lPose, { hair: 'long70s', coatLen: 8, scarf: state.scarfSpring.x * 0.8 });
+        const px = lFig.handFront.x, py = lFig.handFront.y;
+        Ink.softRect(lG, px - 2, py - 9, 8, 12, 1.8, { cls: 'pp ink', sw: 1.25 });
+        Ink.el('circle', { cx: (px + 2).toFixed(1), cy: (py - 1).toFixed(1), r: 2.1, class: 'ink', 'stroke-width': 1.0 }, lG);
+        const cordSway = state.scarfSpring.x * 10 + state.wind * 8;
+        Ink.el('path', { d: `M${(lFig.head.x + 2).toFixed(1)},${(lFig.head.y + 3).toFixed(1)} Q${(lFig.head.x + 12 + cordSway).toFixed(1)},${(lFig.head.y + 22).toFixed(1)} ${(px + 2).toFixed(1)},${(py - 9).toFixed(1)}`, class: 'ink', 'stroke-width': 1.25 }, lG);
+        Ink.place(lG, iw.x, sGround, iw.dir, 1.0);
+        drawCharLabel(streetG, iw.x, sGround - 116, 'iPod 乐迷', '1,000 首歌', isNight);
+
+        // 2010 Antennagate Blinking Low-Signal Pillar
+        const sigBlink = Math.sin(state.t * 4.5) > 0 ? 0.95 : 0.35;
+        Ink.limb(streetG, 2178, sGround, 2178, 250, 2.2, 1.8, { sw: 1.3 });
+        Ink.softRect(streetG, 2154, 218, 48, 32, 5, { cls: 'pp ink', sw: 1.35 });
+        Ink.el('rect', { x: 2163, y: 238, width: 4, height: 6, fill: '#dc2626', opacity: sigBlink }, streetG);
+        Ink.el('rect', { x: 2171, y: 233, width: 4, height: 11, fill: 'none', stroke: '#dc2626', 'stroke-width': 1.1, 'stroke-dasharray': '2 1.5' }, streetG);
+        Ink.el('rect', { x: 2179, y: 228, width: 4, height: 16, fill: 'none', stroke: '#dc2626', 'stroke-width': 1.1, 'stroke-dasharray': '2 1.5' }, streetG);
+        Ink.el('rect', { x: 2187, y: 223, width: 4, height: 21, fill: 'none', stroke: '#dc2626', 'stroke-width': 1.1, 'stroke-dasharray': '2 1.5' }, streetG);
+        drawEventCallout(streetG, 2178, 206, '2010 天线门', true, isNight);
+
+        drawMilepost(streetG, 2248, sGround, '2015');
+
+        // ZONE 3: APPLE PARK
+        const parkG = Ink.el('g', null, streetG);
+        Ink.el('path', { d: 'M2300,282 Q2605,186 2910,282 L2910,336 L2300,336 Z', class: 'pp ink', 'stroke-width': 1.7 }, parkG);
+        Ink.el('path', { d: 'M2322,286 Q2605,204 2888,286 L2888,308 Q2605,230 2322,308 Z', class: 'glow-fill' }, parkG);
+        Ink.el('path', { d: 'M2310,292 Q2605,208 2900,292', class: 'ink', 'stroke-width': 1.3, opacity: 0.7 }, parkG);
+        Ink.el('path', { d: 'M2310,310 Q2605,232 2900,310', class: 'ink', 'stroke-width': 1.3, opacity: 0.7 }, parkG);
+        drawTree(streetG, 2345, sGround, 0.90, state.wind, 'tree');
+        drawTree(streetG, 2862, sGround, 0.96, state.wind * 1.1, 'tree');
+
+        Ink.softRect(streetG, 2635, 294, 126, 8, 3, { cls: 'pp ink', sw: 1.6 });
+        Ink.limb(streetG, 2652, 302, 2650, sGround, 3.2, 2.8);
+        Ink.limb(streetG, 2742, 302, 2744, sGround, 3.2, 2.8);
+
+        const devPose = Gait.solve(0, 'stroll', true);
+        devPose.hip = { x: 40, y: 92 }; devPose.shoulder = { x: 42, y: 63 }; devPose.head = { x: 44, y: 49 };
+        devPose.legs[0] = { knee: { x: 56, y: 94 }, foot: { x: 58, y: 120 } };
+        devPose.legs[1] = { knee: { x: 60, y: 94 }, foot: { x: 64, y: 120 } };
+        devPose.arms[0] = { elbow: { x: 48, y: 76 }, hand: { x: 62, y: 81 } };
+        devPose.arms[1] = { elbow: { x: 50, y: 77 }, hand: { x: 65, y: 81 } };
+        const devG = Ink.el('g', { class: 'hit-target', 'data-hit': 'chip' }, streetG);
+        drawFigure(devG, devPose, { hair: 'short', glasses: true });
+        Ink.el('path', { d: 'M58,83 L76,83 L83,65', class: 'ink', 'stroke-width': 2.0 }, devG);
+        const pulse = Motion.curve(state.chipPulse);
+        if (pulse > 0.02 || pal.glowOp > 0.3) Ink.el('circle', { cx: 74, cy: 73, r: (8 + pulse * 14).toFixed(1), class: 'glow-fill', opacity: Math.min(0.95, pal.glowOp * 0.7 + pulse * 0.7).toFixed(2) }, devG);
+        Ink.place(devG, 2682, sGround, 1, 0.98);
+        drawCharLabel(streetG, 2704, sGround - 94, 'Johny Srouji', '芯片总师', isNight);
+
+        // 2012 Apple Maps Crooked Signpost swaying in wind
+        const mapTilt = (Math.sin(state.t * 1.9) * 3 + state.wind * 6).toFixed(1);
+        const mapG = Ink.el('g', { transform: `rotate(${mapTilt} 2404 336)` }, streetG);
+        Ink.limb(mapG, 2404, sGround, 2404, 244, 2.2, 1.8, { sw: 1.3 });
+        Ink.el('path', { d: 'M2380,256 L2422,250 L2430,258 L2420,266 L2380,268 Z', class: 'pp ink', 'stroke-width': 1.3 }, mapG);
+        Ink.el('path', { d: 'M2428,274 L2384,270 L2376,278 L2386,286 L2428,284 Z', class: 'pp ink', 'stroke-width': 1.3 }, mapG);
+        drawEventCallout(streetG, 2404, 232, '2012 地图事故', true, isNight);
+
+        // $1T -> $3T Ascending Market Cap Monument in front of Apple Park
+        const capX = 2562;
+        Ink.softRect(streetG, capX, 314, 14, 22, 2, { cls: 'accent2-fill ink', sw: 1.2 });
+        Ink.softRect(streetG, capX + 18, 298, 14, 38, 2, { cls: 'accent2-fill ink', sw: 1.2 });
+        Ink.softRect(streetG, capX + 36, 276, 14, 60, 2, { cls: 'accent-fill ink', sw: 1.2 });
+        drawEventCallout(streetG, capX + 25, 264, '$1T → $3T', false, isNight);
+
+        // Tim Cook standing proudly in front of Apple Park
+        const cookPose = Gait.solve(0, 'stroll', true);
+        cookPose.arms[1].elbow = { x: 48, y: 58 };
+        cookPose.arms[1].hand = { x: 56 + Math.sin(state.t * 2.4) * 2.5, y: 48 };
+        const cookG = Ink.el('g', { class: 'hit-target', 'data-hit': 'chip' }, streetG);
+        drawFigure(cookG, cookPose, { hair: 'short', glasses: true, coatLen: 10 });
+        Ink.place(cookG, 2486, sGround, 1, 1.03);
+        drawCharLabel(streetG, 2486, sGround - 118, 'Tim Cook', 'CEO · $4T', isNight);
+
+        // 2017 Batterygate Pulsing Low-Battery Throttle Meter
+        const batPulse = 0.55 + 0.45 * Math.sin(state.t * 4.0);
+        Ink.limb(streetG, 2816, sGround, 2816, 266, 2.0, 1.6, { sw: 1.25 });
+        Ink.softRect(streetG, 2794, 244, 42, 22, 4, { cls: 'pp ink', sw: 1.35 });
+        Ink.el('rect', { x: 2836, y: 251, width: 4, height: 8, rx: 1.5, class: 'ink-fill' }, streetG);
+        Ink.el('rect', { x: 2798, y: 248, width: 10, height: 14, rx: 2, fill: '#dc2626', opacity: batPulse.toFixed(2) }, streetG);
+        drawEventCallout(streetG, 2816, 230, '2017 降速门 -$500M', true, isNight);
+
+        const jg = state.walkers.jogger;
+        const jPose = Gait.solve(jg.phase, jg.preset, jg.gesture > 0.01);
+        const checkW = Motion.curve(jg.gesture);
+        if (checkW > 0.01) { jPose.arms[1].elbow = { x: 47, y: 62 }; jPose.arms[1].hand = { x: 54, y: 52 }; }
+        const jogG = Ink.el('g', { class: 'hit-target', 'data-hit': 'jogger' }, streetG);
+        const jFig = drawFigure(jogG, jPose, { hair: 'short', torsoSolid: Ink.solid('accent2-fill') });
+        Ink.el('circle', { cx: jFig.handFront.x.toFixed(1), cy: (jFig.handFront.y - 1).toFixed(1), r: (2.6 + checkW * 2.0).toFixed(1), class: 'accent-fill ink', 'stroke-width': 1.0 }, jogG);
+        Ink.place(jogG, jg.x, sGround, jg.dir, 1.03);
+        drawCharLabel(streetG, jg.x, sGround - 122, 'Apple Watch', '穿戴生态', isNight);
+        drawMilepost(streetG, 2948, sGround, '2024');
+
+        // ZONE 4: VISION PRO & APPLE AT 50
+        Ink.el('path', { d: 'M2990,336 L2990,164 Q3130,120 3270,164 L3270,336', class: 'ink', 'stroke-width': 1.4, opacity: 0.45 }, streetG);
+        Ink.el('path', { d: 'M3270,336 L3270,164 Q3415,120 3555,164 L3555,336', class: 'ink', 'stroke-width': 1.4, opacity: 0.45 }, streetG);
+
+        const hOff = state.holoSpring.x * 16, floatY = Math.sin(state.t * 1.8) * 5;
+        const holoG = Ink.el('g', { class: 'hit-target', 'data-hit': 'holo' }, streetG);
+        const wx = 3132 + hOff * 0.6, wy = 190 + floatY;
+        Ink.softRect(holoG, wx, wy, 124, 68, 12, { cls: 'pp ink', sw: 1.65 });
+        Ink.el('rect', { x: (wx + 4).toFixed(1), y: (wy + 4).toFixed(1), width: 116, height: 60, rx: 9, class: 'glow-fill' }, holoG);
+        const spX = wx + 32, spY = wy + 34;
+        Ink.el('path', { d: `M${spX},${spY - 11} Q${spX + 2},${spY - 2} ${spX + 11},${spY} Q${spX + 2},${spY + 2} ${spX},${spY + 11} Q${spX - 2},${spY + 2} ${spX - 11},${spY} Q${spX - 2},${spY - 2} ${spX},${spY - 11} Z`, class: 'accent-fill ink', 'stroke-width': 1.1 }, holoG);
+        Ink.bow(holoG, wx + 54, wy + 27, wx + 104, wy + 27, { sw: 1.4, k: 0.02 });
+        Ink.bow(holoG, wx + 54, wy + 40, wx + 92, wy + 40, { sw: 1.4, k: -0.02 });
+        // Second floating spatial glass pane (3D globe widget)
+        const wx2 = 3196 - hOff * 0.4, wy2 = 136 - floatY * 0.8;
+        Ink.softRect(holoG, wx2, wy2, 68, 44, 10, { cls: 'pp ink', sw: 1.35 });
+        Ink.el('circle', { cx: (wx2 + 22).toFixed(1), cy: (wy2 + 22).toFixed(1), r: 12, class: 'ink', 'stroke-width': 1.1 }, holoG);
+        Ink.el('ellipse', { cx: (wx2 + 22).toFixed(1), cy: (wy2 + 22).toFixed(1), rx: 5.5, ry: 12, class: 'ink', 'stroke-width': 0.9 }, holoG);
+        Ink.bow(holoG, wx2 + 40, wy2 + 17, wx2 + 60, wy2 + 17, { sw: 1.2, k: 0 });
+        Ink.bow(holoG, wx2 + 40, wy2 + 27, wx2 + 56, wy2 + 27, { sw: 1.2, k: 0 });
+
+        const vpPose = Gait.solve(0, 'stroll', true);
+        const vpPinch = Motion.curve(state.wozGesture);
+        vpPose.arms[1].elbow = { x: 52, y: 58 - vpPinch * 6 };
+        vpPose.arms[1].hand = { x: 64 + vpPinch * 6, y: 52 - vpPinch * 10 };
+        const vpG = Ink.el('g', { class: 'hit-target', 'data-hit': 'holo' }, streetG);
+        drawFigure(vpG, vpPose, { hair: 'short', visionPro: true, coatLen: 10 });
+        Ink.place(vpG, 3064, sGround, 1, 1.05);
+        drawCharLabel(streetG, 3064, sGround - 122, 'Craig Federighi', '软件与 AI', isNight);
+
+        // 2024 Project Titan Canceled EV Ghost Blueprint Silhouette
+        const carG = Ink.el('g', { opacity: 0.86 }, streetG);
+        Ink.el('path', { d: 'M3222,326 L3232,302 L3284,302 L3302,316 L3308,326 Z', fill: 'none', stroke: isNight ? '#fb7185' : '#dc2626', 'stroke-width': 1.5, 'stroke-dasharray': '4 3', 'stroke-linejoin': 'round' }, carG);
+        Ink.el('circle', { cx: 3242, cy: 328, r: 7.5, fill: 'none', stroke: isNight ? '#fb7185' : '#dc2626', 'stroke-width': 1.4, 'stroke-dasharray': '3 2' }, carG);
+        Ink.el('circle', { cx: 3288, cy: 328, r: 7.5, fill: 'none', stroke: isNight ? '#fb7185' : '#dc2626', 'stroke-width': 1.4, 'stroke-dasharray': '3 2' }, carG);
+        Ink.el('line', { x1: 3228, y1: 294, x2: 3302, y2: 334, stroke: '#dc2626', 'stroke-width': 1.7, 'stroke-linecap': 'round' }, carG);
+        drawEventCallout(streetG, 3265, 282, '2024 造车终止 -$10B', true, isNight);
+
+        // 2024 EU DMA & US DOJ Antitrust Rocking Scales
+        const scaleTilt = (Math.sin(state.t * 2.3) * 8).toFixed(1);
+        Ink.limb(streetG, 3364, sGround, 3364, 248, 2.0, 1.6, { sw: 1.3 });
+        const beamG = Ink.el('g', { transform: `rotate(${scaleTilt} 3364 252)` }, streetG);
+        Ink.el('line', { x1: 3344, y1: 252, x2: 3384, y2: 252, stroke: isNight ? '#fb7185' : '#dc2626', 'stroke-width': 1.5, 'stroke-linecap': 'round' }, beamG);
+        Ink.el('path', { d: 'M3344,252 L3338,266 L3350,266 Z M3384,252 L3378,266 L3390,266 Z', fill: 'none', stroke: isNight ? '#fb7185' : '#dc2626', 'stroke-width': 1.2 }, beamG);
+        drawEventCallout(streetG, 3364, 232, '2024 反垄断 €1.84B', true, isNight);
+
+        // 2026 50th Anniversary Emblem on Final Glass Arch
+        drawEventCallout(streetG, 3415, 146, 'APPLE 50TH · 1976–2026', false, isNight);
+
+        const dw = state.walkers.duoWalk;
+        const duoPose = Gait.solve(dw.phase, dw.preset, dw.gesture > 0.01);
+        duoPose.arms[1].elbow = { x: 48, y: 61 }; duoPose.arms[1].hand = { x: 57, y: 60 };
+        const duoG = Ink.el('g', { class: 'hit-target', 'data-hit': 'duo' }, streetG);
+        const dFig = drawFigure(duoG, duoPose, { hair: 'short', torsoSolid: Ink.solid('solid-dark'), sleeveSolid: Ink.solid('solid-dark') });
+        const openAmt = Math.max(0, Math.min(1.2, state.duoFoldSpring.x));
+        const dx = dFig.handFront.x, dy = dFig.handFront.y, panelW = 6.5 + openAmt * 7.5;
+        Ink.softRect(duoG, dx - 2, dy - 14, panelW, 16, 2, { cls: 'pp ink', sw: 1.4 });
+        Ink.el('rect', { x: (dx - 0.6).toFixed(1), y: (dy - 12.2).toFixed(1), width: Math.max(3, panelW - 2.8).toFixed(1), height: 12.4, rx: 1, class: 'glow-fill', opacity: Math.min(0.95, pal.glowOp + 0.35 + openAmt * 0.4).toFixed(2) }, duoG);
+        if (openAmt > 0.25) Ink.bow(duoG, dx - 2 + panelW * 0.5, dy - 14, dx - 2 + panelW * 0.5, dy + 2, { sw: 0.9, k: 0, op: 0.6 });
+        Ink.place(duoG, dw.x, sGround, dw.dir, 1.03);
+        drawCharLabel(streetG, dw.x, sGround - 122, 'John Ternus', '2026 新CEO', isNight);
+
+        // Continuous Boulevard Time-Traveler
+        const tv = state.walkers.traveler;
+        const tvPose = Gait.solve(tv.phase, tv.preset, tv.gesture > 0.01);
+        const tvWave = Motion.curve(tv.gesture);
+        if (tvWave > 0.01) { tvPose.arms[1].elbow = { x: 49, y: 54 - tvWave * 10 }; tvPose.arms[1].hand = { x: 56, y: 40 - tvWave * 12 }; }
+        const tvG = Ink.el('g', { class: 'hit-target', 'data-hit': 'traveler' }, streetG);
+        drawFigure(tvG, tvPose, { hair: 'short', coatLen: 12, scarf: state.scarfSpring.x * 1.1 });
+        Ink.place(tvG, tv.x, sGround + 4, tv.dir, 0.90);
+
+        if (state.leaves.length) {
+          const lgLeaves = Ink.el('g', null, svg);
+          for (const lf of state.leaves) {
+            Ink.el('ellipse', { cx: lf.x.toFixed(1), cy: lf.y.toFixed(1), rx: 3.8, ry: 1.9, class: 'accent-fill ink', 'stroke-width': 0.9, opacity: lf.life.toFixed(2), transform: `rotate(${(lf.rot * 57.3).toFixed(1)} ${lf.x.toFixed(1)} ${lf.y.toFixed(1)})` }, lgLeaves);
+          }
+        }
+
+        const era = ERAS[state.activeEra];
+        if (!isOverview) {
+          const stamp = Ink.el('text', { x: (viewX + 24).toFixed(1), y: 24, class: 'era-stamp' }, svg);
+          stamp.textContent = era.stamp;
+          const hint = Ink.el('text', { x: (viewX + VIEW_W - 24).toFixed(1), y: 522, 'text-anchor': 'end', class: 'hint-text' }, svg);
+          hint.textContent = '点击蓝图大 Logo 聚焦大事记 · 左右拖拽漫游 50 年长卷 · 移动指针起风';
+        }
+      }
+
+      /* ======================================================================
+         PHYSICS & CAMERA LOOP
+         ====================================================================== */
+      const stageCard = document.getElementById('stageCard');
+      const sceneSvg = document.getElementById('sceneSvg');
+      const themeDockLabel = document.getElementById('themeDockLabel');
+      const camSlider = document.getElementById('camSlider');
+      const camYearBadge = document.getElementById('camYearBadge');
+      const inspCam = document.getElementById('inspCam');
+      const inspTau = document.getElementById('inspTau');
+      const inspWind = document.getElementById('inspWind');
+      const inspGait = document.getElementById('inspGait');
+      const inspSpeed = document.getElementById('inspSpeed');
+      const inspClicks = document.getElementById('inspClicks');
+
+      function syncEraFromCamera() {
+        const viewCenter = state.camX + VIEW_W * 0.5;
+        let best = 0, bestDist = Infinity;
+        for (let i = 0; i < ERAS.length; i++) {
+          const d = Math.abs(viewCenter - ERAS[i].centerX);
+          if (d < bestDist) { bestDist = d; best = i; }
+        }
+        const pct = Math.max(0, Math.min(100, (state.camX / Math.max(1, MAX_CAM)) * 100));
+        camSlider.style.setProperty('--pct', pct.toFixed(2) + '%');
+        camYearBadge.textContent = String(Math.round(1976 + (state.camX / Math.max(1, MAX_CAM)) * 50));
+        if (best !== state.activeEra) {
+          state.activeEra = best;
+          state.selectedMilestone = null;
+          renderEraNav();
+          renderChronicle();
+        }
+      }
+
+      function stepPhysics(dt) {
+        state.t += dt;
+        // Strictly two-mode Day (0.30) / Night (0.90), synced with system color scheme
+        if (!state.dragging && !state.overviewMode) {
+          if (state.autoCruise) {
+            state.camTarget += state.camDir * 42 * dt;
+            if (state.camTarget >= MAX_CAM) { state.camTarget = MAX_CAM; state.camDir = -1; }
+            else if (state.camTarget <= 0) { state.camTarget = 0; state.camDir = 1; }
+          }
+          state.camX += (state.camTarget - state.camX) * Math.min(1, dt * 6.5);
+          state.camX = Math.max(0, Math.min(MAX_CAM, state.camX));
+          camSlider.value = Math.round(state.camX);
+          syncEraFromCamera();
+        }
+
+        const ambientWind = Math.sin(state.t * 0.7) * 0.14;
+        state.windTarget += (ambientWind - state.windTarget) * Math.min(1, dt * 2.5);
+        state.wind += (state.windTarget - state.wind) * Math.min(1, dt * 6);
+
+        state.pendulum.step(dt, state.wind * 18);
+        state.studioLamp.step(dt, state.wind * 16);
+        state.chimePendulum.step(dt, state.wind * 22);
+        state.scarfSpring.target = state.wind * 0.8 + 0.12;
+        state.scarfSpring.step(dt);
+        state.holoSpring.step(dt);
+        state.duoFoldSpring.target = state.duoFoldTarget;
+        state.duoFoldSpring.step(dt);
+
+        if (state.catStretch > 0) state.catStretch = Math.max(0, state.catStretch - dt * 0.65);
+        if (state.macSmile > 0) state.macSmile = Math.max(0, state.macSmile - dt * 0.7);
+        if (state.wozGesture > 0) state.wozGesture = Math.max(0, state.wozGesture - dt * 0.85);
+        if (state.chipPulse > 0) state.chipPulse = Math.max(0, state.chipPulse - dt * 0.8);
+        if (state.bulbBoost > 0) state.bulbBoost = Math.max(0, state.bulbBoost - dt * 0.7);
+
+        for (const k of Object.keys(state.monumentPop)) {
+          if (state.monumentPop[k] > 0) state.monumentPop[k] = Math.max(0, state.monumentPop[k] - dt * 1.15);
+        }
+
+        if (state.appleDrop.active) {
+          state.appleDrop.v += 420 * dt; state.appleDrop.y += state.appleDrop.v * dt;
+          if (state.appleDrop.y > 106) {
+            state.appleDrop.y = 106; state.appleDrop.v = -state.appleDrop.v * 0.36;
+            if (Math.abs(state.appleDrop.v) < 12) {
+              state.appleDrop.v = 0; state.appleDrop.timer += dt;
+              if (state.appleDrop.timer > 2.4) state.appleDrop = { active: false, y: 0, v: 0, timer: 0 };
+            }
+          }
+        }
+
+        for (const w of Object.values(state.walkers)) {
+          if (w.gesture > 0) w.gesture = Math.max(0, w.gesture - dt * 0.75);
+          else {
+            const pr = Gait.presets[w.preset];
+            w.phase = (w.phase + pr.freq * dt) % 1;
+            w.x += w.dir * pr.speed * 1.04 * dt;
+            if (w.x > w.max) { w.x = w.max; w.dir = -1; }
+            if (w.x < w.min) { w.x = w.min; w.dir = 1; }
+          }
+        }
+
+        for (const b of state.birds) {
+          if (!b.perched) {
+            b.vx += state.wind * 18 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.vy += 12 * dt;
+            if (b.x < 1400 || b.x > 2400 || b.y < -30) { b.x = b.homeX; b.y = b.homeY; b.vx = 0; b.vy = 0; b.perched = true; }
+          }
+        }
+
+        for (let i = state.leaves.length - 1; i >= 0; i--) {
+          const lf = state.leaves[i];
+          lf.x += (lf.vx + state.wind * 42) * dt; lf.y += lf.vy * dt; lf.rot += dt * 2.2; lf.life -= dt * 0.35;
+          if (lf.y > GROUND_Y || lf.life <= 0) state.leaves.splice(i, 1);
+        }
+      }
+
+      function syncViewportDims() {
+        const rect = sceneSvg.getBoundingClientRect();
+        if (rect.width > 40 && rect.height > 40) {
+          const nextW = Math.round(Math.max(860, Math.min(1800, (rect.width / rect.height) * VIEW_H)));
+          if (Math.abs(nextW - VIEW_W) > 4) {
+            VIEW_W = nextW;
+            MAX_CAM = Math.max(100, WORLD_W - VIEW_W);
+            camSlider.max = String(MAX_CAM);
+            state.camX = Math.max(0, Math.min(MAX_CAM, state.camX));
+            state.camTarget = Math.max(0, Math.min(MAX_CAM, state.camTarget));
+          }
+        }
+      }
+      window.addEventListener('resize', syncViewportDims);
+
+      function renderScene() {
+        syncViewportDims();
+        const pal = DayNight.palette(state.tau);
+        DayNight.applyPalette(stageCard, pal);
+        // Theme readout synced via applyDayNightMode
+        while (sceneSvg.firstChild) sceneSvg.removeChild(sceneSvg.firstChild);
+        renderContinuousWorld(sceneSvg, pal);
+
+        if (state.showInspector) {
+          inspCam.textContent = `${Math.round(state.camX)} / ${MAX_CAM}`;
+          inspTau.textContent = `${state.tau.toFixed(3)} (${pal.label})`;
+          inspWind.textContent = `${state.wind >= 0 ? '+' : ''}${state.wind.toFixed(2)}`;
+          inspGait.textContent = state.walkers.traveler.phase.toFixed(2);
+          inspSpeed.textContent = `${Gait.presets.walk.speed.toFixed(1)} u/s`;
+          inspClicks.textContent = String(state.reactions);
+        }
+      }
+
+      /* ======================================================================
+         POINTER DRAG, WHEEL, WIND & MONUMENT CLICK HANDLERS
+         ====================================================================== */
+      sceneSvg.addEventListener('pointerdown', (e) => {
+        if (state.overviewMode) return;
+        state.dragging = true; state.dragMoved = false; state.dragStartX = e.clientX; state.dragStartCam = state.camX;
+        sceneSvg.classList.add('is-dragging');
+        if (sceneSvg.setPointerCapture) { try { sceneSvg.setPointerCapture(e.pointerId); } catch (_) {} }
+      });
+
+      sceneSvg.addEventListener('pointermove', (e) => {
+        if (state.lastPtrX !== null) state.windTarget = Math.max(-1.6, Math.min(1.6, state.windTarget + (e.clientX - state.lastPtrX) * 0.014));
+        state.lastPtrX = e.clientX;
+        if (state.dragging && !state.overviewMode) {
+          const dxTotal = e.clientX - state.dragStartX;
+          if (Math.abs(dxTotal) > 6) {
+            state.dragMoved = true; state.autoCruise = false; btnAutoCruise.classList.remove('is-on');
+            const rect = sceneSvg.getBoundingClientRect();
+            state.camX = Math.max(0, Math.min(MAX_CAM, state.dragStartCam - dxTotal * (VIEW_W / Math.max(1, rect.width))));
+            state.camTarget = state.camX; camSlider.value = Math.round(state.camX);
+            syncEraFromCamera();
+          }
+        }
+      });
+
+      function endDrag() { state.dragging = false; sceneSvg.classList.remove('is-dragging'); }
+      sceneSvg.addEventListener('pointerup', endDrag);
+      sceneSvg.addEventListener('pointercancel', endDrag);
+      sceneSvg.addEventListener('pointerleave', () => { state.lastPtrX = null; });
+
+      sceneSvg.addEventListener('wheel', (e) => {
+        if (state.overviewMode) return;
+        const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        if (Math.abs(delta) > 1) {
+          e.preventDefault();
+          state.autoCruise = false; btnAutoCruise.classList.remove('is-on');
+          state.camTarget = Math.max(0, Math.min(MAX_CAM, state.camTarget + delta * 1.1));
+        }
+      }, { passive: false });
+
+      sceneSvg.addEventListener('click', (e) => {
+        if (state.dragMoved) return;
+        const monEl = e.target.closest('[data-monument]');
+        if (monEl) {
+          const m = MONUMENTS.find((item) => item.id === monEl.getAttribute('data-monument'));
+          if (m) {
+            state.reactions++; state.monumentPop[m.id] = 1; state.activeEra = m.era; state.selectedMilestone = m.ms;
+            if (state.overviewMode) { state.overviewMode = false; btnOverview.classList.remove('is-on'); overviewLabel.textContent = '全景'; }
+            state.autoCruise = false; btnAutoCruise.classList.remove('is-on');
+            state.camTarget = Math.max(0, Math.min(MAX_CAM, m.x - VIEW_W * 0.5));
+            if (m.id === 'm_apple76') state.appleDrop = { active: true, y: 0, v: 20, timer: 0 };
+            else if (m.id === 'm_apple12') state.wozGesture = 1;
+            else if (m.id === 'm_mac84' || m.id === 'm_imac98') state.macSmile = 1;
+            else if (m.id === 'm_iphone07') state.walkers.speaker.gesture = 1;
+            else if (m.id === 'm_ipod01') state.walkers.ipodWalk.gesture = 1;
+            else if (m.id === 'm_watch15') state.walkers.jogger.gesture = 1;
+            else if (m.id === 'm_m1') state.chipPulse = 1;
+            else if (m.id === 'm_vision24' || m.id === 'm_ai25') { state.holoSpring.impulse(5.5); state.wozGesture = 1; }
+            else if (m.id === 'm_duo26') { state.duoFoldTarget = state.duoFoldTarget > 0.5 ? 0 : 1; state.walkers.duoWalk.gesture = 1; }
+            renderEraNav(); renderChronicle(); return;
+          }
+        }
+
+        const hitEl = e.target.closest('[data-hit]');
+        if (!hitEl) {
+          if (state.overviewMode) {
+            const rect = sceneSvg.getBoundingClientRect();
+            const ratio = (e.clientX - rect.left) / Math.max(1, rect.width);
+            state.overviewMode = false; btnOverview.classList.remove('is-on'); overviewLabel.textContent = '全景';
+            state.autoCruise = false; btnAutoCruise.classList.remove('is-on');
+            state.camTarget = Math.max(0, Math.min(MAX_CAM, ratio * WORLD_W - VIEW_W * 0.5));
+            state.camX = state.camTarget; camSlider.value = Math.round(state.camX); syncEraFromCamera(); return;
+          }
+          state.windTarget = (Math.random() > 0.5 ? 1 : -1) * 0.9; state.pendulum.kick(1.2); return;
+        }
+
+        const hit = hitEl.getAttribute('data-hit');
+        state.reactions++;
+        if (hit === 'bulb') { state.pendulum.kick(state.pendulum.angle >= 0 ? -2.4 : 2.4); state.bulbBoost = 1; }
+        else if (hit === 'studioLamp') { state.studioLamp.kick(state.studioLamp.angle >= 0 ? -2.4 : 2.4); state.bulbBoost = 1; }
+        else if (hit === 'apple') { state.appleDrop = { active: true, y: 0, v: 20, timer: 0 }; }
+        else if (hit === 'tree') { state.windTarget = 1.3; spawnLeaves(parseFloat(hitEl.getAttribute('data-x') || '102'), 290, 10); }
+        else if (hit === 'woz') { state.wozGesture = 1; }
+        else if (state.walkers[hit]) { state.walkers[hit].gesture = 1; state.scarfSpring.impulse(4.5); }
+        else if (hit === 'cat') { state.catStretch = 1; }
+        else if (hit === 'mac') { state.macSmile = 1; }
+        else if (hit === 'birds') { for (const b of state.birds) { if (b.perched) { b.perched = false; b.vx = 45 + Math.random() * 55; b.vy = -55 - Math.random() * 35; } } }
+        else if (hit === 'chip') { state.chipPulse = 1; }
+        else if (hit === 'holo') { state.holoSpring.impulse(5.5); state.wozGesture = 1; }
+        else if (hit === 'duo') { state.duoFoldTarget = state.duoFoldTarget > 0.5 ? 0 : 1; state.walkers.duoWalk.gesture = 1; }
+      });
+
+      /* ======================================================================
+         UI BINDING
+         ====================================================================== */
+      const eraNav = document.getElementById('eraNav');
+      const eraBadge = document.getElementById('eraBadge');
+      const eraTitle = document.getElementById('eraTitle');
+      const eraLead = document.getElementById('eraLead');
+      const milestoneGrid = document.getElementById('milestoneGrid');
+      const btnPlayPause = document.getElementById('btnPlayPause');
+      const playLabel = document.getElementById('playLabel');
+      const btnAutoCycle = document.getElementById('btnAutoCycle');
+      const btnAutoCruise = document.getElementById('btnAutoCruise');
+      const btnOverview = document.getElementById('btnOverview');
+      const overviewLabel = document.getElementById('overviewLabel');
+      const btnInspector = document.getElementById('btnInspector');
+      const inspectorBar = document.getElementById('inspectorBar');
+      const btnPrevEra = document.getElementById('btnPrevEra');
+      const btnNextEra = document.getElementById('btnNextEra');
+      const btnGlassMode = document.getElementById('btnGlassMode');
+      const btnCardsPrev = document.getElementById('btnCardsPrev');
+      const btnCardsNext = document.getElementById('btnCardsNext');
+      const darkMql = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+      let carouselCardEls = [];
+      let isCarouselDragging = false;
+      let carouselDragMoved = false;
+
+      function updateCarouselArrows() {
+        const maxScroll = Math.max(0, milestoneGrid.scrollWidth - milestoneGrid.clientWidth);
+        btnCardsPrev.disabled = milestoneGrid.scrollLeft <= 6;
+        btnCardsNext.disabled = milestoneGrid.scrollLeft >= maxScroll - 6;
+      }
+
+      function scrollCarouselToCard(cardEl) {
+        if (!cardEl) return;
+        const padLeft = parseFloat(getComputedStyle(milestoneGrid).paddingLeft) || 20;
+        const targetLeft = Math.max(0, cardEl.offsetLeft - padLeft);
+        milestoneGrid.scrollTo({ left: targetLeft, behavior: 'smooth' });
+      }
+
+      function buildMilestoneCards() {
+        milestoneGrid.innerHTML = '';
+        carouselCardEls = [];
+        let globalIdx = 0;
+        ERAS.forEach((era, eraIdx) => {
+          era.milestones.forEach((ms, msIdx) => {
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.className = 'milestone-card';
+            card.setAttribute('data-theme', String(globalIdx % 4));
+            card.setAttribute('data-era', String(eraIdx));
+            card.setAttribute('data-ms', String(msIdx));
+            globalIdx++;
+
+            // Build inner Liquid Glass blueprint preview box with matching live SVG icon
+            const previewBox = document.createElement('div');
+            previewBox.className = 'ms-preview-box';
+            const eraTag = document.createElement('span');
+            eraTag.className = 'ms-era-tag';
+            eraTag.textContent = `${era.shortYear} · ${era.shortName}`;
+            previewBox.appendChild(eraTag);
+            const badge = document.createElement('span');
+            badge.className = 'ms-corner-badge';
+            badge.textContent = '➤';
+            previewBox.appendChild(badge);
+
+            const iconSvg = Ink.el('svg', { viewBox: '-46 -40 92 74', width: '92', height: '74', 'aria-hidden': 'true' }, previewBox);
+            drawBlueprintIcon(iconSvg, ms.kind, ms.c1, ms.c2, false, 0);
+
+            card.appendChild(previewBox);
+
+            const titleEl = document.createElement('h3');
+            titleEl.className = 'ms-card-title';
+            titleEl.textContent = ms.title;
+            card.appendChild(titleEl);
+
+            const row = document.createElement('div');
+            row.className = 'ms-headline-row';
+            row.innerHTML = `<span class="ms-big-metric">${ms.big}</span><span class="ms-pill">${ms.pill}</span>`;
+            card.appendChild(row);
+
+            const desc = document.createElement('p');
+            desc.className = 'ms-desc';
+            desc.textContent = ms.desc;
+            card.appendChild(desc);
+
+            const foot = document.createElement('div');
+            foot.className = 'ms-footer-row';
+            foot.innerHTML = `<span>${ms.foot}</span><span class="ms-pill">${ms.date}</span>`;
+            card.appendChild(foot);
+
+            card.addEventListener('click', (e) => {
+              if (carouselDragMoved) { e.preventDefault(); return; }
+              state.activeEra = eraIdx;
+              state.selectedMilestone = msIdx;
+              state.reactions++;
+              const matchMon = MONUMENTS.find((m) => m.era === eraIdx && m.ms === msIdx) || MONUMENTS.find((m) => m.era === eraIdx);
+              if (matchMon) {
+                state.monumentPop[matchMon.id] = 1;
+                if (!state.overviewMode) {
+                  state.autoCruise = false; btnAutoCruise.classList.remove('is-on');
+                  state.camTarget = Math.max(0, Math.min(MAX_CAM, matchMon.x - VIEW_W * 0.5));
+                }
+              }
+              if (eraIdx === 0 && msIdx === 1) state.wozGesture = 1;
+              else if (eraIdx === 1 && (msIdx === 0 || msIdx === 3)) state.macSmile = 1;
+              else if (eraIdx === 2 && msIdx === 1) state.walkers.speaker.gesture = 1;
+              else if (eraIdx === 3 && msIdx === 3) state.chipPulse = 1;
+              else if (eraIdx === 4 && msIdx === 3) { state.duoFoldTarget = state.duoFoldTarget > 0.5 ? 0 : 1; state.walkers.duoWalk.gesture = 1; }
+              renderEraNav();
+              renderChronicle(false);
+            });
+
+            milestoneGrid.appendChild(card);
+            carouselCardEls.push(card);
+          });
+        });
+        updateCarouselArrows();
+      }
+
+      // Carousel left/right arrow controls & desktop drag-to-slide
+      btnCardsPrev.addEventListener('click', () => {
+        const step = (carouselCardEls[0] ? carouselCardEls[0].offsetWidth + 14 : 302);
+        milestoneGrid.scrollBy({ left: -step, behavior: 'smooth' });
+      });
+      btnCardsNext.addEventListener('click', () => {
+        const step = (carouselCardEls[0] ? carouselCardEls[0].offsetWidth + 14 : 302);
+        milestoneGrid.scrollBy({ left: step, behavior: 'smooth' });
+      });
+      milestoneGrid.addEventListener('scroll', updateCarouselArrows, { passive: true });
+      window.addEventListener('resize', updateCarouselArrows);
+
+      let carouselStartX = 0, carouselStartScroll = 0;
+      milestoneGrid.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        isCarouselDragging = true;
+        carouselDragMoved = false;
+        carouselStartX = e.clientX;
+        carouselStartScroll = milestoneGrid.scrollLeft;
+        milestoneGrid.classList.add('is-dragging');
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (!isCarouselDragging) return;
+        const dx = e.clientX - carouselStartX;
+        if (Math.abs(dx) > 6) carouselDragMoved = true;
+        milestoneGrid.scrollLeft = carouselStartScroll - dx;
+      });
+      window.addEventListener('pointerup', () => {
+        if (!isCarouselDragging) return;
+        isCarouselDragging = false;
+        milestoneGrid.classList.remove('is-dragging');
+        setTimeout(() => { carouselDragMoved = false; }, 30);
+      });
+
+      function renderEraNav() {
+        eraNav.innerHTML = '';
+        ERAS.forEach((era, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'era-tab' + (idx === state.activeEra ? ' is-active' : '');
+          btn.innerHTML = `<span class="era-tab-year">${era.shortYear}</span><span>${era.shortName}</span>`;
+          btn.addEventListener('click', () => jumpToEra(idx));
+          eraNav.appendChild(btn);
+        });
+      }
+
+      function renderChronicle(shouldScroll = true) {
+        const era = ERAS[state.activeEra];
+        eraBadge.textContent = era.badge;
+        eraTitle.textContent = era.title;
+        eraLead.textContent = era.lead;
+
+        if (!carouselCardEls.length) buildMilestoneCards();
+
+        let targetCard = null;
+        carouselCardEls.forEach((card) => {
+          const cEra = parseInt(card.getAttribute('data-era'), 10);
+          const cMs = parseInt(card.getAttribute('data-ms'), 10);
+          const isSel = cEra === state.activeEra && state.selectedMilestone === cMs;
+          card.classList.toggle('is-selected', isSel);
+          if (isSel) targetCard = card;
+          else if (!targetCard && cEra === state.activeEra && cMs === 0) targetCard = card;
+        });
+
+        if (shouldScroll && targetCard && !isCarouselDragging) {
+          scrollCarouselToCard(targetCard);
+        }
+        updateCarouselArrows();
+      }
+
+      function jumpToEra(idx) {
+        const targetIdx = ((idx % ERAS.length) + ERAS.length) % ERAS.length;
+        state.activeEra = targetIdx; state.selectedMilestone = null;
+        state.overviewMode = false; btnOverview.classList.remove('is-on'); overviewLabel.textContent = '全景';
+        state.autoCruise = false; btnAutoCruise.classList.remove('is-on');
+        state.camTarget = ERAS[targetIdx].camFocus;
+        renderEraNav(); renderChronicle();
+      }
+
+      function applyDayNightMode(isDark, fromSystem = true) {
+        state.isNight = !!isDark;
+        state.tau = state.isNight ? 0.90 : 0.30;
+        document.body.setAttribute('data-theme', state.isNight ? 'dark' : 'light');
+        if (themeDockLabel) themeDockLabel.textContent = state.isNight ? '黑夜' : '白天';
+        btnAutoCycle.classList.toggle('is-on', state.isNight);
+        renderScene();
+      }
+
+      if (darkMql) {
+        const onSchemeChange = (e) => applyDayNightMode(e.matches, true);
+        if (darkMql.addEventListener) darkMql.addEventListener('change', onSchemeChange);
+        else if (darkMql.addListener) darkMql.addListener(onSchemeChange);
+      }
+
+      btnGlassMode.addEventListener('click', () => {
+        state.glassIdx = (state.glassIdx + 1) % GLASS_MODES.length;
+        const m = GLASS_MODES[state.glassIdx];
+        document.body.setAttribute('data-glass', m);
+        btnGlassMode.textContent = `材质: ${m.charAt(0).toUpperCase() + m.slice(1)}`;
+      });
+
+      btnAutoCruise.addEventListener('click', () => {
+        state.autoCruise = !state.autoCruise;
+        if (state.autoCruise && state.overviewMode) { state.overviewMode = false; btnOverview.classList.remove('is-on'); overviewLabel.textContent = '全景'; }
+        btnAutoCruise.classList.toggle('is-on', state.autoCruise);
+      });
+
+      btnOverview.addEventListener('click', () => {
+        state.overviewMode = !state.overviewMode;
+        btnOverview.classList.toggle('is-on', state.overviewMode);
+        overviewLabel.textContent = state.overviewMode ? '近景' : '全景';
+        if (state.overviewMode) { state.autoCruise = false; btnAutoCruise.classList.remove('is-on'); }
+        renderScene();
+      });
+
+      camSlider.addEventListener('input', () => {
+        state.overviewMode = false; btnOverview.classList.remove('is-on'); overviewLabel.textContent = '全景';
+        state.autoCruise = false; btnAutoCruise.classList.remove('is-on');
+        state.camX = parseFloat(camSlider.value); state.camTarget = state.camX;
+        syncEraFromCamera(); renderScene();
+      });
+
+      btnPlayPause.addEventListener('click', () => {
+        state.paused = !state.paused;
+        playLabel.textContent = state.paused ? '继续' : '暂停';
+        btnPlayPause.classList.toggle('is-on', state.paused);
+      });
+
+      btnAutoCycle.addEventListener('click', () => {
+        applyDayNightMode(!state.isNight, false);
+      });
+
+      btnInspector.addEventListener('click', () => {
+        state.showInspector = !state.showInspector;
+        btnInspector.classList.toggle('is-on', state.showInspector);
+        inspectorBar.classList.toggle('is-visible', state.showInspector);
+        renderScene();
+      });
+
+      btnPrevEra.addEventListener('click', () => jumpToEra(state.activeEra - 1));
+      btnNextEra.addEventListener('click', () => jumpToEra(state.activeEra + 1));
+
+      window.addEventListener('keydown', (e) => {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        if (e.key === 'ArrowLeft') jumpToEra(state.activeEra - 1);
+        else if (e.key === 'ArrowRight') jumpToEra(state.activeEra + 1);
+        else if (e.key === ' ') { e.preventDefault(); btnPlayPause.click(); }
+        else if (e.key === 'd' || e.key === 'D') btnAutoCycle.click();
+      });
+
+      /* ======================================================================
+         KEY FIGURES & EXECUTIVES (1976–2026)
+         ====================================================================== */
+      const PEOPLE = [
+        {
+          id: 'jobs', name: 'Steve Jobs', role: '联合创始人 · 前 CEO',
+          tenure: '1976–2011', big: '产品灵魂', pill: 'Macintosh · iPhone',
+          desc: '1976 年在车库创立苹果，1997 年携 NeXT 回归后接连推出 iMac、iPod、iPhone 与 iPad，重塑全球消费电子格局。',
+          foot: '车库创立 · 1997 回归 · 2007 iPhone', eraLabel: '1976–2011 · 创始人',
+          era: 2, ms: 1, monId: 'iphone', c1: '#2563eb', c2: '#0ea5e9'
+        },
+        {
+          id: 'woz', name: 'Steve Wozniak', role: '联合创始人 · 首席工程师',
+          tenure: '1976–1985', big: 'Apple I & II', pill: '硬件传奇',
+          desc: '独自完成 Apple I 与 Apple II 的电路板与系统架构设计，以彩色图形与 8 扩展槽引爆个人电脑革命。',
+          foot: '个人电脑硬件奠基人', eraLabel: '1976 · 车库起点',
+          era: 0, ms: 1, monId: 'apple12', c1: '#0e7490', c2: '#16a34a'
+        },
+        {
+          id: 'wayne', name: 'Ronald Wayne', role: '联合创始人',
+          tenure: '1976.04', big: '11 天合伙人', pill: '首枚牛顿徽标',
+          desc: '起草苹果首份合伙协议、编写 Apple I 使用手册并绘制初代牛顿坐树下徽标，创立 11 天后退出。',
+          foot: '见证苹果诞生时刻', eraLabel: '1976 · 车库起点',
+          era: 0, ms: 0, monId: 'apple76', c1: '#7c3aed', c2: '#2563eb'
+        },
+        {
+          id: 'sculley', name: 'John Sculley', role: '前任 CEO',
+          tenure: '1983–1993', big: '10 年掌舵', pill: 'Mac · PowerBook',
+          desc: '1983 年由百事可乐加入苹果任 CEO，主导 1984 超级碗 Macintosh 发布战役与 1991 年 PowerBook 笔记本推出。',
+          foot: '营销与规模化扩张时期', eraLabel: '1984 · 图形革命',
+          era: 1, ms: 0, monId: 'mac84', c1: '#db2777', c2: '#7c3aed'
+        },
+        {
+          id: 'ive', name: 'Jony Ive', role: '前首席设计官 CDO',
+          tenure: '1992–2019', big: '27 年设计', pill: 'iMac → Apple Park',
+          desc: '1992 年加入苹果，2015–2019 年任首席设计官，主导 iMac G3、iPod、iPhone、iPad、Apple Watch 与 Apple Park 工业设计。',
+          foot: '极简工业美学缔造者', eraLabel: '1998–2019 · 设计灵魂',
+          era: 1, ms: 3, monId: 'imac98', c1: '#2563eb', c2: '#16a34a'
+        },
+        {
+          id: 'cook', name: 'Tim Cook', role: '前 CEO · 执行董事长',
+          tenure: '1998–2026', big: '$1T → $4T', pill: '运营与生态扩张',
+          desc: '1998 年加入重塑供应链，2011 年接任 CEO 带领苹果相继跨越 1 万亿至 4 万亿美元市值，2026 年 9 月转任执行董事长。',
+          foot: 'Apple Watch · AirPods · Apple Silicon', eraLabel: '2011–2026 · 生态时代',
+          era: 3, ms: 0, monId: 'cap3t', c1: '#0e7490', c2: '#0284c7'
+        },
+        {
+          id: 'srouji', name: 'Johny Srouji', role: '首席硬件官 CHO',
+          tenure: '2008–至今', big: 'A4 → M5', pill: '自研芯片总师',
+          desc: '2008 年加入领衔开发首颗自研 A4 芯片，随后打造全系 M1 至 M5 Apple Silicon，2026 年 4 月出任首席硬件官。',
+          foot: '引领 Mac 与移动芯片革命', eraLabel: '2020 · Apple Silicon',
+          era: 3, ms: 3, monId: 'm1', c1: '#7c3aed', c2: '#2563eb'
+        },
+        {
+          id: 'federighi', name: 'Craig Federighi', role: '软件工程高级副总裁',
+          tenure: 'NeXT · 2009–至今', big: 'iOS 26 · AI', pill: 'Liquid Glass',
+          desc: '出身 NeXT 团队，统领 macOS、iOS 与 iPadOS 研发，主导 Apple Intelligence 与 iOS 26 Liquid Glass 全新界面体系。',
+          foot: '系统软件与 AI 体验领军人', eraLabel: '2024–26 · 软件与 AI',
+          era: 4, ms: 1, monId: 'ai24', c1: '#db2777', c2: '#7c3aed'
+        },
+        {
+          id: 'ternus', name: 'John Ternus', role: '现任 CEO',
+          tenure: '2001–至今', big: '50 周年 CEO', pill: '2026.09.01 接任',
+          desc: '2001 年加入苹果，长期领导 Mac、iPad、iPhone 及折叠屏 iPhone Duo 硬件工程，2026 年 9 月 1 日正式接任 CEO。',
+          foot: '开启苹果下一个 50 年', eraLabel: '2026 · 50 周年新篇章',
+          era: 4, ms: 3, monId: 'duo26', c1: '#2563eb', c2: '#16a34a'
+        }
+      ];
+
+      function drawFigureBlueprintIcon(g, id, c1, c2) {
+        const solidAttr = { fill: c1, 'fill-opacity': 0.08, stroke: c1, 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
+        const dashAttr = { fill: 'none', stroke: c2, 'stroke-width': 1.25, 'stroke-dasharray': '3 2.5', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
+
+        // Shared minimalist blueprint bust silhouette + distinctive signature attribute per executive
+        Ink.el('path', { d: 'M -24 28 C -24 14 -14 8 0 8 C 14 8 24 14 24 28', ...solidAttr }, g);
+        Ink.el('circle', { cx: 0, cy: -10, r: 12, ...solidAttr }, g);
+
+        if (id === 'jobs') {
+          // Iconic round glasses + turtleneck collar
+          Ink.el('circle', { cx: -5, cy: -10, r: 3.6, ...dashAttr }, g);
+          Ink.el('circle', { cx: 5, cy: -10, r: 3.6, ...dashAttr }, g);
+          Ink.el('line', { x1: -1.4, y1: -10, x2: 1.4, y2: -10, ...dashAttr }, g);
+          Ink.el('rect', { x: -7, y: 4, width: 14, height: 6, rx: 2, ...dashAttr }, g);
+        } else if (id === 'woz') {
+          // Glasses + circuit trace halo
+          Ink.el('rect', { x: -9, y: -13, width: 7, height: 5, rx: 1.5, ...dashAttr }, g);
+          Ink.el('rect', { x: 2, y: -13, width: 7, height: 5, rx: 1.5, ...dashAttr }, g);
+          Ink.el('path', { d: 'M -18 -20 L -14 -20 L -14 -26 M 18 -20 L 14 -20 L 14 -26', ...dashAttr }, g);
+          Ink.el('circle', { cx: -14, cy: -26, r: 1.8, fill: c2 }, g);
+          Ink.el('circle', { cx: 14, cy: -26, r: 1.8, fill: c2 }, g);
+        } else if (id === 'wayne') {
+          // Founding blueprint quill & geometric seal
+          Ink.el('circle', { cx: 0, cy: -10, r: 17, ...dashAttr }, g);
+          Ink.el('path', { d: 'M 14 -24 L 24 -30 L 20 -18 Z', ...dashAttr }, g);
+        } else if (id === 'sculley') {
+          // Executive collar & tie wireframe
+          Ink.el('path', { d: 'M -7 9 L 0 18 L 7 9', ...dashAttr }, g);
+          Ink.el('line', { x1: 0, y1: 18, x2: 0, y2: 27, ...dashAttr }, g);
+          Ink.el('rect', { x: -16, y: -26, width: 32, height: 32, rx: 8, ...dashAttr, 'stroke-opacity': 0.55 }, g);
+        } else if (id === 'ive') {
+          // Bauhaus golden-ratio circle + square drafting grid
+          Ink.el('rect', { x: -16, y: -26, width: 32, height: 32, rx: 6, ...dashAttr }, g);
+          Ink.el('circle', { cx: 0, cy: -10, r: 16, ...dashAttr }, g);
+        } else if (id === 'cook') {
+          // Rimless glasses + Apple Park ring orbit
+          Ink.el('line', { x1: -9, y1: -10, x2: -2, y2: -10, ...dashAttr }, g);
+          Ink.el('line', { x1: 2, y1: -10, x2: 9, y2: -10, ...dashAttr }, g);
+          Ink.el('ellipse', { cx: 0, cy: 19, rx: 14, ry: 5, ...dashAttr }, g);
+        } else if (id === 'srouji') {
+          // Silicon chip die badge on chest + pin traces
+          Ink.el('rect', { x: -9, y: 12, width: 18, height: 12, rx: 2.5, ...dashAttr }, g);
+          Ink.el('line', { x1: -13, y1: 16, x2: -9, y2: 16, ...dashAttr }, g);
+          Ink.el('line', { x1: -13, y1: 20, x2: -9, y2: 20, ...dashAttr }, g);
+          Ink.el('line', { x1: 9, y1: 16, x2: 13, y2: 16, ...dashAttr }, g);
+          Ink.el('line', { x1: 9, y1: 20, x2: 13, y2: 20, ...dashAttr }, g);
+        } else if (id === 'federighi') {
+          // Signature swept hair arc + software sparkle
+          Ink.el('path', { d: 'M -12 -14 C -8 -27 10 -27 14 -16', ...dashAttr }, g);
+          Ink.el('path', { d: 'M 20 -24 L 22 -19 L 27 -17 L 22 -15 L 20 -10 L 18 -15 L 13 -17 L 18 -19 Z', ...dashAttr }, g);
+        } else {
+          // John Ternus: 50th anniversary dual-pane frame
+          Ink.el('rect', { x: -12, y: 12, width: 11, height: 12, rx: 2, ...dashAttr }, g);
+          Ink.el('rect', { x: 1, y: 12, width: 11, height: 12, rx: 2, ...dashAttr }, g);
+          Ink.el('circle', { cx: 0, cy: -10, r: 16, ...dashAttr, 'stroke-opacity': 0.6 }, g);
+        }
+      }
+
+      const peopleGrid = document.getElementById('peopleGrid');
+      const btnPeoplePrev = document.getElementById('btnPeoplePrev');
+      const btnPeopleNext = document.getElementById('btnPeopleNext');
+      let peopleCardEls = [];
+      let selectedPersonId = null;
+      let isPeopleDragging = false;
+      let peopleDragMoved = false;
+
+      function updatePeopleArrows() {
+        const maxScroll = Math.max(0, peopleGrid.scrollWidth - peopleGrid.clientWidth);
+        btnPeoplePrev.disabled = peopleGrid.scrollLeft <= 6;
+        btnPeopleNext.disabled = peopleGrid.scrollLeft >= maxScroll - 6;
+      }
+
+      function buildPeopleCards() {
+        peopleGrid.innerHTML = '';
+        peopleCardEls = [];
+        PEOPLE.forEach((p, idx) => {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'milestone-card' + (selectedPersonId === p.id ? ' is-selected' : '');
+          card.setAttribute('data-theme', String((idx + 1) % 4));
+          card.setAttribute('data-person', p.id);
+
+          const previewBox = document.createElement('div');
+          previewBox.className = 'ms-preview-box';
+          const eraTag = document.createElement('span');
+          eraTag.className = 'ms-era-tag';
+          eraTag.textContent = p.eraLabel;
+          previewBox.appendChild(eraTag);
+          const badge = document.createElement('span');
+          badge.className = 'ms-corner-badge';
+          badge.textContent = '➤';
+          previewBox.appendChild(badge);
+
+          const iconSvg = Ink.el('svg', { viewBox: '-46 -36 92 70', width: '92', height: '70', 'aria-hidden': 'true' }, previewBox);
+          drawFigureBlueprintIcon(iconSvg, p.id, p.c1, p.c2);
+          card.appendChild(previewBox);
+
+          const titleEl = document.createElement('h3');
+          titleEl.className = 'ms-card-title';
+          titleEl.textContent = `${p.name} · ${p.role}`;
+          card.appendChild(titleEl);
+
+          const row = document.createElement('div');
+          row.className = 'ms-headline-row';
+          row.innerHTML = `<span class="ms-big-metric">${p.big}</span><span class="ms-pill">${p.pill}</span>`;
+          card.appendChild(row);
+
+          const desc = document.createElement('p');
+          desc.className = 'ms-desc';
+          desc.textContent = p.desc;
+          card.appendChild(desc);
+
+          const foot = document.createElement('div');
+          foot.className = 'ms-footer-row';
+          foot.innerHTML = `<span>${p.foot}</span><span class="ms-pill">${p.tenure}</span>`;
+          card.appendChild(foot);
+
+          card.addEventListener('click', (e) => {
+            if (peopleDragMoved) { e.preventDefault(); return; }
+            selectedPersonId = p.id;
+            peopleCardEls.forEach((el) => el.classList.toggle('is-selected', el.getAttribute('data-person') === p.id));
+            state.activeEra = p.era;
+            state.selectedMilestone = p.ms;
+            state.reactions++;
+            const matchMon = MONUMENTS.find((m) => m.id === p.monId) || MONUMENTS.find((m) => m.era === p.era);
+            if (matchMon) {
+              state.monumentPop[matchMon.id] = 1;
+              if (!state.overviewMode) {
+                state.autoCruise = false; btnAutoCruise.classList.remove('is-on');
+                state.camTarget = Math.max(0, Math.min(MAX_CAM, matchMon.x - VIEW_W * 0.5));
+              }
+            }
+            if (p.id === 'woz') state.wozGesture = 1;
+            else if (p.id === 'sculley' || p.id === 'ive') state.macSmile = 1;
+            else if (p.id === 'jobs') state.walkers.speaker.gesture = 1;
+            else if (p.id === 'srouji') state.chipPulse = 1;
+            else if (p.id === 'ternus') { state.duoFoldTarget = state.duoFoldTarget > 0.5 ? 0 : 1; state.walkers.duoWalk.gesture = 1; }
+            renderEraNav();
+            renderChronicle(true);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+
+          peopleGrid.appendChild(card);
+          peopleCardEls.push(card);
+        });
+        updatePeopleArrows();
+      }
+
+      btnPeoplePrev.addEventListener('click', () => {
+        const step = (peopleCardEls[0] ? peopleCardEls[0].offsetWidth + 14 : 302);
+        peopleGrid.scrollBy({ left: -step, behavior: 'smooth' });
+      });
+      btnPeopleNext.addEventListener('click', () => {
+        const step = (peopleCardEls[0] ? peopleCardEls[0].offsetWidth + 14 : 302);
+        peopleGrid.scrollBy({ left: step, behavior: 'smooth' });
+      });
+      peopleGrid.addEventListener('scroll', updatePeopleArrows, { passive: true });
+      window.addEventListener('resize', updatePeopleArrows);
+
+      let peopleStartX = 0, peopleStartScroll = 0;
+      peopleGrid.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        isPeopleDragging = true;
+        peopleDragMoved = false;
+        peopleStartX = e.clientX;
+        peopleStartScroll = peopleGrid.scrollLeft;
+        peopleGrid.classList.add('is-dragging');
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (!isPeopleDragging) return;
+        const dx = e.clientX - peopleStartX;
+        if (Math.abs(dx) > 6) peopleDragMoved = true;
+        peopleGrid.scrollLeft = peopleStartScroll - dx;
+      });
+      window.addEventListener('pointerup', () => {
+        if (!isPeopleDragging) return;
+        isPeopleDragging = false;
+        peopleGrid.classList.remove('is-dragging');
+        setTimeout(() => { peopleDragMoved = false; }, 30);
+      });
+
+      /* ======================================================================
+         CRISES, SCANDALS & MAJOR INCIDENTS (1985–2024)
+         ====================================================================== */
+      const CRISES = [
+        {
+          id: 'oust85', title: '董事会政变与乔布斯出局',
+          big: '管理危机', pill: '1985 离职',
+          desc: '1985 年 Steve Jobs 与 John Sculley 爆发权力冲突后被董事会剥夺管理权离职；此后产品线混乱，苹果在 1990 年代一度陷入严重经营危机。',
+          foot: '治理内耗 · 直至 1997 回归逆转', eraLabel: '1985 · 公司治理危机',
+          date: '1985', era: 1, ms: 2, monId: 'next97', c1: '#dc2626', c2: '#ea580c'
+        },
+        {
+          id: 'antenna10', title: 'iPhone 4「天线门」风波',
+          big: 'Antennagate', pill: '握持掉信号',
+          desc: '金属中框外置天线在握持左下角时信号骤降，Jobs 回应“你握错了姿势”引爆舆论；苹果最终召开说明会并为受影响用户免费赠送保护套。',
+          foot: '硬件设计缺陷与公关风波', eraLabel: '2010 · 硬件事故',
+          date: '2010.06', era: 2, ms: 1, monId: 'iphone', c1: '#b45309', c2: '#dc2626'
+        },
+        {
+          id: 'maps12', title: 'Apple Maps 灾难性上线',
+          big: 'CEO 公开致歉', pill: 'iOS 6 地图事故',
+          desc: '2012 年 9 月 iOS 6 强行替换 Google Maps 后出现桥梁扭曲、医院错位、澳洲用户被导进国家公园等严重事故，Tim Cook 罕见发表公开道歉信。',
+          foot: '软件仓促上线 · 引发管理层震荡', eraLabel: '2012 · 软件事故',
+          date: '2012.09', era: 3, ms: 0, monId: 'watch', c1: '#be123c', c2: '#7c3aed'
+        },
+        {
+          id: 'bend14', title: 'iPhone 6 Plus「弯曲门」',
+          big: 'Bendgate', pill: '机身弯折争议',
+          desc: '超薄大屏机身在口袋受压后发生不可逆弯折并引发全网暴力测试热潮，迫使苹果在次年 6s 世代升级为更高强度的 7000 系铝合金。',
+          foot: '轻薄与结构强度失衡', eraLabel: '2014 · 结构缺陷',
+          date: '2014.09', era: 3, ms: 1, monId: 'watch', c1: '#c2410c', c2: '#475569'
+        },
+        {
+          id: 'butterfly15', title: 'MacBook「蝶式键盘」灾难',
+          big: '4 年设计翻车', pill: '卡键 · 连击',
+          desc: '2015–2019 年多代 MacBook 蝶式键盘极易因微尘卡死、重复输入或失灵，连续四年微调仍无法根治，最终遭遇集体诉讼并全面退回剪刀脚设计。',
+          foot: '工业设计凌驾于可靠性之上', eraLabel: '2015–19 · 硬件缺陷',
+          date: '2015–2019', era: 3, ms: 2, monId: 'cap3t', c1: '#dc2626', c2: '#ea580c'
+        },
+        {
+          id: 'battery17', title: '「降速门」Batterygate 丑闻',
+          big: '$500M+$113M', pill: '秘密降频旧机',
+          desc: '2017 年被曝通过 iOS 在未告知用户的情况下悄悄限制老化电池旧款 iPhone 性能；苹果最终支付 5 亿美元美国消费者和解金、1.13 亿美元 33 州和解金及法国 2,500 万欧元罚款。',
+          foot: '苹果史上最昂贵的产品信任危机', eraLabel: '2017 · 信任丑闻',
+          date: '2017–2020', era: 3, ms: 2, monId: 'cap3t', c1: '#b45309', c2: '#dc2626'
+        },
+        {
+          id: 'titan24', title: '造车计划 Project Titan 十年流产',
+          big: '$10B 沉没', pill: '2,000 人分流',
+          desc: '始于 2014 年的 Apple Car 电动车项目历经十年、四任负责人与超 100 亿美元研发投入，因路线摇摆于 2024 年 2 月突然终止，团队转向生成式 AI。',
+          foot: '苹果史上最大规模未发布项目折戟', eraLabel: '2024 · 战略折戟',
+          date: '2024.02', era: 4, ms: 0, monId: 'vision', c1: '#be123c', c2: '#7c3aed'
+        },
+        {
+          id: 'antitrust24', title: '美欧反垄断双线围剿',
+          big: '€1.84B 罚款', pill: 'EU DMA · US DOJ',
+          desc: '2024 年 3 月欧盟因音乐流媒体限制重罚苹果 18.4 亿欧元并借《数字市场法》强制开放侧载与支付；同月美国司法部以非法垄断智能手机市场提起重磅诉讼。',
+          foot: '封闭生态护城河遭遇全球监管重击', eraLabel: '2024 · 监管风暴',
+          date: '2024.03', era: 4, ms: 1, monId: 'ai24', c1: '#c2410c', c2: '#475569'
+        }
+      ];
+
+      function drawCrisisBlueprintIcon(g, id, c1, c2) {
+        const solidAttr = { fill: c1, 'fill-opacity': 0.08, stroke: c1, 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
+        const dashAttr = { fill: 'none', stroke: c2, 'stroke-width': 1.25, 'stroke-dasharray': '3 2.5', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
+
+        if (id === 'oust85') {
+          // Split boardroom emblem with fracture line
+          Ink.el('rect', { x: -24, y: -18, width: 20, height: 34, rx: 5, ...solidAttr }, g);
+          Ink.el('rect', { x: 4, y: -18, width: 20, height: 34, rx: 5, ...solidAttr }, g);
+          Ink.el('path', { d: 'M 0 -24 L -3 -6 L 3 6 L 0 24', ...dashAttr }, g);
+        } else if (id === 'antenna10') {
+          // iPhone 4 outline + crossed signal bars
+          Ink.el('rect', { x: -14, y: -22, width: 28, height: 44, rx: 5, ...solidAttr }, g);
+          Ink.el('path', { d: 'M -7 8 L -7 12 M -2 4 L -2 12 M 3 0 L 3 12 M 8 -5 L 8 12', ...dashAttr }, g);
+          Ink.el('line', { x1: -10, y1: -8, x2: 10, y2: 12, stroke: c1, 'stroke-width': 1.6, 'stroke-linecap': 'round' }, g);
+        } else if (id === 'maps12') {
+          // Folded map + warning pin
+          Ink.el('path', { d: 'M -24 -14 L -8 -20 L 8 -14 L 24 -20 L 24 16 L 8 22 L -8 16 L -24 22 Z', ...solidAttr }, g);
+          Ink.el('line', { x1: -8, y1: -20, x2: -8, y2: 16, ...dashAttr }, g);
+          Ink.el('line', { x1: 8, y1: -14, x2: 8, y2: 22, ...dashAttr }, g);
+          Ink.el('path', { d: 'M 0 -10 L 0 2 M 0 7 L 0 9', stroke: c1, 'stroke-width': 2.2, 'stroke-linecap': 'round' }, g);
+        } else if (id === 'bend14') {
+          // Curved bent phone silhouette + stress angle
+          Ink.el('path', { d: 'M -24 6 Q 0 -14 24 8 L 21 15 Q 0 -4 -21 13 Z', ...solidAttr }, g);
+          Ink.el('path', { d: 'M 0 -22 L 0 -8 M -6 -13 L 0 -7 L 6 -13', ...dashAttr }, g);
+        } else if (id === 'butterfly15') {
+          // Butterfly keycap + stuck key cross
+          Ink.el('rect', { x: -24, y: -16, width: 48, height: 32, rx: 6, ...solidAttr }, g);
+          Ink.el('path', { d: 'M -14 -8 L 0 0 L -14 8 Z M 14 -8 L 0 0 L 14 8 Z', ...dashAttr }, g);
+          Ink.el('circle', { cx: 0, cy: 0, r: 3.5, fill: c1 }, g);
+        } else if (id === 'battery17') {
+          // Battery shell + downward throttle bolt
+          Ink.el('rect', { x: -24, y: -14, width: 44, height: 28, rx: 5, ...solidAttr }, g);
+          Ink.el('rect', { x: 20, y: -6, width: 5, height: 12, rx: 2, ...solidAttr }, g);
+          Ink.el('path', { d: 'M -2 -8 L -8 2 L -1 2 L -5 10', ...dashAttr }, g);
+          Ink.el('path', { d: 'M 6 -6 L 14 6 M 14 -6 L 6 6', stroke: c1, 'stroke-width': 1.6, 'stroke-linecap': 'round' }, g);
+        } else if (id === 'titan24') {
+          // Halted EV silhouette + dashed cancel slash
+          Ink.el('path', { d: 'M -24 6 L -18 -8 L 12 -8 L 22 4 L 24 12 L -24 12 Z', ...solidAttr }, g);
+          Ink.el('circle', { cx: -13, cy: 13, r: 5, ...solidAttr }, g);
+          Ink.el('circle', { cx: 13, cy: 13, r: 5, ...solidAttr }, g);
+          Ink.el('line', { x1: -22, y1: -18, x2: 22, y2: 20, ...dashAttr }, g);
+        } else {
+          // Antitrust scales of justice
+          Ink.el('line', { x1: 0, y1: -20, x2: 0, y2: 18, ...solidAttr }, g);
+          Ink.el('line', { x1: -12, y1: 18, x2: 12, y2: 18, ...solidAttr }, g);
+          Ink.el('line', { x1: -22, y1: -12, x2: 22, y2: -12, ...solidAttr }, g);
+          Ink.el('path', { d: 'M -22 -12 L -28 2 L -16 2 Z M 22 -12 L 16 2 L 28 2 Z', ...dashAttr }, g);
+        }
+      }
+
+      const crisesGrid = document.getElementById('crisesGrid');
+      const btnCrisesPrev = document.getElementById('btnCrisesPrev');
+      const btnCrisesNext = document.getElementById('btnCrisesNext');
+      let crisesCardEls = [];
+      let selectedCrisisId = null;
+      let isCrisesDragging = false;
+      let crisesDragMoved = false;
+
+      function updateCrisesArrows() {
+        const maxScroll = Math.max(0, crisesGrid.scrollWidth - crisesGrid.clientWidth);
+        btnCrisesPrev.disabled = crisesGrid.scrollLeft <= 6;
+        btnCrisesNext.disabled = crisesGrid.scrollLeft >= maxScroll - 6;
+      }
+
+      function buildCrisesCards() {
+        crisesGrid.innerHTML = '';
+        crisesCardEls = [];
+        CRISES.forEach((c, idx) => {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'milestone-card is-crisis' + (selectedCrisisId === c.id ? ' is-selected' : '');
+          card.setAttribute('data-theme', String(idx % 4));
+          card.setAttribute('data-crisis', c.id);
+
+          const previewBox = document.createElement('div');
+          previewBox.className = 'ms-preview-box';
+          const eraTag = document.createElement('span');
+          eraTag.className = 'ms-era-tag';
+          eraTag.textContent = c.eraLabel;
+          previewBox.appendChild(eraTag);
+          const badge = document.createElement('span');
+          badge.className = 'ms-corner-badge';
+          badge.textContent = '!';
+          previewBox.appendChild(badge);
+
+          const iconSvg = Ink.el('svg', { viewBox: '-46 -36 92 70', width: '92', height: '70', 'aria-hidden': 'true' }, previewBox);
+          drawCrisisBlueprintIcon(iconSvg, c.id, c.c1, c.c2);
+          card.appendChild(previewBox);
+
+          const titleEl = document.createElement('h3');
+          titleEl.className = 'ms-card-title';
+          titleEl.textContent = c.title;
+          card.appendChild(titleEl);
+
+          const row = document.createElement('div');
+          row.className = 'ms-headline-row';
+          row.innerHTML = `<span class="ms-big-metric">${c.big}</span><span class="ms-pill">${c.pill}</span>`;
+          card.appendChild(row);
+
+          const desc = document.createElement('p');
+          desc.className = 'ms-desc';
+          desc.textContent = c.desc;
+          card.appendChild(desc);
+
+          const foot = document.createElement('div');
+          foot.className = 'ms-footer-row';
+          foot.innerHTML = `<span>${c.foot}</span><span class="ms-pill">${c.date}</span>`;
+          card.appendChild(foot);
+
+          card.addEventListener('click', (e) => {
+            if (crisesDragMoved) { e.preventDefault(); return; }
+            selectedCrisisId = c.id;
+            crisesCardEls.forEach((el) => el.classList.toggle('is-selected', el.getAttribute('data-crisis') === c.id));
+            state.activeEra = c.era;
+            state.selectedMilestone = c.ms;
+            state.reactions++;
+            const matchMon = MONUMENTS.find((m) => m.id === c.monId) || MONUMENTS.find((m) => m.era === c.era);
+            if (matchMon) {
+              state.monumentPop[matchMon.id] = 1;
+              if (!state.overviewMode) {
+                state.autoCruise = false; btnAutoCruise.classList.remove('is-on');
+                state.camTarget = Math.max(0, Math.min(MAX_CAM, matchMon.x - VIEW_W * 0.5));
+              }
+            }
+            renderEraNav();
+            renderChronicle(true);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+
+          crisesGrid.appendChild(card);
+          crisesCardEls.push(card);
+        });
+        updateCrisesArrows();
+      }
+
+      btnCrisesPrev.addEventListener('click', () => {
+        const step = (crisesCardEls[0] ? crisesCardEls[0].offsetWidth + 14 : 302);
+        crisesGrid.scrollBy({ left: -step, behavior: 'smooth' });
+      });
+      btnCrisesNext.addEventListener('click', () => {
+        const step = (crisesCardEls[0] ? crisesCardEls[0].offsetWidth + 14 : 302);
+        crisesGrid.scrollBy({ left: step, behavior: 'smooth' });
+      });
+      crisesGrid.addEventListener('scroll', updateCrisesArrows, { passive: true });
+      window.addEventListener('resize', updateCrisesArrows);
+
+      let crisesStartX = 0, crisesStartScroll = 0;
+      crisesGrid.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        isCrisesDragging = true;
+        crisesDragMoved = false;
+        crisesStartX = e.clientX;
+        crisesStartScroll = crisesGrid.scrollLeft;
+        crisesGrid.classList.add('is-dragging');
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (!isCrisesDragging) return;
+        const dx = e.clientX - crisesStartX;
+        if (Math.abs(dx) > 6) crisesDragMoved = true;
+        crisesGrid.scrollLeft = crisesStartScroll - dx;
+      });
+      window.addEventListener('pointerup', () => {
+        if (!isCrisesDragging) return;
+        isCrisesDragging = false;
+        crisesGrid.classList.remove('is-dragging');
+        setTimeout(() => { crisesDragMoved = false; }, 30);
+      });
+
+      // Boot (Sync Day/Night with OS prefers-color-scheme)
+      renderEraNav();
+      renderChronicle();
+      buildPeopleCards();
+      buildCrisesCards();
+      applyDayNightMode(darkMql ? darkMql.matches : false, true);
+
+      let lastTs = performance.now();
+      function loop(now) {
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
+        lastTs = now;
+        if (!state.paused) { stepPhysics(dt); renderScene(); }
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>
